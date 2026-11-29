@@ -75,12 +75,9 @@ export default function ProjectCard({ p, lang, view = "grid" }: { p: Project; la
   const router = useRouter();
   const [amount, setAmount] = useState(p.amounts[1] ?? p.amounts[0]);
   const [added, setAdded] = useState(false);
-  // مبلغ آخر يكتبه المتبرع بعملته الحالية (يُحوَّل إلى الدولار عند الإضافة)
-  const [custom, setCustom] = useState("");
   const path = href(projectPath(p.slug));
   const C$ = useCurrency();
-  const value = custom ? C$.toUsd(Number(custom) || 0) : C$.pick(amount);
-  const add = () => value > 0 && cart.add({ slug: p.slug, amount: value, freq: "once" });
+  const add = () => cart.add({ slug: p.slug, amount: C$.pick(amount), freq: "once" });
   const list = view === "list";
 
   return (
@@ -97,26 +94,12 @@ export default function ProjectCard({ p, lang, view = "grid" }: { p: Project; la
           <Progress p={p} lang={lang} />
           {p.kind !== "zakat" && <div className="mb-3 flex gap-1.5" role="group" aria-label={t.donate.amount.replace("{c}", C$.name)}>
             {p.amounts.slice(0, 4).map((a) => (
-              <button key={a} type="button" aria-pressed={!custom && amount === a} onClick={() => { setAmount(a); setCustom(""); }}
-                className={`num flex h-10 flex-1 items-center justify-center rounded-xl border text-[15px] font-bold transition ${!custom && amount === a ? "border-accent-500 bg-accent-100 text-accent-700" : "border-stone-300 text-teal-900 hover:border-teal-500"}`}>
+              <button key={a} type="button" aria-pressed={amount === a} onClick={() => setAmount(a)}
+                className={`num flex h-10 flex-1 items-center justify-center rounded-xl border text-[15px] font-bold transition ${amount === a ? "border-accent-500 bg-accent-100 text-accent-700" : "border-stone-300 text-teal-900 hover:border-teal-500"}`}>
                 {C$.money(a, { nice: true })}
               </button>
             ))}
           </div>}
-          {p.kind !== "zakat" && (
-            <div className="relative mb-3">
-              <label htmlFor={`amt-${p.slug}`} className="sr-only">{t.donate.other}</label>
-              <input
-                id={`amt-${p.slug}`}
-                inputMode="numeric"
-                placeholder={t.donate.other}
-                value={custom}
-                onChange={(e) => setCustom(e.target.value.replace(/[^\d]/g, "").slice(0, 9))}
-                className={`num h-10 w-full rounded-xl border bg-stone-50 pe-10 ps-4 text-[15px] font-semibold text-teal-900 placeholder:font-normal placeholder:text-muted focus:border-teal-500 focus:bg-white focus:outline-none ${custom ? "border-accent-500 ring-2 ring-accent-500/15" : "border-stone-300"}`}
-              />
-              <span className="pointer-events-none absolute inset-y-0 end-4 grid place-items-center text-sm font-bold text-muted">{C$.symbol}</span>
-            </div>
-          )}
           {p.kind === "zakat" ? (
             <>
               <Link href={path} className="btn-shine flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent-500 font-bold text-white transition hover:bg-accent-600">
@@ -127,11 +110,11 @@ export default function ProjectCard({ p, lang, view = "grid" }: { p: Project; la
               </Link>
             </>
           ) : (<>
-          <button type="button" disabled={!value} onClick={() => { add(); router.push(href("/checkout")); }}
-            className="disabled:opacity-50 btn-shine flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent-500 font-bold text-white transition hover:bg-accent-600">
-            {t.common.donateNow} {value > 0 && <span className="num" dir="ltr">{custom ? C$.money(value) : C$.money(amount, { nice: true })}</span>} <IconArrow size={18} />
+          <button type="button" onClick={() => { add(); router.push(href("/checkout")); }}
+            className="btn-shine flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-accent-500 font-bold text-white transition hover:bg-accent-600">
+            {t.common.donateNow} <span className="num" dir="ltr">{C$.money(amount, { nice: true })}</span> <IconArrow size={18} />
           </button>
-          <button type="button" disabled={!value} onClick={() => { add(); setAdded(true); setTimeout(() => setAdded(false), 1800); }}
+          <button type="button" onClick={() => { add(); setAdded(true); setTimeout(() => setAdded(false), 1800); }}
             className="mx-auto mt-2 flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-teal-700 hover:bg-teal-50">
             <IconBag size={16} /> {added ? f.cards.added : f.cards.quickAdd}
           </button>
