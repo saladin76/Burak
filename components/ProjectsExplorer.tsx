@@ -8,8 +8,6 @@ import { useI18n } from "@/lib/lang-context";
 import ProjectCard from "./ProjectCard";
 import Link from "next/link";
 import { IconRepeat, IconSearch, KindIcon } from "./Icons";
-import { GivingWaves } from "./Motifs";
-import { u } from "@/lib/ui14";
 
 type Tab = "all" | Region | "zakat" | "monthly";
 type Sort = "featured" | "urgent" | "goal" | "low";
@@ -86,41 +84,34 @@ export default function ProjectsExplorer({ limit }: { limit?: number }) {
 
   return (
     <div>
-      {/* المناطق والأبواب الرئيسية — بطاقات بارزة */}
-      <div role="group" aria-label={P.filter} className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-        {tabs.map((x) => {
-          const n = projects.filter((p) => match(x.key, p)).length;
-          const on = tab === x.key;
-          const page = x.key === "monthly" ? "/monthly" : x.key === "zakat" ? "/zakat" : null;
-          const bg = ({ all: "from-teal-700 to-teal-900", quds: "from-[#0f6f8f] to-[#003d55]", gaza: "from-[#1d6b5c] to-[#0b3b33]", zakat: "from-[#a2761c] to-[#5e4209]", monthly: "from-accent-500 to-accent-700" } as Record<string, string>)[x.key] ?? "from-teal-700 to-teal-900";
-          const desc = u(({ all: "tdAll", quds: "tdQuds", gaza: "tdGaza", zakat: "tdZakat", monthly: "tdMonthly" } as const)[x.key as "all"] ?? "tdAll", lang);
-          const cls = `group relative isolate flex min-h-[132px] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br ${bg} p-4 text-start text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-20px_rgba(0,61,85,.8)] md:min-h-[150px] md:p-5 ${on ? "ring-4 ring-accent-300 ring-offset-2 ring-offset-stone-50" : "opacity-95 hover:opacity-100"} ${x.key === "all" ? "col-span-2 md:col-span-1" : ""}`;
-          const inner = (
-            <>
-              <GivingWaves className="pointer-events-none absolute -bottom-10 -end-10 -z-10 h-40 w-auto transition duration-500 group-hover:scale-110" opacity={0.22} rings={5} palette={["#c5e5f1", "#8acbda", "#64b6d0"]} />
-              <span className="flex items-center justify-between gap-2">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25">{tabIcon[x.key]}</span>
-                {page ? (
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="text-white/80 rtl:-scale-x-100" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-                ) : (
-                  <span className="num rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-bold">{n} {u("projCount", lang)}</span>
-                )}
-              </span>
-              <span>
-                <span className="block font-kufi text-xl font-extrabold leading-tight md:text-2xl">{x.label}</span>
-                <span className="mt-1 line-clamp-2 block text-[13px] leading-5 text-white/80">{desc}</span>
-              </span>
-            </>
-          );
-          return page ? (
-            <Link key={x.key} href={href(page)} className={cls}>{inner}</Link>
-          ) : (
-            <button key={x.key} type="button" aria-pressed={on} onClick={() => { setTab(x.key); setKind(""); }} className={cls}>{inner}</button>
-          );
-        })}
-      </div>
-
       <div className="mb-8 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-[0_18px_50px_-35px_rgba(0,61,85,.45)] lg:sticky lg:top-[92px] lg:z-20">
+        {/* المناطق — تبويبات */}
+        <div role="group" aria-label={P.filter} className="flex overflow-x-auto border-b border-stone-200 [scrollbar-width:none]">
+          {tabs.map((x) => {
+            const n = projects.filter((p) => match(x.key, p)).length;
+            const on = tab === x.key;
+            const page = x.key === "monthly" ? "/monthly" : x.key === "zakat" ? "/zakat" : null;
+            const cls = `relative flex h-14 shrink-0 items-center gap-2 whitespace-nowrap px-4 text-[15px] font-semibold transition md:flex-1 md:justify-center lg:px-5 ${on ? "text-accent-600" : "text-teal-700 hover:bg-stone-50 hover:text-teal-900"}`;
+            const inner = (
+              <>
+                <span className={on ? "text-accent-500" : "text-teal-300"}>{tabIcon[x.key]}</span>
+                {x.label}
+                {page ? (
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="text-accent-500 rtl:-scale-x-100" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                ) : (
+                  <span className={`num rounded px-1.5 py-0.5 text-xs ${on ? "bg-accent-500 text-white" : "bg-stone-100 text-teal-700"}`}>{n}</span>
+                )}
+                {on && <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-t bg-accent-500" />}
+              </>
+            );
+            return page ? (
+              <Link key={x.key} href={href(page)} className={cls}>{inner}</Link>
+            ) : (
+              <button key={x.key} aria-pressed={on} onClick={() => { setTab(x.key); setKind(""); }} className={cls}>{inner}</button>
+            );
+          })}
+        </div>
+
         {/* البحث والترتيب والعرض */}
         <div className="flex flex-wrap items-center gap-2 p-3">
           <div className="relative min-w-[220px] flex-1">
