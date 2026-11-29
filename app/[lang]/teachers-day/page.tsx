@@ -3,12 +3,12 @@ import { GivingRings, Khatam} from "@/components/Motifs";
 import { KindIcon } from "@/components/Icons";
 import { getF } from "@/lib/dict/features";
 import { isLang } from "@/lib/i18n";
-import { pageLang, type LangParams } from "@/lib/page";
+import { alts, pageLang, type LangParams } from "@/lib/page";
 
 export async function generateMetadata({ params }: LangParams) {
   const { lang } = await params;
   const T = getF(isLang(lang) ? lang : "ar").teach;
-  return { title: T.navLabel, description: T.text };
+  return { title: T.navLabel, description: T.text, alternates: alts(isLang(lang) ? lang : "ar", "/teachers-day") };
 }
 
 export default async function TeachersDay({ params }: LangParams) {

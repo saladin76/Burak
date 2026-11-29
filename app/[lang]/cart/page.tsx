@@ -2,7 +2,7 @@ import PageHero from "@/components/PageHero";
 import CartView from "@/components/CartView";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.cart.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.cart.title, "/cart");
 
 export default async function CartPage({ params }: LangParams) {
   const { lang, t } = await pageLang(params);

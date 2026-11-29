@@ -63,6 +63,11 @@ export default function Footer({ lang }: { lang: Lang }) {
             <h2 className="mb-4 font-kufi text-lg font-bold text-white">{t.footer.contact}</h2>
             <ul className="space-y-3">
               <li>
+                <a href={contact.landlineHref} className="flex items-center gap-2 hover:text-accent-300">
+                  <IconPhone size={18} /> <span dir="ltr">{contact.landline}</span>
+                </a>
+              </li>
+              <li>
                 <a href={contact.phoneHref} className="flex items-center gap-2 hover:text-accent-300">
                   <IconPhone size={18} /> <span dir="ltr">{contact.phone}</span>
                 </a>

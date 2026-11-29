@@ -10,7 +10,7 @@ import Reveal from "@/components/Reveal";
 import { tx } from "@/lib/i18n";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.quds.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.quds.title, "/quds");
 
 const X = {
   ar: {
@@ -90,6 +90,110 @@ const X = {
     cta1: "Light a lamp in Al-Aqsa",
     cta2: "Support Jerusalemites",
     photo: "Al-Aqsa Mosque and the Old City",
+  },
+  fr: {
+    factsT: "Al-Qods et Al-Aqsa en bref",
+    facts: [
+      { v: "144", u: "dounams", d: "La superficie d'Al-Aqsa, avec toutes les salles de prière et esplanades à l'intérieur de son enceinte." },
+      { v: "1re", u: "qibla", d: "Les musulmans priaient en sa direction avant que la qibla ne soit tournée vers la Kaaba." },
+      { v: "3e", u: "mosquée", d: "Vers laquelle on voyage, après la Mosquée sacrée et la Mosquée du Prophète." },
+      { v: "1541", u: "", d: "Les remparts actuels de la Vieille Ville (1537–1541) ont été achevés sous le sultan ottoman Soliman le Magnifique." },
+    ],
+    timeT: "Jalons de l'histoire d'Al-Qods",
+    time: [
+      { y: "Isra et Mi'raj", t: "Le Prophète ﷺ fut transporté de nuit de la Mosquée sacrée à Al-Aqsa, y dirigea la prière des prophètes, puis s'éleva aux cieux." },
+      { y: "15 H / 637", t: "Le calife Omar ibn al-Khattab reçut les clés d'Al-Qods et accorda à ses habitants le Pacte d'Omar." },
+      { y: "72 H / 691", t: "Le Dôme du Rocher fut construit sous le calife omeyyade Abd al-Malik ibn Marwan." },
+      { y: "583 H / 1187", t: "Salah ad-Din al-Ayyoubi libéra Al-Qods après la bataille de Hattin." },
+      { y: "922 H / 1516", t: "Al-Qods entra dans l'ère ottomane ; les sultans prirent soin de ses remparts et de ses mosquées." },
+      { y: "1967", t: "Jérusalem-Est et Al-Aqsa furent occupées ; ses habitants demeurent fermement dans leurs maisons et leur terre." },
+    ],
+    projT: "Nos projets à Al-Qods",
+    projD: "Des projets qui soutiennent la constance des Maqdisis et servent Al-Aqsa et ses fidèles.",
+    all: "Tous les projets à Al-Qods",
+    ctaT: "Soutenez Al-Qods et ses habitants",
+    ctaD: "Celui qui ne peut se rendre à Al-Aqsa, qu'il y ait une part de don.",
+    cta1: "Allumez une lampe à Al-Aqsa",
+    cta2: "Soutenir les Maqdisis",
+    photo: "La mosquée Al-Aqsa et la Vieille Ville",
+  },
+  de: {
+    factsT: "Al-Quds und Al-Aqsa auf einen Blick",
+    facts: [
+      { v: "144", u: "Dunam", d: "Die Fläche der Al-Aqsa mit allen Gebetshallen und Höfen innerhalb ihrer Mauern." },
+      { v: "Erste", u: "Qibla", d: "Die Muslime beteten in ihre Richtung, bevor die Qibla zur Kaaba gewendet wurde." },
+      { v: "Dritte", u: "Moschee", d: "Zu der man reist – nach der Heiligen Moschee und der Prophetenmoschee." },
+      { v: "1541", u: "", d: "Die heutigen Mauern der Altstadt (1537–1541) wurden unter dem osmanischen Sultan Süleyman dem Prächtigen vollendet." },
+    ],
+    timeT: "Stationen der Geschichte von Al-Quds",
+    time: [
+      { y: "Isra & Mi'radsch", t: "Der Prophet ﷺ wurde nachts von der Heiligen Moschee zur Al-Aqsa geführt, leitete dort die Propheten im Gebet und stieg von dort in den Himmel auf." },
+      { y: "15 n. H. / 637", t: "Kalif Umar ibn al-Khattab erhielt die Schlüssel von Al-Quds und gewährte den Bewohnern den Vertrag Umars." },
+      { y: "72 n. H. / 691", t: "Der Felsendom wurde unter dem umayyadischen Kalifen Abd al-Malik ibn Marwan erbaut." },
+      { y: "583 n. H. / 1187", t: "Salah ad-Din al-Ayyubi befreite Al-Quds nach der Schlacht von Hattin." },
+      { y: "922 n. H. / 1516", t: "Al-Quds wurde osmanisch; die Sultane pflegten Mauern und Moscheen der Stadt." },
+      { y: "1967", t: "Ostjerusalem und die Al-Aqsa wurden besetzt; die Jerusalemer harren standhaft in ihren Häusern und auf ihrem Land aus." },
+    ],
+    projT: "Unsere Projekte in Al-Quds",
+    projD: "Projekte, die die Standhaftigkeit der Jerusalemer stärken und der Al-Aqsa und ihren Betenden dienen.",
+    all: "Alle Projekte in Al-Quds",
+    ctaT: "Stehen Sie Al-Quds und seinen Menschen bei",
+    ctaD: "Wer nicht zur Al-Aqsa reisen kann, möge dort einen Anteil an Gaben haben.",
+    cta1: "Eine Lampe in der Al-Aqsa entzünden",
+    cta2: "Jerusalemer unterstützen",
+    photo: "Al-Aqsa-Moschee und Altstadt",
+  },
+  id: {
+    factsT: "Sekilas Al-Quds dan Al-Aqsa",
+    facts: [
+      { v: "144", u: "dunam", d: "Luas Masjid Al-Aqsa, mencakup seluruh ruang salat dan pelataran di dalam temboknya." },
+      { v: "Kiblat", u: "pertama", d: "Umat Islam salat menghadapnya sebelum kiblat dipindahkan ke Ka'bah." },
+      { v: "Masjid", u: "ketiga", d: "Yang dituju perjalanan ibadah setelah Masjidil Haram dan Masjid Nabawi." },
+      { v: "1541", u: "", d: "Tembok Kota Tua yang berdiri hari ini (1537–1541) selesai dibangun di masa Sultan Utsmani Sulaiman Al-Qanuni." },
+    ],
+    timeT: "Jejak sejarah Al-Quds",
+    time: [
+      { y: "Isra Mi'raj", t: "Nabi ﷺ diperjalankan pada malam hari dari Masjidil Haram ke Al-Aqsa, mengimami para nabi, lalu naik ke langit dari sana." },
+      { y: "15 H / 637", t: "Khalifah Umar bin Khattab menerima kunci Al-Quds dan memberi penduduknya Piagam Umariyah." },
+      { y: "72 H / 691", t: "Kubah Batu dibangun di masa Khalifah Umayyah Abdul Malik bin Marwan." },
+      { y: "583 H / 1187", t: "Shalahuddin Al-Ayyubi membebaskan Al-Quds setelah Pertempuran Hattin." },
+      { y: "922 H / 1516", t: "Al-Quds memasuki masa Utsmani; para sultan merawat tembok dan masjid-masjidnya." },
+      { y: "1967", t: "Yerusalem Timur dan Al-Aqsa diduduki; warganya tetap teguh di rumah dan tanah mereka." },
+    ],
+    projT: "Proyek kami di Al-Quds",
+    projD: "Proyek yang menguatkan ketabahan warga Al-Quds serta melayani Al-Aqsa dan jamaahnya.",
+    all: "Semua proyek Al-Quds",
+    ctaT: "Dukung Al-Quds dan warganya",
+    ctaD: "Siapa yang tak bisa berangkat ke Al-Aqsa, hendaklah ia punya bagian sedekah di sana.",
+    cta1: "Nyalakan pelita di Al-Aqsa",
+    cta2: "Dukung warga Al-Quds",
+    photo: "Masjid Al-Aqsa dan Kota Tua",
+  },
+  ur: {
+    factsT: "القدس اور اقصیٰ مختصراً",
+    facts: [
+      { v: "144", u: "دونم", d: "مسجد اقصیٰ کا رقبہ، فصیل کے اندر تمام مصلّوں اور صحنوں سمیت۔" },
+      { v: "قبلۂ", u: "اول", d: "قبلہ کعبہ کی طرف پھیرنے سے پہلے مسلمان اسی کی طرف رخ کر کے نماز پڑھتے تھے۔" },
+      { v: "تیسرا", u: "حرم", d: "مسجد حرام اور مسجد نبوی کے بعد جس کی طرف سفر کیا جاتا ہے۔" },
+      { v: "1541", u: "", d: "پرانے شہر کی موجودہ فصیل (1537–1541) عثمانی سلطان سلیمان القانونی کے دور میں مکمل ہوئی۔" },
+    ],
+    timeT: "تاریخِ القدس کے سنگِ میل",
+    time: [
+      { y: "اسراء و معراج", t: "نبی ﷺ کو رات کے وقت مسجد حرام سے مسجد اقصیٰ لے جایا گیا، وہاں آپ نے انبیاء کی امامت کی اور وہیں سے آسمان کی طرف عروج ہوا۔" },
+      { y: "15ھ / 637ء", t: "خلیفہ عمر بن خطابؓ نے القدس کی چابیاں وصول کیں اور اہلِ شہر کو عہدنامۂ عمری عطا کیا۔" },
+      { y: "72ھ / 691ء", t: "اموی خلیفہ عبدالملک بن مروان کے دور میں قبۃ الصخرہ تعمیر ہوا۔" },
+      { y: "583ھ / 1187ء", t: "صلاح الدین ایوبی نے جنگِ حطین کے بعد القدس آزاد کرایا۔" },
+      { y: "922ھ / 1516ء", t: "القدس عثمانی دور میں داخل ہوا؛ سلاطین نے اس کی فصیل اور مساجد کی دیکھ بھال کی۔" },
+      { y: "1967ء", t: "مشرقی القدس اور مسجد اقصیٰ پر قبضہ ہوا؛ اہلِ القدس آج بھی اپنے گھروں اور زمین پر ثابت قدم ہیں۔" },
+    ],
+    projT: "القدس میں ہمارے منصوبے",
+    projD: "ایسے منصوبے جو مقدسیوں کی ثابت قدمی کو سہارا دیتے اور مسجد اقصیٰ اور اس کے نمازیوں کی خدمت کرتے ہیں۔",
+    all: "القدس کے تمام منصوبے",
+    ctaT: "القدس اور اس کے باسیوں کا سہارا بنیں",
+    ctaD: "جو اقصیٰ تک سفر نہ کر سکے، وہ وہاں عطیے کا حصہ ضرور رکھے۔",
+    cta1: "اقصیٰ میں چراغ روشن کریں",
+    cta2: "مقدسیوں کی مدد کریں",
+    photo: "مسجد اقصیٰ اور پرانا شہر",
   },
 };
 

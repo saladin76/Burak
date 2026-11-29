@@ -8,7 +8,7 @@ import ProjectCard, { ProjectCover, Progress } from "@/components/ProjectCard";
 import { IconBank, IconGift, IconRepeat, IconShield } from "@/components/Icons";
 import { getProject, kindLabel, projectPath, projects, regionLabel } from "@/lib/data";
 import { isLang, locales, tx } from "@/lib/i18n";
-import { pageLang } from "@/lib/page";
+import { alts, pageLang } from "@/lib/page";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, slug } = await params;
   const p = getProject(slug);
   const l = isLang(lang) ? lang : "ar";
-  return p ? { title: tx(p.title, l), description: tx(p.summary, l), openGraph: { images: p.image ? [p.image] : [] } } : {};
+  return p ? { title: tx(p.title, l), description: tx(p.summary, l), alternates: alts(l, `/projects/${slug}`), openGraph: { description: tx(p.summary, l), images: p.image ? [p.image] : ["/brand/og.png"] } } : {};
 }
 
 export default async function ProjectPage({ params }: P) {

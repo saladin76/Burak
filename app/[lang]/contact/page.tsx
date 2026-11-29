@@ -1,20 +1,22 @@
 import BankAccounts from "@/components/BankAccounts";
+import ContactForm from "@/components/ContactForm";
+import { u } from "@/lib/ui14";
 import PageHero from "@/components/PageHero";
 import { IconBank, IconMail, IconPhone, IconWhatsapp } from "@/components/Icons";
 import { contact, orgContent } from "@/lib/data";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.contact.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.contact.title, "/contact", (t) => t.contact.text);
 
 export default async function Contact({ params }: LangParams) {
   const { lang, t } = await pageLang(params);
   const C = t.contact;
-  const input = "h-12 rounded-xl border border-stone-300 bg-stone-50 px-4 text-base text-ink";
   return (
     <>
       <PageHero lang={lang} title={C.title} kicker={C.kicker}>{C.text}</PageHero>
-      <section className="mx-auto grid max-w-7xl gap-6 px-5 pt-14 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 pt-14 sm:grid-cols-2 lg:grid-cols-5">
         {[
+          { icon: <IconPhone size={26} />, t: u("landline", lang), v: contact.landline, href: contact.landlineHref, ltr: true },
           { icon: <IconPhone size={26} />, t: C.call, v: contact.phone, href: contact.phoneHref, ltr: true },
           { icon: <IconPhone size={26} />, t: C.trSupport, v: contact.phoneTr, href: contact.phoneTrHref, ltr: true },
           { icon: <IconWhatsapp size={26} />, t: C.wa, v: C.waText, href: contact.whatsapp },
@@ -48,15 +50,7 @@ export default async function Contact({ params }: LangParams) {
       </section>
 
       <section className="mx-auto max-w-4xl px-5 pt-16">
-        <form className="rounded-2xl border border-stone-200 bg-white p-6 md:p-10" aria-label={C.msgTitle}>
-          <h2 className="font-kufi text-3xl font-bold text-teal-900">{C.msgTitle}</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <label className="grid gap-1.5 text-sm font-semibold text-muted">{C.name}<input className={input} /></label>
-            <label className="grid gap-1.5 text-sm font-semibold text-muted">{C.email}<input type="email" className={input} /></label>
-            <label className="grid gap-1.5 text-sm font-semibold text-muted md:col-span-2">{C.msg}<textarea rows={4} className="rounded-xl border border-stone-300 bg-stone-50 p-4 text-base text-ink" /></label>
-          </div>
-          <button type="submit" className="mt-6 h-12 rounded-lg bg-accent-500 px-8 font-bold text-white hover:bg-accent-600">{C.send}</button>
-        </form>
+        <ContactForm C={{ msgTitle: C.msgTitle, name: C.name, email: C.email, msg: C.msg, send: C.send }} />
       </section>
     </>
   );

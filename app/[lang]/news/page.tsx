@@ -6,7 +6,7 @@ import { news } from "@/lib/data";
 import { tx } from "@/lib/i18n";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.news.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.news.title, "/news", (t) => t.news.text);
 
 export default async function NewsPage({ params }: LangParams) {
   const { lang, t, h } = await pageLang(params);
@@ -16,7 +16,7 @@ export default async function NewsPage({ params }: LangParams) {
       <PageHero lang={lang} title={t.news.title} kicker={t.news.kicker}>{t.news.text}</PageHero>
       <section className="mx-auto max-w-7xl px-5 pt-14">
         <Link href={h(`/news/${first.slug}`)} className="group grid overflow-hidden rounded-2xl border border-stone-200 bg-white lg:grid-cols-2">
-          <div className="relative min-h-72 overflow-hidden bg-night-2">
+          <div className="relative aspect-[16/9] overflow-hidden bg-night-2 lg:aspect-auto lg:min-h-80">
             <div className="pattern-khatam absolute inset-0 opacity-40" />
             <SmartImg src={first.image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
           </div>
@@ -30,7 +30,7 @@ export default async function NewsPage({ params }: LangParams) {
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {rest.map((n) => (
             <Link key={n.slug} href={h(`/news/${n.slug}`)} className="group overflow-hidden rounded-2xl border border-stone-200 bg-white">
-              <div className="relative h-52 overflow-hidden bg-teal-700">
+              <div className="relative aspect-[3/2] overflow-hidden bg-teal-700">
                 <div className="pattern-khatam absolute inset-0 opacity-40" />
                 <SmartImg src={n.image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                 <span className="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-teal-900">{tx(n.tag, lang)}</span>

@@ -7,7 +7,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { Khatam } from "@/components/Motifs";
 import { getLandmark, getProject, landmarks, projects } from "@/lib/data";
 import { isLang, locales, tx } from "@/lib/i18n";
-import { pageLang } from "@/lib/page";
+import { alts, pageLang } from "@/lib/page";
 
 type P = { params: Promise<{ lang: string; id: string }> };
 
@@ -18,7 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, id } = await params;
   const l = getLandmark(id);
-  return l ? { title: tx(l.title, isLang(lang) ? lang : "ar") } : {};
+  const g = isLang(lang) ? lang : "ar";
+  return l ? { title: tx(l.title, g), alternates: alts(g, `/quds/${id}`) } : {};
 }
 
 export default async function LandmarkPage({ params }: P) {

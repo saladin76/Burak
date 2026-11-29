@@ -10,6 +10,7 @@ import type { CartItem } from "@/lib/cart";
 import { IconArrow, IconAward, IconFacebook, IconWhatsapp, IconX } from "./Icons";
 import { getOrder } from "@/lib/orders";
 import { GivingWaves, Khatam } from "./Motifs";
+import BankTransferBox from "./BankTransferBox";
 
 type Order = { ref: string; items: CartItem[]; total: number; pay: string; currency?: import("@/lib/currency").CurrencyCode };
 
@@ -50,6 +51,7 @@ export default function ThankYou() {
             ))}
           </ul>
         )}
+        {o?.pay === "bank" && <BankTransferBox refNo={o.ref} currency={o.currency} amount={C$.money(o.total, { code: o.currency ?? "USD" })} />}
         <Link href={href(`/documents?ref=${o?.ref ?? ref}`)} className="mt-8 inline-flex h-14 items-center gap-2 rounded-lg border-2 border-accent-300 px-7 text-lg font-bold text-accent-300 hover:bg-accent-300 hover:text-night">
           <IconAward size={22} /> {f.docs.view}
         </Link>

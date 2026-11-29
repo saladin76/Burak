@@ -6,7 +6,7 @@ import { kindLabel, orgContent, projects, regionLabel, stats, type Kind, type Re
 import { fmt, tx } from "@/lib/i18n";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.reports.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.reports.title, "/reports");
 
 export default async function Reports({ params }: LangParams) {
   const { lang, t, h } = await pageLang(params);

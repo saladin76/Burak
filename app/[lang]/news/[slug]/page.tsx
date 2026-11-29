@@ -6,7 +6,7 @@ import SmartImg from "@/components/SmartImg";
 import ProjectCard from "@/components/ProjectCard";
 import { getNews, getProject, news } from "@/lib/data";
 import { isLang, locales, tx } from "@/lib/i18n";
-import { pageLang } from "@/lib/page";
+import { alts, pageLang } from "@/lib/page";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, slug } = await params;
   const n = getNews(slug);
   const l = isLang(lang) ? lang : "ar";
-  return n ? { title: tx(n.title, l), openGraph: { images: [n.image] } } : {};
+  return n ? { title: tx(n.title, l), description: tx(n.body, l).slice(0, 155), alternates: alts(l, `/news/${slug}`), openGraph: { images: [n.image] } } : {};
 }
 
 export default async function NewsDetail({ params }: P) {

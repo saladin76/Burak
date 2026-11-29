@@ -732,6 +732,8 @@ export const qudsLibrary: { title: L; href: string; desc: L; icon: "book" | "pla
 ];
 
 export const contact = {
+  landline: "+90 216 532 42 90", // الهاتف الأرضي للمؤسسة (من الموقع الرسمي)
+  landlineHref: "tel:+902165324290",
   phone: "+90 531 280 02 17", // العربي والإنجليزي
   phoneHref: "tel:+905312800217",
   phoneTr: "+90 507 460 18 41", // التركي
@@ -748,8 +750,9 @@ export const socials = (h: string) => [
   { key: "facebook", href: `https://www.facebook.com/${h}` },
   { key: "instagram", href: `https://www.instagram.com/${h}` },
   { key: "x", href: `https://x.com/${h}` },
-  { key: "tiktok", href: `https://www.tiktok.com/@${h}` },
-  { key: "youtube", href: `https://www.youtube.com/@${h}` },
+  // لا توجد قناة يوتيوب/تيك توك باسم alburakorgen ← نستخدم الحساب العربي الرئيسي
+  { key: "tiktok", href: `https://www.tiktok.com/@${h === "alburakorgen" ? "alburakorg" : h}` },
+  { key: "youtube", href: `https://www.youtube.com/@${h === "alburakorgen" ? "alburakorg" : h}` },
 ] as const;
 
 /** صور ميدانية حقيقية (بلا تصاميم) من أخبار وأنشطة الموقع الرسمي */

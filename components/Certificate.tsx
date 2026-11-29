@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { isRtl, localeOf } from "@/lib/i18n";
 import { BurakLogo, GivingRings, Khatam, OrnamentDivider } from "./Motifs";
 import { KindIcon } from "./Icons";
@@ -40,8 +41,11 @@ export default function Certificate(p: CertProps) {
   const pal = palette[p.variant];
   const dark = p.variant === "lamp";
   const loc = localeOf(p.lang);
-  const greg = new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric" }).format(p.date);
-  const hijri = new Intl.DateTimeFormat(p.lang === "ar" ? "ar-SA-u-ca-islamic-umalqura-nu-arab" : `${loc}-u-ca-islamic-umalqura`, { day: "numeric", month: "long", year: "numeric" }).format(p.date);
+  // التاريخ يُحسب في المتصفح بعد التحميل فقط (يمنع اختلاف HTML الخادم عن المتصفح — React #418)
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const greg = ready ? new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", year: "numeric" }).format(p.date) : "\u00a0";
+  const hijri = ready ? new Intl.DateTimeFormat(p.lang === "ar" ? "ar-SA-u-ca-islamic-umalqura-nu-arab" : `${loc}-u-ca-islamic-umalqura`, { day: "numeric", month: "long", year: "numeric" }).format(p.date) : "\u00a0";
   const fg = dark ? "text-white" : "text-teal-900";
   const sub = dark ? "text-teal-100" : "text-ink/75";
 

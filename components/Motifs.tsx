@@ -99,7 +99,7 @@ export function DomeOfTheRock({ className = "", label = "" }: { className?: stri
     .join("");
   const merlons = Array.from({ length: 22 }, (_, i) => `M${i * 28} 372h16v-12h-16Z`).join("");
   return (
-    <svg viewBox="0 0 600 430" className={className} role="img" aria-label={label}>
+    <svg viewBox="0 0 600 430" className={className} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
       <defs>
         <linearGradient id="domeGold" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#a87b1c" />

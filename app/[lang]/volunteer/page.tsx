@@ -4,7 +4,7 @@ import { Khatam } from "@/components/Motifs";
 import { getF } from "@/lib/dict/features";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.volunteer.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.volunteer.title, "/volunteer", (t) => t.volunteer.text);
 
 export default async function Volunteer({ params }: LangParams) {
   const { lang } = await pageLang(params);

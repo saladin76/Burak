@@ -3,7 +3,7 @@ import PageHero from "@/components/PageHero";
 import ProjectsExplorer from "@/components/ProjectsExplorer";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.projectsPage.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.projectsPage.title, "/projects", (t) => t.projectsPage.text);
 
 export default async function ProjectsPage({ params }: LangParams) {
   const { lang, t } = await pageLang(params);

@@ -4,12 +4,12 @@ import { GivingRings, Khatam} from "@/components/Motifs";
 import { IconArrow, KindIcon } from "@/components/Icons";
 import { getF } from "@/lib/dict/features";
 import { isLang } from "@/lib/i18n";
-import { pageLang, type LangParams } from "@/lib/page";
+import { alts, pageLang, type LangParams } from "@/lib/page";
 
 export async function generateMetadata({ params }: LangParams) {
   const { lang } = await params;
   const L = getF(isLang(lang) ? lang : "ar").lamps;
-  return { title: L.title, description: L.text };
+  return { title: L.title, description: L.text, alternates: alts(isLang(lang) ? lang : "ar", "/lamps") };
 }
 
 const drops = [60, 120, 80, 170, 100, 210, 130, 230, 140, 200, 110, 180, 90, 140, 70];

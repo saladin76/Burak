@@ -2,7 +2,7 @@ import PageHero from "@/components/PageHero";
 import Checkout from "@/components/Checkout";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.checkout.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.checkout.title, "/checkout");
 
 export default async function CheckoutPage({ params }: LangParams) {
   const { lang, t } = await pageLang(params);

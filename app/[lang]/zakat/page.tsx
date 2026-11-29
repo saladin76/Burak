@@ -8,7 +8,7 @@ import { GivingRings } from "@/components/Motifs";
 import { getF } from "@/lib/dict/features";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.zakat.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.zakat.title, "/zakat");
 
 export default async function ZakatPage({ params }: LangParams) {
   const { lang, t } = await pageLang(params);

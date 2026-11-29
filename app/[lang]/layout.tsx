@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: t.meta.title, template: `%s · ${t.meta.org}` },
     description: t.meta.desc,
     metadataBase: new URL("https://burakdernegi.org"),
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
+    alternates: { canonical: `/${lang}`, languages: { ...Object.fromEntries(locales.map((l) => [l, `/${l}`])), "x-default": "/ar" } },
     icons: { icon: "/brand/burak-logo.svg" },
     robots: ALLOW_INDEX ? undefined : { index: false, follow: false },
     openGraph: { siteName: t.meta.org, images: ["/brand/og.png"] },
@@ -53,6 +53,24 @@ export default async function LangLayout({ children, params }: { children: React
         </head>
       )}
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "NGO",
+              name: t.meta.org,
+              legalName: contact.legalName,
+              url: `https://burakdernegi.org/${lang}`,
+              logo: "https://burakdernegi.org/brand/burak-logo.svg",
+              foundingDate: "2011",
+              email: contact.email,
+              telephone: contact.landline,
+              address: { "@type": "PostalAddress", streetAddress: "Murat Reis Mah. Payanda Sk. No:23", addressLocality: "Üsküdar", addressRegion: "İstanbul", addressCountry: "TR" },
+              sameAs: ["https://www.facebook.com/alburakorg", "https://www.instagram.com/burakdernegi", "https://x.com/alburakorg", "https://www.youtube.com/@alburakorg"],
+            }),
+          }}
+        />
         <LangProvider lang={lang}>
           <CurrencyProvider lang={lang}>
           <CartProvider>

@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { projectPath, projects, regionLabel, type Kind } from "@/lib/data";
 import { tx } from "@/lib/i18n";
 import { useI18n } from "@/lib/lang-context";
+import { u } from "@/lib/ui14";
 import { IconArrow, IconClose, KindIcon } from "./Icons";
 import { Khatam } from "./Motifs";
 
@@ -178,13 +179,13 @@ export default function GivingAssistant() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        aria-label={A.name}
+        aria-label={u("assistant", lang)}
         className="hidden h-14 lg:flex items-center gap-2 rounded-full bg-teal-900 p-2 font-bold sm:pe-5 text-white shadow-[0_14px_40px_-12px_rgba(1,64,78,.9)] hover:bg-teal-700"
       >
         <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-500 text-white">
           <Khatam className="h-6 w-6" color="#003d55" />
         </span>
-        <span className="hidden sm:inline">{A.name}</span>
+        <span className="hidden sm:inline">{u("assistant", lang)}</span>
       </button>
     </div>
   );

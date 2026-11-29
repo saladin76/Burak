@@ -9,11 +9,10 @@ import JerusalemClock from "@/components/JerusalemClock";
 import Lamps from "@/components/Lamps";
 import StoriesBar from "@/components/StoriesBar";
 import ImpactStats from "@/components/ImpactStats";
-import Reveal from "@/components/Reveal";
-import VideoCard from "@/components/VideoCard";
+import KnowQuds from "@/components/KnowQuds";
 import SmartImg from "@/components/SmartImg";
 import { Marquee } from "@/components/Fx";
-import { news, projectPath, projects, videos } from "@/lib/data";
+import { news, projectPath, projects } from "@/lib/data";
 import { getDict, isLang, lhref, tx, type Lang } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 
@@ -133,30 +132,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </Suspense>
       </section>
 
-      {/* ========== الأثر ========== */}
-      <ImpactStats lang={lang} />
-
       {/* ========== قناديل الأقصى ========== */}
       <div className="border-t border-white/10">
         <Lamps />
       </div>
 
-      {/* ========== المرئيات ========== */}
-      <section className="mx-auto max-w-7xl px-5 pt-24">
-        <Reveal>
-          <SectionHead kicker={H.mediaKicker} title={H.mediaTitle} action={<Link href={h("/media")} className={btnOutline}>{H.mediaAll} <IconArrow size={18} /></Link>}>
-            {H.mediaText}
-          </SectionHead>
-        </Reveal>
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <VideoCard id={videos[0].id} title={videos[0].title} big className="lg:flex lg:flex-col [&>div]:lg:flex-1 [&>div]:lg:aspect-auto" />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
-            {videos.slice(4, 6).map((v) => (
-              <VideoCard key={v.id} id={v.id} title={v.title} />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ========== تعرّف على القدس ========== */}
+      <KnowQuds lang={lang} />
 
       {/* ========== الأخبار ========== */}
       <section className="mx-auto max-w-7xl px-5 pt-24">
@@ -165,7 +147,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {news.map((n, i) => (
             <article key={n.slug} className="group overflow-hidden rounded-2xl border border-stone-200 bg-white">
               <Link href={h(`/news/${n.slug}`)} className="block">
-                <div className={`relative h-44 overflow-hidden ${i % 2 ? "bg-teal-700" : "bg-night-2"}`}>
+                <div className={`relative aspect-[3/2] overflow-hidden ${i % 2 ? "bg-teal-700" : "bg-night-2"}`}>
                   <SmartImg src={n.image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                   <span className="absolute start-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-teal-900">{tx(n.tag, lang)}</span>
                 </div>
@@ -197,6 +179,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </div>
       </section>
+
+      {/* ========== إنجازاتنا (في آخر الصفحة) ========== */}
+      <ImpactStats lang={lang} />
     </>
   );
 }

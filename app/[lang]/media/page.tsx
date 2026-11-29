@@ -5,7 +5,7 @@ import { IconYoutube } from "@/components/Icons";
 import { contact, fieldPhotos, videos } from "@/lib/data";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
 
-export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.media.title);
+export const generateMetadata = ({ params }: LangParams) => metaTitle(params, (t) => t.media.title, "/media");
 
 export default async function Media({ params }: LangParams) {
   const { lang, t } = await pageLang(params);

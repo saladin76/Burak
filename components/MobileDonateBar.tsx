@@ -6,11 +6,15 @@ import { IconHeart, IconWhatsapp } from "./Icons";
 import { Khatam } from "./Motifs";
 import { contact } from "@/lib/data";
 import { useI18n } from "@/lib/lang-context";
+import { usePathname } from "next/navigation";
+import { u } from "@/lib/ui14";
 
 /* العنصر العائم الوحيد على الجوال: تبرع + واتساب + مساعد العطاء، يظهر بعد التمرير */
 export default function MobileDonateBar() {
-  const { t, href } = useI18n();
+  const { t, href, lang } = useI18n();
   const [show, setShow] = useState(false);
+  // لا يظهر في مسار الإتمام حتى لا يشتّت المتبرع أو يغطي الحقول
+  const hidden = /\/(cart|checkout|thank-you|documents|account)(\/|$)/.test(usePathname() || "");
   useEffect(() => {
     const on = () => setShow(window.scrollY > 400);
     on();
@@ -18,6 +22,7 @@ export default function MobileDonateBar() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  if (hidden) return null;
   return (
     <div
       className={`no-print fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-stone-50/95 px-3 py-2.5 backdrop-blur transition-transform duration-300 lg:hidden ${
@@ -31,7 +36,7 @@ export default function MobileDonateBar() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event("burak:assistant"))}
-          aria-label={t.assistant.name}
+          aria-label={u("assistant", lang)}
           className="grid h-12 w-12 place-items-center rounded-xl border border-teal-900/15 text-teal-900"
         >
           <Khatam className="h-6 w-6" color="#007da5" />

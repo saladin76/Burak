@@ -39,6 +39,7 @@ const write = (k: string, store: Storage, v: unknown) => {
 export const saveOrder = (o: Order) => write(OKEY, localStorage, [o, ...read<Order[]>(OKEY, localStorage, [])].slice(0, 20));
 export const getOrder = (ref: string) => read<Order[]>(OKEY, localStorage, []).find((o) => o.ref === ref);
 export const lastOrder = () => read<Order[]>(OKEY, localStorage, [])[0];
+export const allOrders = () => read<Order[]>(OKEY, localStorage, []);
 
 export const addDedication = (d: Dedication) => write(DKEY, localStorage, [...read<Dedication[]>(DKEY, localStorage, []), d]);
 export const takeDedications = () => {

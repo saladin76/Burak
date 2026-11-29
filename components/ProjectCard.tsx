@@ -19,7 +19,7 @@ const coverTone = (p: Project) =>
 export function ProjectCover({ p, lang, tall = false, className = "" }: { p: Project; lang: Lang; tall?: boolean; className?: string }) {
   const t = getDict(lang);
   return (
-    <div className={`relative overflow-hidden ${coverTone(p)} ${tall ? "h-80 md:h-96" : "h-52"} ${className}`}>
+    <div className={`relative overflow-hidden ${coverTone(p)} ${tall ? "aspect-[16/9] max-h-[440px] w-full" : "aspect-[3/2]"} ${className}`}>
       <GivingWaves
         className={`absolute bottom-0 left-1/2 -translate-x-1/2 ${tall ? "h-64" : "h-40"}`}
         rings={5}
@@ -83,7 +83,7 @@ export default function ProjectCard({ p, lang, view = "grid" }: { p: Project; la
   return (
     <article className={`group flex overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-[0_28px_60px_-30px_rgba(0,61,85,.55)] ${list ? "flex-col md:flex-row" : "flex-col"}`}>
       <Link href={path} tabIndex={-1} aria-hidden="true" className={list ? "md:w-80 md:shrink-0" : ""}>
-        <ProjectCover p={p} lang={lang} className={list ? "md:h-full md:min-h-60" : ""} />
+        <ProjectCover p={p} lang={lang} className={list ? "md:aspect-auto md:h-full md:min-h-60" : ""} />
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="mb-2 font-kufi text-xl font-bold leading-snug text-teal-900">

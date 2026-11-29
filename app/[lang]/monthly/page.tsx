@@ -7,11 +7,11 @@ import { KindIcon } from "@/components/Icons";
 import { projects } from "@/lib/data";
 import { getF } from "@/lib/dict/features";
 import { getDict, isLang, tx } from "@/lib/i18n";
-import { pageLang, type LangParams } from "@/lib/page";
+import { alts, pageLang, type LangParams } from "@/lib/page";
 
 export const generateMetadata = async ({ params }: LangParams) => {
   const { lang } = await params;
-  return { title: getF(isLang(lang) ? lang : "ar").prog.m.title };
+  return { title: getF(isLang(lang) ? lang : "ar").prog.m.title, alternates: alts(isLang(lang) ? lang : "ar", "/monthly") };
 };
 
 export default async function MonthlyPage({ params }: LangParams) {
