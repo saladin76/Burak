@@ -1,3 +1,4 @@
+import CheckoutSteps from "@/components/polish/CheckoutSteps";
 import PageHero from "@/components/PageHero";
 import CartView from "@/components/CartView";
 import { metaTitle, pageLang, type LangParams } from "@/lib/page";
@@ -9,7 +10,8 @@ export default async function CartPage({ params }: LangParams) {
   return (
     <>
       <PageHero lang={lang} title={t.cart.title} kicker={t.cart.kicker} />
-      <section className="mx-auto max-w-7xl px-5 pt-12"><CartView /></section>
+      <div className="pt-10"><CheckoutSteps step={1} /></div>
+      <section className="mx-auto max-w-7xl px-5 pt-0"><CartView /></section>
     </>
   );
 }

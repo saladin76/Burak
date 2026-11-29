@@ -2,6 +2,7 @@ import ImmersiveHero from "@/components/ImmersiveHero";
 import RegionGive from "@/components/RegionGive";
 import ZakatCalculator from "@/components/ZakatCalculator";
 import Faq from "@/components/Faq";
+import OneOfForty from "@/components/polish/OneOfForty";
 import Reveal from "@/components/Reveal";
 import { AsnafStar, Marquee, ZakatGauge } from "@/components/Fx";
 import { GivingRings } from "@/components/Motifs";
@@ -51,11 +52,14 @@ export default async function ZakatPage({ params }: LangParams) {
       </section>
 
       <section id="calculator" className="mx-auto max-w-7xl scroll-mt-28 px-5 pt-24">
-        <Reveal className="mb-8 max-w-2xl">
-          <p className="brand-tag mb-3">{t.zakat.title}</p>
-          <h2 className="font-kufi text-3xl font-extrabold text-teal-900 md:text-[42px]">{Z.calcT}</h2>
-          <p className="mt-2 text-lg leading-8 text-muted">{Z.calcD}</p>
-        </Reveal>
+        <div className="mb-8 grid items-end gap-8 lg:grid-cols-[1fr_360px]">
+          <Reveal className="max-w-2xl">
+            <p className="brand-tag mb-3">{t.zakat.title}</p>
+            <h2 className="font-kufi text-3xl font-extrabold text-teal-900 md:text-[42px]">{Z.calcT}</h2>
+            <p className="mt-2 text-lg leading-8 text-muted">{Z.calcD}</p>
+          </Reveal>
+          <OneOfForty />
+        </div>
         <ZakatCalculator />
       </section>
 

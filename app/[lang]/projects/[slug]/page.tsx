@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageHero from "@/components/PageHero";
 import QuickDonate from "@/components/QuickDonate";
+import HowItArrives from "@/components/polish/HowItArrives";
 import ProjectCard, { ProjectCover, Progress } from "@/components/ProjectCard";
 import { IconBank, IconGift, IconRepeat, IconShield } from "@/components/Icons";
 import { getProject, kindLabel, projectPath, projects, regionLabel } from "@/lib/data";
@@ -65,6 +66,9 @@ export default async function ProjectPage({ params }: P) {
             <Link href={h("/contact#bank")} className="mt-6 inline-flex items-center gap-2 font-semibold text-teal-700 hover:text-teal-900">
               <IconBank size={20} /> {P.bankQ}
             </Link>
+          </div>
+          <div className="mt-6">
+            <HowItArrives lang={lang} />
           </div>
         </div>
         <aside className="lg:sticky lg:top-28 lg:self-start">
