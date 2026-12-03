@@ -57,11 +57,23 @@ export const SITE_COLORS = {
   action: TEAL[500],
   /** Pressed/hover state of {@link action}. */
   actionDark: TEAL[600],
-  /** Brass accent: hairlines, figures, highlights. */
-  accent: BRASS[500],
-  accentDark: BRASS[600],
+  /**
+   * UI accent: hairlines, eyebrows, highlights. The design's rule is "2025
+   * identity colours only, no gold in the interface" (`--color-accent-400`).
+   */
+  accent: TEAL[400],
+  accentDark: TEAL[500],
+  /** Dome of the Rock gold: only for real gold objects (the Dome, lamp light, seals). */
+  brass: BRASS[500],
+  /** Lamp-flame glow. */
+  flame: BRASS[300],
   /** Campaign yellow: urgent labels only. */
   sun: "#F6D03F",
+  /** Dome of the Rock tiles. */
+  tile: "#3AAFC9",
+  cobalt: "#1D4F91",
+  /** "Waves of giving", from the 2025 identity guide (outer Dome colours). */
+  waves: ["#399BB6", "#52A6C0", "#3AAFC9", "#64B6D0", "#8ACBDA", "#AEDDEC", "#C5E5F1"],
   /** Success / confirmed (design `olive`). */
   success: "#56693A",
   /** Errors and destructive actions. Not a brand colour; kept a clear red. */
@@ -77,6 +89,36 @@ export const SITE_COLORS = {
 } as const;
 
 export const SITE_SHADES = SHADES;
+
+/* ── Fonts ─────────────────────────────────────────────────────────────────
+ * From the design (README + `globals.css`):
+ *   - heading (`font-kufi`): Reem Kufi for headings and figures. It is the free
+ *     stand-in for the licensed AwanZaman, which wins when its files are present.
+ *   - body (`font-sans`): IBM Plex Sans Arabic for body text in every locale. It
+ *     carries Latin and Turkish glyphs, so Latin pages use it too.
+ *   - verse (`font-naskh`): Amiri for Qur'anic verses and hadith.
+ * The files are self-hosted under `public/fonts/` (`scripts/vendor-google-fonts.mjs`).
+ * Emails cannot use them, so they load the same families from Google Fonts. */
+const FONT_FAMILY = {
+  heading: "Reem Kufi",
+  body: "IBM Plex Sans Arabic",
+  verse: "Amiri",
+} as const;
+
+export const SITE_FONTS = {
+  family: FONT_FAMILY,
+  /** CSS font stacks: use these wherever a font-family is written by hand. */
+  stack: {
+    heading: `"AwanZaman", "${FONT_FAMILY.heading}", "${FONT_FAMILY.body}", system-ui, sans-serif`,
+    body: `"${FONT_FAMILY.body}", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif`,
+    verse: `"${FONT_FAMILY.verse}", "${FONT_FAMILY.body}", serif`,
+    /** Email clients: no system-ui, safe fallbacks only. */
+    email: `"${FONT_FAMILY.body}", Tahoma, Arial, sans-serif`,
+  },
+  /** Google Fonts stylesheet for emails and standalone HTML outside the Next app. */
+  googleCss:
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@400..700&family=Amiri:wght@400;700&display=swap",
+} as const;
 
 /* ── Identity ──────────────────────────────────────────────────────────── */
 const NAME: Localized = {
@@ -144,7 +186,7 @@ export const WHATSAPP_URL = `https://wa.me/${SITE_CONTACT.whatsapp}`;
 
 /* ── Social ───────────────────────────────────────────────────────────── */
 /** Account handle per language market (design `contact.handles`). */
-const SOCIAL_HANDLE: Localized = {
+export const SOCIAL_HANDLE: Localized = {
   ar: "alburakorg",
   tr: "burakdernegi",
   de: "burakdernegi",
@@ -268,6 +310,7 @@ export const SITE_CONFIG = {
    */
   introVideo: { ar: "", en: "", tr: "", fr: "", de: "", id: "", es: "", pt: "" } as Localized,
   colors: SITE_COLORS,
+  fonts: SITE_FONTS,
   contact: SITE_CONTACT,
   ogLocale: OG_LOCALE,
   /** Email sender display name per locale. */

@@ -3350,5 +3350,59 @@
       "date": "Wählen Sie eine Zeit mindestens 5 Minuten ab jetzt und innerhalb eines Jahres",
       "generic": "Das Geschenk konnte nicht in den Warenkorb gelegt werden. Prüfen Sie die Angaben und versuchen Sie es erneut."
     }
+  },
+  "Shell": {
+    "skip": "Zum Inhalt springen",
+    "nav": {
+      "home": "Startseite",
+      "about": "Über uns",
+      "projects": "Projekte",
+      "quds": "Al-Quds",
+      "news": "Aktuelles",
+      "media": "Videos",
+      "reports": "Unsere Wirkung",
+      "contact": "Kontakt",
+      "volunteer": "Mitmachen",
+      "lamps": "Aqsa-Lampen",
+      "teachersDay": "Lehrertag"
+    },
+    "donateNow": "Jetzt spenden",
+    "cart": "Spendenkorb",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "zakatCalc": "Zakat-Rechner",
+    "bank": "Bankverbindungen",
+    "whatsapp": "Per WhatsApp schreiben",
+    "slogan": "« Burak — Ihr Weg nach Al-Quds »",
+    "volunteerBtn": "Ehrenamt",
+    "mobileDonate": "Jetzt spenden",
+    "assistant": "Assistent",
+    "footer": {
+      "about": "Eine 2011 gegründete humanitäre Organisation, die die Al-Aqsa-Moschee und Al-Quds bekannt macht, belebt und ihnen dient und die Standhaftigkeit der Jerusalemer stärkt.",
+      "org": "Stiftung",
+      "vision": "Vision & Mission",
+      "faq": "FAQ",
+      "give": "Spenden",
+      "qudsProjects": "Projekte in Al-Quds",
+      "gazaRelief": "Hilfe für Gaza",
+      "zakat": "Zakat",
+      "monthly": "Monatsspende",
+      "contact": "Kontakt",
+      "rights": "Alle Rechte vorbehalten.",
+      "secure": "Sichere Zahlungen",
+      "privacy": "Datenschutz",
+      "cookies": "Cookie-Richtlinie",
+      "trSupport": "(Türkçe)"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "whatsapp": "WhatsApp"
+    },
+    "language": "Sprache",
+    "currency": "Währung"
   }
 }

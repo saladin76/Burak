@@ -3350,5 +3350,59 @@
       "date": "Pilih waktu minimal 5 menit dari sekarang dan dalam satu tahun",
       "generic": "Hadiah tidak dapat ditambahkan ke keranjang. Periksa detailnya, lalu coba lagi."
     }
+  },
+  "Shell": {
+    "skip": "Langsung ke konten",
+    "nav": {
+      "home": "Beranda",
+      "about": "Tentang Kami",
+      "projects": "Program",
+      "quds": "Al-Quds",
+      "news": "Berita & Kegiatan",
+      "media": "Video",
+      "reports": "Dampak Kami",
+      "contact": "Kontak",
+      "volunteer": "Ikut Terlibat",
+      "lamps": "Lentera Al-Aqsa",
+      "teachersDay": "Hari Guru"
+    },
+    "donateNow": "Donasi Sekarang",
+    "cart": "Keranjang donasi",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "zakatCalc": "Kalkulator Zakat",
+    "bank": "Rekening Bank",
+    "whatsapp": "Chat via WhatsApp",
+    "slogan": "« Burak — jalan Anda menuju Al-Quds »",
+    "volunteerBtn": "Relawan",
+    "mobileDonate": "Donasi Sekarang",
+    "assistant": "Asisten",
+    "footer": {
+      "about": "Lembaga kemanusiaan yang berdiri pada 2011 untuk memperkenalkan, memakmurkan, dan melayani Masjid Al-Aqsa dan Al-Quds, serta mendukung keteguhan warga Al-Quds.",
+      "org": "Yayasan",
+      "vision": "Visi & misi",
+      "faq": "Tanya Jawab",
+      "give": "Donasi",
+      "qudsProjects": "Program Al-Quds",
+      "gazaRelief": "Bantuan Gaza",
+      "zakat": "Zakat",
+      "monthly": "Donasi bulanan",
+      "contact": "Kontak",
+      "rights": "Hak cipta dilindungi.",
+      "secure": "Pembayaran aman",
+      "privacy": "Kebijakan Privasi",
+      "cookies": "Kebijakan Cookie",
+      "trSupport": "(Türkçe)"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "whatsapp": "WhatsApp"
+    },
+    "language": "Bahasa",
+    "currency": "Mata uang"
   }
 }

@@ -3350,5 +3350,59 @@
       "date": "Choisissez une heure au moins 5 minutes plus tard et dans l'année",
       "generic": "Le cadeau n'a pas pu être ajouté au panier. Vérifiez les informations et réessayez."
     }
+  },
+  "Shell": {
+    "skip": "Aller au contenu",
+    "nav": {
+      "home": "Accueil",
+      "about": "Qui sommes-nous",
+      "projects": "Projets",
+      "quds": "Al-Qods",
+      "news": "Actualités",
+      "media": "Vidéos",
+      "reports": "Notre impact",
+      "contact": "Contact",
+      "volunteer": "S'engager",
+      "lamps": "Lampes d'Al-Aqsa",
+      "teachersDay": "Journée des enseignants"
+    },
+    "donateNow": "Faire un don",
+    "cart": "Panier de dons",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "zakatCalc": "Calcul de la Zakat",
+    "bank": "Comptes bancaires",
+    "whatsapp": "Discuter sur WhatsApp",
+    "slogan": "« Burak — votre chemin vers Al-Qods »",
+    "volunteerBtn": "Bénévolat",
+    "mobileDonate": "Faire un don",
+    "assistant": "Assistant",
+    "footer": {
+      "about": "Organisation humanitaire fondée en 2011 pour faire connaître, faire revivre et servir la mosquée Al-Aqsa et Al-Qods, et soutenir la résilience des Jérusalémites.",
+      "org": "Fondation",
+      "vision": "Vision et mission",
+      "faq": "FAQ",
+      "give": "Donner",
+      "qudsProjects": "Projets à Al-Qods",
+      "gazaRelief": "Aide à Gaza",
+      "zakat": "Zakat",
+      "monthly": "Don mensuel",
+      "contact": "Contact",
+      "rights": "Tous droits réservés.",
+      "secure": "Paiements sécurisés",
+      "privacy": "Politique de confidentialité",
+      "cookies": "Politique des cookies",
+      "trSupport": "(Türkçe)"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "whatsapp": "WhatsApp"
+    },
+    "language": "Langue",
+    "currency": "Devise"
   }
 }

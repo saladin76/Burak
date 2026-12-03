@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 import stockColors from "tailwindcss/colors";
 import plugin from "tailwindcss/plugin";
-import { SITE_COLORS, SITE_SHADES } from "./lib/site-config";
+import { SITE_COLORS, SITE_FONTS, SITE_SHADES } from "./lib/site-config";
 
 /* ── Colours: one source ───────────────────────────────────────────────────────────
  *
@@ -80,7 +80,7 @@ function shadcnVars(): Record<string, string> {
 		'--primary-light': hslTriplet(C.soft),
 		'--primary-foreground': hslTriplet(C.white),
 		'--secondary': hslTriplet(C.accent),
-		'--secondary-light': hslTriplet(BRASS[300]),
+		'--secondary-light': hslTriplet(TEAL[300]),
 		'--secondary-foreground': hslTriplet(C.deep),
 		'--muted': hslTriplet(C.groundAlt),
 		'--muted-foreground': hslTriplet(C.muted),
@@ -92,7 +92,7 @@ function shadcnVars(): Record<string, string> {
 		'--input': hslTriplet(STONE[200]),
 		'--ring': hslTriplet(C.action),
 		'--chart-1': hslTriplet(C.action),
-		'--chart-2': hslTriplet(C.accent),
+		'--chart-2': hslTriplet(C.brass),
 		'--chart-3': hslTriplet(C.success),
 		'--chart-4': hslTriplet(C.navy),
 		'--chart-5': hslTriplet(TEAL[300]),
@@ -106,6 +106,13 @@ function siteVars(): Record<string, string> {
 		'--navy': C.navy,
 		'--gold': C.accent,
 		'--gold-2': C.accentDark,
+		/* Design-only tokens: real gold objects, urgent yellow, Dome tiles, waves. */
+		'--brass': C.brass,
+		'--flame': C.flame,
+		'--sun': C.sun,
+		'--tile': C.tile,
+		'--cobalt': C.cobalt,
+		...Object.fromEntries(C.waves.map((hex, i) => [`--wave-${i + 1}`, hex])),
 		/* The design's action colour (donate buttons, urgent states). */
 		'--red': C.action,
 		'--red-2': C.actionDark,
@@ -145,17 +152,19 @@ export default {
   theme: {
   	extend: {
   		/**
-  		 * The platform's faces: Cairo for Arabic, Montserrat for Latin.
-  		 *
-  		 * `font-arabic` sits on `<body>` in `app/layout.tsx`, so it is the default
-  		 * for the dashboard and the auth pages. The public site is unaffected:
-  		 * `.mia-scope` sets `font-family` on itself.
+  		 * The Burak faces (`SITE_FONTS` in `lib/site-config.ts`, files vendored by
+  		 * `scripts/vendor-google-fonts.mjs`): IBM Plex Sans Arabic for body text in
+  		 * every locale, Reem Kufi for headings and figures (`font-kufi`), Amiri for
+  		 * verses (`font-naskh`). `arabic`, `latin` and `poppins` are kept as
+  		 * aliases so existing classes follow the identity without a sweep.
   		 */
   		fontFamily: {
-  			sans: ["var(--font-montserrat)", "Montserrat", "system-ui", "sans-serif"],
-  			arabic: ["var(--font-cairo)", "Cairo", "Almarai", "var(--font-arabic)", "system-ui", "sans-serif"],
-  			latin: ["var(--font-montserrat)", "Montserrat", "system-ui", "sans-serif"],
-  			poppins: ["var(--font-poppins)"],
+  			sans: ["var(--font-plex)", SITE_FONTS.stack.body],
+  			arabic: ["var(--font-plex)", SITE_FONTS.stack.body],
+  			latin: ["var(--font-plex)", SITE_FONTS.stack.body],
+  			poppins: ["var(--font-plex)", SITE_FONTS.stack.body],
+  			kufi: ["var(--font-kufi)", SITE_FONTS.stack.heading],
+  			naskh: ["var(--font-amiri)", SITE_FONTS.stack.verse],
   		},
   		colors: {
   			/* ── Brand identity (from SITE_COLORS) ────────────────────────────────
@@ -176,6 +185,16 @@ export default {
 			sand: C.groundAlt,
 			ink: C.ink,
 			ice: STONE[200],
+			/* Design token names (`../Burak-design/app/globals.css` @theme), so
+			   ported markup keeps its classes: `bg-night`, `text-wave-3`, `bg-accent-500`… */
+			night: { DEFAULT: TEAL[900], 2: TEAL[800] },
+			wave: Object.fromEntries(C.waves.map((hex, i) => [String(i + 1), hex])),
+			tile: C.tile,
+			cobalt: C.cobalt,
+			sun: C.sun,
+			flame: C.flame,
+			brass: { DEFAULT: C.brass, ...BRASS },
+			olive: C.success,
 			// Brand scale: every `bg-brand-600` in the dashboard follows the logo petrol.
 			brand: {
 				DEFAULT: TEAL[700],
@@ -224,9 +243,17 @@ export default {
   				DEFAULT: 'hsl(var(--muted))',
   				foreground: 'hsl(var(--muted-foreground))'
   			},
+  			/* shadcn's neutral `accent` (ghost hovers) plus the design's `accent-*`
+  			   action scale (`bg-accent-500` = donate buttons). */
   			accent: {
   				DEFAULT: 'hsl(var(--accent))',
-  				foreground: 'hsl(var(--accent-foreground))'
+  				foreground: 'hsl(var(--accent-foreground))',
+  				100: TEAL[100],
+  				300: TEAL[300],
+  				400: TEAL[400],
+  				500: TEAL[500],
+  				600: TEAL[600],
+  				700: TEAL[900],
   			},
   			destructive: {
   				DEFAULT: 'hsl(var(--destructive))',

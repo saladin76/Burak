@@ -203,7 +203,7 @@ export default function VolunteerPage() {
                 className="vl-track"
                 style={{ display: "grid", gap: 8, alignContent: "start", padding: 22, background: "var(--sand)", borderTop: "3px solid var(--gold)" }}
               >
-                <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(201, 154, 46,.14)", color: "var(--gold)" }}>
+                <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgb(var(--c-sky-400) / .14)", color: "var(--gold)" }}>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {ICONS[item.icon]}
                   </svg>

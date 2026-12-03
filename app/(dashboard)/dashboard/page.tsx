@@ -1,4 +1,5 @@
 "use client";
+import { SITE_COLORS } from "@/lib/site-config";
 
 import { useLiveDonationRefresh } from "@/hooks/useLiveDonationRefresh";
 import MultiPick from "@/components/dashboard/MultiPick";
@@ -902,7 +903,7 @@ export default function DashboardPage() {
       name: dt("مشاريع"),
       value: stats?.campaignDonationsTotal ?? 0,
       count: stats?.campaignDonationsCount ?? 0,
-      color: "#025EB8",
+      color: SITE_COLORS.action,
     },
     {
       name: dt("فئات"),
@@ -917,7 +918,7 @@ export default function DashboardPage() {
       name: dt("مرة واحدة"),
       value: oneTimeTotal,
       count: stats?.oneTimeCount ?? 0,
-      color: "#025EB8",
+      color: SITE_COLORS.action,
     },
     {
       name: dt("شهرية"),
@@ -1097,7 +1098,7 @@ export default function DashboardPage() {
                             <Legend />
                             <Bar
                               dataKey="amountOneTime"
-                              fill="#025EB8"
+                              fill={SITE_COLORS.action}
                               radius={[4, 4, 0, 0]}
                               maxBarSize={32}
                               name={dt("مبلغ مرة واحدة")}
@@ -1257,7 +1258,7 @@ export default function DashboardPage() {
                             dataKey={chartMetric === "amount" ? "amountUSD" : chartMetric}
                             stroke={
                               chartMetric === "amount"
-                                ? "#025EB8"
+                                ? SITE_COLORS.action
                                 : chartMetric === "teamSupport"
                                   ? "#F59E0B"
                                   : "#F97316"
@@ -1344,7 +1345,7 @@ export default function DashboardPage() {
                             dataKey={chartMetric === "amount" ? "amountUSD" : chartMetric}
                             stroke={
                               chartMetric === "amount"
-                                ? "#025EB8"
+                                ? SITE_COLORS.action
                                 : chartMetric === "teamSupport"
                                   ? "#F59E0B"
                                   : "#F97316"

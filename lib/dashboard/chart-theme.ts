@@ -1,3 +1,4 @@
+import { SITE_COLORS } from "../site-config";
 /**
  * Single source of truth for dashboard chart colours.
  *
@@ -11,7 +12,7 @@
  * remaining legible for text labels drawn in the same hue.
  */
 export const CHART_THEME = {
-  primary: "#025EB8",
+  primary: SITE_COLORS.action,
   primaryLight: "#8FC4FB",
   primaryDark: "#024A92",
   secondary: "#FA5D17",
@@ -27,7 +28,7 @@ export const CHART_THEME = {
  * reader can tell neighbouring series apart without relying on the legend order.
  */
 export const CHART_SERIES = [
-  "#025EB8", // brand blue
+  SITE_COLORS.action, // brand blue
   "#FA5D17", // brand orange
   "#0E9F6E", // green
   "#7C3AED", // violet
@@ -43,7 +44,7 @@ export const CHART_STATUS = {
   warning: "#D97706",
   danger: "#E11D48",
   neutral: "#94A3B8",
-  info: "#025EB8",
+  info: SITE_COLORS.action,
 } as const;
 
 /** Shared recharts tooltip styling so every tooltip on the dashboard looks the same. */

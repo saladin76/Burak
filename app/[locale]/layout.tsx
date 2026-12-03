@@ -31,6 +31,7 @@ import { listCategories, type NavCategory } from "@/lib/minbar/categories";
 import { listNavSuperCategories } from "@/lib/minbar/super-category";
 import "@/styles/minbar/minbar.css";
 import "@/styles/minbar/locale-fonts.css";
+import "@/styles/brand.css";
 import { LOCALE_FONT_STYLESHEETS } from "@/lib/locale-fonts";
 
 // Valid public locales derive from the single source of truth (enabled set).
@@ -43,8 +44,8 @@ const VALID_LOCALES = SUPPORTED_LOCALES;
    from `styles/self-hosted-fonts.css`, written by scripts/vendor-google-fonts.mjs
    update them together. */
 const PATTERN_TILE = "/minbar/assets/patterns/aqsa-white-pattern.webp";
-const RTL_TEXT_FONTS = ["/fonts/cairo/cairo-200-1000-arabic-714d40cf.woff2", "/fonts/cairo/cairo-200-1000-latin-caa2f572.woff2"];
-const LTR_TEXT_FONTS = ["/fonts/poppins/poppins-400-latin-ac6d71b4.woff2"];
+const RTL_TEXT_FONTS = ["/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-arabic-a9cefdca.woff2", "/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-653bfd52.woff2"];
+const LTR_TEXT_FONTS = ["/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-653bfd52.woff2"];
 
 /** The non-Latin faces `styles/minbar/locale-fonts.css` names, one per locale that needs one. */
 

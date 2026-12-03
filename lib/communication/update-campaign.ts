@@ -6,6 +6,7 @@ import { pickTranslation } from "@/lib/i18n/translation-fallback";
 import { pickLocaleSlug } from "@/lib/slug";
 import { miaPath } from "@/lib/minbar/routes";
 import { SITE_URL } from "@/lib/seo";
+import { SITE_COLORS, emailLogoFor, siteName } from "../site-config";
 import type { TemplateUpdate } from "@/lib/templates/variables";
 import { AUDIENCE_SELECTION_MAX } from "./audience-limits";
 import { AUDIENCE_LIST_PREFIX, addDonorMembers, createAudienceList } from "./audience-list-service";
@@ -174,30 +175,31 @@ function starterDocument(copy: { greeting: string; watch: string; thanks: string
     root: {
       type: "EmailLayout",
       data: {
-        backdropColor: "#F4F1EA",
-        canvasColor: "#FFFFFF",
-        textColor: "#002A3B",
+        backdropColor: SITE_COLORS.ground,
+        canvasColor: SITE_COLORS.white,
+        textColor: SITE_COLORS.ink,
         fontFamily: "MODERN_SANS",
-        childrenIds: ["upd-campaign", "upd-greeting", "upd-title", "upd-cover", "upd-body", "upd-video", "upd-thanks", "upd-follow", "upd-donate"],
+        childrenIds: ["upd-logo", "upd-campaign", "upd-greeting", "upd-title", "upd-cover", "upd-body", "upd-video", "upd-thanks", "upd-follow", "upd-donate"],
       },
     },
-    "upd-campaign": block("Text", { text: "{{update.campaignTitle}} · {{update.date}}" }, { textAlign: align, color: "#8A5D16", fontSize: 13, fontWeight: "bold", padding: { top: 24, bottom: 0, right: 24, left: 24 } }),
-    "upd-greeting": block("Text", { text: copy.greeting }, { textAlign: align, color: "#374151", fontSize: 15 }),
-    "upd-title": block("Heading", { text: "{{update.title}}", level: "h2" }, { textAlign: align, padding: { top: 4, bottom: 8, right: 24, left: 24 } }),
+    "upd-logo": block("Image", { url: emailLogoFor(rtl ? "ar" : "en"), alt: siteName(rtl ? "ar" : "en"), linkHref: SITE_URL, contentAlignment: "middle", width: 180 }, { padding: { top: 28, bottom: 18, right: 24, left: 24 }, textAlign: "center" }),
+    "upd-campaign": block("Text", { text: "{{update.campaignTitle}} · {{update.date}}" }, { textAlign: align, color: SITE_COLORS.action, fontSize: 13, fontWeight: "bold", padding: { top: 24, bottom: 0, right: 24, left: 24 } }),
+    "upd-greeting": block("Text", { text: copy.greeting }, { textAlign: align, color: SITE_COLORS.ink, fontSize: 15 }),
+    "upd-title": block("Heading", { text: "{{update.title}}", level: "h2" }, { textAlign: align, color: SITE_COLORS.navy, padding: { top: 4, bottom: 8, right: 24, left: 24 } }),
     "upd-cover": block("Image", { url: "{{update.cover}}", alt: "{{update.title}}", linkHref: "{{update.url}}", contentAlignment: "middle" }),
-    "upd-body": block("Text", { text: "{{update.description}}", markdown: true }, { textAlign: align, color: "#374151", fontSize: 15 }),
+    "upd-body": block("Text", { text: "{{update.description}}", markdown: true }, { textAlign: align, color: SITE_COLORS.ink, fontSize: 15 }),
     "upd-video": block(
       "Button",
-      { text: copy.watch, url: "{{update.videoUrl}}", buttonStyle: "rounded", size: "medium", fullWidth: false, buttonBackgroundColor: "#002A3B", buttonTextColor: "#FFFFFF" },
+      { text: copy.watch, url: "{{update.videoUrl}}", buttonStyle: "rounded", size: "medium", fullWidth: false, buttonBackgroundColor: SITE_COLORS.navy, buttonTextColor: SITE_COLORS.white },
       { textAlign: "center" }
     ),
-    "upd-thanks": block("Text", { text: copy.thanks }, { textAlign: align, color: "#002A3B", fontSize: 15, fontWeight: "bold" }),
+    "upd-thanks": block("Text", { text: copy.thanks }, { textAlign: align, color: SITE_COLORS.navy, fontSize: 15, fontWeight: "bold" }),
     "upd-follow": block(
       "Button",
-      { text: copy.follow, url: "{{update.url}}", buttonStyle: "rounded", size: "medium", fullWidth: true, buttonBackgroundColor: "#007DA5", buttonTextColor: "#FFFFFF" },
+      { text: copy.follow, url: "{{update.url}}", buttonStyle: "rounded", size: "medium", fullWidth: true, buttonBackgroundColor: SITE_COLORS.action, buttonTextColor: SITE_COLORS.white },
       { textAlign: "center" }
     ),
-    "upd-donate": block("Text", { text: `[${copy.donate}]({{update.donateUrl}})`, markdown: true }, { textAlign: "center", fontSize: 13, color: "#6B7280", padding: { top: 0, bottom: 28, right: 24, left: 24 } }),
+    "upd-donate": block("Text", { text: `[${copy.donate}]({{update.donateUrl}})`, markdown: true }, { textAlign: "center", fontSize: 13, color: SITE_COLORS.muted, padding: { top: 0, bottom: 28, right: 24, left: 24 } }),
   };
 }
 

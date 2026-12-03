@@ -84,7 +84,7 @@ export default function ProjectsHero({ slides }: { slides: ProjectSlide[] }) {
   );
 
   return (
-    <section className="mia-projects-hero" style={{ position: "relative", background: "var(--deep)", borderBottom: "1px solid rgba(201, 154, 46,.5)", overflow: "hidden" }}>
+    <section className="mia-projects-hero" style={{ position: "relative", background: "var(--deep)", borderBottom: "1px solid rgb(var(--c-sky-400) / .5)", overflow: "hidden" }}>
       <div
         className="proj-hero-stage"
         role="group"

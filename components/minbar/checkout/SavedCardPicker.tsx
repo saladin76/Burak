@@ -19,7 +19,7 @@ export function SavedCardPicker({ cards, value, onChange, disabled = false }: {
       <legend className="mb-2 text-sm font-bold">{t("savedCards")}</legend>
       <div className="saved-card-options grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {cards.map(card => (
-          <label key={card.id} className={`saved-card-option flex min-h-16 min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 transition-colors focus-within:ring-2 focus-within:ring-[var(--gold,#C99A2E)] ${value === card.id ? "border-[#007DA5] bg-[#007DA5]/5" : "border-slate-200 bg-white hover:border-slate-400"}`}>
+          <label key={card.id} className={`saved-card-option flex min-h-16 min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 transition-colors focus-within:ring-2 focus-within:ring-[var(--gold,var(--gold))] ${value === card.id ? "border-[#007DA5] bg-[#007DA5]/5" : "border-slate-200 bg-white hover:border-slate-400"}`}>
             <input type="radio" name={name} value={card.id} checked={value === card.id} onChange={() => onChange(card.id)} className="size-4 shrink-0 accent-[#007DA5]" />
             <CreditCard size={19} aria-hidden="true" className="shrink-0 text-[#007DA5]" />
             <span className="min-w-0 flex-1">
@@ -28,7 +28,7 @@ export function SavedCardPicker({ cards, value, onChange, disabled = false }: {
             </span>
           </label>
         ))}
-        <label className={`saved-card-option flex min-h-16 min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-dashed px-3 py-2.5 focus-within:ring-2 focus-within:ring-[var(--gold,#C99A2E)] ${!value ? "border-[#007DA5] bg-[#007DA5]/5" : "border-slate-300 bg-white hover:border-slate-400"}`}>
+        <label className={`saved-card-option flex min-h-16 min-w-0 cursor-pointer items-center gap-2.5 rounded-lg border border-dashed px-3 py-2.5 focus-within:ring-2 focus-within:ring-[var(--gold,var(--gold))] ${!value ? "border-[#007DA5] bg-[#007DA5]/5" : "border-slate-300 bg-white hover:border-slate-400"}`}>
           <input type="radio" name={name} value="" checked={!value} onChange={() => onChange("")} className="size-4 shrink-0 accent-[#007DA5]" />
           <Plus size={19} aria-hidden="true" className="shrink-0" /><span className="text-xs font-semibold">{t("useNewCard")}</span>
         </label>

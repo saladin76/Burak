@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { SITE_COLORS, SITE_FONTS } from "@/lib/site-config";
 
 /**
  * The standalone page around one document  the sheet, the print rules from
@@ -46,7 +47,7 @@ const DownloadIcon = (
 const SHELL_PRINT_CSS = `
 @media print {
   html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; height: auto !important; }
-  .mia-scope .mia-head, .mia-scope .mia-head-spacer, .mia-scope .mia-foot, .mia-scope .no-print,
+  .mia-scope .bk-head, .mia-scope .bk-foot, .mia-scope .no-print,
   .mia-scope [data-quick-donate], .mia-scope .mia-quick-dock, .mia-scope .mia-cart-reminder { display: none !important; }
   .mia-scope main { padding: 0 !important; }
   .mia-doc-wrap { padding: 0 !important; min-height: 0 !important; background: #fff !important; }
@@ -55,19 +56,19 @@ const SHELL_PRINT_CSS = `
 
 export default function DocumentPage({ printCss, actions, note, children }: DocumentPageProps) {
   return (
-    <div className="mia-doc-wrap" style={{ minHeight: "60vh", padding: "28px 20px 44px", background: "var(--sand, #EAF3F7)" }}>
+    <div className="mia-doc-wrap" style={{ minHeight: "60vh", padding: "28px 20px 44px", background: SITE_COLORS.groundAlt, fontFamily: SITE_FONTS.stack.body }}>
       <style dangerouslySetInnerHTML={{ __html: SHELL_PRINT_CSS + printCss }} />
       {children}
 
       {note ? (
-        <p className="no-print" style={{ margin: "18px auto 0", maxWidth: 720, textAlign: "center", fontSize: 13, color: "var(--muted, #48626D)" }}>{note}</p>
+        <p className="no-print" style={{ margin: "18px auto 0", maxWidth: 720, textAlign: "center", fontSize: 13, color: SITE_COLORS.muted }}>{note}</p>
       ) : null}
 
       <div className="no-print" style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap", paddingTop: 26 }}>
         {actions.map((action) => {
           const style = action.primary
-            ? { display: "inline-flex", alignItems: "center", gap: 9, height: 48, padding: "0 26px", border: 0, borderRadius: 8, background: "var(--gold, #C99A2E)", color: "var(--deep, #002A3B)", fontFamily: "inherit", fontSize: 14, fontWeight: 900, cursor: "pointer", whiteSpace: "nowrap" as const, textDecoration: "none" }
-            : { display: "inline-flex", alignItems: "center", gap: 9, height: 48, padding: "0 24px", borderRadius: 8, border: "1px solid rgba(0, 42, 59,.16)", background: "#fff", fontFamily: "inherit", fontSize: 14, fontWeight: 800, color: "var(--deep, #002A3B)", cursor: "pointer", whiteSpace: "nowrap" as const, textDecoration: "none" };
+            ? { display: "inline-flex", alignItems: "center", gap: 9, height: 48, padding: "0 26px", border: 0, borderRadius: 8, background: SITE_COLORS.action, color: SITE_COLORS.white, fontFamily: "inherit", fontSize: 14, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" as const, textDecoration: "none" }
+            : { display: "inline-flex", alignItems: "center", gap: 9, height: 48, padding: "0 24px", borderRadius: 8, border: `1px solid ${SITE_COLORS.ramps.stone[200]}`, background: SITE_COLORS.white, fontFamily: "inherit", fontSize: 14, fontWeight: 700, color: SITE_COLORS.navy, cursor: "pointer", whiteSpace: "nowrap" as const, textDecoration: "none" };
           if (action.kind === "print") {
             return (
               <button key={action.label} type="button" onClick={() => window.print()} style={style}>

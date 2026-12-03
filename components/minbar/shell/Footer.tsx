@@ -1,320 +1,203 @@
 "use client";
-import { SITE_CONFIG, logoFor, siteName, socialLinksFor } from "@/lib/site-config";
 
-import { useState } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { SITE_COLORS, SITE_CONTACT, SOCIAL_HANDLE, WHATSAPP_URL, siteName, socialLinksFor, telHref, type SocialNetwork } from "@/lib/site-config";
 import { localeDirection } from "@/lib/locales";
 import { miaPath, type MinbarRoute } from "@/lib/minbar/routes";
-import { useMinbarLabel } from "@/hooks/useMinbarLabel";
-import SocialIcon, { type SocialIconName } from "./SocialIcon";
 import type { NavCategory } from "@/lib/minbar/categories";
-import { imageSrcSet, imageUrl } from "@/lib/minbar/image-url";
+import { BurakLogo, GivingRings, QudsSkyline } from "@/components/brand/Motifs";
+import {
+  IconBank,
+  IconFacebook,
+  IconInstagram,
+  IconMail,
+  IconPhone,
+  IconPin,
+  IconShield,
+  IconTiktok,
+  IconWhatsapp,
+  IconX,
+  IconYoutube,
+} from "@/components/brand/Icons";
 
 /**
- * Site footer  ported from `Minbar/Footer.dc.html`.
+ * Site footer, built from the approved design (`../Burak-design/components/Footer.tsx`):
+ * a petrol band under a Jerusalem skyline, with the khatam pattern and the
+ * "giving rings", four columns (identity, the foundation, give, contact) and the
+ * copyright rule. The WhatsApp button pinned to the start edge on large screens
+ * comes from the design's layout.
  *
- * Four link columns plus the identity column, a wave-masked closing photograph
- * of the Old City, and the copyright rule. A WhatsApp FAB is pinned to the
- * start edge of the viewport.
- *
- * Direction is derived from the locale, never hard-coded  otherwise the footer
- * stays mirrored inside an LTR page.
- *
- * Dashboard hooks from the handoff: `socialLinks` and `columns` may both be
- * supplied per language (different accounts and numbers per market), and the
- * organisation details are the same single source the header uses.
+ * Links to design pages that are not built yet (about, vision, reports, media;
+ * see docs/PORT_PLAN.md) carry `route: null` and are left out until they exist.
  */
 
-interface FooterColumn {
-  titleKey: string;
-  links: ReadonlyArray<{ route: MinbarRoute; key: string; hash?: string }>;
-}
+type FooterLink = { label: string; route: MinbarRoute | null; hash?: string; query?: string };
 
-const COLUMNS: readonly FooterColumn[] = [
-  {
-    titleKey: "donate",
-    links: [
-      { route: "projects", key: "allProjects" },
-      { route: "zakatCalculator", key: "zakatCalculator" },
-      { route: "waqf", key: "waqf" },
-      { route: "recurring", key: "recurring" },
-      { route: "cart", key: "cart" },
-    ],
-  },
-  {
-    titleKey: "jerusalem",
-    links: [
-      { route: "blog", key: "blog" },
-      { route: "news", key: "news" },
-      { route: "courses", key: "courses" },
-      { route: "programs", key: "programs" },
-      { route: "publications", key: "publications" },
-    ],
-  },
-  {
-    titleKey: "about",
-    links: [
-      { route: "contact", key: "contact" },
-      { route: "volunteer", key: "volunteer" },
-      { route: "account", key: "account" },
-      { route: "home", key: "faq", hash: "faq" },
-    ],
-  },
-  {
-    titleKey: "legal",
-    links: [
-      { route: "privacy", key: "privacy" },
-      { route: "terms", key: "terms" },
-      { route: "donationPolicy", key: "donationPolicy" },
-      { route: "cookies", key: "cookies" },
-      { route: "accessibility", key: "accessibility" },
-    ],
-  },
+const ORG_LINKS: readonly FooterLink[] = [
+  { label: "nav.about", route: null },
+  { label: "footer.vision", route: null },
+  { label: "nav.reports", route: null },
+  { label: "nav.news", route: "news" },
+  { label: "nav.media", route: null },
+  { label: "nav.volunteer", route: "volunteer" },
+  { label: "footer.faq", route: "contact", hash: "faq" },
 ];
 
+const GIVE_LINKS: readonly FooterLink[] = [
+  { label: "footer.qudsProjects", route: "projects", query: "region=quds" },
+  { label: "footer.gazaRelief", route: "projects", query: "region=gaza" },
+  { label: "zakatCalc", route: "zakatCalculator" },
+  { label: "footer.monthly", route: "recurring" },
+  { label: "cart", route: "cart" },
+  { label: "bank", route: "bankAccounts" },
+];
+
+const SOCIAL_ICONS: Partial<Record<SocialNetwork, ReactNode>> = {
+  facebook: <IconFacebook size={19} />,
+  instagram: <IconInstagram size={19} />,
+  x: <IconX size={17} />,
+  tiktok: <IconTiktok size={19} />,
+  youtube: <IconYoutube size={19} />,
+};
+
+/** WhatsApp's own green: a third-party brand colour, not part of the identity. */
+const WHATSAPP_GREEN = "#1f9d55";
+
 export interface FooterProps {
-  orgName?: string;
+  /** Kept for the layout's call signature; the design's footer uses `Shell.footer.about`. */
   tagline?: string;
-  address?: string;
-  email?: string;
-  phone?: string;
-  whatsappNumber?: string;
-  closingImage?: string;
-  socialLinks?: ReadonlyArray<{ label: string; href: string; icon: SocialIconName }>;
-  /** Active project categories, shown as a band of links under the columns. */
+  /** Kept for the layout's call signature; the design's footer has no category band. */
   categories?: NavCategory[];
 }
 
-export default function Footer({
-  orgName,
-  tagline,
-  address = SITE_CONFIG.contact.address,
-  email = SITE_CONFIG.contact.email,
-  phone,
-  whatsappNumber = SITE_CONFIG.contact.whatsapp,
-  closingImage = SITE_CONFIG.logo.heroSmall,
-  socialLinks,
-}: FooterProps) {
+export default function Footer(props: FooterProps) {
+  void props; // the layout still passes tagline and categories; the design footer does not use them
   const locale = useLocale();
   const dir = localeDirection(locale);
-  const tCommon = useTranslations("common");
-  const label = useMinbarLabel();
-
-  /* Mobile accordion. On desktop the CSS keeps every list open regardless. */
-  const [openCol, setOpenCol] = useState(-1);
-
-  const name = orgName || siteName(locale);
-  const phoneLine = phone ?? (locale === "tr" ? SITE_CONFIG.contact.phoneTr : SITE_CONFIG.contact.phone);
-  const lead = tagline;
-  const whatsappHref = `https://wa.me/${whatsappNumber}`;
-
-  const social =
-    socialLinks ??
-    ([
-      // Platform names are Latin brand names  unchanged in every language.
-      { label: "WhatsApp", href: whatsappHref, icon: "whatsapp" },
-      ...socialLinksFor(locale).map((s) => ({ label: s.label, href: s.href, icon: s.network as SocialIconName })),
-    ] as ReadonlyArray<{ label: string; href: string; icon: SocialIconName }>);
+  const t = useTranslations("Shell");
+  const href = (l: FooterLink) => `${miaPath(l.route as MinbarRoute, locale)}${l.query ? `?${l.query}` : ""}${l.hash ? `#${l.hash}` : ""}`;
+  const linkCls = "inline-block py-1 hover:text-teal-300";
+  const iconLink = "flex items-center gap-2 hover:text-teal-300";
+  const roundCls = "grid h-11 w-11 place-items-center rounded-full border border-teal-700 hover:border-teal-300 hover:text-teal-300";
+  const columns = [
+    { title: t("footer.org"), links: ORG_LINKS },
+    { title: t("footer.give"), links: GIVE_LINKS },
+  ];
 
   return (
     <>
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={tCommon("contactViaWhatsapp")}
-        aria-label="WhatsApp"
-        className="mia-wa-fab"
-        style={{
-          position: "fixed",
-          insetInlineStart: 22,
-          bottom: "max(22px, env(safe-area-inset-bottom))",
-          zIndex: 70,
-          display: "grid",
-          placeItems: "center",
-          width: 54,
-          height: 54,
-          borderRadius: 999,
-          background: "#56693A",
-          color: "#fff",
-          boxShadow: "0 12px 24px rgba(86, 105, 58,.3)",
-        }}
-      >
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-          <path d="M12.04 2.5c-5.23 0-9.48 4.24-9.48 9.47 0 1.67.44 3.3 1.28 4.74L2.5 21.5l4.92-1.29a9.45 9.45 0 0 0 4.62 1.18h.01c5.22 0 9.47-4.24 9.47-9.47 0-2.53-.99-4.91-2.78-6.7a9.4 9.4 0 0 0-6.7-2.72Zm0 17.06h-.01a7.87 7.87 0 0 1-4.01-1.1l-.29-.17-2.92.76.78-2.85-.19-.29a7.85 7.85 0 0 1-1.2-4.19c0-4.34 3.53-7.87 7.88-7.87 2.1 0 4.08.82 5.56 2.31a7.82 7.82 0 0 1 2.3 5.57c0 4.34-3.53 7.83-7.9 7.83Zm4.32-5.87c-.24-.12-1.4-.69-1.61-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.93-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.63-1.18-1.4-1.32-1.64-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.19 1.1.16 1.52.1.46-.07 1.4-.57 1.6-1.13.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z" />
-        </svg>
-      </a>
+      <footer className="bk-foot relative mt-24 bg-night text-teal-200" dir={dir}>
+        <QudsSkyline className="absolute inset-x-0 -top-[59px] h-[60px] w-full" color={SITE_COLORS.navy} />
+        <div className="pattern-khatam absolute inset-0 opacity-[.07]" />
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <GivingRings className="absolute -bottom-40 end-[-140px] h-[560px] w-[560px]" opacity={0.14} rings={8} />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-5 pb-28 pt-16 lg:pb-8">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+            <div>
+              <BurakLogo locale={locale} light className="h-24" />
+              <p className="mt-5 max-w-sm leading-8 text-teal-200/85">{t("footer.about")}</p>
+              <p className="mt-4 font-kufi text-xl text-teal-300">{t("slogan")}</p>
+            </div>
 
-      {/* The footer IS the photograph  the Old City, the Dome, and children
-          walking toward it hand in hand: the reason the whole site exists. It
-          used to sit below the columns as a separate band that most visitors
-          never scrolled to. Now the columns sit on its upper half behind a
-          navy gradient dense enough to read white text through, and the
-          gradient thins to nothing over the lower half, where the children and
-          the Dome are shown clear. The image is sized to cover the footer and
-          anchored to its bottom edge, so whatever the height, it is the
-          skyline and the children that survive, never the sky. */}
-      <footer
-        id="contact"
-        className="mia-foot mia-foot--photo"
-        dir={dir}
-        style={{ position: "relative", isolation: "isolate", overflow: "hidden", background: "#002A3B", color: "#fff", fontFamily: "var(--font-ar)" }}
-      >
-        <img
-          src={imageUrl(closingImage, 960)}
-          srcSet={imageSrcSet(closingImage)}
-          sizes="100vw"
-          alt={tCommon("oldCityViewAlt")}
-          loading="lazy"
-          decoding="async"
-          className="mia-foot-photo"
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center bottom", zIndex: -2 }}
-        />
-        <div
-          aria-hidden="true"
-          className="mia-foot-shade"
-          style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: -1,
-            background:
-              "linear-gradient(180deg, rgba(0, 42, 59,.94) 0%, rgba(0, 42, 59,.90) 36%, rgba(0, 42, 59,.62) 58%, rgba(0, 42, 59,.18) 78%, rgba(0, 42, 59,0) 100%)",
-          }}
-        />
+            {columns.map((col) => (
+              <nav key={col.title} aria-label={col.title}>
+                <h2 className="mb-4 font-kufi text-lg font-bold text-white">{col.title}</h2>
+                <ul className="space-y-1">
+                  {col.links
+                    .filter((l) => l.route !== null)
+                    .map((l) => (
+                      <li key={l.label}>
+                        <Link className={linkCls} href={href(l)}>
+                          {t(l.label)}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </nav>
+            ))}
 
-        <div
-          className="cols"
-          id="footcols"
-          style={{
-            maxWidth: 1240,
-            margin: "0 auto",
-            padding: "40px 26px 46px",
-            display: "grid",
-            gridTemplateColumns: "minmax(0,1.3fr) repeat(4,minmax(0,.78fr))",
-            gap: 28,
-            alignItems: "start",
-          }}
-        >
-          <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
-            {/* The wordmark is dark on transparent; it sits on a small ivory plate. */}
-            <span style={{ display: "inline-block", justifySelf: "start", padding: "6px 12px", background: "rgba(245, 249, 251,.96)", borderRadius: 12, boxShadow: "0 10px 30px rgba(0,0,0,.25)" }}>
-              <img
-                src={logoFor(locale)}
-                alt={name}
-                width={210}
-                height={56}
-                loading="lazy"
-                decoding="async"
-                style={{
-                  display: "block",
-                  height: 56,
-                  width: 210,
-                  objectFit: "contain",
-                  objectPosition: dir === "rtl" ? "right center" : "left center",
-                }}
-              />
-            </span>
-            <p style={{ margin: 0, lineHeight: 1.8, fontSize: 14, color: "rgba(255,255,255,.82)" }}>{lead}</p>
-            <p style={{ margin: 0, fontSize: 13, color: "rgba(255,255,255,.72)", lineHeight: 1.8 }}>
-              {address}
-              <br />
-              {email}
-              <br />
-              {/* Latin-script data stays isolated so bidi cannot reorder it. */}
-              <span dir="ltr" style={{ unicodeBidi: "isolate", display: "inline-block" }}>
-                {phoneLine}
-              </span>
-            </p>
-            <div style={{ display: "flex", gap: 9, paddingTop: 2 }}>
-              {social.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  title={s.label}
-                  className="social-ic"
-                  style={{
-                    display: "grid",
-                    placeItems: "center",
-                    width: 36,
-                    height: 36,
-                    borderRadius: 9,
-                    border: "1px solid rgba(255,255,255,.28)",
-                    color: "#fff",
-                  }}
-                >
-                  <SocialIcon name={s.icon} />
+            <div>
+              <h2 className="mb-4 font-kufi text-lg font-bold text-white">{t("footer.contact")}</h2>
+              <ul className="space-y-3">
+                <li>
+                  <a href={telHref(SITE_CONTACT.landline)} className={iconLink}>
+                    <IconPhone size={18} /> <span dir="ltr">{SITE_CONTACT.landline}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={telHref(SITE_CONTACT.phone)} className={iconLink}>
+                    <IconPhone size={18} /> <span dir="ltr">{SITE_CONTACT.phone}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={telHref(SITE_CONTACT.phoneTr)} className={iconLink}>
+                    <IconPhone size={18} /> <span dir="ltr">{SITE_CONTACT.phoneTr}</span> <span className="text-xs text-teal-200/60">{t("footer.trSupport")}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${SITE_CONTACT.email}`} className={iconLink}>
+                    <IconMail size={18} /> {SITE_CONTACT.email}
+                  </a>
+                </li>
+                <li>
+                  <Link href={miaPath("bankAccounts", locale)} className={iconLink}>
+                    <IconBank size={18} /> {t("bank")}
+                  </Link>
+                </li>
+                <li className="flex items-start gap-2 text-sm leading-6 text-teal-200/80" lang="tr" dir="ltr">
+                  <IconPin size={18} className="mt-0.5 shrink-0" /> {SITE_CONTACT.address}
+                </li>
+              </ul>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {socialLinksFor(locale)
+                  .filter((s) => SOCIAL_ICONS[s.network])
+                  .map((s) => (
+                    <a key={s.network} aria-label={t(`social.${s.network}`)} href={s.href} target="_blank" rel="noopener noreferrer" className={roundCls}>
+                      {SOCIAL_ICONS[s.network]}
+                    </a>
+                  ))}
+                <a aria-label={t("social.whatsapp")} href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={roundCls}>
+                  <IconWhatsapp size={19} />
                 </a>
-              ))}
+              </div>
+              <p className="mt-3 text-xs leading-6 text-teal-200/60" dir="ltr">
+                AR @{SOCIAL_HANDLE.ar} · TR @{SOCIAL_HANDLE.tr} · EN @{SOCIAL_HANDLE.en}
+              </p>
             </div>
           </div>
 
-          {COLUMNS.map((col, index) => {
-            const open = openCol === index;
-            return (
-              <div key={col.titleKey} className="fcol" data-open={open ? "true" : "false"} style={{ display: "grid", gap: 12, alignContent: "start" }}>
-                <button
-                  type="button"
-                  className="fcol-head"
-                  onClick={() => setOpenCol(open ? -1 : index)}
-                  aria-expanded={open}
-                >
-                  {label(col.titleKey)}
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </button>
-                <div className="fcol-links">
-                  {col.links.map((link) => (
-                    <Link
-                      key={link.key}
-                      href={`${miaPath(link.route, locale)}${link.hash ? `#${link.hash}` : ""}`}
-                    >
-                      {label(link.key)}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* The clear window: nothing here but height, so the lower half of the
-            photograph  the children, the wall, the Dome  is seen through it. */}
-        <div aria-hidden="true" className="mia-foot-window" />
-
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 8,
-            position: "relative",
-            padding: "13px 24px",
-            background: "rgba(0, 42, 59,.72)",
-            backdropFilter: "blur(6px)",
-            WebkitBackdropFilter: "blur(6px)",
-            borderTop: "1px solid rgba(201, 154, 46,.35)",
-            fontSize: 12.5,
-            fontWeight: 700,
-            color: "rgba(255,255,255,.75)",
-            textAlign: "center",
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-          }}
-        >
-          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>
-            ©{" "}
-            <span dir="ltr" style={{ unicodeBidi: "isolate" }}>
-              {new Date().getFullYear()}
-            </span>{" "}
-            {name}  {tCommon("allRightsReserved")}
-          </span>
+          <div className="flex flex-col items-center justify-between gap-4 text-sm text-teal-200/70 md:flex-row">
+            <p>
+              © {new Date().getFullYear()} {siteName(locale)} — <span lang="tr">{SITE_CONTACT.legalName}</span>. {t("footer.rights")}
+            </p>
+            <div className="flex flex-wrap items-center gap-5">
+              <span className="flex items-center gap-1.5">
+                <IconShield size={16} /> {t("footer.secure")}
+              </span>
+              <Link href={miaPath("privacy", locale)} className="inline-block py-1 hover:text-teal-300">
+                {t("footer.privacy")}
+              </Link>
+              <Link href={miaPath("cookies", locale)} className="inline-block py-1 hover:text-teal-300">
+                {t("footer.cookies")}
+              </Link>
+            </div>
+          </div>
         </div>
       </footer>
+
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t("whatsapp")}
+        className="bk-wa-fab no-print fixed bottom-5 start-5 z-30 hidden h-14 w-14 place-items-center rounded-full text-white shadow-lg hover:scale-105 lg:grid"
+        style={{ background: WHATSAPP_GREEN }}
+      >
+        <IconWhatsapp size={28} />
+      </a>
     </>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_COLORS } from "@/lib/site-config";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/minbar/ds";
@@ -37,7 +38,7 @@ export function WaqfSection() {
           maskImage: "linear-gradient(to left, rgba(0,0,0,.95), transparent 78%)",
         }}
       >
-        <g fill="none" stroke="#C99A2E" strokeWidth="2">
+        <g fill="none" stroke={SITE_COLORS.accent} strokeWidth="2">
           <path d="M100 24c34 0 62 26 62 60v152H38V84c0-34 28-60 62-60Z" />
           <path d="M100 62c20 0 36 15 36 34v140H64V96c0-19 16-34 36-34Z" />
           <path d="M100 100c11 0 20 9 20 20v116H80V120c0-11 9-20 20-20Z" />
@@ -64,7 +65,7 @@ export function WaqfSection() {
                   minHeight: 50,
                   padding: "10px 14px",
                   background: "#fff",
-                  border: "1px solid rgba(201, 154, 46,.32)",
+                  border: "1px solid rgb(var(--c-sky-400) / .32)",
                   borderInlineStart: "3px solid var(--gold)",
                   borderRadius: 8,
                   boxShadow: "0 6px 16px rgba(0, 42, 59,.05)",
@@ -176,7 +177,7 @@ export function AccountSection({ signedIn }: { signedIn: boolean }) {
               className="mia-lift"
               style={{ display: "grid", gap: 9, alignContent: "start", padding: "22px 20px", background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 12 }}
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C99A2E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke={SITE_COLORS.accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={feature.path} />
               </svg>
               <b style={{ fontSize: 15.5, lineHeight: 1.45 }}>{t(feature.titleKey)}</b>

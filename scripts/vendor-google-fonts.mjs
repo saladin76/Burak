@@ -21,15 +21,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36";
 const KEEP_SUBSETS = new Set(["latin", "latin-ext", "arabic"]);
 
-/* Same families and weights `app/layout.tsx` loaded through next/font/google.
-   Cairo and Montserrat are variable fonts: one file per subset covers every
-   weight, so they are asked for as a range. */
+/* The Burak identity faces (design README): Reem Kufi for headings and
+   figures (the free stand-in for the licensed AwanZaman), IBM Plex Sans Arabic
+   for body text in every locale (it carries Latin and Turkish glyphs too), and
+   Amiri for Qur'anic verses and hadith. Reem Kufi is a variable font, so one
+   file per subset covers every weight. Family names and stacks are mirrored in
+   `lib/site-config.ts` → `SITE_FONTS`. */
 const FAMILIES = [
-  { family: "Cairo", query: "Cairo:wght@200..1000", dir: "cairo" },
-  { family: "Montserrat", query: "Montserrat:wght@100..900", dir: "montserrat" },
+  { family: "IBM Plex Sans Arabic", query: "IBM+Plex+Sans+Arabic:wght@400;500;600;700", dir: "ibm-plex-sans-arabic" },
+  { family: "Reem Kufi", query: "Reem+Kufi:wght@400..700", dir: "reem-kufi" },
   { family: "Amiri", query: "Amiri:wght@400;700", dir: "amiri" },
-  { family: "Poppins", query: "Poppins:wght@400;500;600;700", dir: "poppins" },
-  { family: "Tajawal", query: "Tajawal:wght@400;500;700", dir: "tajawal" },
 ];
 
 async function fetchCss(query) {
@@ -83,5 +84,5 @@ for (const f of FAMILIES) {
 
 writeFileSync("styles/self-hosted-fonts.css", `${cssOut.join("\n")}\n`, "utf8");
 // Standalone certificate HTML runs outside the Next stylesheet graph.
-writeFileSync("public/fonts/certificates.css", cssOut.join("\n").match(/\/\* (?:Cairo|Amiri) [^*]+\*\/\s*@font-face\s*\{[^}]+\}/g).join("\n\n") + "\n", "utf8");
+writeFileSync("public/fonts/certificates.css", cssOut.join("\n").match(/\/\* (?:IBM Plex Sans Arabic|Reem Kufi|Amiri) [^*]+\*\/\s*@font-face\s*\{[^}]+\}/g).join("\n\n") + "\n", "utf8");
 console.log(`[vendor-google-fonts] ${files} files under public/fonts, stylesheet at styles/self-hosted-fonts.css`);

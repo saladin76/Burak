@@ -3350,5 +3350,59 @@
       "date": "En az 5 dakika sonrası ve bir yıl içinde bir zaman seçin",
       "generic": "Hediye sepete eklenemedi. Bilgileri kontrol edip tekrar deneyin."
     }
+  },
+  "Shell": {
+    "skip": "İçeriğe geç",
+    "nav": {
+      "home": "Anasayfa",
+      "about": "Hakkımızda",
+      "projects": "Projeler",
+      "quds": "Kudüs",
+      "news": "Haberler & Faaliyetler",
+      "media": "Videolar",
+      "reports": "Faaliyet Raporları",
+      "contact": "İletişim",
+      "volunteer": "Gönüllülük",
+      "lamps": "Aksa Kandilleri",
+      "teachersDay": "Öğretmenler Günü"
+    },
+    "donateNow": "Bağış Yap",
+    "cart": "Bağış sepeti",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "zakatCalc": "Zekât Hesaplama",
+    "bank": "Hesap Numaralarımız",
+    "whatsapp": "WhatsApp ile iletişim",
+    "slogan": "« Burak, Kudüs'e giden yolunuz »",
+    "volunteerBtn": "Gönüllü Ol",
+    "mobileDonate": "Bağış Yap",
+    "assistant": "Asistan",
+    "footer": {
+      "about": "2011'de kurulan; Mescid-i Aksa ve Kudüs-i Şerif'i tanıtan, imar eden ve Kudüslülerin direnişini destekleyen insani yardım kuruluşu.",
+      "org": "Kurumsal",
+      "vision": "Vizyon ve misyon",
+      "faq": "Sıkça Sorulan Sorular",
+      "give": "Bağış",
+      "qudsProjects": "Kudüs projeleri",
+      "gazaRelief": "Gazze yardımı",
+      "zakat": "Zekât",
+      "monthly": "Aylık bağış",
+      "contact": "İletişim",
+      "rights": "Tüm hakları saklıdır.",
+      "secure": "Güvenli ödeme",
+      "privacy": "Gizlilik Politikası",
+      "cookies": "Çerez Politikası",
+      "trSupport": "(Türkçe)"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "x": "X",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "whatsapp": "WhatsApp"
+    },
+    "language": "Dil",
+    "currency": "Para birimi"
   }
 }

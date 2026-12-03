@@ -6,7 +6,7 @@ import type { EmailDocument } from "./types";
 import { defaultDocument } from "./types";
 import { BlockList } from "./BlockList";
 import { BlockInspector } from "./BlockInspector";
-import { APP_FONT_STACK, APP_FONT_GOOGLE_LINK } from "@/lib/templates/font";
+import { APP_FONT_STACK, APP_FONT_GOOGLE_LINK, EMAIL_HEADING_FONT_STACK } from "@/lib/templates/font";
 import { dashDir } from "@/lib/dashboard/i18n";
 
 export interface EmailEditorProps {
@@ -23,6 +23,8 @@ export interface EmailEditorProps {
 const PREVIEW_FONT_STYLE = `
 .email-builder-preview [style*="Helvetica Neue"] { font-family: ${APP_FONT_STACK} !important; }
 .email-builder-preview { font-family: ${APP_FONT_STACK}; }
+.email-builder-preview :is(h1, h2, h3, h4, h5, h6):not([style*="font-family"]),
+.email-builder-preview :is(h1, h2, h3, h4, h5, h6)[style*="Helvetica Neue"] { font-family: ${EMAIL_HEADING_FONT_STACK} !important; }
 `;
 
 export function EmailEditor({ value, onChange }: EmailEditorProps) {

@@ -1,4 +1,5 @@
 "use client";
+import { SITE_COLORS } from "@/lib/site-config";
 
 import { useMemo, useState } from "react";
 import { CalendarRange, Info } from "lucide-react";
@@ -48,7 +49,7 @@ const RAMP = [
   { bg: "#CFE2F8", ink: "#0F172A" },
   { bg: "#A9C9F0", ink: "#0F172A" },
   { bg: "#6FA3E0", ink: "#0F172A" },
-  { bg: "#025EB8", ink: "#FFFFFF" }, // 5  peak band
+  { bg: SITE_COLORS.action, ink: "#FFFFFF" }, // 5  peak band
 ];
 
 function rampStep(amount: number, max: number): number {

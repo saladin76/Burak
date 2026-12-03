@@ -202,7 +202,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
         <div aria-hidden="true" className="acc-pattern" />
         <div className="acc-in" style={{ ...SECTION, position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", background: "#fff", color: "var(--deep)", fontSize: 22, fontWeight: 900, border: "2px solid rgba(201, 154, 46,.5)", boxShadow: "0 8px 18px rgba(0, 42, 59,.08)" }}>
+            <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", background: "#fff", color: "var(--deep)", fontSize: 22, fontWeight: 900, border: "2px solid rgb(var(--c-sky-400) / .5)", boxShadow: "0 8px 18px rgba(0, 42, 59,.08)" }}>
               {donorName.trim().charAt(0)}
             </span>
             <div>
@@ -217,7 +217,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
           {/* The handoff points this at the contact page  plainly a placeholder.
               It leads to the real settings screen, where a donor can also change
               their password, country and notification preferences. */}
-          <Link href={`/${locale}/profile?tab=settings`} className="acc-settings" style={{ display: "inline-flex", alignItems: "center", gap: 7, height: 40, padding: "0 16px", borderRadius: 8, border: "1px solid rgba(201, 154, 46,.5)", background: "#fff", fontSize: 13.5, fontWeight: 800, color: "var(--deep)", transition: "all .18s ease" }}>
+          <Link href={`/${locale}/profile?tab=settings`} className="acc-settings" style={{ display: "inline-flex", alignItems: "center", gap: 7, height: 40, padding: "0 16px", borderRadius: 8, border: "1px solid rgb(var(--c-sky-400) / .5)", background: "#fff", fontSize: 13.5, fontWeight: 800, color: "var(--deep)", transition: "all .18s ease" }}>
             <Icon name="settings" />
             {t("settings")}
           </Link>
@@ -257,7 +257,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
                       ? { color: "var(--red)", background: "rgba(0, 125, 165,.1)" }
                       : transfer.status === "UNDER_REVIEW"
                         ? { color: "var(--green)", background: "rgba(86, 105, 58,.1)" }
-                        : { color: "var(--gold)", background: "rgba(201, 154, 46,.16)" };
+                        : { color: "var(--gold)", background: "rgb(var(--c-sky-400) / .16)" };
                   const label =
                     transfer.status === "REJECTED"
                       ? tTransfer("statusRejected")
@@ -265,7 +265,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
                         ? tTransfer("statusReview")
                         : tTransfer("statusAwaiting");
                   return (
-                    <div key={transfer.donationId} className="acc-row acc-card acc-in" style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 18px", background: "#fff", border: `1px solid ${transfer.status === "REJECTED" ? "rgba(0, 125, 165,.35)" : "rgba(201, 154, 46,.4)"}`, borderRadius: 10 }}>
+                    <div key={transfer.donationId} className="acc-row acc-card acc-in" style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 18px", background: "#fff", border: `1px solid ${transfer.status === "REJECTED" ? "rgba(0, 125, 165,.35)" : "rgb(var(--c-sky-400) / .4)"}`, borderRadius: 10 }}>
                       <span style={{ flex: "1 1 auto", minWidth: 0 }}>
                         <b style={{ display: "block", fontSize: 15 }}>
                           {transfer.titles.length ? transfer.titles.join("، ") : t("dearDonor")}

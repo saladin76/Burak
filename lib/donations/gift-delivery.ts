@@ -7,6 +7,7 @@ import { giftCertificateToken } from "./gift-certificate-token";
 import { sendGiftWhatsapp } from "./gift-whatsapp";
 import { createDeliveryRecord, markDeliveryStatus } from "@/lib/communication/delivery-log-service";
 import { automaticEmailHtml } from "@/lib/templates/font";
+import { EMAIL_COLORS, emailButton, emailHeading, emailParagraph, emailShell } from "../templates/email-layout";
 
 import { prisma } from "@/lib/prisma";
 import { messagesFor } from "@/i18n/locale-messages";
@@ -57,19 +58,20 @@ export function formatAmount(amount: number, currency: string, locale: string): 
   }
 }
 
-export function giftEmailHtml(m: GiftMessages, vars: Record<string, string>, showAmount: boolean, message: string | null, projectUrl: string): string {
+export function giftEmailHtml(m: GiftMessages, vars: Record<string, string>, showAmount: boolean, message: string | null, projectUrl: string, locale?: string): string {
   const rtl = /[؀-ۿ]/.test(vars.recipientName + (m.title ?? ""));
+  const c = EMAIL_COLORS;
   const lines = [
-    `<h2 style="margin:0 0 12px;font-size:20px;color:#002A3B">${escapeHtml(fill(m.emailTitle, vars))}</h2>`,
-    `<p style="margin:0 0 12px;font-size:15px;line-height:1.8;color:#22313a">${escapeHtml(fill(m.emailBody, vars))}</p>`,
-    showAmount ? `<p style="margin:0 0 12px;font-size:15px;line-height:1.8;color:#22313a">${escapeHtml(fill(m.emailAmount, vars))}</p>` : "",
+    emailHeading(escapeHtml(fill(m.emailTitle, vars)), 2),
+    emailParagraph(escapeHtml(fill(m.emailBody, vars))),
+    showAmount ? emailParagraph(escapeHtml(fill(m.emailAmount, vars))) : "",
     message
-      ? `<blockquote style="margin:0 0 16px;padding:12px 16px;border-inline-start:3px solid #C99A2E;background:#faf6ec;font-size:15px;line-height:1.8;color:#22313a">${escapeHtml(message)}</blockquote>`
+      ? `<blockquote style="margin:4px 0 16px;padding:12px 16px;border-inline-start:3px solid ${c.accent};border-radius:8px;background:${c.panel};font-size:15px;line-height:1.85;color:${c.ink}">${escapeHtml(message)}</blockquote>`
       : "",
-    `<p style="margin:0 0 16px;font-size:14px;line-height:1.8;color:#5b6b75">${escapeHtml(fill(m.emailAttachment, vars))}</p>`,
-    `<p style="margin:0"><a href="${escapeHtml(projectUrl)}" style="display:inline-block;padding:11px 18px;border-radius:999px;background:#C99A2E;color:#002A3B;font-weight:800;text-decoration:none">${escapeHtml(m.emailCta ?? "")}</a></p>`,
+    emailParagraph(escapeHtml(fill(m.emailAttachment, vars)), "muted"),
+    `<div style="padding:12px 0 4px">${emailButton(escapeHtml(m.emailCta ?? ""), escapeHtml(projectUrl))}</div>`,
   ];
-  return `<!doctype html><html dir="${rtl ? "rtl" : "ltr"}"><body style="margin:0;padding:24px;background:#f5f1e8;font-family:Segoe UI,Tahoma,Arial,sans-serif"><div style="max-width:560px;margin:0 auto;padding:28px;background:#fff;border-radius:14px;border:1px solid rgba(201, 154, 46,.35)">${lines.join("")}</div></body></html>`;
+  return emailShell({ locale: locale || (rtl ? "ar" : "en"), title: fill(m.emailTitle, vars), body: lines.join("") });
 }
 
 export interface GiftDeliveryResult {
@@ -168,12 +170,12 @@ async function deliverProjectGifts(donationId: string, options: { approvalBlocke
             const pdf = await generateThanksPdf({ ...docs, thanks: { ...docs.thanks, donorName: recipientName } }, base);
             const archived = await createDeliveryRecord({ channel: "EMAIL", origin: "TRIGGER", purpose: "TRANSACTIONAL",
               senderId: routed.sender.id, recipientEmail: line.giftRecipientEmail, recipientName, locale, renderedSubject: fill(m.emailSubject, vars),
-              renderedBody: giftEmailHtml(mail, vars, line.giftShowAmount, line.giftMessage, openUrl || projectUrl), variables: { giftItemId: line.id }, status: "RENDERED" });
+              renderedBody: giftEmailHtml(mail, vars, line.giftShowAmount, line.giftMessage, openUrl || projectUrl, locale), variables: { giftItemId: line.id }, status: "RENDERED" });
             if (!archived.ok) throw new Error("ARCHIVE_FAILED");
             state[channel] = { status: "SENDING", at: new Date().toISOString() }; await save();
             providerStarted = true;
             const sent = await sendEmailMessage({ to: line.giftRecipientEmail, subject: fill(m.emailSubject, vars),
-              html: automaticEmailHtml(giftEmailHtml(mail, vars, line.giftShowAmount, line.giftMessage, openUrl || projectUrl), locale),
+              html: automaticEmailHtml(giftEmailHtml(mail, vars, line.giftShowAmount, line.giftMessage, openUrl || projectUrl, locale), locale),
               senderEmail: routed.sender.senderEmail, purpose: "TRANSACTIONAL", locale,
               attachments: [{ filename: pdf.filename, content: pdf.pdf.toString("base64"), contentType: "application/pdf" }] });
             if (!sent.ok) {

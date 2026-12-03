@@ -103,7 +103,7 @@ export async function deliverWaqfGifts(donationId: string, options: { approvalBl
             const cert = docs.waqf.find((c) => c.waqfItem.id === line.id);
             if (!cert) throw new Error("WAQF_CERTIFICATE_UNAVAILABLE");
             const pdf = await generateWaqfPdf(cert, base);
-            const body = giftEmailHtml(mail, vars, line.giftShowAmount, line.giftMessage, openUrl || pageUrl);
+            const body = giftEmailHtml(mail, vars, line.giftShowAmount, line.giftMessage, openUrl || pageUrl, locale);
             const archived = await createDeliveryRecord({ channel: "EMAIL", origin: "TRIGGER", purpose: "TRANSACTIONAL",
               senderId: routed.sender.id, recipientEmail: line.giftRecipientEmail, recipientName, locale, renderedSubject: fill(m.emailSubject, vars),
               renderedBody: body, variables: { giftWaqfItemId: line.id }, status: "RENDERED" });

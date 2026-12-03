@@ -266,7 +266,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             padding: "10px 12px",
             borderRadius: 10,
             background: "var(--sand)",
-            border: "1px solid rgba(201, 154, 46,.42)",
+            border: "1px solid rgb(var(--c-sky-400) / .42)",
             fontSize: 14,
             fontWeight: 900,
             color: "#8a5d16",
@@ -341,7 +341,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             gap: 11,
             padding: 12,
             borderRadius: 11,
-            border: `1px solid ${giftOpen ? "rgba(201, 154, 46,.6)" : "var(--border)"}`,
+            border: `1px solid ${giftOpen ? "rgb(var(--c-sky-400) / .6)" : "var(--border)"}`,
             background: giftOpen ? "var(--sand)" : "#fff",
             cursor: "pointer",
             fontFamily: "inherit",
@@ -349,7 +349,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             textAlign: "start",
           }}
         >
-          <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(201, 154, 46,.16)", border: "1px solid rgba(201, 154, 46,.45)", flex: "0 0 auto" }}>
+          <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgb(var(--c-sky-400) / .16)", border: "1px solid rgb(var(--c-sky-400) / .45)", flex: "0 0 auto" }}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8a5d16" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13" />
               <path d="M12 7S9.5 3.5 7.5 4.6C5.8 5.5 7 7 7 7M12 7s2.5-3.5 4.5-2.4C18.2 5.5 17 7 17 7" />
@@ -370,7 +370,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
 
         {giftError && !giftReady ? <p role="alert" style={{ color: "#007DA5", fontSize: 13 }}>{tGift("validationError")}</p> : null}
         {giftOpen ? (
-          <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.42)", borderRadius: 11 }}>
+          <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgb(var(--c-sky-400) / .42)", borderRadius: 11 }}>
             <span style={{ display: "grid", gap: 5 }}>
               <span style={{ fontSize: 11.5, fontWeight: 900, color: "#8a5d16" }}>{tCart("giftRecipientName")}</span>
               <input value={giftName} onChange={(e) => setGiftName(e.target.value)} placeholder={tCart("certNamePh")} style={field} />

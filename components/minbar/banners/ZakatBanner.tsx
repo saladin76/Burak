@@ -66,14 +66,14 @@ export default function ZakatBanner() {
 
           <div style={{ position: "relative", display: "grid", gap: 12, flex: "1 1 440px", minWidth: 0 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-              <span style={{ display: "grid", placeItems: "center", width: 46, height: 46, borderRadius: "50%", background: "rgba(255,255,255,.14)", border: "1px solid rgba(201, 154, 46,.55)", color: "var(--gold)", flex: "0 0 auto" }}>
+              <span style={{ display: "grid", placeItems: "center", width: 46, height: 46, borderRadius: "50%", background: "rgba(255,255,255,.14)", border: "1px solid rgb(var(--c-sky-400) / .55)", color: "var(--gold)", flex: "0 0 auto" }}>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="8" />
                   <path d="M14.5 9.5a2.6 2.6 0 0 0-2.5-1.4c-1.5 0-2.4.8-2.4 1.8 0 2.4 5 1.2 5 3.7 0 1.1-1 1.9-2.6 1.9a2.7 2.7 0 0 1-2.6-1.5M12 6.4v1.7M12 15.9v1.7" />
                 </svg>
               </span>
               <h2 style={{ margin: 0, fontSize: "clamp(23px,2.3vw,31px)", lineHeight: 1.3, fontWeight: 900, color: "#fff" }}>{t("zakatBannerTitle")}</h2>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "7px 8px 7px 15px", borderRadius: 999, background: "rgba(0,0,0,.16)", border: "1px solid rgba(201, 154, 46,.55)" }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "7px 8px 7px 15px", borderRadius: 999, background: "rgba(0,0,0,.16)", border: "1px solid rgb(var(--c-sky-400) / .55)" }}>
                 <span style={{ display: "inline-flex", alignItems: "baseline", gap: 1, padding: "3px 10px", borderRadius: 999, background: "var(--gold)", color: "#002A3B" }}>
                   <b dir="ltr" style={{ unicodeBidi: "isolate", fontSize: 17, fontWeight: 900, lineHeight: 1 }}>
                     2.5

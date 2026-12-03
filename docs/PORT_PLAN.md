@@ -62,7 +62,7 @@ All routes are under `app/[locale]/`. "Current Minber route" is what exists toda
 | Design file | New file in this app | Minber feature behind it (or NEW) | Status |
 |---|---|---|---|
 | `[lang]/not-found.tsx` | `app/[locale]/not-found.tsx` | Next.js not-found | TODO-PORT |
-| `[lang]/layout.tsx` (Header, Footer, `MobileDonateBar`, `GivingAssistant`, `CurrencySwitcher`, `LangSwitcher`, WhatsApp) | `app/[locale]/layout.tsx`, `components/minbar/shell/*` | Shell already partly rebranded in step 1 → must match the design exactly. `GivingAssistant` ← AI concierge, currency ← exchange rates | TODO-PORT |
+| `[lang]/layout.tsx` (Header, Footer, `MobileDonateBar`, `GivingAssistant`, `CurrencySwitcher`, `LangSwitcher`, WhatsApp) | `app/[locale]/layout.tsx`, `components/minbar/shell/*` | Header, footer, the mobile donate bar and the desktop WhatsApp button are built from the design (`components/minbar/shell/*`, `components/brand/*`, `Shell` messages), with the same cart, currency, locale, account and admin logic as before. Their links to unbuilt pages (about, quds, lamps, teachers-day, media, reports, vision) are left out (`route: null`) until each page exists. The donate CTA points to `/projects` until the home `#donate` card is ported. `GivingAssistant` ← AI concierge (restyle pending) | SHELL DONE |
 | `robots.ts` | `app/robots.ts` | Existing SEO (`lib/seo.ts`, `SITE_INDEXING`) | TODO-PORT |
 | `sitemap.ts` | `app/sitemap.ts` / `lib/sitemap.ts` | Existing multi-locale sitemap; must list the 21 design routes | TODO-PORT |
 

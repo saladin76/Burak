@@ -32,7 +32,7 @@ const VARIANTS: Record<ButtonVariant, CSSProperties> = {
     background: "var(--gold)",
     color: "var(--deep)",
     border: "1px solid var(--gold)",
-    boxShadow: "0 12px 24px rgba(201, 154, 46,.22)",
+    boxShadow: "0 12px 24px rgb(var(--c-sky-400) / .22)",
   },
   // support / continuity action (recurring, zakat rails)
   support: {

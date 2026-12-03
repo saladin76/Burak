@@ -233,7 +233,7 @@ export function FaqSection({ faqs, whatsappNumber = SITE_CONFIG.contact.whatsapp
               </button>
             ))}
           </div>
-          <div id="faq-help" style={{ display: "grid", gap: 10, width: "100%", padding: 20, background: "#fff", border: "1px solid rgba(201, 154, 46,.45)", borderRadius: 14, boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}>
+          <div id="faq-help" style={{ display: "grid", gap: 10, width: "100%", padding: 20, background: "#fff", border: "1px solid rgb(var(--c-sky-400) / .45)", borderRadius: 14, boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}>
             <b style={{ fontSize: 16 }}>{t("faqNotFound")}</b>
             <span style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.8 }}>{t("faqWhatsapp")}</span>
             <a
@@ -268,7 +268,7 @@ export function FaqSection({ faqs, whatsappNumber = SITE_CONFIG.contact.whatsapp
                   style={{ width: "100%", display: "flex", alignItems: "center", gap: 14, padding: 20, background: "transparent", border: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 17, fontWeight: 800, color: "var(--deep)", textAlign: "start" }}
                 >
                   {faq.page ? (
-                    <span className="faq-tag" style={{ flex: "0 0 auto", padding: "3px 9px", borderRadius: 999, background: "rgba(201, 154, 46,.12)", color: "#8a6415", fontSize: 11, fontWeight: 900 }}>
+                    <span className="faq-tag" style={{ flex: "0 0 auto", padding: "3px 9px", borderRadius: 999, background: "rgb(var(--c-sky-400) / .12)", color: "#8a6415", fontSize: 11, fontWeight: 900 }}>
                       {label(faq.page)}
                     </span>
                   ) : null}

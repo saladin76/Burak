@@ -7,9 +7,11 @@ test("Clarity 7 days: donate buttons in the first screen, a fixed pay bar in the
   assert.match(css, /\.mia-scope \.mia-hero-actions--mobile \{ order: 2; margin-top: 0; \}/);
   assert.match(css, /\.mia-scope \.mia-hero-media \{ order: 3; \}/);
   assert.match(css, /\.cart-sticky-pay \{ display: flex; position: fixed;/);
-  assert.match(css, /html\[data-mia-finishing="1"\] \.mia-mobile-bottom-nav/);
   assert.match(read("components/minbar/cart/CartPage.tsx"), /<div className="cart-sticky-pay">[\s\S]*\{totalLabel\}/);
-  assert.match(read("components/minbar/shell/MobileBottomNav.tsx"), /\["cart", "checkout"\]\.includes\(finishingRoute\)/);
+  // The phone bar leaves the cart and checkout entirely (design MobileDonateBar) and flags the finishing flow.
+  const bar = read("components/minbar/shell/MobileBottomNav.tsx");
+  assert.match(bar, /const finishing = finishingRoute === "cart" \|\| finishingRoute === "checkout";/);
+  assert.match(bar, /HIDDEN_ROUTES\.has\(current\)/);
   const w = read("components/minbar/waqf/WaqfCertificatePreview.tsx");
   assert.match(w, /onClick=\{overlay \? undefined : \(\) => setZoomed\(true\)\}/);
   assert.match(w, /<WaqfCertificatePreview unit=\{unit\} count=\{count\} total=\{total\} name=\{name\} onBehalf=\{onBehalf\} open overlay \/>/);

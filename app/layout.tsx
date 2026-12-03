@@ -7,34 +7,28 @@ import { Analytics } from "@vercel/analytics/next";
 import { LOCALES, LOCALE_SEO, OG_IMAGE, OG_LOCALE_MAP, SITE_NAME, SITE_URL, buildHreflang, isProductionDeployment, isVercelDeployment } from "@/lib/seo";
 import { isValidLocale, localeDirection } from "@/lib/locales";
 import { InboxPermissionsBoundary } from "@/components/dashboard/InboxPermissionsBoundary";
+import { SITE_FONTS } from "@/lib/site-config";
 import "./[locale]/globals.css";
 import "@/styles/self-hosted-fonts.css";
 
 
 /**
- * Minbar identity type. The brand leans heavy  headings and CTAs are 800–900 
- * so those weights are loaded rather than synthesised, which is what makes a
- * faux-bold Arabic heading look wrong.
- *
- * `Cairo` is the Arabic/Urdu face, `Montserrat` the Latin/Turkish one, and
- * `Amiri` is reserved for Qur'anic verses and hadith, which the design always
- * renders in Arabic script regardless of the page language.
- * Non-Latin locales (ja/zh/hi) load their own faces in
- * `styles/minbar/locale-fonts.css`, on demand.
+ * Burak identity type (`SITE_FONTS` in `lib/site-config.ts`): IBM Plex Sans
+ * Arabic for body text in every locale, Reem Kufi for headings and figures, and
+ * Amiri for Qur'anic verses and hadith, which the design always renders in
+ * Arabic script regardless of the page language.
  *
  * The files are self-hosted (`public/fonts/`, declared in
  * `styles/self-hosted-fonts.css`, refreshed by `scripts/vendor-google-fonts.mjs`)
  * rather than loaded through `next/font/google`: that helper downloads every
  * face at build time, and one failed download under Turbopack fails the whole
- * production build. The `site-fonts` class below sets the same CSS variables
- * the `next/font` objects used to, so Tailwind's `font-*` families are unchanged.
+ * production build. The variables below feed Tailwind's `font-*` families and
+ * the public-site stylesheet.
  */
 const SITE_FONT_VARIABLES: React.CSSProperties = {
-  ["--font-cairo" as string]: "'Cairo'",
-  ["--font-montserrat" as string]: "'Montserrat'",
-  ["--font-amiri" as string]: "'Amiri'",
-  ["--font-poppins" as string]: "'Poppins'",
-  ["--font-arabic" as string]: "'Tajawal'",
+  ["--font-plex" as string]: `'${SITE_FONTS.family.body}'`,
+  ["--font-kufi" as string]: `'AwanZaman', '${SITE_FONTS.family.heading}'`,
+  ["--font-amiri" as string]: `'${SITE_FONTS.family.verse}'`,
 };
 
 const SITE = SITE_URL;

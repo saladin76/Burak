@@ -5,7 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import * as registry from "../../lib/bank-transfers/bank-registry";
 import { normalizeEmailAssets } from "../../lib/templates/email-assets";
-import { applyAppFont, APP_FONT_GOOGLE_LINK } from "../../lib/templates/font";
+import { applyAppFont, APP_FONT_GOOGLE_LINK, ARABIC_EMAIL_FONT_STACK } from "../../lib/templates/font";
 import { SITE_CONFIG } from "../../lib/site-config";
 
 const logoUrl = `${SITE_CONFIG.url}${SITE_CONFIG.logo.emailAr}`;
@@ -126,16 +126,14 @@ test("email delivery replaces embedded institution logos and makes relative imag
   );
 });
 
-test("Arabic delivery uses Cairo with valid escaped CSS and preserves unrelated styles", () => {
+test("Arabic delivery uses the brand body font with valid escaped CSS and preserves unrelated styles", () => {
   const input =
     '<html><head></head><body style="font-family:&quot;Arial&quot;,sans-serif;color:#111"><p style="font-family:Tahoma;font-size:16px">مرحبا</p></body></html>';
   const result = applyAppFont(input, "ar");
   assert.equal(
     (
-      result.match(
-        /font-family:&quot;Cairo&quot;, Tahoma, Arial, sans-serif/g,
-      ) ?? []
-    ).length,
+      result.split(`font-family:${ARABIC_EMAIL_FONT_STACK.replace(/"/g, "&quot;")}`).length - 1
+    ),
     2,
   );
   assert.ok(result.includes("color:#111"));

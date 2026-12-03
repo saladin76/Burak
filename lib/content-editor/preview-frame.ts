@@ -8,7 +8,7 @@ export function preparePublicPreviewFrame(source: Document, target: Document, lo
   target.documentElement.dir = localeDirection(locale);
   target.body.style.margin = "0";
   // Root font variables live on body, not html. CSS links alone cannot inherit
-  // them across an iframe, so var(--font-poppins) previously became invalid.
+  // them across an iframe, so the brand font variables (var(--font-plex), …) would become invalid.
   for (const name of Array.from(source.body.style)) {
     if (name.startsWith("--font-")) target.body.style.setProperty(name, source.body.style.getPropertyValue(name));
   }

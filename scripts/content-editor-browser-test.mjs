@@ -31,10 +31,10 @@ let css = (
 ).css;
 css += (await readFile("app/[locale]/globals.css", "utf8")).match(/:root\s*\{[\s\S]*?\}/)?.[0] || "";
 const fontFiles = {
-  "/fixture-cairo-ar.woff2": "public/fonts/cairo/cairo-200-1000-arabic-714d40cf.woff2",
-  "/fixture-cairo-latin.woff2": "public/fonts/cairo/cairo-200-1000-latin-caa2f572.woff2",
-  "/fixture-cairo-ext.woff2": "public/fonts/cairo/cairo-200-1000-latin-ext-cceb6a73.woff2",
-  "/fixture-montserrat.woff2": "public/fonts/montserrat/montserrat-100-900-latin-a5ec5492.woff2",
+  "/fixture-cairo-ar.woff2": "public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-arabic-a9cefdca.woff2",
+  "/fixture-cairo-latin.woff2": "public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-653bfd52.woff2",
+  "/fixture-cairo-ext.woff2": "public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-ext-9e102773.woff2",
+  "/fixture-montserrat.woff2": "public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-653bfd52.woff2",
 };
 const fonts = Object.fromEntries(await Promise.all(Object.entries(fontFiles).map(async ([url,file]) => [url,await readFile(file)])));
 css += `

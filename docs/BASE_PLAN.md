@@ -448,11 +448,12 @@ The owner asked to apply the recommended option for every QUESTION, now and in t
     - Keep the generic architecture and integration docs, and scrub them when touched.
     - Delete the Minber release, QA, SEO and performance docs in the cleanup step.
 23. **Minber Aqsa photography:** do not reuse it (licensing unknown). Use only the design's images. `public/minbar/assets` is replaced as each page or certificate is ported.
-24. **Fonts:** follow the design's `globals.css`:
-    - **AwanZaman** for headings (`--font-kufi`);
-    - **Rubik** for body and Latin text (`--font-sans`);
-    - **Amiri** for verses (`--font-naskh`).
-    - This corrects §2g, which named Reem Kufi and IBM Plex.
+24. **Fonts** (owner request of 2026-12-03 and the design's README):
+    - **Reem Kufi** for headings and figures (`font-kufi`). AwanZaman, the licensed face in the design's `globals.css`, wins when its files are added.
+    - **IBM Plex Sans Arabic** for body text in every locale (`font-sans`). It carries Latin and Turkish glyphs too.
+    - **Amiri** for verses (`font-naskh`).
+    - The faces are self-hosted by `scripts/vendor-google-fonts.mjs`, and the stacks live in `SITE_FONTS` (`lib/site-config.ts`).
+    - The design's code uses Rubik for body text, but its README and the owner name IBM Plex, so IBM Plex is used.
 25. **Unused fonts:** delete `fonts/Amiri-Regular.ttf` and `fonts/arabic.ts`.
 26. **Asset rewrites:** remove the `next.config.ts` jsdelivr `saladin76/minberiaksa` rewrites and serve the assets from `/public`.
 27. **OG image:** add a Burak OG image built from the design's logo.

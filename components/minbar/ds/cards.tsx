@@ -39,7 +39,7 @@ export function CertificateCard({ label, holder, note, logo, style }: Certificat
         boxShadow: "var(--shadow)",
         background:
           "linear-gradient(135deg, rgba(245, 249, 251,.98), rgba(234, 243, 247,.94))," +
-          "repeating-linear-gradient(45deg, transparent 0 10px, rgba(201, 154, 46,.08) 10px 11px)",
+          "repeating-linear-gradient(45deg, transparent 0 10px, rgb(var(--c-sky-400) / .08) 10px 11px)",
         ...style,
       }}
     >

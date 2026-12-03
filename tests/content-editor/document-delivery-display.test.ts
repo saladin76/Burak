@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
-import { automaticEmailHtml } from "../../lib/templates/font";
+import { automaticEmailHtml, ARABIC_EMAIL_FONT_STACK } from "../../lib/templates/font";
 import { maskedSavedCards } from "../../lib/donations/saved-card-display";
 import { defaultTemplateStatus } from "../../lib/communication/default-template-status";
 import { fetchDocument } from "../../lib/minbar/document-download";
@@ -28,15 +28,16 @@ test("Meta approval belongs to the actual default account, regardless of other n
   assert.equal(defaultTemplateStatus("missing-default", [v], [v]).overall.internalStatus, "MISSING_IN_WABA");
   assert.equal(defaultTemplateStatus(null, [v], [v]).overall.internalStatus, "UNKNOWN");
 });
-test("automatic email uses Cairo for Arabic and a compact inline scale without changing contents or URLs", () => {
+test("automatic email uses the brand body font and a compact inline scale without changing contents or URLs", () => {
   const input = '<html lang="ar"><head></head><body style="font-family:Arial;font-size:32px;color:#123"><h1>Thank you</h1><p><strong style="font-size:28px">Total: 1.00 USD</strong></p><a href="https://example.test/document?t=private">Receipt</a><span style="font-size:11px">Footer</span></body></html>';
   const html = automaticEmailHtml(input, "ar");
-  assert.match(html, /font-family:&quot;Cairo&quot;, Tahoma, Arial, sans-serif/);
+  const bodyFont = `font-family:${ARABIC_EMAIL_FONT_STACK.replace(/"/g, "&quot;")}`;
+  assert.ok(html.includes(bodyFont));
   assert.doesNotMatch(html, /font-size:(28|32)px/);
   assert.match(html, /font-size:22px/); assert.match(html, /font-size:11px/);
   assert.ok(html.includes('href="https://example.test/document?t=private"') && html.includes("Total: 1.00 USD") && html.includes("color:#123"));
   assert.equal(automaticEmailHtml(html, "ar"), html);
-  for (const locale of SUPPORTED_LOCALES) assert.match(automaticEmailHtml(input, locale), /font-family:&quot;Cairo&quot;, Tahoma, Arial, sans-serif/);
+  for (const locale of SUPPORTED_LOCALES) assert.ok(automaticEmailHtml(input, locale).includes(bodyFont));
 });
 test("checkout loads the saved-card language namespace in every supported language", () => {
   const source = readFileSync("app/[locale]/checkout/page.tsx", "utf8");

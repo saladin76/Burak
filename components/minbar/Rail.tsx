@@ -71,7 +71,7 @@ export default function Rail({
         height: 46,
         display: "inline-grid",
         placeItems: "center",
-        border: "1px solid rgba(201, 154, 46,.45)",
+        border: "1px solid rgb(var(--c-sky-400) / .45)",
         borderRadius: controlStyle === "square" ? 8 : 10,
         background: "#fff",
         cursor: "pointer",

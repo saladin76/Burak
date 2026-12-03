@@ -15,8 +15,8 @@ async function getRenderer() {
 
 /**
  * Replace email-builder's default MODERN_SANS stack with the app's font and
- * inject a Google-Fonts <link> so clients that support web fonts get Poppins
- * + Cairo Arabic. Clients that don't fall back to the system fonts in
+ * inject a Google-Fonts <link> so clients that support web fonts get the brand
+ * body and heading faces (from `site-config`). Clients that don't fall back to the system fonts in
  * APP_FONT_STACK.
  */
 export { applyAppFont } from "./font";

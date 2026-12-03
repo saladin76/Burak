@@ -1,153 +1,181 @@
 "use client";
-import { SITE_CONFIG, logoFor, siteName } from "@/lib/site-config";
-import { profileHref } from "@/lib/minbar/profile-navigation";
-/* eslint-disable @next/next/no-img-element -- dynamic CMS/category images and the existing brand asset intentionally use raw img tags. */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
 import { useLocale, useTranslations } from "next-intl";
+import { SITE_CONTACT, phoneFor, telHref } from "@/lib/site-config";
 import { LOCALES, SUPPORTED_LOCALES, localeDirection } from "@/lib/locales";
 import { SUPPORTED_CURRENCY_OPTIONS } from "@/lib/supported-currencies";
 import { CURRENCY_COOKIE_UPDATED_EVENT } from "@/components/CurrencyFromUrlSync";
-import { miaPath, type MinbarRoute } from "@/lib/minbar/routes";
+import { miaPath, routeForPathname, type MinbarRoute } from "@/lib/minbar/routes";
 import { useMinbarCartCount } from "@/hooks/useMinbarCart";
 import { CART_BUMP_EVENT, CART_TARGET_ATTR } from "@/lib/minbar/cart-feedback";
-import { useMinbarLabel } from "@/hooks/useMinbarLabel";
+import { profileHref } from "@/lib/minbar/profile-navigation";
 import type { NavCategory } from "@/lib/minbar/categories";
 import type { NavSuperCategory } from "@/lib/minbar/super-category";
-import HeaderSearch from "./HeaderSearch";
+import { BurakLogo } from "@/components/brand/Motifs";
+import { IconBag, IconClose, IconGlobe, IconHeart, IconMail, IconMenu, IconPhone, KindIcon } from "@/components/brand/Icons";
 
 /**
- * Site header  ported from `Minbar/Header.dc.html`.
+ * Site header, built from the approved design (`../Burak-design/components/Header.tsx`):
+ * a petrol top strip (phone, email, quick links, language and currency) above a
+ * sticky stone-white bar (wordmark, main navigation, cart, volunteer and donate).
  *
- * Carries the main navigation, the language picker (8 languages; ar is
- * RTL), the currency picker (14 currencies), the cart icon and the account icon.
+ * Logic kept from the previous header: the shared cart count and its "+1" bump
+ * (`CART_BUMP_EVENT`, `CART_TARGET_ATTR` is where added items fly to), the
+ * currency cookie shared with `CurrencySelector`, a language switch that stays on
+ * the same page, the account door (sign-in when signed out), the admin door, and
+ * closing every panel on navigation and on Escape.
  *
- * Notes carried over from the handoff:
- *  - Every icon is drawn SVG matched to its function  no icon font, no emoji.
- *    "All pages" is a 2×2 apps grid rather than a hamburger because it opens a
- *    page index, not a side nav.
- *  - Presence of a language in the picker does not mean its content is
- *    complete; the dot beside each name reflects body-translation status.
- *  - The cart badge reads the shared cart store and updates immediately via
- *    `mia:basket-updated`, plus the standard `storage` event so a second tab
- *    stays in step.
- *  - The spacer below the fixed header is measured from its real height with a
- *    ResizeObserver, never a fixed number  the header grows and shrinks with
- *    the language, the back button and the viewport, and any constant either
- *    overshoots or covers the top of the content.
- *
- * Backend/dashboard hooks left as-is from the handoff:
- *  - `linkOverrides` lets the marketing team retarget any nav label from the
- *    dashboard without touching code; anything not in the map keeps its default.
- *  - the account icon routes to the donor account when signed in and to sign-in
- *    otherwise (`[AUTH-INTEGRATION]`).
+ * The design links to pages that are not built yet (about, quds, lamps,
+ * teachers-day, media, reports; see docs/PORT_PLAN.md). Those items carry
+ * `route: null` and are left out until the page exists.
  */
 
-/** Main navigation. `[route, i18n key in the navigation namespace]`. */
-const NAV: ReadonlyArray<readonly [MinbarRoute, string]> = [
-  ["projects", "projects"],
-  ["zakatCalculator", "zakatCalculator"],
-  ["waqf", "waqf"],
-  ["recurring", "recurring"],
-  ["news", "news"],
-  ["blog", "blog"],
-  ["contact", "contact"],
+type NavItem = { key: string; route: MinbarRoute | null; hash?: string; special?: boolean };
+
+/** Design order. `key` is the `Shell.nav.*` label. */
+const NAV: readonly NavItem[] = [
+  { key: "home", route: "home" },
+  { key: "about", route: null },
+  { key: "projects", route: "projects" },
+  { key: "quds", route: null },
+  { key: "lamps", route: null, special: true },
+  { key: "news", route: "news" },
+  { key: "media", route: null },
+  { key: "contact", route: "contact" },
 ];
 
-/** The "all pages" index, grouped exactly as `Component.MENU_GROUPS`. */
-const MENU_GROUPS: ReadonlyArray<{
-  titleKey: string;
-  items: ReadonlyArray<readonly [MinbarRoute, string]>;
-}> = [
-  {
-    titleKey: "groupDonate",
-    items: [
-      ["projects", "allProjects"],
-      ["zakatCalculator", "zakatCalculator"],
-      ["waqf", "waqf"],
-      ["recurring", "recurring"],
-      ["bankAccounts", "bankAccounts"],
-    ],
-  },
-  {
-    titleKey: "groupKnowledge",
-    items: [
-      ["blog", "blog"],
-      ["news", "news"],
-      ["publications", "publications"],
-      ["programs", "programs"],
-      ["courses", "courses"],
-    ],
-  },
-  {
-    titleKey: "groupFoundation",
-    items: [
-      ["contact", "contact"],
-      ["volunteer", "volunteer"],
-    ],
-  },
+/** Extra links in the phone menu, after the main navigation (design order). */
+const MENU_EXTRA: readonly { label: string; route: MinbarRoute | null }[] = [
+  { label: "nav.teachersDay", route: null },
+  { label: "nav.reports", route: null },
+  { label: "volunteerBtn", route: "volunteer" },
+  { label: "footer.monthly", route: "recurring" },
+  { label: "zakatCalc", route: "zakatCalculator" },
 ];
 
-const CURRENCY_SYMBOLS: Record<string, string> = Object.fromEntries(
-  SUPPORTED_CURRENCY_OPTIONS.map((c) => [c.code, c.symbol])
-);
+const CURRENCY_SYMBOLS: Record<string, string> = Object.fromEntries(SUPPORTED_CURRENCY_OPTIONS.map((c) => [c.code, c.symbol]));
 
 export interface HeaderProps {
-  /** Route key of the current page, so its nav link shows the active rule. */
-  active?: MinbarRoute;
-  /** Organisation contact details. Sourced from the dashboard in production. */
-  whatsappNumber?: string;
-  /**
-   * Dashboard-editable link overrides, keyed by navigation i18n key:
-   * `{ zakat: "/ar/zakat-new" }`. Anything absent keeps its default route.
-   */
-  linkOverrides?: Record<string, string>;
-  /** Whether a donor session exists  drives where the account icon points. */
+  /** Whether a donor session exists: drives where the account icon points. */
   signedIn?: boolean;
-  /** An ADMIN session gets a direct door to the dashboard beside the account icon. */
+  /** An ADMIN session gets a direct door to the dashboard. */
   isAdmin?: boolean;
-  /**
-   * Active project categories. When present, the "projects" nav item opens a
-   * dropdown of them, and the "all pages" index lists them for the widths
-   * where the nav is hidden.
-   */
+  /** Kept for the layout's call signature; the design's header has no category menu. */
   categories?: NavCategory[];
-  /** Published super categories (programmes), shown above the categories in both menus. */
+  /** Kept for the layout's call signature. */
   superCategories?: NavSuperCategory[];
 }
 
-export default function Header({
-  active,
-  linkOverrides,
-  signedIn = false,
-  isAdmin = false,
-  categories = [],
-  superCategories = [],
-}: HeaderProps) {
+/** Closes a popover on an outside click or Escape. */
+function useDismiss(open: boolean, close: () => void) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, close]);
+  return ref;
+}
+
+function LanguageSwitcher({ locale, label, onSelect }: { locale: string; label: string; onSelect: (code: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, () => setOpen(false));
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label={label}
+        className="flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-white/20 bg-white/5 px-2 text-[13px] font-semibold text-teal-200 hover:border-white/40"
+      >
+        <IconGlobe size={15} />
+        <span>{locale.toUpperCase()}</span>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true" className={open ? "rotate-180" : ""}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      {open && (
+        <ul role="menu" className="absolute end-0 top-full z-50 mt-1.5 w-52 overflow-hidden rounded-xl border border-stone-200 bg-white py-1.5 text-teal-900 shadow-[0_20px_50px_-20px_rgba(0,61,85,.5)]">
+          {SUPPORTED_LOCALES.map((code) => (
+            <li key={code} role="none">
+              <button
+                type="button"
+                role="menuitem"
+                lang={code}
+                aria-current={code === locale ? "true" : undefined}
+                onClick={() => {
+                  setOpen(false);
+                  onSelect(code);
+                }}
+                className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start text-[15px] hover:bg-stone-50 ${code === locale ? "font-bold text-teal-600" : ""}`}
+              >
+                <span dir={localeDirection(code)}>{LOCALES[code].nativeLabel}</span>
+                <span className="text-xs font-semibold text-stone-600">{code.toUpperCase()}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function CurrencySwitcher({ value, label, onSelect }: { value: string; label: string; onSelect: (code: string) => void }) {
+  const symbol = CURRENCY_SYMBOLS[value];
+  return (
+    <label className="relative inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-white/20 bg-white/5 pe-6 ps-2 text-[13px] font-semibold text-teal-200 hover:border-white/40" dir="ltr">
+      <span className="sr-only">{label}</span>
+      <span aria-hidden="true" suppressHydrationWarning>
+        {value}
+        <span className="hidden sm:inline">{symbol && symbol !== value ? ` ${symbol}` : ""}</span>
+      </span>
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" className="pointer-events-none absolute end-2" aria-hidden="true">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+      <select value={value} onChange={(e) => onSelect(e.target.value)} aria-label={label} className="absolute inset-0 cursor-pointer opacity-0" suppressHydrationWarning>
+        {SUPPORTED_CURRENCY_OPTIONS.map((c) => (
+          <option key={c.code} value={c.code}>
+            {c.code} — {c.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export default function Header({ signedIn = false, isAdmin = false }: HeaderProps) {
   const locale = useLocale();
   const dir = localeDirection(locale);
+  const t = useTranslations("Shell");
   const tNav = useTranslations("navigation");
-  const tStrip = useTranslations("Navbar.topStrip");
-  const tCats = useTranslations("CategoryNav");
-  const label = useMinbarLabel();
+  const tBar = useTranslations("Navbar");
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() || `/${locale}`;
+  const current = routeForPathname(pathname);
 
-  const [localeOpen, setLocaleOpen] = useState(false);
-  /* The desktop pill opens both lists side by side; on a phone the language
-     and the currency each have their own labelled button and open only theirs. */
-  const [localePanel, setLocalePanel] = useState<"both" | "language" | "currency">("both");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const hasSupers = superCategories.length > 0;
-  /* The "all pages" menu lists categories and programmes when there are any. */
-  const hasCats = categories.length > 0 || hasSupers;
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [currency, setCurrency] = useState("USD");
   const basket = useMinbarCartCount();
-  /* Something just went into the basket (`CART_BUMP_EVENT`): the icon jumps
-     and a "+1" rises. Toggled off and on again so a quick second add replays. */
+
+  /* Something just went into the basket (`CART_BUMP_EVENT`): the icon jumps and
+     a "+1" rises. Toggled off and on again so a quick second add replays. */
   const [cartBump, setCartBump] = useState(false);
   useEffect(() => {
     let timer = 0;
@@ -169,53 +197,15 @@ export default function Header({
     };
   }, []);
 
-  const headRef = useRef<HTMLElement>(null);
-  const spacerRef = useRef<HTMLDivElement>(null);
-  const popRef = useRef<HTMLDivElement>(null);
-
-  const href = useCallback(
-    (route: MinbarRoute, key?: string) =>
-      (key && linkOverrides?.[key]) || miaPath(route, locale),
-    [linkOverrides, locale]
-  );
-
-  /* Reserve exactly the header's own height below it. Writing the value rounds
-     it (108.18 → 109), so it never equals the measurement that produced it; a
-     naive observer re-fires on every delivery and the browser logs
-     "ResizeObserver loop completed with undelivered notifications". Hence the
-     guard, and the write inside requestAnimationFrame. */
   useEffect(() => {
-    const head = headRef.current;
-    const spacer = spacerRef.current;
-    if (!head || !spacer) return;
-
-    const owner = head.ownerDocument, view = owner.defaultView || window;
-    let applied = -1;
-    const sync = () => {
-      const next = Math.ceil(head.getBoundingClientRect().height);
-      if (Math.abs(next - applied) < 0.5) return;
-      applied = next;
-      view.requestAnimationFrame(() => {
-        spacer.style.height = `${next}px`;
-        // The phone menu drawer opens right under the header, whatever its height.
-        owner.documentElement.style.setProperty("--mia-head-h", `${next}px`);
-      });
-    };
-    // A ResizeObserver delivers its first entry on `observe()`, after the
-    // browser's own layout pass. Measuring synchronously here as well forced a
-    // layout in the middle of hydration (PageSpeed: ~200 ms forced reflow).
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
-    if (observer) observer.observe(head);
-    else sync();
-    view.addEventListener("resize", sync);
-    return () => {
-      observer?.disconnect();
-      view.removeEventListener("resize", sync);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Currency lives in the same cookie the rest of the app reads, so the picker
-     here and `CurrencySelector` elsewhere can never disagree. */
+  /* Currency lives in the same cookie the rest of the app reads, so this picker
+     and `CurrencySelector` elsewhere can never disagree. */
   useEffect(() => {
     const sync = () => {
       const saved = Cookies.get("currency");
@@ -226,58 +216,25 @@ export default function Header({
     return () => window.removeEventListener(CURRENCY_COOKIE_UPDATED_EVENT, sync);
   }, []);
 
-  /* A new page closes every panel, including via back/forward. */
-  useEffect(() => {
-    setMenuOpen(false);
-    setLocaleOpen(false);
-  }, [pathname]);
+  /* A new page closes the menu, including via back/forward. */
+  useEffect(() => setOpen(false), [pathname]);
 
-  /* On a phone the menu and the language panel are full-height drawers: the
-     page behind them must not scroll, and the floating buttons (WhatsApp, the
-     concierge, quick donate) step aside  the CSS keys off `data-mia-drawer`. */
-  const drawerOpen = menuOpen || localeOpen;
+  /* The open phone menu covers the page: floating buttons step aside (CSS keys
+     off `data-mia-drawer`) and Escape closes it. */
   useEffect(() => {
-    if (!drawerOpen || !window.matchMedia("(max-width: 700px)").matches) return;
+    if (!open) return;
     const root = document.documentElement;
-    const previous = root.style.overflow;
-    root.style.overflow = "hidden";
     root.setAttribute("data-mia-drawer", "open");
-    return () => {
-      root.style.overflow = previous;
-      root.removeAttribute("data-mia-drawer");
-    };
-  }, [drawerOpen]);
-
-  /* Close the popovers on outside click and on Escape  both panels are large
-     and overlay the page, so there has to be a way out that is not the toggle. */
-  useEffect(() => {
-    if (!localeOpen && !menuOpen) return;
-    const onPointer = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (popRef.current && !popRef.current.contains(target)) {
-        setLocaleOpen(false);
-        setMenuOpen(false);
-      }
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setLocaleOpen(false);
-        setMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onPointer);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("mousedown", onPointer);
+      root.removeAttribute("data-mia-drawer");
       document.removeEventListener("keydown", onKey);
     };
-  }, [localeOpen, menuOpen]);
+  }, [open]);
 
-  /* Changing language keeps the visitor on the same page  a hard requirement
-     in DEVELOPER_HANDOFF §11, and the reason this swaps the locale segment
-     rather than pushing the homepage. */
+  /* Changing language keeps the visitor on the same page. */
   const selectLocale = (code: string) => {
-    setLocaleOpen(false);
     const rest = pathname.replace(new RegExp(`^/(${SUPPORTED_LOCALES.join("|")})(?=/|$)`), "");
     router.push(`/${code}${rest || ""}`);
   };
@@ -285,700 +242,171 @@ export default function Header({
   const selectCurrency = (code: string) => {
     Cookies.set("currency", code, { expires: 365 });
     setCurrency(code);
-    setLocaleOpen(false);
     window.dispatchEvent(new CustomEvent(CURRENCY_COOKIE_UPDATED_EVENT, { detail: { code } }));
   };
 
-  const currentLocaleMeta = LOCALES[locale as keyof typeof LOCALES] ?? LOCALES.ar;
   /* Signed-in donors go straight to their account; everyone else lands on
      sign-in and is returned there afterwards. */
-  const accountHref = signedIn
-    ? profileHref(locale)
-    : `/auth/signin?callbackUrl=${encodeURIComponent(profileHref(locale))}`;
-  const localeA11yLabel = `${tNav("language")} · ${tNav("currency")}`;
-
-  const rowClass = "mia-row";
+  const accountHref = signedIn ? profileHref(locale) : `/auth/signin?callbackUrl=${encodeURIComponent(profileHref(locale))}`;
+  const phone = phoneFor(locale);
+  /* Design: "/#donate" (the home quick-donate card). Until the home page is
+     ported (PORT_PLAN row 1) the button opens the projects list. */
+  const donateHref = miaPath("projects", locale);
+  const nav = NAV.filter((n): n is NavItem & { route: MinbarRoute } => n.route !== null);
+  const menu = [
+    ...nav.map((n) => ({ label: t(`nav.${n.key}`), href: miaPath(n.route, locale) })),
+    ...MENU_EXTRA.filter((n) => n.route !== null).map((n) => ({ label: t(n.label), href: miaPath(n.route as MinbarRoute, locale) })),
+  ];
 
   return (
     <>
-      <div ref={spacerRef} className="mia-head-spacer" aria-hidden="true" />
-
-      <header ref={headRef} className="mia-head" dir={dir} data-dir={dir}>
-
-        {/* ── Top strip (owner, 2026-11-30): bank accounts, gift, zakat ─────
-            A div, not <nav>: the header hides its nav elements on phones. */}
-        <div className="mia-topstrip" role="navigation" aria-label={tStrip("aria")}>
-          <div className="mia-topstrip__in">
-            <Link href={miaPath("bankAccounts", locale)}>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 10h18L12 4 3 10Z" /><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" /></svg>
-              <span>{tStrip("bank")}</span>
+      <div className="bk-head bg-night text-[13px] text-teal-200" dir={dir}>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1 sm:px-5 [&_a]:min-h-8">
+          <div className="flex items-center gap-5">
+            <a href={telHref(phone)} className="flex items-center gap-1.5 whitespace-nowrap hover:text-teal-300" dir="ltr">
+              <IconPhone size={15} /> {phone}
+            </a>
+            <a href={`mailto:${SITE_CONTACT.email}`} className="hidden items-center gap-1.5 hover:text-teal-300 sm:flex">
+              <IconMail size={15} /> {SITE_CONTACT.email}
+            </a>
+          </div>
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            <Link href={miaPath("zakatCalculator", locale)} className="hidden items-center hover:text-teal-300 md:inline-flex">
+              {t("zakatCalc")}
             </Link>
-            <Link href={`/${locale}/gift`}>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M5 12v9h14v-9M12 8c-1.5-3.5-5.5-3.5-5.5-1 0 1 1 1 5.5 1ZM12 8c1.5-3.5 5.5-3.5 5.5-1 0 1-1 1-5.5 1Z" /></svg>
-              <span>{tStrip("gift")}</span>
+            <span className="hidden h-3 w-px bg-teal-700 md:inline" />
+            <Link href={miaPath("bankAccounts", locale)} className="hidden items-center hover:text-teal-300 md:inline-flex">
+              {t("bank")}
             </Link>
-            <Link href={miaPath("zakatCalculator", locale)}>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5" /><path d="M14.5 5.6A5 5 0 1 1 9.6 14.5" /><path d="M9 7v4M7 9h4" /></svg>
-              <span>{tStrip("zakat")}</span>
-            </Link>
+            <span className="hidden h-3 w-px bg-teal-700 md:inline" />
+            <LanguageSwitcher locale={locale} label={t("language")} onSelect={selectLocale} />
+            <CurrencySwitcher value={currency} label={t("currency")} onSelect={selectCurrency} />
           </div>
         </div>
+      </div>
 
-        {/* ── Main row ────────────────────────────────────────────────────── */}
-        <div
-          className="mia-main-row"
-          style={{
-            position: "relative",
-            zIndex: 1,
-            maxWidth: 1240,
-            margin: "0 auto",
-            padding: "12px 24px",
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-          }}
-        >
-          <Link href={miaPath("home", locale)} onClick={(e) => { if (/^\/[a-z]{2}\/?$/.test(pathname)) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); } }} style={{ display: "flex", alignItems: "center", flex: "0 0 auto" }}>
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                padding: "4px 8px",
-                borderRadius: 10,
-                background: "rgba(255,255,255,.94)",
-                boxShadow: "0 0 0 1px rgba(255,255,255,.5)",
-              }}
-            >
-              <img
-                src={logoFor(locale)}
-                alt={siteName(locale)}
-                width={156}
-                height={38}
-                style={{ height: 38, width: "auto", maxWidth: 150, objectFit: "contain", display: "block" }}
-              />
-            </span>
-          </Link>
-
-          <nav
-            className="mia-rail"
-            style={{
-              display: "flex",
-              gap: 18,
-              alignItems: "center",
-              flex: "1 1 auto",
-              minWidth: 0,
-              justifyContent: "flex-end",
-              flexWrap: "nowrap",
-              overflowX: "auto",
-              whiteSpace: "nowrap",
-              fontWeight: 700,
-              fontSize: 13.5,
+      <header
+        dir={dir}
+        className={`bk-head sticky top-0 z-40 border-b transition-all ${
+          scrolled ? "border-stone-200 bg-stone-50/95 shadow-[0_8px_30px_-18px_rgba(0,61,85,.45)] backdrop-blur" : "border-transparent bg-stone-50"
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2 sm:px-5 2xl:gap-5">
+          <Link
+            href={miaPath("home", locale)}
+            aria-label={t("nav.home")}
+            className="shrink-0"
+            onClick={(e) => {
+              if (current === "home") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
             }}
           >
-            {/* Every item is a plain link, «المشاريع» included: it goes straight
-                to /projects. Categories and programmes are listed in the
-                "all pages" menu. */}
-            {NAV.map(([route, key]) => (
-              <Link
-                key={key}
-                href={href(route, key)}
-                aria-current={active === route ? "page" : undefined}
-                style={{
-                  padding: "5px 0",
-                  color: "#fff",
-                  textDecoration: "none",
-                  borderBottom: `2px solid ${active === route ? "#C99A2E" : "transparent"}`,
-                }}
-              >
-                {label(key)}
-              </Link>
-            ))}
+            <BurakLogo locale={locale} className="h-14 md:h-[68px]" />
+          </Link>
+
+          <nav aria-label={t("nav.home")} className="hidden min-w-0 flex-1 xl:block">
+            <ul className="flex items-center justify-center gap-0.5">
+              {nav.map((n) => {
+                const active = current === n.route || (n.route === "projects" && current === "projectDetail");
+                return (
+                  <li key={n.key}>
+                    <Link
+                      href={miaPath(n.route, locale)}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[14px] font-medium transition-colors 2xl:px-3 2xl:text-[15px] ${
+                        n.special ? "bg-teal-100 font-bold text-teal-900 hover:bg-teal-300/50" : active ? "text-teal-900" : "text-stone-600 hover:text-teal-700"
+                      }`}
+                    >
+                      {n.special && <KindIcon kind="aqsa" size={17} />}
+                      {t(`nav.${n.key}`)}
+                      {active && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-teal-500" />}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
-          <span
-            aria-hidden="true"
-            style={{
-              flex: "0 0 auto",
-              width: 1,
-              height: 26,
-              background: "rgba(255,255,255,.28)",
-              marginInline: 4,
-            }}
-          />
-
-          <HeaderSearch />
-
-          {/* WhatsApp on phones (owner, 2026-11-22): in the header instead of a floating button over the content. */}
-          <a
-            href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="WhatsApp"
-            aria-label="WhatsApp"
-            className="mia-circle mia-wa-head"
-            style={{ flex: "0 0 auto", display: "none", placeItems: "center", width: 40, height: 40, borderRadius: "50%", background: "#25D366", color: "#fff" }}
-          >
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.76 14.03c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.45.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.93.29.14.48.21.55.33.07.12.07.69-.17 1.37z" /></svg>
-          </a>
-
-          {/* Cart */}
-          <Link
-            href={miaPath("cart", locale)}
-            title={tNav("cart")}
-            aria-label={tNav("cart")}
-            className={`mia-circle mia-cart${basket > 0 ? " mia-cart--full" : ""}${cartBump ? " mia-cart--bump" : ""}`}
-            {...{ [CART_TARGET_ATTR]: "" }}
-            style={{
-              position: "relative",
-              flex: "0 0 auto",
-              display: "grid",
-              placeItems: "center",
-              width: 42,
-              height: 42,
-              borderRadius: "50%",
-              background: "rgba(255,255,255,.1)",
-              border: `1px solid ${basket > 0 ? "#C99A2E" : "rgba(255,255,255,.32)"}`,
-              boxShadow: basket > 0 ? "0 0 0 4px rgba(201, 154, 46,.28)" : "none",
-              transition: "all .18s ease",
-            }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <div className="ms-auto flex shrink-0 items-center gap-2 xl:ms-0">
+            <Link
+              href={miaPath("cart", locale)}
+              aria-label={t("cart")}
+              className={`mia-cart relative grid h-11 w-11 place-items-center rounded-full text-teal-900 hover:bg-teal-100${cartBump ? " mia-cart--bump" : ""}`}
+              {...{ [CART_TARGET_ATTR]: "" }}
             >
-              <path d="m4 8 2 11h12l2-11H4Z" />
-              <path d="m9 8 3-4 3 4M9 12v3M15 12v3" />
-            </svg>
-            {cartBump ? (
-              <span className="mia-cart-plus" aria-hidden="true">
-                +1
-              </span>
-            ) : null}
-            {basket > 0 ? (
-              <span
-                className="mia-cart-badge"
-                style={{
-                  position: "absolute",
-                  insetInlineStart: -3,
-                  top: -3,
-                  minWidth: 18,
-                  height: 18,
-                  padding: "0 4px",
-                  borderRadius: 999,
-                  background: "#C99A2E",
-                  color: "#002A3B",
-                  fontSize: 11,
-                  fontWeight: 900,
-                  display: "grid",
-                  placeItems: "center",
-                }}
-              >
-                {basket}
-              </span>
-            ) : null}
-          </Link>
-
-          {/* Account  signed-in donors go straight to their account, everyone
-              else lands on sign-in and is returned here afterwards. */}
-          <Link
-            href={accountHref}
-            title={tNav("account")}
-            aria-label={tNav("account")}
-            className="mia-circle mia-circle--account mia-desk-only"
-            style={{
-              position: "relative",
-              flex: "0 0 auto",
-              display: "grid",
-              placeItems: "center",
-              width: 42,
-              height: 42,
-              borderRadius: "50%",
-              border: "1px solid #C99A2E",
-              background: "rgba(255,255,255,.1)",
-              boxShadow: "0 0 0 3px rgba(201, 154, 46,.22)",
-              transition: "box-shadow .25s ease, transform .18s cubic-bezier(.22,.61,.36,1)",
-            }}
-          >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-              <circle cx="12" cy="8.5" r="3.6" />
-              <path d="M4.5 19.5a7.5 7.5 0 0 1 15 0" />
-            </svg>
-          </Link>
-
-          {/* Phones only (CSS): dims the page under an open drawer. It sits
-              outside `popRef`, so a tap on it closes the drawer. */}
-          {drawerOpen ? <div className="mia-pop-backdrop" aria-hidden="true" /> : null}
-
-          <div ref={popRef} style={{ display: "contents" }}>
-            {/* Language + currency */}
-            <div data-pop="locale" style={{ position: "relative", flex: "0 0 auto" }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setLocalePanel("both");
-                  setLocaleOpen((v) => !(v && localePanel === "both"));
-                  setMenuOpen(false);
-                }}
-                title={localeA11yLabel}
-                aria-label={localeA11yLabel}
-                aria-expanded={localeOpen && localePanel === "both"}
-                className="mia-locale-btn mia-pill mia-desk-only"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 9,
-                  height: 42,
-                  paddingInline: "12px 6px",
-                  borderRadius: 999,
-                  background: "rgba(255,255,255,.1)",
-                  border: "1px solid rgba(255,255,255,.32)",
-                  color: "#fff",
-                  fontFamily: "inherit",
-                  fontSize: 13,
-                  fontWeight: 800,
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  transition: "all .18s ease",
-                }}
-              >
-                <GlobeIcon />
-                <span className="mia-locale-label">
-                  {currentLocaleMeta.nativeLabel} · {currency}
+              <IconBag />
+              {cartBump ? (
+                <span className="mia-cart-plus" aria-hidden="true">
+                  +1
                 </span>
-                <span
-                  dir="ltr"
-                  style={{
-                    display: "grid",
-                    placeItems: "center",
-                    minWidth: 22,
-                    height: 22,
-                    padding: "0 4px",
-                    borderRadius: 999,
-                    background: "rgba(255,255,255,.16)",
-                    color: "#fff",
-                    flex: "0 0 auto",
-                    fontSize: 11,
-                    fontWeight: 900,
-                    unicodeBidi: "isolate",
-                    lineHeight: 1,
-                  }}
-                >
-                  {CURRENCY_SYMBOLS[currency] ?? "$"}
-                </span>
-              </button>
-
-              {/* Phones: the language and the currency as two buttons that say
-                  what is chosen ("العربية", "$ USD"), each opening its own list. */}
-              <div className="mia-phone-only mia-phone-pills">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLocalePanel("language");
-                    setLocaleOpen((v) => !(v && localePanel === "language"));
-                    setMenuOpen(false);
-                  }}
-                  aria-label={`${tNav("language")}: ${currentLocaleMeta.nativeLabel}`}
-                  aria-expanded={localeOpen && localePanel === "language"}
-                  className="mia-phone-pill"
-                >
-                  <GlobeIcon size={15} />
-                  <span className="mia-phone-pill__value" dir="ltr" title={currentLocaleMeta.nativeLabel}>{locale.toUpperCase()}</span>
-                  <ChevronIcon />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLocalePanel("currency");
-                    setLocaleOpen((v) => !(v && localePanel === "currency"));
-                    setMenuOpen(false);
-                  }}
-                  aria-label={`${tNav("currency")}: ${currency}`}
-                  aria-expanded={localeOpen && localePanel === "currency"}
-                  className="mia-phone-pill"
-                >
-                  <span className="mia-phone-pill__value" dir="ltr">
-                    <b>{CURRENCY_SYMBOLS[currency] ?? "$"}</b> {currency}
-                  </span>
-                  <ChevronIcon />
-                </button>
-              </div>
-
-              {localeOpen ? (
-                <div className="mia-pop mia-pop--locale" data-panel={localePanel}>
-                  {localePanel !== "currency" ? (
-                  <div
-                    style={{
-                      padding: 16,
-                      borderInlineEnd: localePanel === "both" ? "1px solid rgba(0, 42, 59,.1)" : 0,
-                      minWidth: 0,
-                      display: "grid",
-                      gap: 10,
-                      alignContent: "start",
-                    }}
-                  >
-                    <span style={popTitleStyle}>
-                      <GlobeIcon stroke="#C99A2E" size={14} />
-                      {tNav("language")}
-                    </span>
-                    <div style={popListStyle}>
-                      {SUPPORTED_LOCALES.map((code) => {
-                        const meta = LOCALES[code];
-                        const on = code === locale;
-                        return (
-                          <button
-                            key={code}
-                            type="button"
-                            onClick={() => selectLocale(code)}
-                            data-pick={on ? "1" : undefined}
-                            className={rowClass}
-                          >
-                            {/* Green dot = page bodies translated, per
-                                LOCALIZATION_STATUS.md. All 19 completed the
-                                Core Website Localization Pass. */}
-                            <span
-                              aria-hidden="true"
-                              style={{ width: 6, height: 6, borderRadius: "50%", flex: "0 0 auto", background: "#56693A" }}
-                            />
-                            <span dir={meta.direction} style={{ minWidth: 0, whiteSpace: "nowrap", flex: "1 1 auto" }}>
-                              {meta.nativeLabel}
-                            </span>
-                            {on ? <CheckIcon /> : null}
-                            <span dir="ltr" style={{ color: "#C99A2E", fontSize: 10, fontWeight: 900, unicodeBidi: "isolate" }}>
-                              {code}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  ) : null}
-
-                  {localePanel !== "language" ? (
-                  <div style={{ padding: 16, minWidth: 0, display: "grid", gap: 10, alignContent: "start" }}>
-                    <span style={popTitleStyle}>
-                      <CurrencyIcon />
-                      {tNav("currency")}
-                    </span>
-                    <div style={popListStyle}>
-                      {SUPPORTED_CURRENCY_OPTIONS.map((c) => {
-                        const on = c.code === currency;
-                        return (
-                          <button
-                            key={c.code}
-                            type="button"
-                            onClick={() => selectCurrency(c.code)}
-                            data-pick={on ? "1" : undefined}
-                            className={rowClass}
-                          >
-                            <span
-                              dir="ltr"
-                              style={{ unicodeBidi: "isolate", color: "#C99A2E", fontWeight: 900, width: 24, flex: "0 0 24px", fontSize: 13 }}
-                            >
-                              {c.symbol}
-                            </span>
-                            <span dir="ltr" style={{ unicodeBidi: "isolate", fontWeight: 800, fontSize: 12.5, flex: "1 1 auto" }}>
-                              {c.code}
-                            </span>
-                            {on ? <CheckIcon /> : null}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  ) : null}
-                </div>
               ) : null}
-            </div>
-
-            {/* All pages */}
-            <div data-pop="menu" style={{ position: "relative", flex: "0 0 auto" }}>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen((v) => !v);
-                  setLocaleOpen(false);
-                }}
-                title={tNav("menu")}
-                aria-label={tNav("menu")}
-                aria-expanded={menuOpen}
-                className="mia-circle mia-menu-btn"
-                style={{
-                  display: "grid",
-                  placeItems: "center",
-                  width: 42,
-                  height: 42,
-                  borderRadius: "50%",
-                  border: "1px solid rgba(255,255,255,.32)",
-                  background: "rgba(255,255,255,.1)",
-                  cursor: "pointer",
-                  transition: "all .18s ease",
-                }}
-              >
-                <svg className="mia-phone-only" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                  {menuOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-                </svg>
-                <svg className="mia-desk-only" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {basket > 0 && (
+                <span className="mia-cart-badge absolute end-1 top-1 grid h-4 min-w-4 place-items-center rounded-lg bg-teal-500 px-1 text-[10px] font-bold text-white">{basket}</span>
+              )}
+            </Link>
+            <Link href={accountHref} aria-label={tNav("account")} title={tNav("account")} className="hidden h-11 w-11 place-items-center rounded-full text-teal-900 hover:bg-teal-100 sm:grid">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="8.5" r="3.6" />
+                <path d="M4.5 19.5a7.5 7.5 0 0 1 15 0" />
+              </svg>
+            </Link>
+            {isAdmin ? (
+              <Link href="/dashboard" aria-label={tBar("dashboard")} title={tBar("dashboard")} className="hidden h-11 w-11 place-items-center rounded-full text-teal-900 hover:bg-teal-100 sm:grid">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
                   <rect x="3.5" y="3.5" width="7" height="7" rx="1.4" />
                   <rect x="13.5" y="3.5" width="7" height="7" rx="1.4" />
                   <rect x="3.5" y="13.5" width="7" height="7" rx="1.4" />
                   <rect x="13.5" y="13.5" width="7" height="7" rx="1.4" />
                 </svg>
-              </button>
-
-              {menuOpen ? (
-                <div className="mia-pop mia-pop--menu">
-                  {/* Phones: the header row keeps only the cart, language and
-                      currency, so search and the account live here. */}
-                  <div className="mia-phone-only mia-menu-phone-tools">
-                    <HeaderSearch variant="inline" onNavigate={() => setMenuOpen(false)} />
-                    <Link href={accountHref} onClick={() => setMenuOpen(false)} className="mia-menu-account">
-                      <span className="mia-menu-account__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
-                          <circle cx="12" cy="8.5" r="3.6" />
-                          <path d="M4.5 19.5a7.5 7.5 0 0 1 15 0" />
-                        </svg>
-                      </span>
-                      <span>{tNav("account")}</span>
-                    </Link>
-                  </div>
-                  <Link
-                    href={miaPath("home", locale)}
-                    onClick={() => setMenuOpen(false)}
-                    style={{
-                      gridColumn: "1 / -1",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      padding: "12px 14px",
-                      borderRadius: 12,
-                      background: dir === "rtl"
-                        ? "linear-gradient(to left, #B8422F, #006A8C)"
-                        : "linear-gradient(to right, #B8422F, #006A8C)",
-                      color: "#fff",
-                      fontSize: 14.5,
-                      fontWeight: 900,
-                      textDecoration: "none",
-                    }}
-                  >
-                    <span style={{ width: 6, height: 6, background: "#C99A2E", transform: "rotate(45deg)" }} />
-                    {tNav("home")}
-                  </Link>
-
-                  {/* Administrators only. Use next/link directly so this path
-                      stays outside the localized route tree. */}
-                  {isAdmin ? (
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setMenuOpen(false)}
-                      style={{
-                        gridColumn: "1 / -1",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 10,
-                        padding: "11px 14px",
-                        borderRadius: 12,
-                        background: "#002A3B",
-                        border: "1px solid rgba(201, 154, 46,.45)",
-                        color: "#fff",
-                        fontSize: 14,
-                        fontWeight: 900,
-                        textDecoration: "none",
-                      }}
-                    >
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C99A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-                        <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-                        <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-                        <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-                      </svg>
-                      {tNav("dashboard")}
-                    </Link>
-                  ) : null}
-
-                  {/* Below 1180px the nav, and with it the categories dropdown,
-                      is hidden; this is where those widths reach them. */}
-                  {hasCats ? (
-                    <div style={{ gridColumn: "1 / -1", display: "grid", gap: 6, minWidth: 0 }}>
-                      <span
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 8,
-                          padding: "0 4px 6px",
-                          borderBottom: "1px solid rgba(0, 42, 59,.1)",
-                          fontSize: 11,
-                          fontWeight: 900,
-                          color: "#8a5d16",
-                          letterSpacing: ".06em",
-                        }}
-                      >
-                        {tCats("title")}
-                      </span>
-                      <div className="mia-menu-cats">
-                        {superCategories.map((s) => (
-                          <Link key={s.id} href={s.href} onClick={() => setMenuOpen(false)} className="mia-menu-link mia-menu-cat" style={{ fontWeight: 900 }}>
-                            <CategoryThumb image={s.image} size={26} contain />
-                            <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.name}</span>
-                          </Link>
-                        ))}
-                        {categories.map((c) => (
-                          <Link key={c.id} href={c.href} onClick={() => setMenuOpen(false)} className="mia-menu-link mia-menu-cat">
-                            <CategoryThumb image={c.image} size={26} />
-                            <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.name}</span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {MENU_GROUPS.map((group) => (
-                    <div key={group.titleKey} style={{ display: "grid", gap: 4, alignContent: "start", minWidth: 0 }}>
-                      <span
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 8,
-                          padding: "0 4px 6px",
-                          borderBottom: "1px solid rgba(0, 42, 59,.1)",
-                          fontSize: 11,
-                          fontWeight: 900,
-                          color: "#8a5d16",
-                          letterSpacing: ".06em",
-                        }}
-                      >
-                        {tNav(group.titleKey)}
-                      </span>
-                      {group.items.map(([route, key]) => (
-                        <Link
-                          key={key}
-                          href={href(route, key)}
-                          onClick={() => setMenuOpen(false)}
-                          className="mia-menu-link"
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 9,
-                            padding: "8px 10px",
-                            borderRadius: 9,
-                            fontSize: 13.5,
-                            fontWeight: 700,
-                            color: "#002A3B",
-                            textDecoration: "none",
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                          }}
-                        >
-                          <span style={{ flex: "0 0 auto", width: 4, height: 4, background: "#C99A2E", transform: "rotate(45deg)" }} />
-                          {label(key)}
-                        </Link>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
+              </Link>
+            ) : null}
+            <Link
+              href={miaPath("volunteer", locale)}
+              aria-label={t("volunteerBtn")}
+              title={t("volunteerBtn")}
+              className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-teal-500/40 bg-teal-50 px-3 text-[15px] font-semibold text-teal-900 hover:border-teal-500 hover:bg-teal-100 md:flex 2xl:px-4"
+            >
+              <IconHeart size={18} /> <span className="xl:hidden 2xl:inline">{t("volunteerBtn")}</span>
+            </Link>
+            <Link
+              href={donateHref}
+              className="btn-shine flex h-11 items-center gap-2 whitespace-nowrap rounded-lg bg-teal-500 px-4 text-[15px] font-bold text-white shadow-[0_6px_20px_-8px_rgba(0,125,165,.9)] hover:bg-teal-600 2xl:px-5"
+            >
+              {t("donateNow")}
+            </Link>
+            <button
+              type="button"
+              className="grid h-11 w-11 place-items-center rounded-full text-teal-900 hover:bg-teal-100 xl:hidden"
+              aria-label={open ? t("closeMenu") : t("openMenu")}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <IconClose /> : <IconMenu />}
+            </button>
           </div>
         </div>
+
+        {open && (
+          <nav className="border-t border-stone-200 bg-stone-50 xl:hidden">
+            <ul className="mx-auto grid max-w-7xl gap-1 px-5 py-4 sm:grid-cols-2">
+              {menu.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className="block rounded-xl px-4 py-3 text-lg font-medium text-teal-900 hover:bg-teal-100">
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href={accountHref} className="block rounded-xl px-4 py-3 text-lg font-medium text-teal-900 hover:bg-teal-100">
+                  {tNav("account")}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        )}
       </header>
     </>
-  );
-}
-
-const popTitleStyle: React.CSSProperties = {
-  display: "flex",
-  alignItems: "center",
-  gap: 7,
-  fontSize: 11,
-  fontWeight: 900,
-  color: "#48626D",
-  letterSpacing: ".06em",
-};
-
-const popListStyle: React.CSSProperties = {
-  display: "grid",
-  gap: 2,
-  maxHeight: 300,
-  overflowY: "auto",
-  paddingInlineEnd: 4,
-};
-
-function GlobeIcon({ stroke = "#fff", size = 17 }: { stroke?: string; size?: number }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      fill="none"
-      stroke={stroke}
-      strokeWidth="1.8"
-      aria-hidden="true"
-      style={{ opacity: 0.9, flex: "0 0 auto" }}
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3c2.5 2.7 2.5 15 0 18M12 3c-2.5 2.7-2.5 15 0 18" />
-    </svg>
-  );
-}
-
-/**
- * A category's picture as a small rounded tile, or the gold diamond when the
- * category has none. The header ships on every page, so this deliberately does
- * not pull in `CategoryIcon` and its icon set.
- */
-function CategoryThumb({ image, size, contain = false }: { image: string; size: number; contain?: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      style={{
-        flex: `0 0 ${size}px`,
-        width: size,
-        height: size,
-        borderRadius: Math.round(size / 4),
-        overflow: "hidden",
-        display: "grid",
-        placeItems: "center",
-        background: "linear-gradient(135deg, #002A3B, #1d3a4a)",
-        boxShadow: "inset 0 0 0 1px rgba(201, 154, 46,.35)",
-      }}
-    >
-      {image ? (
-        <img src={image} alt="" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: contain ? "contain" : "cover", display: "block" }} />
-      ) : (
-        <span style={{ width: size / 4, height: size / 4, background: "#C99A2E", transform: "rotate(45deg)" }} />
-      )}
-    </span>
-  );
-}
-
-function CurrencyIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#C99A2E" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4M12 16.5h.01" />
-    </svg>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 auto", opacity: 0.8 }}>
-      <path d="m6 9 6 6 6-6" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#007DA5" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
   );
 }

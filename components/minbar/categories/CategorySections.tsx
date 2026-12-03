@@ -184,7 +184,7 @@ export function CategoryDonateBox({ page, typeKey = "project" }: { page: Categor
     border: `1px solid ${active ? "var(--gold)" : "var(--border)"}`,
     background: active ? "var(--gold)" : "var(--ivory)",
     color: active ? "var(--deep)" : "var(--muted)",
-    boxShadow: active ? "0 0 0 3px rgba(201, 154, 46,.22)" : "none",
+    boxShadow: active ? "0 0 0 3px rgb(var(--c-sky-400) / .22)" : "none",
     transition: "all .18s cubic-bezier(.22,.61,.36,1)",
   });
 
@@ -199,9 +199,9 @@ export function CategoryDonateBox({ page, typeKey = "project" }: { page: Categor
 
       <div
         id="cat-donate-box"
-        style={{ position: "relative", display: "grid", gap: 18, padding: "24px 26px", background: "#fff", border: "1px solid rgba(201, 154, 46,.5)", borderRadius: 14, boxShadow: "0 18px 50px rgba(0, 42, 59,.12)", overflow: "hidden" }}
+        style={{ position: "relative", display: "grid", gap: 18, padding: "24px 26px", background: "#fff", border: "1px solid rgb(var(--c-sky-400) / .5)", borderRadius: 14, boxShadow: "0 18px 50px rgba(0, 42, 59,.12)", overflow: "hidden" }}
       >
-        <span aria-hidden="true" style={{ position: "absolute", insetBlock: 0, insetInlineStart: 0, width: 6, background: "linear-gradient(180deg, var(--gold), rgba(201, 154, 46,.25))", pointerEvents: "none" }} />
+        <span aria-hidden="true" style={{ position: "absolute", insetBlock: 0, insetInlineStart: 0, width: 6, background: "linear-gradient(180deg, var(--gold), rgb(var(--c-sky-400) / .25))", pointerEvents: "none" }} />
 
         <div style={{ display: "grid", gap: 12 }}>
           <div id="cat-freqs" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: 3, background: "var(--sand)", borderRadius: 999, width: "fit-content" }}>
@@ -225,7 +225,7 @@ export function CategoryDonateBox({ page, typeKey = "project" }: { page: Categor
                     fontSize: 12.5,
                     fontWeight: 800,
                     whiteSpace: "nowrap",
-                    boxShadow: active ? "0 3px 8px rgba(201, 154, 46,.3)" : "none",
+                    boxShadow: active ? "0 3px 8px rgb(var(--c-sky-400) / .3)" : "none",
                     transition: "all .2s cubic-bezier(.22,.61,.36,1)",
                   }}
                 >

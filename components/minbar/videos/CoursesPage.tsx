@@ -72,7 +72,7 @@ export default function CoursesPage({ courses }: { courses: CmsCourse[] }) {
                         </svg>
                       </span>
                     </span>
-                    <span style={{ position: "absolute", insetInlineStart: 14, top: 12, display: "inline-flex", alignItems: "center", gap: 7, padding: "5px 11px", borderRadius: 999, background: "rgba(2,34,34,.62)", border: "1px solid rgba(201, 154, 46,.6)", color: "#F2D9A4", fontSize: 11, fontWeight: 900, letterSpacing: ".04em", backdropFilter: "blur(3px)" }}>
+                    <span style={{ position: "absolute", insetInlineStart: 14, top: 12, display: "inline-flex", alignItems: "center", gap: 7, padding: "5px 11px", borderRadius: 999, background: "rgba(2,34,34,.62)", border: "1px solid rgb(var(--c-sky-400) / .6)", color: "#F2D9A4", fontSize: 11, fontWeight: 900, letterSpacing: ".04em", backdropFilter: "blur(3px)" }}>
                       {t(isSeminar ? "kindSeminar" : "kindCourse")}
                     </span>
                     <span style={{ position: "absolute", insetInlineStart: 14, bottom: 12, display: "inline-flex", alignItems: "center", gap: 7, color: "#fff", fontSize: 11.5, fontWeight: 800, textShadow: "0 1px 6px rgba(2,34,34,.7)" }}>
@@ -98,7 +98,7 @@ export default function CoursesPage({ courses }: { courses: CmsCourse[] }) {
                         {t(internal ? "courseDetails" : "watchNow")}
                         <span aria-hidden="true" className="crs-arrow">{rtl ? "←" : "→"}</span>
                       </span>
-                      <span aria-hidden="true" style={{ width: 26, height: 3, borderRadius: 2, background: `linear-gradient(to ${rtl ? "left" : "right"}, rgba(201, 154, 46,.25), var(--gold))` }} />
+                      <span aria-hidden="true" style={{ width: 26, height: 3, borderRadius: 2, background: `linear-gradient(to ${rtl ? "left" : "right"}, rgb(var(--c-sky-400) / .25), var(--gold))` }} />
                     </span>
                   </span>
                 </>

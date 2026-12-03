@@ -59,7 +59,7 @@ export default function ProgramsPage({ playlists }: { playlists: CmsPlaylist[] }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="prg-all"
-                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgb(var(--c-sky-400) / .5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
                   onClick={(event) => {
                     if (!list || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
                     event.preventDefault();

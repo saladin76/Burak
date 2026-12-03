@@ -241,7 +241,7 @@ export default function TransferReceiptPage({ claim: initial, bank, token, donor
           </div>
 
           {/* ── Summary ─────────────────────────────────────────────────── */}
-          <aside id="pay-summary" className="pay-card" style={{ display: "grid", gap: 14, padding: 26, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.35)", borderRadius: 14, position: "sticky", top: 92 }}>
+          <aside id="pay-summary" className="pay-card" style={{ display: "grid", gap: 14, padding: 26, background: "var(--sand)", border: "1px solid rgb(var(--c-sky-400) / .35)", borderRadius: 14, position: "sticky", top: 92 }}>
             <h2 style={{ ...headingStyle, fontSize: 18 }}>
               <span aria-hidden="true" style={{ ...headingIcon, width: 30, height: 30, background: "#fff" }}>
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="m4 8 2 11h12l2-11H4Z" /><path d="m9 8 3-4 3 4M9 12v3M15 12v3" /></svg>
@@ -249,7 +249,7 @@ export default function TransferReceiptPage({ claim: initial, bank, token, donor
               {t("yourDonation")}
             </h2>
 
-            <div style={{ display: "grid", gap: 10, paddingBottom: 14, borderBottom: "1px solid rgba(201, 154, 46,.3)" }}>
+            <div style={{ display: "grid", gap: 10, paddingBottom: 14, borderBottom: "1px solid rgb(var(--c-sky-400) / .3)" }}>
               {claim.lines.map((line, i) => (
                 <span key={i} style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 14 }}>
                   <span style={{ color: "var(--muted)", minWidth: 0 }}>{line.title}</span>
@@ -262,7 +262,7 @@ export default function TransferReceiptPage({ claim: initial, bank, token, donor
               <b dir="ltr" style={{ fontSize: 22, unicodeBidi: "isolate" }}>{money(claim.amount, claim.currency)}</b>
             </span>
 
-            <dl style={{ margin: 0, display: "grid", gap: 8, paddingTop: 12, borderTop: "1px solid rgba(201, 154, 46,.3)", fontSize: 13 }}>
+            <dl style={{ margin: 0, display: "grid", gap: 8, paddingTop: 12, borderTop: "1px solid rgb(var(--c-sky-400) / .3)", fontSize: 13 }}>
               <Row label={t("orderNumber")}><span dir="ltr" style={{ unicodeBidi: "isolate", fontFamily: "ui-monospace, monospace", fontSize: 12 }}>{claim.donationId}</span></Row>
               {claim.bankName ? <Row label={t("bank")}>{claim.bankName}</Row> : null}
               {claim.bankCurrency ? <Row label={t("ibanCurrency")}><span dir="ltr">{claim.bankCurrency}</span></Row> : null}
@@ -271,13 +271,13 @@ export default function TransferReceiptPage({ claim: initial, bank, token, donor
             </dl>
 
             {state === "awaiting" ? (
-              <div style={{ display: "grid", gap: 8, paddingTop: 12, borderTop: "1px solid rgba(201, 154, 46,.3)" }}>
+              <div style={{ display: "grid", gap: 8, paddingTop: 12, borderTop: "1px solid rgb(var(--c-sky-400) / .3)" }}>
                 <b style={{ fontSize: 13 }}>{t("whatNext")}</b>
                 <NextSteps items={[t("nextReview"), t("nextEmail"), t("nextReceipt")]} compact />
               </div>
             ) : null}
 
-            <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--muted)", paddingTop: 4, borderTop: "1px solid rgba(201, 154, 46,.3)" }}>
+            <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--muted)", paddingTop: 4, borderTop: "1px solid rgb(var(--c-sky-400) / .3)" }}>
               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7.5 3c0 5.3-7.5 10-7.5 10Z" /></svg>
               {tCart("receiptNote")}
             </span>
@@ -459,7 +459,7 @@ function UploadForm({
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        style={{ display: "grid", justifyItems: "center", gap: 10, padding: file ? 14 : "28px 18px", border: `2px dashed ${dragging ? "var(--gold)" : error && !file ? "var(--red)" : file ? "rgba(86, 105, 58,.5)" : "var(--border)"}`, borderRadius: 12, background: dragging ? "rgba(201, 154, 46,.08)" : file ? "rgba(86, 105, 58,.05)" : "var(--ivory)", cursor: "pointer", transition: "all .18s ease", textAlign: "center" }}
+        style={{ display: "grid", justifyItems: "center", gap: 10, padding: file ? 14 : "28px 18px", border: `2px dashed ${dragging ? "var(--gold)" : error && !file ? "var(--red)" : file ? "rgba(86, 105, 58,.5)" : "var(--border)"}`, borderRadius: 12, background: dragging ? "rgb(var(--c-sky-400) / .08)" : file ? "rgba(86, 105, 58,.05)" : "var(--ivory)", cursor: "pointer", transition: "all .18s ease", textAlign: "center" }}
       >
         <input ref={inputRef} type="file" accept={RECEIPT_ACCEPT_ATTR} onChange={(e) => pick(e.target.files?.[0] ?? null)} style={{ display: "none" }} />
         {file ? (
@@ -613,7 +613,7 @@ function Field({ label, hint, span, children }: { label: string; hint?: string; 
 
 const TONES = {
   error: { color: "var(--red)", background: "rgba(0, 125, 165,.1)" },
-  pending: { color: "var(--gold)", background: "rgba(201, 154, 46,.14)" },
+  pending: { color: "var(--gold)", background: "rgb(var(--c-sky-400) / .14)" },
   success: { color: "var(--green)", background: "rgba(86, 105, 58,.1)" },
 } as const;
 

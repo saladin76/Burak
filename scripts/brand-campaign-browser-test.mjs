@@ -26,8 +26,8 @@ const files = {
   "/brand/burak-logo.svg": { type: "image/svg+xml", data: await readFile("public/brand/burak-logo.svg") },
   "/icon.png": { type: "image/png", data: await readFile("app/icon.png") },
   "/favicon.ico": { type: "image/x-icon", data: await readFile("app/favicon.ico") },
-  "/ar.woff2": { type: "font/woff2", data: await readFile("public/fonts/cairo/cairo-200-1000-arabic-714d40cf.woff2") },
-  "/latin.woff2": { type: "font/woff2", data: await readFile("public/fonts/cairo/cairo-200-1000-latin-caa2f572.woff2") },
+  "/ar.woff2": { type: "font/woff2", data: await readFile("public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-arabic-a9cefdca.woff2") },
+  "/latin.woff2": { type: "font/woff2", data: await readFile("public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-653bfd52.woff2") },
 };
 let campaign = null, writes = [], deleteFails = false, campaignScenario = "success";
 const server = createServer(async (request, response) => {

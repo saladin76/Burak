@@ -16,6 +16,7 @@ import type { EmailDocument } from "./types";
 import { getBlock, setBlock, deleteBlock, getRoot, FONT_FAMILIES } from "./types";
 import { VARIABLE_CATALOG } from "@/lib/templates/variables";
 import { dt } from "@/lib/dashboard/i18n";
+import { SITE_COLORS } from "@/lib/site-config";
 
 interface Props {
   doc: EmailDocument;
@@ -98,7 +99,7 @@ export function BlockInspector({ doc, selectedId, onChange, onSelect }: Props) {
               </SelectContent>
             </Select>
           </Field>
-          <ColorField label={dt("لون النص")} value={String(style.color ?? "#1F2937")} onChange={(v) => update({ style: { color: v } })} />
+          <ColorField label={dt("لون النص")} value={String(style.color ?? SITE_COLORS.navy)} onChange={(v) => update({ style: { color: v } })} />
           <ColorField
             label={dt("لون الخلفية")}
             value={String(style.backgroundColor ?? "")}
@@ -150,7 +151,7 @@ export function BlockInspector({ doc, selectedId, onChange, onSelect }: Props) {
               </SelectContent>
             </Select>
           </Field>
-          <ColorField label={dt("لون النص")} value={String(style.color ?? "#374151")} onChange={(v) => update({ style: { color: v } })} />
+          <ColorField label={dt("لون النص")} value={String(style.color ?? SITE_COLORS.ink)} onChange={(v) => update({ style: { color: v } })} />
           <ColorField
             label={dt("لون الخلفية")}
             value={String(style.backgroundColor ?? "")}
@@ -218,7 +219,7 @@ export function BlockInspector({ doc, selectedId, onChange, onSelect }: Props) {
           </Field>
           <ColorField
             label={dt("لون خلفية الزر")}
-            value={String(props.buttonBackgroundColor ?? "#FA5D17")}
+            value={String(props.buttonBackgroundColor ?? SITE_COLORS.action)}
             onChange={(v) => update({ props: { buttonBackgroundColor: v } })}
           />
           <ColorField
@@ -366,7 +367,7 @@ export function BlockInspector({ doc, selectedId, onChange, onSelect }: Props) {
         <>
           <ColorField
             label={dt("لون الخط")}
-            value={String(props.lineColor ?? "#E5E7EB")}
+            value={String(props.lineColor ?? SITE_COLORS.ramps.stone[200])}
             onChange={(v) => update({ props: { lineColor: v } })}
           />
           <NumberField
@@ -418,7 +419,7 @@ export function BlockInspector({ doc, selectedId, onChange, onSelect }: Props) {
             max={48}
             onChange={(v) => update({ style: { fontSize: v } })}
           />
-          <ColorField label={dt("لون النص")} value={String(style.color ?? "#374151")} onChange={(v) => update({ style: { color: v } })} />
+          <ColorField label={dt("لون النص")} value={String(style.color ?? SITE_COLORS.ink)} onChange={(v) => update({ style: { color: v } })} />
           <ColorField
             label={dt("لون الخلفية")}
             value={String(style.backgroundColor ?? "")}
@@ -460,9 +461,9 @@ function RootInspector({
   return (
     <div className="space-y-3">
       <p className="text-xs text-muted-foreground border-b border-border pb-2">{dt("إعدادات البريد العامة")}</p>
-      <ColorField label={dt("لون الخلفية الخارجية")} value={String(data.backdropColor ?? "#F8F8F8")} onChange={(v) => update({ backdropColor: v })} />
+      <ColorField label={dt("لون الخلفية الخارجية")} value={String(data.backdropColor ?? SITE_COLORS.ground)} onChange={(v) => update({ backdropColor: v })} />
       <ColorField label={dt("لون البطاقة (الجسم)")} value={String(data.canvasColor ?? "#FFFFFF")} onChange={(v) => update({ canvasColor: v })} />
-      <ColorField label={dt("لون النص الافتراضي")} value={String(data.textColor ?? "#242424")} onChange={(v) => update({ textColor: v })} />
+      <ColorField label={dt("لون النص الافتراضي")} value={String(data.textColor ?? SITE_COLORS.ink)} onChange={(v) => update({ textColor: v })} />
       <Field label={dt("الخط الافتراضي")}>
         <Select
           value={String(data.fontFamily ?? "MODERN_SANS")}

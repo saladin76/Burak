@@ -1,4 +1,5 @@
 import { automaticEmailHtml } from "@/lib/templates/font";
+import { EMAIL_COLORS, emailButton, emailHeading, emailParagraph, emailShell } from "../templates/email-layout";
 import "server-only";
 import { createDeliveryRecord, markDeliveryStatus } from "./delivery-log-service";
 import { getActiveElasticEmailRuntimeConfig, type ElasticEmailRuntimeValues, type ActiveRuntimeConfig } from "./runtime-config";
@@ -67,7 +68,12 @@ const SUBJECTS: Record<string, string> = {
 export async function sendVerificationEmailViaRuntime(to: string, verificationUrl: string, locale = "en"): Promise<ArchivedEmailResult> {
   const lang = SUBJECTS[locale] ? locale : "en";
   const subject = SUBJECTS[lang];
-  const direction = lang === "ar" ? "rtl" : "ltr";
-  const html = automaticEmailHtml(`<!doctype html><html lang="${lang}" dir="${direction}"><body style="font-family:Arial,sans-serif;background:#f3f4f6;padding:32px"><main style="max-width:560px;margin:auto;background:#fff;padding:32px;border-radius:14px"><h1 style="font-size:22px">${subject}</h1><p>${lang === "ar" ? "اضغط على الزر التالي لتأكيد حسابك." : "Use the button below to confirm your account."}</p><p><a href="${verificationUrl}" style="display:inline-block;padding:12px 22px;background:#025EB8;color:#fff;text-decoration:none;border-radius:8px">${subject}</a></p><p style="font-size:12px;word-break:break-all">${verificationUrl}</p></main></body></html>`, lang);
+  const body = [
+    emailHeading(subject),
+    emailParagraph(lang === "ar" ? "اضغط على الزر التالي لتأكيد حسابك." : "Use the button below to confirm your account."),
+    `<div style="padding:16px 0 14px">${emailButton(subject, verificationUrl)}</div>`,
+    `<p style="margin:0;font-size:12px;line-height:1.7;color:${EMAIL_COLORS.muted};word-break:break-all" dir="ltr">${verificationUrl}</p>`,
+  ].join("");
+  const html = automaticEmailHtml(emailShell({ locale: lang, title: subject, body }), lang);
   return sendArchivedEmail({ to, subject, html, locale: lang, origin: "SYSTEM", purpose: "TRANSACTIONAL", templateName: "EMAIL_VERIFICATION" });
 }

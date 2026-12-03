@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_COLORS } from "@/lib/site-config";
 import { useId, useRef, useState, type CSSProperties, type ReactElement } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -217,7 +218,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
 
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "12px 14px", background: "var(--sand)", borderInlineStart: "3px solid var(--gold)" }}>
                 <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 800, color: "var(--deep)" }}>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke={SITE_COLORS.accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="9" />
                     <path d="M12 7v10M9.5 9.5c0-1.2 1-2 2.5-2s2.5.9 2.5 2c0 2.5-5 1.8-5 4.2 0 1.1 1 2.1 2.5 2.1s2.5-.8 2.5-2" />
                   </svg>
@@ -374,7 +375,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
               aria-controls="waqf-cert-preview"
               style={{ display: "none", alignItems: "center", justifyContent: "center", gap: 9, width: "100%", height: 48, border: "1px solid var(--gold)", borderRadius: 10, background: "#fff", color: "var(--deep)", fontFamily: "inherit", fontSize: 14, fontWeight: 900, cursor: "pointer" }}
             >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--gold)" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke={SITE_COLORS.accent} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="4" y="3" width="16" height="18" rx="2" />
                 <path d="M8 8h8M8 12h8M8 16h5" />
               </svg>
@@ -388,7 +389,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
       {/* ── Introductory film ────────────────────────────────────────────── */}
       <section id="video" style={{ background: "transparent", padding: "46px 0" }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px" }}>
-          <div id="waqf-video-card" className="mia-waqf-video" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 0, background: "var(--deep)", border: "1px solid rgba(201, 154, 46,.5)", borderRadius: 12, overflow: "hidden" }}>
+          <div id="waqf-video-card" className="mia-waqf-video" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 0, background: "var(--deep)", border: "1px solid rgb(var(--c-sky-400) / .5)", borderRadius: 12, overflow: "hidden" }}>
             <div className="wv-head" style={{ position: "relative", display: "grid", gap: 14, alignContent: "center", padding: 40, justifyItems: "start" }}>
               <div aria-hidden="true" data-aqsa-pattern="" style={{ ...pattern(520), opacity: 0.09 }} />
               <h2 style={{ position: "relative", margin: 0, fontSize: "clamp(22px,2.4vw,32px)", lineHeight: 1.35, fontWeight: 900, color: "#fff" }}>{t("videoTitle")}</h2>
@@ -444,7 +445,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
               <h3 style={{ margin: 0, fontSize: 17, fontWeight: 900, color: "var(--deep)" }}>{t("aboutCost")}</h3>
               <p style={{ margin: 0, fontSize: 15, lineHeight: 2, color: "var(--muted)" }}>{t("meterText2")}</p>
             </article>
-            <article style={{ ...detailCard("var(--sand)", "var(--gold)"), border: "1px solid rgba(201, 154, 46,.4)" }}>
+            <article style={{ ...detailCard("var(--sand)", "var(--gold)"), border: "1px solid rgb(var(--c-sky-400) / .4)" }}>
               <span style={{ fontSize: 12, fontWeight: 900, color: "var(--gold)", letterSpacing: ".06em" }}>{t("unitShare")}</span>
               <p style={{ margin: 0, fontSize: 15, lineHeight: 2, color: "var(--deep)" }}>{t("meterText3")}</p>
             </article>
@@ -461,7 +462,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
           <div id="wq-aid" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 16 }}>
             {AID_TYPES.map((aid) => (
               <a key={aid.key} href="#meter-picker" className="wq-aid-card" style={{ textDecoration: "none", color: "inherit", cursor: "pointer", border: "1px solid rgba(255,255,255,.22)", borderRadius: 12, padding: "26px 18px", display: "grid", justifyItems: "center", gap: 12, textAlign: "center", background: "rgba(255,255,255,.05)", transition: "all .2s cubic-bezier(.22,.61,.36,1)" }}>
-                <span style={{ width: 46, height: 46, borderRadius: "50%", background: "rgba(201, 154, 46,.18)", display: "grid", placeItems: "center", color: "var(--gold)" }}>
+                <span style={{ width: 46, height: 46, borderRadius: "50%", background: "rgb(var(--c-sky-400) / .18)", display: "grid", placeItems: "center", color: "var(--gold)" }}>
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {AID_ICONS[aid.icon]}
                   </svg>

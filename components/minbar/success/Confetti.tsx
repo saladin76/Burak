@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { SITE_COLORS } from "@/lib/site-config";
 
 /**
  * One burst of confetti in the site's own palette, drawn on a canvas that
@@ -15,7 +16,8 @@ import { useEffect, useRef } from "react";
  * package in for the one page that uses it is not worth the kilobytes.
  */
 
-const COLOURS = ["#C99A2E", "#F1C766", "#007DA5", "#F5F9FB", "#002A3B", "#E8D7A8"];
+/* Identity colours: the waves of giving, the action blue, petrol and the campaign yellow. */
+const COLOURS = [SITE_COLORS.action, SITE_COLORS.tile, SITE_COLORS.waves[4], SITE_COLORS.sun, SITE_COLORS.navy, SITE_COLORS.ground];
 
 interface Piece {
   x: number;

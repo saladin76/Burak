@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import { SUPPORTED_LOCALES } from "../../lib/locales";
 import { emailUnsubscribeCopy } from "../../lib/communication/unsubscribe-copy";
+import * as siteConfig from "../../lib/site-config";
 function load<T>(file: string, dependencies: Record<string, unknown>) {
   const loaded = { exports: {} };
   const source = ts.transpileModule(readFileSync(file, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -14,7 +15,7 @@ function load<T>(file: string, dependencies: Record<string, unknown>) {
 }
 test("marketing email footers use a complete, distinct local copy in every supported language", () => {
   const service = load<{ appendMarketingUnsubscribeFooter: (body: string, url: string, locale: string) => string }>("lib/communication/email-unsubscribe.ts", {
-    "server-only": {}, crypto: {}, "@/lib/server-base-url": {}, "./unsubscribe-copy": { emailUnsubscribeCopy },
+    "server-only": {}, crypto: {}, "@/lib/server-base-url": {}, "./unsubscribe-copy": { emailUnsubscribeCopy }, "../site-config": siteConfig,
   });
   const labels = new Set<string>();
   for (const locale of SUPPORTED_LOCALES) {

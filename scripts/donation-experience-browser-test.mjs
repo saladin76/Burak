@@ -26,7 +26,7 @@ const event=(index)=>({id:"payment:"+ids[index],at:"2026-11-01T12:00:00Z",title:
 const server=createServer(async(req,res)=>{const url=new URL(req.url,"http://fixture"),json=value=>{res.setHeader("Content-Type","application/json");res.end(JSON.stringify(value));};
   if(url.pathname==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(bundle.outputFiles[0].contents);}
   if(url.pathname==="/style.css"){res.setHeader("Content-Type","text/css");return res.end(css);}
-  if(url.pathname==="/font.woff2"){res.setHeader("Content-Type","font/woff2");return res.end(await readFile("public/fonts/cairo/cairo-200-1000-arabic-714d40cf.woff2"));}
+  if(url.pathname==="/font.woff2"){res.setHeader("Content-Type","font/woff2");return res.end(await readFile("public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-arabic-a9cefdca.woff2"));}
   if(url.pathname.startsWith("/banks/")){res.setHeader("Content-Type","image/png");return res.end(await readFile("public"+url.pathname));}
   if(url.pathname==="/api/global-settings")return json({teamSupportEnabled:false,cartUpsell:{items:[]}});
   if(url.pathname==="/api/admin/site-notifications"){

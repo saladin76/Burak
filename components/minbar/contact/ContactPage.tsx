@@ -285,7 +285,7 @@ export default function ContactPage() {
                 className="cf-card cf-in"
                 style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "20px 22px", background: "var(--sand)", borderInlineStart: "3px solid var(--gold)" }}
               >
-                <span aria-hidden="true" style={{ flex: "0 0 auto", display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 9, background: "rgba(201, 154, 46,.14)", color: "var(--gold)" }}>
+                <span aria-hidden="true" style={{ flex: "0 0 auto", display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 9, background: "rgb(var(--c-sky-400) / .14)", color: "var(--gold)" }}>
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                     {ICONS[card.icon]}
                   </svg>

@@ -25,7 +25,7 @@ function harness() {
     "react/jsx-runtime": { jsx: (type: unknown, props: Record<string, unknown>) => ({ type, props }), jsxs: (type: unknown, props: Record<string, unknown>) => ({ type, props }), Fragment: "fragment" },
     "next/navigation": { useRouter: () => ({ push: (url: string) => navigation.push(url) }) },
     "next-intl": { useLocale: () => "ar", useTranslations: (namespace: string) => (key: string) => `${namespace}.${key}` },
-    "@/components/minbar/ds": { Button: "button" }, "@/lib/minbar/routes": { miaPath: (page: string) => `/ar/${page}` },
+    "@/components/minbar/ds": { Button: "button" }, "@/lib/site-config": { SITE_COLORS: { accent: "#3AAFC9", accentDark: "#007DA5", waves: [] } }, "@/lib/minbar/routes": { miaPath: (page: string) => `/ar/${page}` },
     "@/lib/minbar/cart": { addToCart: (item: unknown) => cart.push(item) },
     "@/lib/minbar/waqf": { WAQF_MAX_COUNT: 100, WAQF_UNIT_PRICE_USD: { share: 100, meter: 1500 } },
     "@/hooks/useMinbarMoney": { useMinbarMoney: () => ({ format: String, formatNumber: String }) },

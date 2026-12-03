@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_COLORS } from "@/lib/site-config";
 import { decimalAmount } from "@/lib/minbar/numeric-input";
 import { useQuietFloatingButtons } from "@/hooks/useQuietFloatingButtons";
 import { useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
@@ -207,17 +208,17 @@ export default function RecurringPage({ projects, settings = DEFAULT_RECURRING_P
           <div style={{ display: "grid", gap: 16, justifyItems: "center", textAlign: "center" }}>
             {/* Al-Baqarah 261  the verse on multiplied reward. Arabic always. */}
             <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 14, maxWidth: "74ch", fontFamily: "var(--font-quran)", color: "var(--deep)", fontSize: "clamp(15px,1.5vw,17px)", lineHeight: 1.9 }}>
-              <span aria-hidden="true" style={{ flex: "1 1 auto", height: 1, background: "rgba(201, 154, 46,.4)", maxWidth: 60 }} />
+              <span aria-hidden="true" style={{ flex: "1 1 auto", height: 1, background: "rgb(var(--c-sky-400) / .4)", maxWidth: 60 }} />
               <span dir="rtl">{verse.arabic}</span>
-              <span aria-hidden="true" style={{ flex: "1 1 auto", height: 1, background: "rgba(201, 154, 46,.4)", maxWidth: 60 }} />
+              <span aria-hidden="true" style={{ flex: "1 1 auto", height: 1, background: "rgb(var(--c-sky-400) / .4)", maxWidth: 60 }} />
             </p>
             {verse.translation ? (
               <>
                 <p style={{ margin: "8px 0 0", maxWidth: "72ch", fontSize: 14, lineHeight: 1.85, color: "var(--muted)", textWrap: "pretty" }}>{verse.translation}</p>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 10.5, color: "var(--muted)", opacity: 0.8 }}>
-                  <span aria-hidden="true" style={{ width: 20, height: 1, background: "rgba(201, 154, 46,.5)" }} />
+                  <span aria-hidden="true" style={{ width: 20, height: 1, background: "rgb(var(--c-sky-400) / .5)" }} />
                   {verse.attribution}
-                  <span aria-hidden="true" style={{ width: 20, height: 1, background: "rgba(201, 154, 46,.5)" }} />
+                  <span aria-hidden="true" style={{ width: 20, height: 1, background: "rgb(var(--c-sky-400) / .5)" }} />
                 </span>
               </>
             ) : null}
@@ -355,7 +356,7 @@ export default function RecurringPage({ projects, settings = DEFAULT_RECURRING_P
                 <div style={{ display: "grid", gap: 7 }}>
                   <span style={{ fontSize: 11, fontWeight: 800, color: "var(--muted)" }}>{t("timeOfDay")}</span>
                   <div style={{ display: "flex", alignItems: "center", gap: 10, height: 46, padding: "0 14px", background: "#fff", border: "1px solid var(--border)", borderRadius: 8 }}>
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke={SITE_COLORS.accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="9" />
                       <path d="M12 7v5l3 3" />
                     </svg>

@@ -206,7 +206,7 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
             {groups.map((group) => (
               <div key={group.id} className="zk-card" style={{ background: "#fff", border: "1px solid var(--border)", display: "grid", alignContent: "start", transition: "box-shadow .2s ease" }}>
                 <div className="zk-head" style={{ display: "flex", alignItems: "center", gap: 12, padding: "18px 22px", borderBottom: "1px solid var(--border)", background: "#fff", flexWrap: "wrap" }}>
-                  <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 9, background: "rgba(201, 154, 46,.12)", color: group.accent, flex: "0 0 auto" }}>
+                  <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 9, background: "rgb(var(--c-sky-400) / .12)", color: group.accent, flex: "0 0 auto" }}>
                     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       {GROUP_ICONS[group.icon]}
                     </svg>
@@ -258,7 +258,7 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
             </div>
           </div>
 
-          <div id="result" style={{ position: "sticky", top: 92, display: "grid", gap: 14, background: "#fff", border: "1px solid rgba(201, 154, 46,.55)", padding: 24, boxShadow: "0 18px 50px rgba(0, 42, 59,.1)" }}>
+          <div id="result" style={{ position: "sticky", top: 92, display: "grid", gap: 14, background: "#fff", border: "1px solid rgb(var(--c-sky-400) / .55)", padding: 24, boxShadow: "0 18px 50px rgba(0, 42, 59,.1)" }}>
             <b style={{ fontSize: 19 }}>{t("calcSummary")}</b>
             <div style={{ display: "grid", gap: 10, padding: "16px 0", borderBlock: "1px solid var(--border)" }}>
               {summary.map((row) => (
@@ -400,7 +400,7 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
             </div>
           </div>
 
-          <div style={{ display: "grid", gap: 14, padding: 26, background: "#fff", border: "1px solid rgba(201, 154, 46,.5)" }}>
+          <div style={{ display: "grid", gap: 14, padding: 26, background: "#fff", border: "1px solid rgb(var(--c-sky-400) / .5)" }}>
             <b style={{ fontSize: 18 }}>{t("needReview")}</b>
             <p style={{ margin: 0, color: "var(--muted)", fontSize: 15, lineHeight: 1.85 }}>{t("teamHelp")}</p>
             <Button variant="support" href={`https://wa.me/${whatsappNumber}`} full style={{ height: 46 }}>
@@ -428,7 +428,7 @@ export default function ZakatCalculator({ rates, guidePdfHref, whatsappNumber = 
             </a>
           </span>
           {guidePdfHref ? (
-            <a href={guidePdfHref} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 42, padding: "0 18px", border: "1px solid rgba(201, 154, 46,.6)", background: "var(--sand)", color: "var(--deep)", fontWeight: 800, fontSize: 13.5 }}>
+            <a href={guidePdfHref} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 42, padding: "0 18px", border: "1px solid rgb(var(--c-sky-400) / .6)", background: "var(--sand)", color: "var(--deep)", fontWeight: 800, fontSize: 13.5 }}>
               {t("guidePdf")}
             </a>
           ) : null}

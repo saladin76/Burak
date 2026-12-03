@@ -19,7 +19,7 @@ const bundle = await build({ stdin: { contents: `import React from "react";impor
 } }] });
 const css = (await postcss([tailwindcss({ ...require("../tailwind.config.ts").default, content: ["components/dashboard/**/*.tsx", "components/ui/*.tsx", "app/(dashboard)/dashboard/marketing/google-search/*.tsx"] })]).process("@tailwind base;@tailwind components;@tailwind utilities;", { from: undefined })).css;
 const theme = (await readFile("app/[locale]/globals.css", "utf8")).match(/:root\s*\{[\s\S]*?\}/)?.[0] || "";
-const fonts = { "/ar.woff2": await readFile("public/fonts/cairo/cairo-200-1000-arabic-714d40cf.woff2"), "/latin.woff2": await readFile("public/fonts/cairo/cairo-200-1000-latin-caa2f572.woff2") };
+const fonts = { "/ar.woff2": await readFile("public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-arabic-a9cefdca.woff2"), "/latin.woff2": await readFile("public/fonts/ibm-plex-sans-arabic/ibm-plex-sans-arabic-400-latin-653bfd52.woff2") };
 const originalRequest = { connectionId: id, prompt: "Winter fixture", locales: ["en"], countries: ["TR"], projectIds: [id], dailyBudget: 10, containsEuPoliticalAdvertising: false };
 const accounts = [{ id, name: "Fixture Google account", customerId: "1234567890", ready: true, enabled: true }];
 let plan, scenario = "draft", writes = [];

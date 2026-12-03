@@ -1,4 +1,5 @@
 "use client";
+import { SITE_COLORS } from "@/lib/site-config";
 import { albarakaResultPath, navigatePaymentResult, needsPaymentResultCheck } from "@/lib/minbar/payment-handoff";
 import PaymentResultWatcher from "./PaymentResultWatcher";
 import { mixedCartNotice } from "@/lib/donations/mixed-cart-copy";
@@ -776,7 +777,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
               </div>
 
               {method === "bank" && selectedBank ? (
-                <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.4)", borderRadius: 10 }}>
+                <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgb(var(--c-sky-400) / .4)", borderRadius: 10 }}>
                   <b style={{ fontSize: 13.5 }}>{t("bankHeading")}</b>
                   <label style={{ display: "grid", gap: 6 }}>
                     <span style={{ fontSize: 11, fontWeight: 800, color: "var(--muted)" }}>{t("bank")}</span>
@@ -864,7 +865,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
                   ))}
 
                   <span style={{ display: "flex", alignItems: "flex-start", gap: 7, fontSize: 12.5, color: "var(--deep)", lineHeight: 1.7 }}>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 3 }}>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke={SITE_COLORS.accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 auto", marginTop: 3 }}>
                       <path d="M12 16V8M8 12l4-4 4 4" />
                       <path d="M4 20h16" />
                     </svg>
@@ -980,7 +981,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
 
             {planFrequency && items.some(item => item.freqKey === "once") ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm leading-7 text-emerald-900">{mixedCartNotice(locale)}</p> : null}
             {planFrequency && nextChargeText ? (
-              <div className="pay-recurring-terms" style={{ display: "grid", gap: 2, fontSize: 12.5, lineHeight: 1.7, color: "var(--deep)", padding: "10px 12px", background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.4)", borderRadius: 8 }}>
+              <div className="pay-recurring-terms" style={{ display: "grid", gap: 2, fontSize: 12.5, lineHeight: 1.7, color: "var(--deep)", padding: "10px 12px", background: "var(--sand)", border: "1px solid rgb(var(--c-sky-400) / .4)", borderRadius: 8 }}>
                 <b>{tCommon(planFrequency === "DAILY" ? "freqDaily" : planFrequency === "FRIDAY" ? "freqFriday" : "freqMonthly")}</b>
                 <span>{tRecurring("firstChargeToday", { cadence: tRecurring(planFrequency === "DAILY" ? "cadenceDaily" : planFrequency === "FRIDAY" ? "cadenceFriday" : "cadenceMonthly") })}</span>
                 <span>{recurringBillingPolicy(locale, planFrequency)}</span>

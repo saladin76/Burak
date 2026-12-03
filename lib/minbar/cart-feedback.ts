@@ -1,3 +1,4 @@
+import { SITE_COLORS } from "../site-config";
 /**
  * "It went into the basket, and the basket is up there."
  *
@@ -51,8 +52,8 @@ export function flyToCart(from: DOMRect | HTMLElement | null): void {
     display: "grid",
     placeItems: "center",
     borderRadius: "50%",
-    background: "radial-gradient(circle at 35% 30%, #F4D58A, #C99A2E 60%, #AC7F22)",
-    boxShadow: "0 0 0 3px rgba(201, 154, 46,.35), 0 10px 24px rgba(201, 154, 46,.55)",
+    background: `radial-gradient(circle at 35% 30%, ${SITE_COLORS.ramps.teal[300]}, ${SITE_COLORS.action} 60%, ${SITE_COLORS.ramps.teal[700]})`,
+    boxShadow: "0 0 0 3px rgba(0, 125, 165, .35), 0 10px 24px rgba(0, 125, 165, .55)",
     zIndex: "400",
     pointerEvents: "none",
   } satisfies Partial<CSSStyleDeclaration>);

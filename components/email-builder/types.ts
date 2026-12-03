@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_COLORS, SITE_CONFIG, emailLogoFor, siteName } from "@/lib/site-config";
 import type { TReaderDocument } from "@usewaypoint/email-builder";
 import { dt } from "@/lib/dashboard/i18n";
 
@@ -62,7 +62,7 @@ export function makeBlock(type: BlockType): { id: string; block: Record<string, 
             style: {
               padding: { top: 16, bottom: 16, right: 24, left: 24 },
               textAlign: "right",
-              color: "#1F2937",
+              color: SITE_COLORS.navy,
               fontWeight: "bold",
             },
           },
@@ -80,7 +80,7 @@ export function makeBlock(type: BlockType): { id: string; block: Record<string, 
               fontWeight: "normal",
               fontSize: 16,
               textAlign: "right",
-              color: "#374151",
+              color: SITE_COLORS.ink,
             },
           },
         },
@@ -97,8 +97,8 @@ export function makeBlock(type: BlockType): { id: string; block: Record<string, 
               buttonStyle: "rectangle",
               size: "medium",
               fullWidth: false,
-              buttonBackgroundColor: "#FA5D17",
-              buttonTextColor: "#FFFFFF",
+              buttonBackgroundColor: SITE_COLORS.action,
+              buttonTextColor: SITE_COLORS.white,
             },
             style: {
               padding: { top: 16, bottom: 16, right: 24, left: 24 },
@@ -145,7 +145,7 @@ export function makeBlock(type: BlockType): { id: string; block: Record<string, 
         block: {
           type: "Divider",
           data: {
-            props: { lineColor: "#E5E7EB", lineHeight: 1 },
+            props: { lineColor: SITE_COLORS.ramps.stone[200], lineHeight: 1 },
             style: {
               padding: { top: 12, bottom: 12, right: 24, left: 24 },
               backgroundColor: "transparent",
@@ -170,7 +170,7 @@ export function makeBlock(type: BlockType): { id: string; block: Record<string, 
             props: { contents: dt("<p style=\"text-align:center\">HTML خام</p>") },
             style: {
               padding: { top: 8, bottom: 8, right: 24, left: 24 },
-              color: "#374151",
+              color: SITE_COLORS.ink,
               fontSize: 14,
             },
           },
@@ -183,15 +183,31 @@ export function defaultDocument(): EmailDocument {
   const greetingId = newBlockId("heading");
   const bodyId = newBlockId("text");
   const ctaId = newBlockId("button");
+  const logoId = newBlockId("image");
+  const ruleId = newBlockId("divider");
   return {
     root: {
       type: "EmailLayout",
       data: {
-        backdropColor: "#F8F8F8",
-        canvasColor: "#FFFFFF",
-        textColor: "#242424",
+        backdropColor: SITE_COLORS.ground,
+        canvasColor: SITE_COLORS.white,
+        textColor: SITE_COLORS.ink,
         fontFamily: "MODERN_SANS",
-        childrenIds: [greetingId, bodyId, ctaId],
+        childrenIds: [logoId, ruleId, greetingId, bodyId, ctaId],
+      },
+    },
+    [logoId]: {
+      type: "Image",
+      data: {
+        props: { url: emailLogoFor("ar"), alt: siteName("ar"), linkHref: SITE_CONFIG.url, width: 200, contentAlignment: "middle" },
+        style: { padding: { top: 28, bottom: 16, right: 24, left: 24 }, textAlign: "center", backgroundColor: SITE_COLORS.white },
+      },
+    },
+    [ruleId]: {
+      type: "Divider",
+      data: {
+        props: { lineColor: SITE_COLORS.accent, lineHeight: 2 },
+        style: { padding: { top: 0, bottom: 8, right: 24, left: 24 }, backgroundColor: "transparent" },
       },
     },
     [greetingId]: {
@@ -201,6 +217,7 @@ export function defaultDocument(): EmailDocument {
         style: {
           padding: { top: 24, bottom: 8, right: 24, left: 24 },
           textAlign: "right",
+          color: SITE_COLORS.navy,
         },
       },
     },
@@ -219,11 +236,17 @@ export function defaultDocument(): EmailDocument {
     [ctaId]: {
       type: "Button",
       data: {
-        props: { text: dt("زيارة الموقع"), url: SITE_CONFIG.url, buttonStyle: "rectangle" },
+        props: {
+          text: dt("زيارة الموقع"),
+          url: SITE_CONFIG.url,
+          buttonStyle: "rounded",
+          buttonBackgroundColor: SITE_COLORS.action,
+          buttonTextColor: SITE_COLORS.white,
+        },
         style: {
           padding: { top: 8, bottom: 32, right: 24, left: 24 },
-          backgroundColor: "#FA5D17",
-          color: "#FFFFFF",
+          fontWeight: "bold",
+          textAlign: "center",
         },
       },
     },

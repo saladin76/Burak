@@ -263,7 +263,7 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
           </Link>
           {shares ? (
             /* The price of one share sits beside the name it buys. */
-            <span style={{ flex: "0 0 auto", padding: "5px 11px", borderRadius: 999, background: "rgba(201, 154, 46,.2)", border: "1px solid rgba(201, 154, 46,.55)", color: "#fff", fontSize: 12, fontWeight: 900, whiteSpace: "nowrap" }}>
+            <span style={{ flex: "0 0 auto", padding: "5px 11px", borderRadius: 999, background: "rgb(var(--c-sky-400) / .2)", border: "1px solid rgb(var(--c-sky-400) / .55)", color: "#fff", fontSize: 12, fontWeight: 900, whiteSpace: "nowrap" }}>
               {tShares("pricePer", { price: sharePrice?.label ?? format(shares.priceUSD), unit: unitWord(1) })}
             </span>
           ) : null}

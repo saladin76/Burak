@@ -61,7 +61,7 @@ export function BlockList({ doc, selectedId, onChange, onSelect }: Props) {
                 type="button"
                 onClick={() => addBlock(b)}
                 title={b.description}
-                className="flex flex-col items-center gap-0.5 rounded-md border border-border bg-white px-1 py-1.5 text-[10px] font-medium leading-tight text-slate-600 transition-colors hover:border-[#025EB8]/60 hover:bg-[#025EB8]/5 hover:text-[#025EB8]"
+                className="flex flex-col items-center gap-0.5 rounded-md border border-border bg-white px-1 py-1.5 text-[10px] font-medium leading-tight text-slate-600 transition-colors hover:border-teal-500/60 hover:bg-teal-500/5 hover:text-teal-500"
               >
                 <Icon className="h-3.5 w-3.5" />
                 <span className="w-full truncate text-center">{b.label}</span>
@@ -77,8 +77,8 @@ export function BlockList({ doc, selectedId, onChange, onSelect }: Props) {
           className={cn(
             "rounded-md border px-2.5 py-1.5 cursor-pointer transition-colors text-start",
             selectedId === "root" || !selectedId
-              ? "border-[#025EB8] bg-[#025EB8]/5"
-              : "border-border hover:border-[#025EB8]/50"
+              ? "border-teal-500 bg-teal-500/5"
+              : "border-border hover:border-teal-500/50"
           )}
         >
           <div className="text-xs font-semibold text-slate-700">{dt("إعدادات البريد")}</div>
@@ -103,8 +103,8 @@ export function BlockList({ doc, selectedId, onChange, onSelect }: Props) {
               className={cn(
                 "rounded-md border px-2 py-1 cursor-pointer transition-colors flex items-center gap-1.5",
                 selected
-                  ? "border-[#025EB8] bg-[#025EB8]/5"
-                  : "border-border hover:border-[#025EB8]/50 bg-white"
+                  ? "border-teal-500 bg-teal-500/5"
+                  : "border-border hover:border-teal-500/50 bg-white"
               )}
             >
               {React.createElement(BLOCK_ICONS[block.type] ?? Type, { className: "w-3.5 h-3.5 text-slate-400 shrink-0" })}

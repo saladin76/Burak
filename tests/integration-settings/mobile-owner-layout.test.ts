@@ -2,12 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 const read = (p: string) => fs.readFileSync(p, "utf8");
-test("owner layout 22 Nov: WhatsApp in the header, assistant as a bar, bottom bar hides while scrolling, three icon-only items", () => {
-  const h = read("components/minbar/shell/Header.tsx");
-  assert.match(h, /className="mia-circle mia-wa-head"/); assert.match(h, /href=\{`https:\/\/wa\.me\/\$\{SITE_CONFIG\.contact\.whatsapp\}`\}/);
-  assert.match(read("components/minbar/shell/MobileBottomNav.tsx"), /\["home", "achievementVideos", "account"\]\.includes\(item\.route\) \? null :/);
+test("design phone layout: WhatsApp and the assistant live in the bottom bar, which slides in after scrolling", () => {
+  const bar = read("components/minbar/shell/MobileBottomNav.tsx");
+  assert.match(bar, /href=\{WHATSAPP_URL\}/);
+  assert.match(bar, /onClick=\{\(\) => openConcierge\(\)\}/);
+  assert.match(bar, /setShow\(window\.scrollY > 400\)/);
+  assert.match(bar, /show \? "translate-y-0" : "translate-y-full"/);
+  // The desktop WhatsApp button (design layout) is large-screen only.
+  assert.match(read("components/minbar/shell/Footer.tsx"), /className="bk-wa-fab no-print fixed bottom-5 start-5 z-30 hidden [^"]*lg:grid"/);
   const css = read("styles/minbar/minbar.css");
-  assert.match(css, /\.mia-wa-fab \{ display: none !important; \}/);
-  assert.match(css, /html\[data-mia-scrolling="1"\] \.mia-mobile-bottom-nav \{ translate: 0 140%;/);
   assert.match(css, /\.cg-launch-wrap \.cg-launcher-label \{ display: inline !important; \}/);
 });

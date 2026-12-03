@@ -6,22 +6,22 @@ import ThanksCertificatePortrait from "@/components/minbar/certificates/ThanksCe
 import WaqfCertificateSheet from "@/components/minbar/certificates/WaqfCertificateSheet";
 import ReceiptSheet, { RECEIPT_RESPONSIVE_CSS } from "@/components/minbar/certificates/ReceiptSheet";
 import type { ReceiptDocument, ThanksDocument, WaqfDocument } from "./documents";
+import { SITE_COLORS, SITE_FONTS } from "../site-config";
 
 /**
  * Self-contained HTML for each document, for the PDF renderer.
  *
  * The same React sheets the site shows are rendered to static markup inside
- * a minimal page: the two fonts the templates load, the page size and the
- * print rules copied from `@media print` in the handoff files. Assets are
- * absolute URLs on the site's origin, so the headless browser fetches the
- * same PNGs the pages use.
+ * a minimal page: the three brand fonts (`/fonts/certificates.css`), the
+ * page size and the print rules. Assets are absolute URLs on the site's
+ * origin, so the headless browser fetches the same files the pages use.
  */
 
 const BASE_CSS = `
-  :root { --font-cairo: Cairo; --font-amiri: Amiri; --font-quran: Amiri; }
+  :root { --font-plex: ${SITE_FONTS.stack.body}; --font-kufi: ${SITE_FONTS.stack.heading}; --font-amiri: ${SITE_FONTS.stack.verse}; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   html, body { margin: 0; padding: 0; background: #fff; color-scheme: light; }
-  body { font-family: Cairo, system-ui, sans-serif; color: #002A3B; line-height: 1.5; }
+  body { font-family: ${SITE_FONTS.stack.body}; color: ${SITE_COLORS.ink}; line-height: 1.5; }
 `;
 
 async function toMarkup(element: ReactElement): Promise<string> {
@@ -32,11 +32,12 @@ async function toMarkup(element: ReactElement): Promise<string> {
 }
 
 function page(lang: string, dir: "rtl" | "ltr", css: string, body: string, assetBase: string): string {
-  // Every supported locale is covered by Cairo/Amiri; `scriptFonts` stays as the
-  // hook for a future script that needs its own document font.
+  // Every supported locale is covered by IBM Plex Sans Arabic, Reem Kufi and
+  // Amiri; `scriptFonts` stays as the hook for a future script that needs its
+  // own document font.
   const scriptFonts: Record<string, { family: string; sample: string }> = {};
   const scriptFont = scriptFonts[lang];
-  const scriptCss = scriptFont ? `:root{--font-cairo:Cairo,'${scriptFont.family}';--font-amiri:Amiri,'${scriptFont.family}'}body{font-family:var(--font-cairo),sans-serif}` : "";
+  const scriptCss = scriptFont ? `body{font-family:${SITE_FONTS.stack.body},'${scriptFont.family}'}` : "";
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${dir}"${scriptFont ? ` data-document-font="${scriptFont.family}" data-document-font-sample="${scriptFont.sample}"` : ""}>
 <head>

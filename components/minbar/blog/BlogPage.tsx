@@ -46,7 +46,7 @@ function chipStyle(active: boolean) {
     border: "1px solid transparent",
     borderInlineStartWidth: 3,
     borderInlineStartColor: active ? "var(--gold)" : "transparent",
-    background: active ? "rgba(201, 154, 46,.12)" : "transparent",
+    background: active ? "rgb(var(--c-sky-400) / .12)" : "transparent",
     color: active ? "#002A3B" : "var(--muted)",
     transition: "all .18s ease",
   };

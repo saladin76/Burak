@@ -31,7 +31,7 @@ export default function ProjectUpdatePost({ update, projectTitle }: { update: Mi
       <header style={{ display: "flex", alignItems: "center", gap: 11 }}>
         <span
           aria-hidden="true"
-          style={{ flex: "0 0 auto", width: 42, height: 42, borderRadius: "50%", border: "1px solid rgba(201, 154, 46,.45)", background: `#fff center/70% no-repeat url('${SITE_CONFIG.logo.mark}')` }}
+          style={{ flex: "0 0 auto", width: 42, height: 42, borderRadius: "50%", border: "1px solid rgb(var(--c-sky-400) / .45)", background: `#fff center/70% no-repeat url('${SITE_CONFIG.logo.mark}')` }}
         />
         <span style={{ display: "grid", gap: 1, minWidth: 0 }}>
           <b style={{ fontSize: 14.5, lineHeight: 1.4 }}>{siteName(locale)}</b>

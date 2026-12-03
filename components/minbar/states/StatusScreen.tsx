@@ -20,7 +20,7 @@ export type StatusTone = "error" | "neutral" | "pending" | "success";
 const TONES: Record<StatusTone, { color: string; background: string }> = {
   error: { color: "var(--red)", background: "rgba(0, 125, 165,.1)" },
   neutral: { color: "var(--muted)", background: "var(--sand)" },
-  pending: { color: "var(--gold)", background: "rgba(201, 154, 46,.14)" },
+  pending: { color: "var(--gold)", background: "rgb(var(--c-sky-400) / .14)" },
   success: { color: "var(--green)", background: "rgba(86, 105, 58,.1)" },
 };
 

@@ -62,7 +62,7 @@ export default function PublicationsPage({ booklets }: { booklets: CmsDocument[]
               <span aria-hidden="true" style={{ position: "relative", display: "block", aspectRatio: "3 / 4", background: "var(--sand)", overflow: "hidden", borderBottom: "3px solid var(--gold)", backgroundImage: booklet.coverImage ? `url('${booklet.coverImage}')` : undefined, backgroundSize: "cover", backgroundPosition: "center" }} />
 
               <span style={{ display: "grid", gap: 9, padding: 15 }}>
-                <span style={{ display: "inline-flex", width: "fit-content", padding: "4px 12px", borderRadius: 999, background: "rgba(201, 154, 46,.14)", border: "1px solid rgba(201, 154, 46,.4)", color: "#8A5D16", fontSize: 9, fontWeight: 900, letterSpacing: ".02em", whiteSpace: "nowrap" }}>
+                <span style={{ display: "inline-flex", width: "fit-content", padding: "4px 12px", borderRadius: 999, background: "rgb(var(--c-sky-400) / .14)", border: "1px solid rgb(var(--c-sky-400) / .4)", color: "#8A5D16", fontSize: 9, fontWeight: 900, letterSpacing: ".02em", whiteSpace: "nowrap" }}>
                   {t("bookletTagFoundation")}
                 </span>
                 {/* A book title and an author's name keep their own script and

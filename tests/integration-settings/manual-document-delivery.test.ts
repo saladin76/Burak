@@ -1,4 +1,5 @@
 import * as font from "../../lib/templates/font";
+import * as emailLayout from "../../lib/templates/email-layout";
 import assert from "node:assert/strict";
 import test from "node:test";
 import vm from "node:vm";
@@ -39,7 +40,7 @@ function deliveryFixture(options: { unknown?: boolean; beforeProviderFailure?: b
     "../donations/gift-delivery-state": { readGiftDeliveryState }, "../locales": locales, "../site-config": siteConfig,
     "../payment-public-origin": { paymentPublicOrigin: () => SITE_CONFIG.url },
     "../templates/receipt-localization": { RECEIPT_BRANDS: { tr: siteName("tr") } },
-    "./manual-copy": copy, "../templates/email-assets": { INSTITUTION_EMAIL_LOGO_PATH: SITE_CONFIG.logo.emailAr },
+    "./manual-copy": copy, "../templates/email-layout": emailLayout, "../templates/email-assets": { INSTITUTION_EMAIL_LOGO_PATH: SITE_CONFIG.logo.emailAr },
     "./manual-render": { issuedDocumentToken: () => "scoped-token", manualDocumentTitle: () => "Bağış Belgesi", manualDocumentPdf: async () => { pdfs++; if (options.beforeProviderFailure) throw new Error("PDF_UNAVAILABLE"); return { filename: "document.pdf", pdf: Buffer.from("%PDF-fixture") }; } },
   };
   return { row, sent, run: load<{ deliverIssuedCertificate: (id: string, channel: "EMAIL" | "WHATSAPP") => Promise<{ ok: boolean; alreadySent?: boolean; reason?: string }> }>("lib/certificates/manual-delivery.ts", deps).deliverIssuedCertificate, stats: () => ({ providers, archives, pdfs }) };
@@ -52,7 +53,7 @@ test("manual document delivery accepts each channel once, archives email with PD
   assert.equal((await f.run(f.row.id, "WHATSAPP")).alreadySent, true);
   assert.deepEqual(f.stats(), { providers: 2, archives: 1, pdfs: 2 });
   assert.equal(f.sent[0].attachments![0].contentType, "application/pdf");
-  assert.ok(f.sent[0].html!.includes("Cairo") && f.sent[0].html!.includes(SITE_CONFIG.url + SITE_CONFIG.logo.emailAr));
+  assert.ok(f.sent[0].html!.includes(SITE_CONFIG.fonts.family.body) && f.sent[0].html!.includes(SITE_CONFIG.url + SITE_CONFIG.logo.emailLatin));
   assert.ok(!/[\u0600-\u06ff]/.test(f.sent[0].html!));
   assert.equal(f.sent[1].templateName, "mia_document_delivery_v1");
   assert.equal(f.sent[1].sender!.id, "default");

@@ -1,5 +1,8 @@
 import { SITE_CONFIG } from "../site-config";
 export const INSTITUTION_EMAIL_LOGO_PATH = SITE_CONFIG.logo.emailAr;
+/** The PNG email wordmark for a locale: Arabic for `ar`, the Latin wordmark for every other locale. */
+export const emailLogoPathFor = (locale?: string | null): string =>
+  locale?.toLowerCase().split(/[-_]/)[0] === "ar" ? SITE_CONFIG.logo.emailAr : SITE_CONFIG.logo.emailLatin;
 
 /** Email clients cannot resolve relative paths; many strip base64 image URLs.
  * Repair the identifiable institutional logo without replacing donor/project photos. */

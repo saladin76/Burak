@@ -12,7 +12,7 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 export type BadgeTone = "gold" | "red" | "green" | "deep" | "onImage";
 
 const TONES: Record<BadgeTone, { fg: string; bg: string; bd: string }> = {
-  gold: { fg: "var(--gold)", bg: "rgba(201, 154, 46,.12)", bd: "rgba(201, 154, 46,.32)" },
+  gold: { fg: "var(--gold)", bg: "rgb(var(--c-sky-400) / .12)", bd: "rgb(var(--c-sky-400) / .32)" },
   red: { fg: "var(--red)", bg: "rgba(0, 125, 165,.10)", bd: "rgba(0, 125, 165,.30)" },
   green: { fg: "var(--green)", bg: "rgba(86, 105, 58,.12)", bd: "rgba(86, 105, 58,.30)" },
   deep: { fg: "var(--deep)", bg: "rgba(0, 42, 59,.06)", bd: "var(--border)" },

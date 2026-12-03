@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_COLORS } from "@/lib/site-config";
 import { PublicRichText } from "@/components/content/PublicRichText";
 
 import { useEffect, useState } from "react";
@@ -125,8 +126,8 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
       <section style={{ position: "relative", zIndex: 1, padding: "34px 0 40px" }}>
         <span aria-hidden="true" style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
           <svg viewBox="0 0 220 220" style={{ position: "absolute", insetInlineEnd: -40, top: -30, width: 220, height: 220, opacity: 0.06 }}>
-            <path d="M110 220V140a70 70 0 0 1 70-70h40" fill="none" stroke="var(--gold)" strokeWidth="2" />
-            <circle cx="180" cy="70" r="5" fill="var(--gold)" />
+            <path d="M110 220V140a70 70 0 0 1 70-70h40" fill="none" stroke={SITE_COLORS.accent} strokeWidth="2" />
+            <circle cx="180" cy="70" r="5" fill={SITE_COLORS.accent} />
           </svg>
         </span>
 
@@ -161,7 +162,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
                       key={category.id}
                       /* By id: the category route resolves it to the canonical, localised page. */
                       href={`/${locale}/category/${category.id}`}
-                      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 999, border: "1px solid rgba(201, 154, 46,.5)", background: "var(--sand)", color: "#8a5d16", fontSize: 12.5, fontWeight: 900 }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 999, border: "1px solid rgb(var(--c-sky-400) / .5)", background: "var(--sand)", color: "#8a5d16", fontSize: 12.5, fontWeight: 900 }}
                     >
                       <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                       {category.label}
@@ -281,7 +282,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
               </span>
             </Link>
 
-            <Link href={miaPath("waqf", locale)} style={{ display: "grid", gap: 7, padding: "20px 22px", borderRadius: 12, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.5)" }}>
+            <Link href={miaPath("waqf", locale)} style={{ display: "grid", gap: 7, padding: "20px 22px", borderRadius: 12, background: "var(--sand)", border: "1px solid rgb(var(--c-sky-400) / .5)" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11.5, fontWeight: 900, letterSpacing: ".06em", color: "#8a5d16" }}>
                 <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                 {tNav("waqf")}

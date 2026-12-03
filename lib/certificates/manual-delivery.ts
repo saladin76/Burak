@@ -9,11 +9,11 @@ import { createDeliveryRecord, markDeliveryStatus } from "../communication/deliv
 import { sendPreparedDelivery } from "../communication/provider-router";
 import { sendGiftWhatsapp } from "../donations/gift-whatsapp";
 import { readGiftDeliveryState, type GiftDeliveryState } from "../donations/gift-delivery-state";
-import { localeDirection, type SupportedLocale } from "../locales";
+import type { SupportedLocale } from "../locales";
 import { paymentPublicOrigin } from "../payment-public-origin";
 import { RECEIPT_BRANDS } from "../templates/receipt-localization";
 import { MANUAL_DOCUMENT_TEMPLATE, MANUAL_DOCUMENT_TEXT, manualDocumentTemplate } from "./manual-copy";
-import { INSTITUTION_EMAIL_LOGO_PATH } from "../templates/email-assets";
+import { emailButton, emailHeading, emailPanel, emailParagraph, emailShell } from "../templates/email-layout";
 import { issuedDocumentToken, manualDocumentPdf, manualDocumentTitle, type ManualDocument } from "./manual-render";
 
 export async function deliverIssuedCertificate(id: string, channel: "EMAIL" | "WHATSAPP") {
@@ -51,7 +51,16 @@ export async function deliverIssuedCertificate(id: string, channel: "EMAIL" | "W
     }
     const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!);
     const [greeting, intro, closing] = MANUAL_DOCUMENT_TEXT[locale];
-    const html = automaticEmailHtml(`<html lang="${locale}" dir="${localeDirection(locale)}"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"></head><body style="font-family:Cairo,Arial,sans-serif;background:#f8f6f1;padding:24px"><main style="max-width:600px;margin:auto;background:white;padding:28px;border-radius:16px"><img src="${escape(origin + INSTITUTION_EMAIL_LOGO_PATH)}" alt="${escape(RECEIPT_BRANDS[locale])}" width="200" style="display:block;max-width:100%;height:auto"><h1>${escape(title)}</h1><p>${escape(greeting)} ${escape(row.recipientName)}</p><p style="line-height:1.9">${escape(intro)}</p><p>${escape(row.serial)} · ${escape(values["document.date"])}</p><a href="${escape(values["document.url"])}" style="display:inline-block;background:#007DA5;color:white;padding:12px 20px;border-radius:8px;text-decoration:none">${escape(title)}</a><p>${escape(closing)}</p><p>${escape(RECEIPT_BRANDS[locale])}</p></main></body></html>`, locale);
+    const emailBody = [
+      emailHeading(escape(title)),
+      emailParagraph(`${escape(greeting)} ${escape(row.recipientName)}`),
+      emailParagraph(escape(intro)),
+      emailPanel(`<span dir="ltr">${escape(row.serial)}</span> · ${escape(values["document.date"])}`),
+      `<div style="padding:22px 0 14px">${emailButton(escape(title), escape(values["document.url"]))}</div>`,
+      emailParagraph(escape(closing)),
+      emailParagraph(escape(RECEIPT_BRANDS[locale]), "muted"),
+    ].join("");
+    const html = automaticEmailHtml(emailShell({ locale, title, preheader: `${row.serial} · ${values["document.date"]}`, body: emailBody, siteUrl: origin }), locale);
     const archived = await createDeliveryRecord({ channel, provider: "ELASTIC_EMAIL", senderId: routed.sender.id, origin: "MANUAL", purpose: "TRANSACTIONAL", recipientEmail: contact, recipientName: row.recipientName, locale, renderedSubject: title, renderedBody: html, variables: { issuedDocumentId: row.id }, createdBy: row.createdById, status: "RENDERED" });
     if (!archived.ok) throw new Error("ARCHIVE_FAILED");
     providerAttempted = true;

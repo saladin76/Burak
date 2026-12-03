@@ -93,13 +93,13 @@ function Hero({ page, rtl, arrow }: { page: SuperCategoryContent; rtl: boolean; 
           <h1 style={{ margin: 0, fontSize: "clamp(30px,3.6vw,50px)", lineHeight: 1.3, fontWeight: 900, color: "#fff" }}>{page.title}</h1>
 
           {page.subtitle ? (
-            <p style={{ margin: 0, maxWidth: "48ch", fontSize: "clamp(16px,1.6vw,20px)", lineHeight: 1.6, fontWeight: 800, color: "#FFE8B0" }}>{page.subtitle}</p>
+            <p style={{ margin: 0, maxWidth: "48ch", fontSize: "clamp(16px,1.6vw,20px)", lineHeight: 1.6, fontWeight: 800, color: "var(--wave-5)" }}>{page.subtitle}</p>
           ) : null}
 
           {page.verseArabic ? (
             <p
               dir="rtl"
-              style={{ margin: 0, maxWidth: "48ch", fontFamily: "var(--font-amiri), Almarai, Cairo, sans-serif", fontSize: "clamp(17px,1.9vw,23px)", lineHeight: 1.95, fontWeight: 700, color: "#FFE8B0", unicodeBidi: "isolate" }}
+              style={{ margin: 0, maxWidth: "48ch", fontFamily: "var(--font-amiri), Almarai, Cairo, sans-serif", fontSize: "clamp(17px,1.9vw,23px)", lineHeight: 1.95, fontWeight: 700, color: "var(--wave-5)", unicodeBidi: "isolate" }}
             >
               {page.verseArabic}
             </p>
@@ -288,7 +288,7 @@ function Block({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="prg-all"
-                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgb(var(--c-sky-400) / .5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
                   onClick={(event) => {
                     if (!listId || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
                     event.preventDefault();

@@ -14,7 +14,7 @@
  * Palette precedence matters: the `_ds` colour tokens are design-system
  * defaults (--deep #022222 / --red #b34732 / --gold #c98a2b); `design-tokens.css`
  * is the authoritative override the 55 pages were locked against
- * (#002A3B / #007DA5 / #C99A2E). Only the locked values are written here, which
+ * (#002A3B / #007DA5 / var(--gold)). Only the locked values are written here, which
  * is what the static site resolves to  it links `design-tokens.css` after
  * `styles.css`.
  * ───────────────────────────────────────────────────────────────────────────── */
@@ -41,12 +41,17 @@
   --action-support: var(--green);
 
   /* ── Type families ────────────────────────────────────────────────────────── */
-  --font-ar: var(--font-cairo), Cairo, Almarai, Tajawal, system-ui, sans-serif;
-  --font-latin: var(--font-poppins), Poppins, var(--font-montserrat), Montserrat, system-ui, sans-serif;
-  --font-quran: var(--font-amiri), Amiri, "Scheherazade New", serif;
+  /* Burak faces (`SITE_FONTS`): IBM Plex Sans Arabic for body text in every
+     locale, Reem Kufi (AwanZaman when licensed) for headings and figures, Amiri
+     for verses. `--font-plex`, `--font-kufi` and `--font-amiri` are set on
+     <body> by `app/layout.tsx`. */
+  --font-ar: var(--font-plex), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-latin: var(--font-ar);
+  --font-quran: var(--font-amiri), Amiri, serif;
+  --font-display: var(--font-kufi), "Reem Kufi", var(--font-ar);
   --font-sans: var(--font-latin);
   --font-arabic: var(--font-ar);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
   --font-body: var(--font-sans);
 
   /* ── Type scale (clamped) ─────────────────────────────────────────────────── */
@@ -120,7 +125,6 @@
 
 /* Arabic / RTL type swap (from _ds/tokens/typography.css) */
 .mia-scope[dir="rtl"] {
-  --font-heading: var(--font-arabic);
   --font-body: var(--font-arabic);
 }
 
@@ -135,6 +139,8 @@
 }
 .mia-scope * { box-sizing: border-box; }
 .mia-scope[dir="rtl"] { font-family: var(--font-ar); }
+/* Design: headings and figures in the Kufi face (`font-kufi`, `.num`). */
+.mia-scope :is(h1, h2, h3) { font-family: var(--font-heading); }
 .mia-scope img { display: block; max-width: 100%; }
 .mia-scope a { color: inherit; text-decoration: none; }
 .mia-scope button, .mia-scope input, .mia-scope select, .mia-scope textarea { font: inherit; }
@@ -157,7 +163,7 @@
 .mia-scope .brand-wash {
   background:
     linear-gradient(180deg, rgba(245, 249, 251, .96), rgba(234, 243, 247, .55)),
-    radial-gradient(circle at 10% 0, rgba(201, 154, 46, .09), transparent 30%);
+    radial-gradient(circle at 10% 0, rgb(var(--c-sky-400) / .09), transparent 30%);
 }
 
 /* ── Multilingual typography QA ────────────────────────────────
@@ -252,166 +258,28 @@
  * the real one. It was 106px against a 69–71px header, so hydration pulled the
  * whole page up ~36px (PageSpeed: CLS on `main`). Re-measure if the header's
  * rows change. */
-.mia-head-spacer { height: 106px; }
-@media (max-width: 480px) { .mia-head-spacer { height: 102px; } }
-
-.mia-head {
-  position: fixed;
-  top: 0;
-  inset-inline: 0;
-  z-index: 60;
-  border-bottom: 1px solid rgba(201, 154, 46, .55);
-  box-shadow: 0 2px 14px rgba(0, 42, 59, .14);
-  font-family: var(--font-ar, Cairo, Almarai, Tajawal, system-ui, sans-serif);
-}
-.mia-head[data-dir="rtl"] { background: linear-gradient(to left, #B8422F, #006A8C); }
-.mia-head[data-dir="ltr"] { background: linear-gradient(to right, #B8422F, #006A8C); }
 
 /* Al-Aqsa pattern wash, faded toward the start edge. */
-.mia-head::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url("/minbar/assets/patterns/aqsa-white-pattern.webp");
-  background-repeat: repeat;
-  background-size: 240px 240px;
-  opacity: .12;
-  pointer-events: none;
-  overflow: hidden;
-}
-.mia-head[data-dir="rtl"]::before {
-  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), rgba(0, 0, 0, 1));
-  mask-image: linear-gradient(to left, rgba(0, 0, 0, .15), rgba(0, 0, 0, 1));
-}
-.mia-head[data-dir="ltr"]::before {
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, .15), rgba(0, 0, 0, 1));
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, .15), rgba(0, 0, 0, 1));
-}
 
 /* The gold hairline that closes the header. Symmetric, so direction is moot. */
-.mia-head::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2px;
-  z-index: 0;
-  background: linear-gradient(to right, rgba(201, 154, 46, .25), #C99A2E, rgba(201, 154, 46, .25));
-  pointer-events: none;
-}
-
-.mia-head nav a {
-  color: #fff;
-  text-decoration: none;
-  display: inline-block;
-  transition: color .18s ease, border-color .18s ease, transform .18s cubic-bezier(.22, .61, .36, 1);
-}
-.mia-head nav a:hover { color: #FFE8B0; border-bottom-color: #FFE8B0; transform: translateY(-1px); }
-
-.mia-head .mia-util-link:hover { opacity: .8; transform: translateY(-1px); }
-.mia-head .mia-back:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .6); transform: translateY(-1px); }
-.mia-head .mia-circle:hover,
-.mia-head .mia-pill:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .6); transform: translateY(-2px); }
-.mia-head .mia-circle--account:hover { box-shadow: 0 0 0 5px rgba(201, 154, 46, .38); transform: translateY(-2px); }
 
 /* Rows inside the language / currency panel. */
-.mia-head button.mia-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 10px;
-  box-sizing: border-box;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  color: #002A3B;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.6;
-  cursor: pointer;
-  text-align: start;
-  white-space: nowrap;
-  width: 100%;
-  min-width: 0;
-  transition: background .15s ease, border-color .15s ease;
-}
-.mia-head button.mia-row[data-pick="1"] { border-color: #C99A2E; background: #FDF3DD; font-weight: 900; }
-.mia-head button.mia-row:hover { background: #EAF3F7; }
-.mia-head .mia-menu-link:hover { background: #EAF3F7; color: #007DA5; }
 
 /* Popovers open from the edge furthest from the screen edge (`inset-inline-end`,
  * not `start`): their trigger buttons sit near the start edge of the header, so
  * opening toward `start` pushed part of the panel off-screen. Opening toward
  * `end` keeps them inside the header and mirrors correctly on every rtl/ltr
  * switch thanks to the logical property. */
-.mia-head .mia-pop {
-  position: absolute;
-  inset-inline-end: 0;
-  top: calc(100% + 22px);
-  z-index: 80;
-  background: #fff;
-  color: #002A3B;
-  border: 1px solid rgba(201, 154, 46, .5);
-  border-radius: 16px;
-  max-height: calc(100vh - 160px);
-}
-.mia-head .mia-pop--locale {
-  width: min(440px, calc(100vw - 32px));
-  overflow: hidden;
-  box-shadow: 0 24px 52px rgba(0, 42, 59, .18);
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-}
+
 /* Opened from a phone pill: only the language or only the currency list. */
-.mia-head .mia-pop--locale:not([data-panel="both"]) { grid-template-columns: minmax(0, 1fr); }
+
 /* The drawer scrolls as a whole, so the list inside it need not (its 300px cap is inline). */
-.mia-head .mia-pop--locale:not([data-panel="both"]) > div > div:last-child { max-height: none !important; }
-.mia-head .mia-pop--menu {
-  width: min(400px, calc(100vw - 32px));
-  overflow-y: auto;
-  padding: 18px;
-  box-shadow: 0 26px 56px rgba(0, 42, 59, .2);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 22px;
-}
 
 /* Below 1180px the main nav is replaced by the "all pages" index, so there is
  * no need for a separate hamburger. */
-@media (max-width: 1180px) { .mia-head nav { display: none !important; } }
-
-@media (max-width: 700px) {
-  .mia-head .mia-util-tag { display: none; }
-  .mia-head .mia-util > div { justify-content: flex-end; width: 100%; }
-  /* On phones both panels pin to the viewport rather than overflowing it. */
-  .mia-head .mia-pop {
-    position: fixed !important;
-    inset-inline: 10px !important;
-    top: 118px !important;
-    width: auto !important;
-    max-width: none !important;
-    max-height: calc(100vh - 230px) !important;
-    overflow-y: auto !important;
-  }
-  /* Popovers are fixed here, so clipping the header cannot cut them off. */
-  .mia-head { overflow-x: clip; }
-}
-
-@media (max-width: 460px) { .mia-head .mia-util-phone { display: none; } }
 
 /* Under 480px the fixed elements summed past 390px. Nothing is removed 
  * the label, the gaps and the circles just tighten. */
-@media (max-width: 480px) {
-  .mia-head .mia-locale-label { display: none; }
-  .mia-head .mia-locale-btn { padding-inline-end: 8px; gap: 4px; height: 44px !important; }
-  .mia-head .mia-main-row { gap: 7px !important; padding-inline: 12px !important; }
-  .mia-head .mia-main-row img[src*="logo-horizontal"] { height: 30px !important; max-width: 104px !important; }
-  .mia-head .mia-main-row .mia-circle { width: 44px !important; height: 44px !important; }
-  .mia-head .mia-main-row > span[aria-hidden="true"] { display: none; }
-}
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * Project categories  the header dropdown, its list in the "all pages" index,
@@ -419,153 +287,20 @@
  * visually one family.
  * ───────────────────────────────────────────────────────────────────────────── */
 
-.mia-head .mia-nav-drop svg { transition: transform .2s ease; }
-.mia-head .mia-nav-drop[data-open="true"] svg { transform: rotate(180deg); }
-.mia-head .mia-nav-drop:focus-visible { outline: 2px solid #C99A2E; outline-offset: 4px; border-radius: 2px; }
-
 /* Anchored to the main row (not the nav, which scrolls and would clip it) and
  * centred under it. */
-.mia-head .mia-cats-pop {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  margin-inline: auto;
-  width: min(880px, calc(100% - 48px));
-  z-index: 80;
-  /* A column so the head and the programmes strip keep their height and the
-     category grid takes what is left, scrolling on its own. */
-  display: flex;
-  flex-direction: column;
-  max-height: min(560px, calc(100vh - 150px));
-  background: #fff;
-  color: #002A3B;
-  border: 1px solid rgba(201, 154, 46, .5);
-  border-radius: 18px;
-  box-shadow: 0 28px 60px rgba(0, 42, 59, .22);
-  overflow: hidden;
-  animation: mia-cats-in .18s cubic-bezier(.22, .61, .36, 1);
-}
+
 @keyframes mia-cats-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.mia-head .mia-cats-pop__head {
-  flex: 0 0 auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding: 14px 18px;
-  background: linear-gradient(180deg, #F5F9FB, #EAF3F7);
-  border-bottom: 1px solid rgba(0, 42, 59, .08);
-}
-.mia-head .mia-cats-pop__count {
-  display: inline-grid; place-items: center; min-width: 22px; height: 20px; padding: 0 6px;
-  border-radius: 999px; background: #FDF3DD; color: #8a5d16; font-size: 11px; letter-spacing: 0;
-}
-.mia-head .mia-cats-pop__all {
-  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px;
-  border-radius: 999px; background: linear-gradient(135deg, #B8422F, #006A8C); color: #fff;
-  font-size: 13px; font-weight: 900; text-decoration: none; white-space: nowrap;
-  transition: filter .15s ease, transform .15s ease;
-}
-.mia-head .mia-cats-pop__all:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
 /* Super categories (programmes): a strip of cards above the category grid, each
  * on its own accent colour so a programme reads as more than one more category. */
-.mia-head .mia-cats-pop__supers {
-  flex: 0 0 auto;
-  display: grid; gap: 8px;
-  padding: 12px 12px 4px;
-}
-.mia-head .mia-cats-pop__label {
-  display: flex; align-items: center; gap: 7px; padding-inline: 4px;
-  font-size: 11px; font-weight: 900; color: #8a5d16; letter-spacing: .06em;
-}
-.mia-head .mia-cats-pop__supers-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 8px;
-}
-.mia-head .mia-super-item {
-  display: flex; align-items: center; gap: 12px; min-width: 0;
-  padding: 10px 12px; border-radius: 14px;
-  background: var(--mia-super-accent, #006A8C); color: #fff; text-decoration: none;
-  box-shadow: inset 0 0 0 1px rgba(201, 154, 46, .45);
-  transition: filter .15s ease, transform .15s ease;
-}
-.mia-head .mia-super-item:hover,
-.mia-head .mia-super-item:focus-visible { filter: brightness(1.12); transform: translateY(-1px); outline: none; }
-.mia-head .mia-super-item__name {
-  flex: 1 1 auto; min-width: 0;
-  font-size: 14px; font-weight: 900; line-height: 1.4;
-  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-}
-.mia-head .mia-cats-pop__grid {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 6px;
-  padding: 12px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(201, 154, 46, .6) transparent;
-}
-.mia-head .mia-cats-item {
-  display: flex; align-items: center; gap: 12px; min-width: 0;
-  padding: 9px 10px; border-radius: 12px; border: 1px solid transparent;
-  color: #002A3B; text-decoration: none;
-  transition: background .15s ease, border-color .15s ease;
-}
-.mia-head .mia-cats-item:hover,
-.mia-head .mia-cats-item:focus-visible { background: #EAF3F7; border-color: rgba(201, 154, 46, .45); outline: none; }
-.mia-head .mia-cats-item__name {
-  font-size: 13.5px; font-weight: 800; line-height: 1.45;
-  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-}
-.mia-head .mia-cats-item:hover .mia-cats-item__name { color: #007DA5; }
-.mia-head .mia-cats-item__count { font-size: 11.5px; font-weight: 700; color: #48626D; }
+
 /* The nav is hidden below 1180px, so its panel goes with it. */
-@media (max-width: 1180px) { .mia-head .mia-cats-pop { display: none; } }
 
 /* The list inside the "all pages" index: two columns, its own scroll so a long
  * category list never pushes the other groups out of reach. */
-.mia-head .mia-menu-cats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px 8px;
-  max-height: 196px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-inline-end: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(201, 154, 46, .6) transparent;
-}
-.mia-head .mia-menu-cat {
-  display: flex; align-items: center; gap: 9px; min-width: 0;
-  padding: 6px 8px; border-radius: 9px;
-  font-size: 13px; font-weight: 700; color: #002A3B; text-decoration: none;
-}
-@media (max-width: 360px) { .mia-head .mia-menu-cats { grid-template-columns: minmax(0, 1fr); } }
 
 /* Footer band. */
-.mia-foot .mia-foot-cats-wrap { max-width: 1240px; margin: 0 auto; padding: 0 26px 30px; }
-.mia-foot .mia-foot-cats {
-  display: grid; gap: 14px; align-content: start;
-  padding-top: 24px; border-top: 1px solid rgba(201, 154, 46, .28);
-}
-.mia-foot .fcol-links.mia-foot-cats-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.mia-foot a.mia-foot-cat {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 14px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06);
-  color: rgba(255, 255, 255, .88); font-size: 13px; font-weight: 700; text-decoration: none;
-  transition: all .18s ease;
-}
-.mia-foot a.mia-foot-cat::before { content: ""; width: 5px; height: 5px; background: #C99A2E; transform: rotate(45deg); flex: 0 0 auto; }
-.mia-foot a.mia-foot-cat:hover { border-color: #C99A2E; background: rgba(201, 154, 46, .18); color: #FFE8B0; transform: translateY(-2px); }
-@media (max-width: 720px) {
-  .mia-foot .mia-foot-cats-wrap { padding: 0 18px 24px; margin-top: -30px; }
-  .mia-foot .mia-foot-cats { padding-top: 0; border-top: 0; gap: 0; }
-  .mia-foot .fcol-links.mia-foot-cats-list { max-height: 260px; overflow-y: auto; padding: 2px 2px 16px; }
-  .mia-foot a.mia-foot-cat { padding: 8px 14px; }
-}
 
 /* Homepage section. */
 .mia-scope .mia-cat-section {
@@ -587,7 +322,7 @@
 .mia-scope .mia-cat-more { display: flex; justify-content: center; margin-top: 22px; }
 .mia-scope .mia-cat-more__btn {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px;
-  border: 1px solid rgba(201, 154, 46, .55); border-radius: 999px; background: #fff;
+  border: 1px solid rgb(var(--c-sky-400) / .55); border-radius: 999px; background: #fff;
   color: var(--deep); font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer;
   box-shadow: 0 6px 16px rgba(0, 42, 59, .06);
   transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
@@ -605,11 +340,11 @@
 }
 .mia-scope .mia-cat-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgba(201, 154, 46, .0); transition: box-shadow .24s ease;
+  box-shadow: inset 0 0 0 1px rgb(var(--c-sky-400) / .0); transition: box-shadow .24s ease;
 }
 .mia-scope .mia-cat-card:hover { transform: translateY(-5px); box-shadow: 0 26px 52px rgba(0, 42, 59, .22); }
 .mia-scope .mia-cat-card:hover::after,
-.mia-scope .mia-cat-card:focus-visible::after { box-shadow: inset 0 0 0 2px rgba(201, 154, 46, .85); }
+.mia-scope .mia-cat-card:focus-visible::after { box-shadow: inset 0 0 0 2px rgb(var(--c-sky-400) / .85); }
 .mia-scope .mia-cat-card:focus-visible { outline: none; }
 .mia-scope .mia-cat-card__media {
   position: absolute; inset: 0; z-index: -2;
@@ -654,7 +389,7 @@
 }
 .mia-scope .mia-cat-card__go {
   display: inline-flex; align-items: center; gap: 7px; margin-top: 4px;
-  color: #FFE8B0; font-size: 13px; font-weight: 800;
+  color: var(--wave-5); font-size: 13px; font-weight: 800;
 }
 .mia-scope .mia-cat-card__go svg { transition: transform .2s ease; }
 .mia-scope[dir="rtl"] .mia-cat-card:hover .mia-cat-card__go svg { transform: translateX(-4px); }
@@ -679,7 +414,6 @@
   .mia-scope .mia-cat-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mia-head .mia-cats-pop { animation: none; }
   .mia-scope .mia-cat-card,
   .mia-scope .mia-cat-card__media,
   .mia-scope .mia-cat-card__icon { transition: none; }
@@ -694,84 +428,25 @@
  * Footer  ported from the <style> blocks in Minbar/Footer.dc.html.
  * ───────────────────────────────────────────────────────────────────────────── */
 
-.mia-foot .cols a { color: rgba(255,255,255,.86); text-decoration: none; font-size: 13.5px; font-weight: 700; transition: color .18s ease, transform .18s cubic-bezier(.22, .61, .36, 1); }
 /* The nudge on hover follows reading direction. */
-.mia-foot[dir="ltr"] .cols a:hover { color: #FFE8B0 !important; transform: translateX(3px); }
-.mia-foot[dir="rtl"] .cols a:hover { color: #FFE8B0 !important; transform: translateX(-3px); }
 
 /* The photograph behind the footer: the columns read through the dense top of
    the gradient; the window below them is where the picture is shown clear.
    Its height is the picture's lower half at this width  enough for the
    children and the Dome, not so much that the page ends in a poster. */
-.mia-foot .mia-foot-window { height: clamp(220px, 26vw, 380px); }
-.mia-foot .social-ic:hover { border-color: #C99A2E !important; background: rgba(201, 154, 46, .22) !important; }
 
-.mia-foot .icon-row a:hover span.ir-ic { border-color: #C99A2E; background: rgba(201, 154, 46, .1); }
-.mia-foot a.ibadan-cta:hover { background: #C99A2E; border-color: #C99A2E; color: #002A3B; }
-.mia-foot .social-ic { transition: all .18s cubic-bezier(.22, .61, .36, 1); }
-.mia-foot .social-ic:hover { transform: translateY(-3px); border-color: #C99A2E; background: rgba(201, 154, 46, .1); }
-
-.mia-wa-fab {
-  box-shadow: 0 12px 24px rgba(86, 105, 58, .3);
-  transition: transform .2s cubic-bezier(.22, .61, .36, 1), box-shadow .2s ease;
-}
 /* The pulse ring is its own layer fading in and out. Animating the button's
    box-shadow repainted it every frame (PageSpeed: non-composited animation). */
-.mia-wa-fab::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 0 0 8px rgba(86, 105, 58, .12); opacity: 0;
-  animation: mia-wa-pulse 2.6s ease-in-out infinite;
-}
-.mia-wa-fab:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 16px 30px rgba(86, 105, 58, .4); }
-@keyframes mia-wa-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .mia-wa-fab::after { animation: none; } }
 
-.mia-foot .fcol-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  width: 100%; padding: 0; background: none; border: 0; font-family: inherit;
-  color: #C99A2E; font-size: 13px; font-weight: 900; letter-spacing: .06em;
-  cursor: default; pointer-events: none; text-align: start;
-}
-.mia-foot .fcol-head svg { display: none; flex: 0 0 auto; color: #C99A2E; transition: transform .2s ease; }
-.mia-foot .fcol-links { display: grid; gap: 11px; align-content: start; }
+@keyframes mia-wa-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
 /* The identity column sits at the far end on wide screens but stays first in
  * the stack on phones  it is authored first for that reason and reordered
  * visually here. */
-@media (min-width: 1081px) {
-  .mia-foot div.cols#footcols { grid-template-columns: repeat(4, minmax(0, .78fr)) minmax(0, 1.3fr) !important; }
-  .mia-foot div.cols#footcols > div:first-child { order: 6; }
-}
-@media (max-width: 1080px) {
-  .mia-foot div.cols#footcols { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  .mia-foot .icon-row { justify-content: flex-start !important; }
-}
 
 /* Phones: the columns become an accordion rather than one long flat list. */
-@media (max-width: 720px) {
-  .mia-foot div.cols#footcols { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; padding: 28px 18px 30px !important; }
-  .mia-foot div.cols#footcols > div:first-child { padding-bottom: 22px; border-bottom: 1px solid rgba(255, 255, 255, .16); }
-  .mia-foot .fcol { border-bottom: 1px solid rgba(255, 255, 255, .12); }
-  .mia-foot .mia-foot-window { height: clamp(250px, 74vw, 330px); }
-  /* A phone footer is tall; the gradient has to stay dense for longer. */
-  .mia-foot .mia-foot-shade { background: linear-gradient(180deg, rgba(0, 42, 59,.95) 0%, rgba(0, 42, 59,.92) 56%, rgba(0, 42, 59,.5) 70%, rgba(0, 42, 59,0) 86%) !important; }
-  .mia-foot .fcol-head { pointer-events: auto; cursor: pointer; padding: 14px 2px; min-height: 48px; }
-  .mia-foot .fcol-head svg { display: block; }
-  .mia-foot .fcol[data-open="true"] .fcol-head svg { transform: rotate(180deg); }
-  .mia-foot .fcol[data-open="false"] .fcol-links { display: none; }
-  .mia-foot .fcol-links { padding: 2px 2px 16px; }
-  .mia-foot .social-ic { width: 42px !important; height: 42px !important; }
-}
 
 /* The WhatsApp button keeps clear of the page's own bottom edge on phones. */
-@media (max-width: 960px) {
-  .mia-wa-fab {
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 94 !important;
-    width: 48px !important;
-    height: 48px !important;
-  }
-}
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * Quick donation FAB  ported from Minbar/التبرع السريع.dc.html.
@@ -820,7 +495,7 @@
   transform-origin: top left;
   animation: qf-open .28s cubic-bezier(.22, .61, .36, 1) both;
 }
-.quickfab .qf-amt:hover { border-color: #C99A2E !important; }
+.quickfab .qf-amt:hover { border-color: var(--gold) !important; }
 .quickfab button[type="submit"]:hover { filter: brightness(1.08); }
 
 @keyframes qf-open { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
@@ -859,7 +534,7 @@
 .mia-scope .mia-pill-link:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
 .mia-scope .mia-viewall {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px;
-  border: 1px solid rgba(201, 154, 46,.55); background: #fff; color: var(--deep);
+  border: 1px solid rgb(var(--c-sky-400) / .55); background: #fff; color: var(--deep);
   font-weight: 800; font-size: 13px; white-space: nowrap; text-decoration: none; transition: all .18s ease;
 }
 .mia-scope .mia-rail-btn:hover { border-color: var(--gold); color: var(--gold); }
@@ -868,12 +543,12 @@
 
 /* Section card hover  shared by the events, article and news cards. */
 .mia-scope .mia-lift { transition: transform .22s cubic-bezier(.22,.61,.36,1), box-shadow .22s ease, border-color .22s ease; }
-.mia-scope .mia-lift:hover { transform: translateY(-4px); box-shadow: 0 24px 58px rgba(0, 42, 59,.14); border-color: rgba(201, 154, 46,.55); }
+.mia-scope .mia-lift:hover { transform: translateY(-4px); box-shadow: 0 24px 58px rgba(0, 42, 59,.14); border-color: rgb(var(--c-sky-400) / .55); }
 @media (prefers-reduced-motion: reduce) { .mia-scope .mia-lift:hover { transform: none; } }
 
 /* Reel cards in the endorsement / achievement rails. */
 .mia-scope .mia-reel { transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
-.mia-scope .mia-reel:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0, 42, 59,.16); border-color: rgba(201, 154, 46,.5); }
+.mia-scope .mia-reel:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0, 42, 59,.16); border-color: rgb(var(--c-sky-400) / .5); }
 
 /* Homepage responsive rules carried over from the page's own <style> blocks. */
 @media (max-width: 1100px) { .mia-scope #events-cards { grid-template-columns: repeat(2, minmax(0,1fr)) !important; } }
@@ -966,7 +641,6 @@
   .mia-scope [style*="position: sticky"] { position: static !important; }
   .mia-scope h1 { font-size: 34px !important; }
   .mia-scope h2 { font-size: 27px !important; }
-
 }
 
 @media (max-width: 560px) {
@@ -1010,13 +684,13 @@
 .mia-scope .mia-hero-glow {
   position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 44% 58% at 80% 56%, rgba(201, 154, 46,.22), transparent 70%),
+    radial-gradient(ellipse 44% 58% at 80% 56%, rgb(var(--c-sky-400) / .22), transparent 70%),
     radial-gradient(ellipse 34% 40% at 14% 24%, rgba(0, 125, 165,.07), transparent 70%),
     linear-gradient(180deg, #F5F9FB 0%, #FBF6EC 100%);
 }
 [dir="ltr"] .mia-scope .mia-hero-glow {
   background:
-    radial-gradient(ellipse 44% 58% at 20% 56%, rgba(201, 154, 46,.22), transparent 70%),
+    radial-gradient(ellipse 44% 58% at 20% 56%, rgb(var(--c-sky-400) / .22), transparent 70%),
     radial-gradient(ellipse 34% 40% at 86% 24%, rgba(0, 125, 165,.07), transparent 70%),
     linear-gradient(180deg, #F5F9FB 0%, #FBF6EC 100%);
 }
@@ -1028,7 +702,7 @@
 /* Row 1  the story strip. */
 .mia-scope .mia-stories {
   position: relative; display: flex; align-items: center; gap: 12px;
-  padding: 14px 0 10px; border-bottom: 1px solid rgba(201, 154, 46,.28);
+  padding: 14px 0 10px; border-bottom: 1px solid rgb(var(--c-sky-400) / .28);
 }
 .mia-scope .mia-stories-rail {
   display: flex; gap: 6px; flex: 1 1 auto; min-width: 0;
@@ -1048,7 +722,7 @@
   transition: transform .25s cubic-bezier(.22,.61,.36,1);
 }
 .mia-scope .mia-story-ring[data-new="true"] {
-  background: conic-gradient(from 210deg, #007DA5, #C99A2E 30%, #FFE8B0 52%, #C99A2E 72%, #007DA5);
+  background: conic-gradient(from 210deg, #007DA5, var(--gold) 30%, var(--wave-5) 52%, var(--gold) 72%, #007DA5);
   box-shadow: 0 6px 16px -6px rgba(0, 125, 165,.45);
 }
 .mia-scope .mia-story:hover .mia-story-ring { transform: scale(1.06); }
@@ -1068,7 +742,7 @@
 .mia-scope .mia-stories[data-overflow="true"] .mia-stories-nav { display: flex; }
 .mia-scope .mia-stories-arrow {
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
-  border: 1px solid rgba(201, 154, 46,.45); background: rgba(255,255,255,.75); color: var(--deep); cursor: pointer;
+  border: 1px solid rgb(var(--c-sky-400) / .45); background: rgba(255,255,255,.75); color: var(--deep); cursor: pointer;
   transition: all .15s ease;
 }
 .mia-scope .mia-stories-arrow:hover { border-color: var(--gold); color: var(--gold); }
@@ -1108,14 +782,14 @@
 .mia-scope .mia-hero-eyebrow {
   display: inline-flex; align-items: center; gap: 9px;
   padding: 6px 13px 6px 11px; border-radius: 999px;
-  background: rgba(255,255,255,.7); border: 1px solid rgba(201, 154, 46,.45);
+  background: rgba(255,255,255,.7); border: 1px solid rgb(var(--c-sky-400) / .45);
   color: #8a5d16; font-size: 12px; font-weight: 900; letter-spacing: .01em;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   box-shadow: 0 1px 2px rgba(0, 42, 59,.04);
 }
 .mia-scope .mia-hero-eyebrow-dot {
   width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(201, 154, 46,.18);
+  box-shadow: 0 0 0 4px rgb(var(--c-sky-400) / .18);
   animation: mia-pulse 2.4s ease-in-out infinite;
 }
 .mia-scope .mia-hero-h1 {
@@ -1145,12 +819,12 @@
 /* Subtitle: a short gold rule with a diamond tip leads into the line  the
    handoff's ornament, kept small enough to read as a mark, not a decoration. */
 .mia-scope .mia-hero-sub { display: flex; align-items: center; gap: 12px; color: var(--gold-2); font-size: clamp(18px, 1.9vw, 29px); font-weight: 900; line-height: 1.3; }
-.mia-scope .mia-hero-sub-mark { position: relative; flex: 0 0 auto; width: 34px; height: 2px; background: linear-gradient(90deg, var(--gold), rgba(201, 154, 46,.25)); border-radius: 2px; }
-[dir="rtl"] .mia-scope .mia-hero-sub-mark { background: linear-gradient(270deg, var(--gold), rgba(201, 154, 46,.25)); }
+.mia-scope .mia-hero-sub-mark { position: relative; flex: 0 0 auto; width: 34px; height: 2px; background: linear-gradient(90deg, var(--gold), rgb(var(--c-sky-400) / .25)); border-radius: 2px; }
+[dir="rtl"] .mia-scope .mia-hero-sub-mark { background: linear-gradient(270deg, var(--gold), rgb(var(--c-sky-400) / .25)); }
 .mia-scope .mia-hero-sub-mark::before {
   content: ""; position: absolute; top: 50%; inset-inline-start: -3px; width: 8px; height: 8px;
   background: var(--gold); transform: translateY(-50%) rotate(45deg); border-radius: 1px;
-  box-shadow: 0 0 0 3px rgba(201, 154, 46,.18);
+  box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .18);
 }
 .mia-scope .mia-hero-lead { margin: 0; max-width: 58ch; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.85; color: var(--muted); text-wrap: pretty; }
 .mia-scope .mia-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
@@ -1170,8 +844,8 @@
   width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: rgba(255,255,255,.16); box-sizing: border-box;
 }
 .mia-scope a.mia-hero-btn:nth-child(2) {
-  background: linear-gradient(180deg, #E0AA3A 0%, #C99A2E 100%) !important; border-color: #C08B1F !important; color: var(--deep) !important;
-  box-shadow: 0 14px 28px -12px rgba(201, 154, 46,.55), inset 0 1px 0 rgba(255,255,255,.28) !important;
+  background: linear-gradient(180deg, #E0AA3A 0%, var(--gold) 100%) !important; border-color: #C08B1F !important; color: var(--deep) !important;
+  box-shadow: 0 14px 28px -12px rgb(var(--c-sky-400) / .55), inset 0 1px 0 rgba(255,255,255,.28) !important;
 }
 .mia-scope .mia-hero-btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
 .mia-scope .mia-hero-btn:active { transform: translateY(0); }
@@ -1179,7 +853,7 @@
 /* Row 3  the proof band. */
 .mia-scope .mia-hero-proof {
   display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
-  padding: 16px 0 22px; border-top: 1px solid rgba(201, 154, 46,.28);
+  padding: 16px 0 22px; border-top: 1px solid rgb(var(--c-sky-400) / .28);
 }
 .mia-scope .mia-hero-proof-rule { width: 1px; height: 34px; background: rgba(0, 42, 59,.12); }
 .mia-scope .mia-hero-stat { display: grid; gap: 2px; min-width: 0; }
@@ -1200,16 +874,16 @@
 /* Film */
 .mia-scope .mia-hero-media-back {
   position: absolute; inset: 14px -14px -14px 14px; border-radius: 26px;
-  border: 1px solid rgba(201, 154, 46,.35); pointer-events: none;
+  border: 1px solid rgb(var(--c-sky-400) / .35); pointer-events: none;
 }
 [dir="ltr"] .mia-scope .mia-hero-media-back { inset: 14px 14px -14px -14px; }
 .mia-scope .mia-hero-frame {
   position: relative; padding: 1px; border-radius: 22px;
-  background: linear-gradient(135deg, rgba(201, 154, 46,.9), rgba(201, 154, 46,.15) 40%, rgba(255,255,255,.35) 60%, rgba(201, 154, 46,.7));
-  box-shadow: 0 30px 70px -20px rgba(0, 42, 59,.35), 0 12px 30px -12px rgba(201, 154, 46,.25);
+  background: linear-gradient(135deg, rgb(var(--c-sky-400) / .9), rgb(var(--c-sky-400) / .15) 40%, rgba(255,255,255,.35) 60%, rgb(var(--c-sky-400) / .7));
+  box-shadow: 0 30px 70px -20px rgba(0, 42, 59,.35), 0 12px 30px -12px rgb(var(--c-sky-400) / .25);
   transition: transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s ease;
 }
-.mia-scope .mia-hero-frame:hover { transform: translateY(-4px); box-shadow: 0 40px 90px -24px rgba(0, 42, 59,.42), 0 16px 40px -14px rgba(201, 154, 46,.3); }
+.mia-scope .mia-hero-frame:hover { transform: translateY(-4px); box-shadow: 0 40px 90px -24px rgba(0, 42, 59,.42), 0 16px 40px -14px rgb(var(--c-sky-400) / .3); }
 .mia-scope .mia-hero-card {
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 10;
   border: 0; padding: 0; margin: 0; border-radius: 21px; overflow: hidden;
@@ -1239,7 +913,7 @@
 .mia-scope .mia-hero-play-btn {
   display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%;
   background: rgba(245, 249, 251,.96); color: var(--red);
-  box-shadow: 0 12px 34px rgba(0,0,0,.35), inset 0 0 0 1px rgba(201, 154, 46,.35);
+  box-shadow: 0 12px 34px rgba(0,0,0,.35), inset 0 0 0 1px rgb(var(--c-sky-400) / .35);
   transition: transform .3s cubic-bezier(.22,.61,.36,1);
 }
 .mia-scope .mia-hero-play-btn svg { margin-inline-start: 3px; }
@@ -1259,7 +933,7 @@
 .mia-scope .mia-verse {
   position: relative; overflow: hidden;
   background: linear-gradient(180deg, #F5F9FB 0%, #FBF6EC 100%);
-  border-top: 1px solid rgba(201, 154, 46,.35); border-bottom: 1px solid rgba(201, 154, 46,.35);
+  border-top: 1px solid rgb(var(--c-sky-400) / .35); border-bottom: 1px solid rgb(var(--c-sky-400) / .35);
 }
 .mia-scope .mia-verse-pattern {
   position: absolute; inset: 0; pointer-events: none;
@@ -1267,10 +941,10 @@
 }
 .mia-scope .mia-verse::before, .mia-scope .mia-verse::after {
   content: ""; position: absolute; inset-block: 0; width: 3px;
-  background: linear-gradient(180deg, var(--gold), rgba(201, 154, 46,.2));
+  background: linear-gradient(180deg, var(--gold), rgb(var(--c-sky-400) / .2));
 }
 .mia-scope .mia-verse::before { inset-inline-start: 0; }
-.mia-scope .mia-verse::after { inset-inline-end: 0; background: linear-gradient(0deg, var(--gold), rgba(201, 154, 46,.2)); }
+.mia-scope .mia-verse::after { inset-inline-end: 0; background: linear-gradient(0deg, var(--gold), rgb(var(--c-sky-400) / .2)); }
 .mia-scope .mia-verse-inner { position: relative; max-width: 1000px; margin: 0 auto; padding: 18px 24px 16px; display: grid; justify-items: center; gap: 8px; }
 .mia-scope .mia-verse-ar {
   margin: 0; text-align: center; font-family: var(--font-quran); font-size: clamp(19px, 2.2vw, 28px);
@@ -1280,13 +954,13 @@
 .mia-scope .mia-verse-meta { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .mia-scope .mia-verse-cite {
   unicode-bidi: isolate; display: inline-flex; align-items: center; height: 28px; padding: 0 13px; border-radius: 999px;
-  background: rgba(201, 154, 46,.14); border: 1px solid rgba(201, 154, 46,.45); color: #8a5d16;
+  background: rgb(var(--c-sky-400) / .14); border: 1px solid rgb(var(--c-sky-400) / .45); color: #8a5d16;
   font-family: var(--font-ar); font-size: 11.5px; font-weight: 900; white-space: nowrap;
 }
 .mia-scope .mia-verse-attr { font-size: 10.5px; color: #48626D; opacity: .85; }
 .mia-scope .mia-verse-link {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 14px; border-radius: 999px;
-  border: 1px solid rgba(201, 154, 46,.55); background: #fff; color: var(--deep); font-weight: 800; font-size: 12px; white-space: nowrap;
+  border: 1px solid rgb(var(--c-sky-400) / .55); background: #fff; color: var(--deep); font-weight: 800; font-size: 12px; white-space: nowrap;
   transition: all .18s ease; text-decoration: none;
 }
 
@@ -1310,7 +984,7 @@
 @media (max-width: 560px) {
   .mia-scope .mia-hero-wrap { padding: 0 16px; }
   /* Stories bleed to the screen edges and scroll under the gutters. */
-  .mia-scope .mia-stories { padding: 10px 0 8px; margin: 0 -16px; border-bottom-color: rgba(201, 154, 46,.22); }
+  .mia-scope .mia-stories { padding: 10px 0 8px; margin: 0 -16px; border-bottom-color: rgb(var(--c-sky-400) / .22); }
   .mia-scope .mia-stories-rail { padding: 4px 16px; margin: -4px 0; gap: 4px; }
   .mia-scope .mia-story { width: 70px; gap: 5px; }
   .mia-scope .mia-story-ring { width: 56px; height: 56px; padding: 2px; }
@@ -1384,7 +1058,7 @@
 .mia-scope .mia-qb-desk {
   position: relative; display: flex; align-items: center; gap: 16px;
   height: 68px; padding-inline-start: 20px; overflow: hidden;
-  background: #fff; border: 1px solid rgba(201, 154, 46,.5); border-radius: 12px;
+  background: #fff; border: 1px solid rgb(var(--c-sky-400) / .5); border-radius: 12px;
   box-shadow: 0 18px 50px rgba(0, 42, 59,.12);
 }
 .mia-scope .mia-qb-desk > * { position: relative; z-index: 1; }
@@ -1397,13 +1071,13 @@
 }
 .mia-scope .mia-qb-rail {
   position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; pointer-events: none;
-  background: linear-gradient(180deg, var(--gold), rgba(201, 154, 46,.25));
+  background: linear-gradient(180deg, var(--gold), rgb(var(--c-sky-400) / .25));
 }
 .mia-scope .mia-qb-gems { position: absolute; inset-inline-start: 18px; display: inline-flex; gap: 4px; pointer-events: none; }
 .mia-scope .mia-qb-gems--top { top: 10px; }
 .mia-scope .mia-qb-gems--bottom { bottom: 10px; }
-.mia-scope .mia-qb-gems > i { display: block; width: 4px; height: 4px; background: rgba(201, 154, 46,.7); transform: rotate(45deg); }
-.mia-scope .mia-qb-gems > i + i { width: 3px; height: 3px; background: rgba(201, 154, 46,.4); }
+.mia-scope .mia-qb-gems > i { display: block; width: 4px; height: 4px; background: rgb(var(--c-sky-400) / .7); transform: rotate(45deg); }
+.mia-scope .mia-qb-gems > i + i { width: 3px; height: 3px; background: rgb(var(--c-sky-400) / .4); }
 
 .mia-scope .mia-qb-div { flex: 0 0 auto; width: 1px; height: 30px; background: var(--border); }
 .mia-scope .mia-qb-chips { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
@@ -1420,7 +1094,7 @@
   border: 1px solid var(--border); background: #fff; color: var(--muted);
   font-family: inherit; font-size: 13px; font-weight: 800; white-space: nowrap; transition: all .14s ease;
 }
-.mia-scope .mia-qb-chip:hover { border-color: rgba(201, 154, 46,.7); color: var(--deep); }
+.mia-scope .mia-qb-chip:hover { border-color: rgb(var(--c-sky-400) / .7); color: var(--deep); }
 .mia-scope .mia-qb-chip[data-chip="freq"] { background: var(--gold); border-color: var(--gold); color: var(--deep); font-weight: 900; box-shadow: 0 4px 12px rgba(2,34,34,.18); }
 .mia-scope .mia-qb-chip[data-chip="amt"] { background: var(--deep); border-color: var(--deep); color: #fff; font-weight: 900; box-shadow: 0 4px 12px rgba(2,34,34,.18); }
 .mia-scope .mia-qb-chip > span { unicode-bidi: isolate; }
@@ -1433,7 +1107,7 @@
   font-family: inherit; font-size: 13px; font-weight: 800; transition: border-color .14s ease;
 }
 .mia-scope .mia-qb-free[data-active="true"] { border-color: var(--deep); }
-.mia-scope .mia-qb-free:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 154, 46,.18); }
+.mia-scope .mia-qb-free:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .18); }
 .mia-scope .mia-qb-free > small { font-size: 11px; font-weight: 900; color: var(--muted); }
 .mia-scope .mia-qb-free > input {
   width: 10ch; min-width: 8ch; border: 0; outline: 0; background: transparent;
@@ -1475,7 +1149,7 @@
   .mia-scope .mia-qb-wrap { padding: 0; max-width: none; }
   .mia-scope .mia-qb-desk { display: none; }
   .mia-scope .mia-qb-sheet {
-    display: block; background: #fff; border: 1px solid rgba(201, 154, 46,.5); border-bottom: 0;
+    display: block; background: #fff; border: 1px solid rgb(var(--c-sky-400) / .5); border-bottom: 0;
     border-radius: 16px 16px 0 0; box-shadow: 0 -16px 44px rgba(0, 42, 59,.24);
     padding: 0 14px calc(10px + env(safe-area-inset-bottom, 0px));
   }
@@ -1490,7 +1164,7 @@
   .mia-scope .mia-qb-sheet .mia-sel-trigger { min-height: 46px; border-radius: 10px; border-width: 1px; font-size: 14px; }
   .mia-scope .mia-qb-sheet .mia-qb-chips { flex-wrap: wrap; }
   .mia-scope .mia-qb-sheet .mia-qb-chip { height: 44px; padding: 0 15px; font-size: 13.5px; }
-  .mia-scope .mia-qb-sheet .mia-qb-free { height: 44px; padding: 0 12px; font-size: 13.5px; border-style: dashed; border-color: rgba(201, 154, 46,.65); }
+  .mia-scope .mia-qb-sheet .mia-qb-free { height: 44px; padding: 0 12px; font-size: 13.5px; border-style: dashed; border-color: rgb(var(--c-sky-400) / .65); }
   .mia-scope .mia-qb-sheet .mia-qb-free[data-active="true"] { border-style: solid; border-color: var(--deep); }
   .mia-scope .mia-qb-sheet .mia-qb-free > input { width: 10ch; }
 
@@ -1537,9 +1211,9 @@
   text-align: start; transition: border-color .15s ease, box-shadow .15s ease;
 }
 .mia-scope .mia-sel-trigger > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mia-scope .mia-sel-trigger:hover { border-color: rgba(201, 154, 46,.7); }
-.mia-scope .mia-sel-trigger:focus-visible { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 154, 46,.22); }
-.mia-scope .mia-sel-trigger[data-state="open"] { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 154, 46,.18); }
+.mia-scope .mia-sel-trigger:hover { border-color: rgb(var(--c-sky-400) / .7); }
+.mia-scope .mia-sel-trigger:focus-visible { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .22); }
+.mia-scope .mia-sel-trigger[data-state="open"] { border-color: var(--gold); box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .18); }
 .mia-scope .mia-sel-icon { display: inline-flex; flex: 0 0 auto; color: var(--muted); transition: transform .18s ease; }
 .mia-scope .mia-sel-trigger[data-state="open"] .mia-sel-icon { transform: rotate(180deg); }
 
@@ -1548,7 +1222,7 @@
   width: var(--radix-select-trigger-width); min-width: 240px;
   max-height: min(var(--radix-select-content-available-height), 380px);
   background: #fff !important; color: var(--deep);
-  border: 1px solid rgba(201, 154, 46,.5); border-radius: 14px;
+  border: 1px solid rgb(var(--c-sky-400) / .5); border-radius: 14px;
   box-shadow: 0 24px 60px -18px rgba(0, 42, 59,.45), 0 2px 10px rgba(0, 42, 59,.08);
   animation: mia-sel-in .16s cubic-bezier(.22,.61,.36,1);
   transform-origin: var(--radix-select-content-transform-origin);
@@ -1576,7 +1250,6 @@
   align-items: center; justify-content: center; background: var(--gold); color: #fff;
 }
 .mia-sel-scroll { display: flex; justify-content: center; padding: 4px; color: var(--muted); background: #fff; }
-
 
 /* ─────────────────────────────────────────────────────────────────────────────
  * Homepage on a phone: everything slides.
@@ -1692,7 +1365,6 @@
   .mia-scope #faq-chips::-webkit-scrollbar { display: none; }
   .mia-scope #faq-chips > * { flex: 0 0 auto !important; }
 
-
   /* The verse band: tighter on a phone, and the meta row stacks cleanly. */
   .mia-scope #verse-inner { padding: 18px 18px 16px !important; gap: 10px !important; }
   .mia-scope #verse-inner > p:first-of-type { font-size: 18px !important; line-height: 1.9 !important; }
@@ -1774,7 +1446,7 @@
 
 .mia-scope .mia-bn-kicker {
   position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 12px;
-  padding: 10px 24px; text-align: center; background: var(--ivory); border-bottom: 1px solid rgba(201, 154, 46,.4);
+  padding: 10px 24px; text-align: center; background: var(--ivory); border-bottom: 1px solid rgb(var(--c-sky-400) / .4);
 }
 .mia-scope .mia-bn-kicker p { margin: 0; font-size: clamp(15px, 1.6vw, 19px); line-height: 1.6; font-weight: 800; color: var(--bn); }
 .mia-scope .mia-bn-wrap[data-tone="gold"] .mia-bn-kicker p { color: var(--gold-2); }
@@ -1985,9 +1657,9 @@
   z-index: 1;
 }
 @keyframes cart-row-glow {
-  0%   { background: rgba(201, 154, 46,.28); box-shadow: 0 0 0 0 rgba(201, 154, 46,.55), 0 0 32px rgba(201, 154, 46,.45); }
-  40%  { background: rgba(201, 154, 46,.16); box-shadow: 0 0 0 6px rgba(201, 154, 46,.16), 0 0 26px rgba(201, 154, 46,.35); }
-  100% { background: transparent; box-shadow: 0 0 0 0 rgba(201, 154, 46,0), 0 0 0 rgba(201, 154, 46,0); }
+  0%   { background: rgb(var(--c-sky-400) / .28); box-shadow: 0 0 0 0 rgb(var(--c-sky-400) / .55), 0 0 32px rgb(var(--c-sky-400) / .45); }
+  40%  { background: rgb(var(--c-sky-400) / .16); box-shadow: 0 0 0 6px rgb(var(--c-sky-400) / .16), 0 0 26px rgb(var(--c-sky-400) / .35); }
+  100% { background: transparent; box-shadow: 0 0 0 0 rgb(var(--c-sky-400) / 0), 0 0 0 rgb(var(--c-sky-400) / 0); }
 }
 .mia-scope .cart-added-badge {
   display: inline-flex;
@@ -2013,18 +1685,18 @@
   animation: cart-team-nudge 1.6s ease both;
 }
 @keyframes cart-team-nudge {
-  0%, 100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(201, 154, 46,0); }
-  10%  { transform: translateX(-5px); box-shadow: 0 0 0 4px rgba(201, 154, 46,.35); }
+  0%, 100% { transform: translateX(0); box-shadow: 0 0 0 0 rgb(var(--c-sky-400) / 0); }
+  10%  { transform: translateX(-5px); box-shadow: 0 0 0 4px rgb(var(--c-sky-400) / .35); }
   20%  { transform: translateX(5px); }
   30%  { transform: translateX(-4px); }
-  40%  { transform: translateX(3px); box-shadow: 0 0 0 4px rgba(201, 154, 46,.35); }
+  40%  { transform: translateX(3px); box-shadow: 0 0 0 4px rgb(var(--c-sky-400) / .35); }
   50%  { transform: translateX(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .mia-scope .cart-row.is-added,
   .mia-scope .cart-added-badge,
   .mia-scope .cart-team-nudge { animation: none; }
-  .mia-scope .cart-row.is-added { background: rgba(201, 154, 46,.16); }
+  .mia-scope .cart-row.is-added { background: rgb(var(--c-sky-400) / .16); }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -2070,7 +1742,7 @@
   letter-spacing: .1px;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: 0 16px 34px rgba(0, 42, 59,.38), 0 0 0 4px rgba(201, 154, 46,.16), inset 0 0 0 1px rgba(255,255,255,.08);
+  box-shadow: 0 16px 34px rgba(0, 42, 59,.38), 0 0 0 4px rgb(var(--c-sky-400) / .16), inset 0 0 0 1px rgba(255,255,255,.08);
   white-space: nowrap;
   animation: qf-in .4s cubic-bezier(.22,.61,.36,1) both, cg-float 5s ease-in-out 1.2s infinite;
   transition: transform .18s ease, box-shadow .18s ease;
@@ -2085,7 +1757,7 @@
   transform: translateX(-120%);
   animation: cg-sweep 4.8s ease-in-out 1.5s infinite;
 }
-.mia-scope .cg-launcher:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 20px 42px rgba(0, 42, 59,.45), 0 0 0 6px rgba(201, 154, 46,.22); }
+.mia-scope .cg-launcher:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 20px 42px rgba(0, 42, 59,.45), 0 0 0 6px rgb(var(--c-sky-400) / .22); }
 .mia-scope .cg-launcher:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .mia-scope .cg-launcher-icon {
   display: grid;
@@ -2093,9 +1765,9 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #F2C866, #C99A2E);
+  background: linear-gradient(135deg, #F2C866, var(--gold));
   color: #002A3B;
-  box-shadow: 0 4px 12px rgba(201, 154, 46,.5), inset 0 1px 0 rgba(255,255,255,.5);
+  box-shadow: 0 4px 12px rgb(var(--c-sky-400) / .5), inset 0 1px 0 rgba(255,255,255,.5);
 }
 .mia-scope .cg-launcher-icon svg { animation: cg-twinkle 2.6s ease-in-out infinite; }
 .mia-scope .cg-launcher-badge {
@@ -2132,7 +1804,7 @@
   border-end-end-radius: 6px;
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 18px 40px rgba(0, 42, 59,.22), 0 0 0 1px rgba(201, 154, 46,.35);
+  box-shadow: 0 18px 40px rgba(0, 42, 59,.22), 0 0 0 1px rgb(var(--c-sky-400) / .35);
   animation: cg-teaser-in .45s cubic-bezier(.22,.61,.36,1) both;
 }
 .mia-scope .cg-teaser-body {
@@ -2188,7 +1860,7 @@
   display: flex;
   flex-direction: column;
   background: var(--ivory);
-  border: 1px solid rgba(201, 154, 46,.45);
+  border: 1px solid rgb(var(--c-sky-400) / .45);
   border-radius: 18px;
   box-shadow: 0 30px 70px rgba(0, 42, 59,.3);
   overflow: hidden;
@@ -2204,7 +1876,7 @@
 }
 
 .mia-scope .cg-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--deep); color: #fff; }
-.mia-scope .cg-head-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(201, 154, 46,.2); color: var(--gold); flex: 0 0 auto; }
+.mia-scope .cg-head-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(var(--c-sky-400) / .2); color: var(--gold); flex: 0 0 auto; }
 /* The foundation's mark: original colours on light surfaces, flattened to
    white on dark ones so it matches the surface instead of sitting on it. */
 .mia-scope .cg-logo { display: block; width: 22px; height: 22px; object-fit: contain; }
@@ -2224,8 +1896,8 @@
    halo, and a thin line beside it shimmers  quiet, and clearly "working". */
 .mia-scope .cg-thinking { display: inline-flex; align-items: center; gap: 12px; padding: 4px 2px; }
 .mia-scope .cg-thinking-orb { position: relative; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--deep); color: var(--gold); animation: cg-breathe 1.8s ease-in-out infinite; }
-.mia-scope .cg-thinking-orb::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid rgba(201, 154, 46,.55); animation: cg-halo 1.8s ease-out infinite; }
-.mia-scope .cg-thinking-line { width: 120px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, rgba(201, 154, 46,.12) 0%, rgba(201, 154, 46,.85) 50%, rgba(201, 154, 46,.12) 100%); background-size: 200% 100%; animation: cg-shimmer 1.4s linear infinite; }
+.mia-scope .cg-thinking-orb::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid rgb(var(--c-sky-400) / .55); animation: cg-halo 1.8s ease-out infinite; }
+.mia-scope .cg-thinking-line { width: 120px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, rgb(var(--c-sky-400) / .12) 0%, rgb(var(--c-sky-400) / .85) 50%, rgb(var(--c-sky-400) / .12) 100%); background-size: 200% 100%; animation: cg-shimmer 1.4s linear infinite; }
 @keyframes cg-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 @keyframes cg-halo { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
 @keyframes cg-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
@@ -2263,14 +1935,14 @@
 .mia-scope .cg-btn:disabled { opacity: .55; cursor: default; box-shadow: none; }
 .mia-scope .cg-link { background: none; border: 0; padding: 0; color: var(--red); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
-.mia-scope .cg-config { display: grid; gap: 10px; padding: 12px; background: #fff; border: 1px solid rgba(201, 154, 46,.45); border-radius: 12px; }
+.mia-scope .cg-config { display: grid; gap: 10px; padding: 12px; background: #fff; border: 1px solid rgb(var(--c-sky-400) / .45); border-radius: 12px; }
 .mia-scope .cg-config-head { display: flex; align-items: center; gap: 10px; }
 .mia-scope .cg-config-head > div { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
 .mia-scope .cg-config-img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex: 0 0 auto; }
 .mia-scope .cg-label { font-size: 11px; font-weight: 900; letter-spacing: .06em; color: var(--muted); }
 .mia-scope .cg-input { height: 38px; padding: 0 12px; border: 1px solid rgba(0, 42, 59,.14); border-radius: 8px; background: #fff; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--deep); box-sizing: border-box; min-width: 0; width: 100%; }
 .mia-scope .cg-input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
-.mia-scope .cg-input-amount { width: 12ch; border-style: dashed; border-color: rgba(201, 154, 46,.65); border-radius: 999px; }
+.mia-scope .cg-input-amount { width: 12ch; border-style: dashed; border-color: rgb(var(--c-sky-400) / .65); border-radius: 999px; }
 .mia-scope .cg-hint { font-size: 11.5px; color: var(--muted); }
 .mia-scope .cg-row { display: flex; align-items: center; gap: 10px; }
 .mia-scope .cg-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--deep); cursor: pointer; }
@@ -2283,21 +1955,21 @@
 .mia-scope .cg-confirm b { font-size: 13.5px; color: var(--green); }
 .mia-scope .cg-confirm span { font-size: 12.5px; color: var(--deep); }
 
-.mia-scope .cg-cross { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--sand); border: 1px dashed rgba(201, 154, 46,.55); }
+.mia-scope .cg-cross { display: grid; gap: 8px; padding: 12px; border-radius: 12px; background: var(--sand); border: 1px dashed rgb(var(--c-sky-400) / .55); }
 .mia-scope .cg-cross-title { font-size: 13.5px; font-weight: 900; color: var(--deep); }
 .mia-scope .cg-cross-body { display: flex; align-items: center; gap: 10px; }
 .mia-scope .cg-cross-body > div { min-width: 0; display: grid; gap: 2px; }
 
 .mia-scope .cg-notice { margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.7; }
 .mia-scope .cg-notice-info { background: rgba(86, 105, 58,.08); border: 1px solid rgba(86, 105, 58,.3); color: var(--deep); }
-.mia-scope .cg-notice-warning { background: rgba(201, 154, 46,.12); border: 1px solid rgba(201, 154, 46,.5); color: var(--deep); }
+.mia-scope .cg-notice-warning { background: rgb(var(--c-sky-400) / .12); border: 1px solid rgb(var(--c-sky-400) / .5); color: var(--deep); }
 
 .mia-scope .cg-composer { display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: #fff; }
 .mia-scope .cg-composer-input { flex: 1 1 auto; height: 42px; border-radius: 999px; font-weight: 600; }
 .mia-scope .cg-send { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--red); color: #fff; cursor: pointer; flex: 0 0 auto; }
 .mia-scope .cg-send:disabled { opacity: .45; cursor: default; }
 
-.mia-scope .cg-entry { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 12px 14px; text-align: start; background: #fff; border: 1px solid rgba(201, 154, 46,.45); border-radius: 12px; font-family: inherit; cursor: pointer; transition: border-color .16s ease, transform .16s ease; }
+.mia-scope .cg-entry { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 12px 14px; text-align: start; background: #fff; border: 1px solid rgb(var(--c-sky-400) / .45); border-radius: 12px; font-family: inherit; cursor: pointer; transition: border-color .16s ease, transform .16s ease; }
 .mia-scope .cg-entry:hover { border-color: var(--gold); transform: translateY(-1px); }
 .mia-scope .cg-entry-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--deep); color: var(--gold); flex: 0 0 auto; }
 .mia-scope .cg-entry-text { display: grid; gap: 2px; min-width: 0; }
@@ -2349,14 +2021,14 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 }
 
 .mia-scope .cart-step:not(.is-static):hover { border-color: var(--gold); }
-.mia-scope .cart-amt-btn:hover { border-color: var(--gold); box-shadow: 0 4px 14px rgba(201, 154, 46,.22); transform: translateY(-1px); }
+.mia-scope .cart-amt-btn:hover { border-color: var(--gold); box-shadow: 0 4px 14px rgb(var(--c-sky-400) / .22); transform: translateY(-1px); }
 .mia-scope .cart-monthly:hover { border-color: var(--gold); }
 .mia-scope .cart-ok:hover { transform: translateY(-2px); background: rgba(86, 105, 58,.16); }
 .mia-scope .cart-cancel:hover { transform: translateY(-2px); background: rgba(0, 125, 165,.14); }
 .mia-scope .c-del:hover { border-color: var(--red); color: var(--red); background: rgba(0, 125, 165,.06); }
 .mia-scope .cart-recurring:hover { border-color: var(--gold); }
 .mia-scope .cart-add-another:hover { color: var(--deep); }
-.mia-scope .upsell-card:hover { border-color: rgba(201, 154, 46,.6); box-shadow: 0 8px 22px rgba(0, 42, 59,.08); }
+.mia-scope .upsell-card:hover { border-color: rgb(var(--c-sky-400) / .6); box-shadow: 0 8px 22px rgba(0, 42, 59,.08); }
 .mia-scope .upsell-amt:hover { border-color: var(--deep); background: var(--deep); color: #fff; transform: translateY(-1px); }
 .mia-scope .upsell-add:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
@@ -2409,14 +2081,14 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .pay-phone .pay-phone-field:focus-within { border-color: var(--gold); background: #fff; }
 .mia-scope .pay-phone .react-international-phone-country-selector { position: relative; display: flex; }
 .mia-scope .pay-phone .pay-phone-country { height: 100%; padding: 0 10px 0 12px; border: 0; border-inline-end: 1px solid var(--border); border-radius: 10px 0 0 10px; background: transparent; }
-.mia-scope .pay-phone .pay-phone-country:hover { background: rgba(201, 154, 46,.1); }
+.mia-scope .pay-phone .pay-phone-country:hover { background: rgb(var(--c-sky-400) / .1); }
 .mia-scope .pay-phone .react-international-phone-flag-emoji { width: 24px; height: 24px; }
 .mia-scope .pay-phone .pay-phone-input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; border-radius: 0 10px 10px 0; padding: 0 14px; background: transparent; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--deep); }
 .mia-scope .pay-phone .pay-phone-input:focus { outline: 0; }
 .mia-scope .pay-phone .pay-phone-dropdown { top: 100%; bottom: auto !important; margin-top: 6px; margin-bottom: 0; left: 0 !important; right: auto !important; max-height: 280px; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 18px 44px rgba(0, 42, 59,.16); font-family: inherit; z-index: 30; }
 .mia-scope .pay-phone .react-international-phone-country-selector-dropdown__list-item { height: 40px; padding: 0 12px; font-size: 14px; }
 .mia-scope .pay-phone .react-international-phone-country-selector-dropdown__list-item--selected,
-.mia-scope .pay-phone .react-international-phone-country-selector-dropdown__list-item--focused { background: rgba(201, 154, 46,.14); }
+.mia-scope .pay-phone .react-international-phone-country-selector-dropdown__list-item--focused { background: rgb(var(--c-sky-400) / .14); }
 .mia-scope .pay-phone .react-international-phone-country-selector-dropdown__list-item-dial-code { color: var(--muted); }
 /* Phone field on phones: 16px input (no iOS focus-zoom), taller touch targets
    and a dropdown that never runs past the viewport edge. */
@@ -2428,7 +2100,6 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   .mia-scope .pay-phone .react-international-phone-country-selector-dropdown__list-item { height: 42px; }
 }
 
-
 /* Card preview (react-credit-cards-2): scaled to the form's width on phones. */
 .mia-scope .pay-card-preview .rccs { margin: 0 auto; }
 .mia-scope .pay-card-preview .rccs, .mia-scope .pay-card-preview .rccs__card { width: 240px; height: 152px; }
@@ -2439,7 +2110,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .pay-social-btn:hover { border-color: rgba(0, 42, 59,.4); box-shadow: 0 4px 14px rgba(0, 42, 59,.08); transform: translateY(-1px); }
 .mia-scope .pay-social-btn--fb:hover { filter: brightness(1.08); box-shadow: 0 4px 14px rgba(24,119,242,.3); }
 .mia-scope .pay-method:hover { border-color: var(--gold); }
-.mia-scope .pay-method[data-pick="1"] { border-color: var(--gold) !important; background: var(--sand) !important; box-shadow: 0 4px 14px rgba(201, 154, 46,.18); }
+.mia-scope .pay-method[data-pick="1"] { border-color: var(--gold) !important; background: var(--sand) !important; box-shadow: 0 4px 14px rgb(var(--c-sky-400) / .18); }
 .mia-scope .pay-method[data-pick="1"] span { color: var(--deep) !important; }
 .mia-scope .pay-method .pay-method-short { display: none; }
 .mia-scope .pay-copy-btn:hover { border-color: var(--gold); background: var(--sand); }
@@ -2493,8 +2164,8 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .zk-cart:hover { border-color: var(--gold); background: var(--sand); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 42, 59,.12); }
 .mia-scope .zk-share:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 .mia-scope .zk-reset:hover { color: var(--red); }
-.mia-scope .zk-field:hover { border-color: rgba(201, 154, 46,.5); box-shadow: 0 8px 20px rgba(0, 42, 59,.06); transform: translateY(-2px); }
-.mia-scope .zk-field:focus-within { border-color: var(--gold); box-shadow: 0 8px 20px rgba(201, 154, 46,.16); }
+.mia-scope .zk-field:hover { border-color: rgb(var(--c-sky-400) / .5); box-shadow: 0 8px 20px rgba(0, 42, 59,.06); transform: translateY(-2px); }
+.mia-scope .zk-field:focus-within { border-color: var(--gold); box-shadow: 0 8px 20px rgb(var(--c-sky-400) / .16); }
 .mia-scope .zk-donate-calc:not(:disabled):hover { filter: brightness(1.08); transform: translateY(-2px); }
 .mia-scope .zk-masraf:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.22); }
 @media (prefers-reduced-motion: reduce) {
@@ -2526,7 +2197,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
  * Al-Quds Waqf  ported from Minbar/الأوقاف.dc.html.
  * ───────────────────────────────────────────────────────────────────────────── */
 
-.mia-scope .wq-step:hover { background: rgba(201, 154, 46,.14); color: var(--gold); }
+.mia-scope .wq-step:hover { background: rgb(var(--c-sky-400) / .14); color: var(--gold); }
 .mia-scope .wq-input:focus { outline: 0; border-color: var(--gold); }
 .mia-scope .wq-link:hover { text-decoration: underline; }
 .mia-scope .wq-monthly:hover { border-color: var(--gold); }
@@ -2614,8 +2285,8 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   .rc-sel-content.rc-sel-fund .mia-sel-item { min-height: 52px; }
   .rc-sel-content.rc-sel-day .mia-sel-item { min-height: 40px; }
 }
-.mia-scope .rc-amt:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 14px rgba(201, 154, 46,.18); }
-.mia-scope .rc-input:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 154, 46,.18); }
+.mia-scope .rc-amt:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 14px rgb(var(--c-sky-400) / .18); }
+.mia-scope .rc-input:focus { outline: 0; border-color: var(--gold); box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .18); }
 .mia-scope .rc-seg:hover { color: var(--deep); }
 .mia-scope .rc-prayer:hover { border-color: var(--gold); transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) {
@@ -2745,7 +2416,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .cf-page select:focus {
   outline: none;
   border-color: var(--gold) !important;
-  box-shadow: 0 0 0 3px rgba(201, 154, 46, .16);
+  box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .16);
 }
 
 .mia-scope .cf-card { transition: transform .18s ease, box-shadow .18s ease; }
@@ -2814,7 +2485,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .pt-page textarea:focus {
   outline: none;
   border-color: var(--gold) !important;
-  box-shadow: 0 0 0 3px rgba(201, 154, 46, .16);
+  box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .16);
 }
 
 .mia-scope .pt-track { transition: transform .2s ease, box-shadow .2s ease; }
@@ -2871,7 +2542,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .vl-page select:focus {
   outline: none;
   border-color: var(--gold) !important;
-  box-shadow: 0 0 0 3px rgba(201, 154, 46, .16);
+  box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .16);
 }
 
 .mia-scope .vl-track { transition: transform .2s ease, box-shadow .2s ease; }
@@ -2897,7 +2568,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 
 .mia-scope .blog-card { transition: transform .2s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease; }
 .mia-scope .blog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0, 42, 59, .1); }
-.mia-scope .blog-more:not(:disabled):hover { background: rgba(201, 154, 46, .1); }
+.mia-scope .blog-more:not(:disabled):hover { background: rgb(var(--c-sky-400) / .1); }
 
 @media (max-width: 960px) {
   .mia-scope .blog-layout { grid-template-columns: minmax(0, 1fr) !important; }
@@ -3112,7 +2783,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .news-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 14px 28px rgba(0, 42, 59, .09);
-  border-color: rgba(201, 154, 46, .4) !important;
+  border-color: rgb(var(--c-sky-400) / .4) !important;
 }
 @media (prefers-reduced-motion: reduce) { .mia-scope .news-card { animation: none; } }
 
@@ -3145,7 +2816,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 }
 
 .mia-scope .acc-card { transition: border-color .18s ease, box-shadow .18s ease; }
-.mia-scope .acc-card:hover { border-color: rgba(201, 154, 46, .4); box-shadow: 0 10px 22px rgba(0, 42, 59, .07); }
+.mia-scope .acc-card:hover { border-color: rgb(var(--c-sky-400) / .4); box-shadow: 0 10px 22px rgba(0, 42, 59, .07); }
 .mia-scope .acc-settings:hover { background: var(--gold); border-color: var(--gold); color: var(--deep); }
 .mia-scope .acc-receipt:hover,
 .mia-scope .acc-edit:hover { border-color: var(--gold); background: var(--sand); color: var(--deep); }
@@ -3154,7 +2825,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .acc-page input:focus {
   outline: none;
   border-color: var(--gold) !important;
-  box-shadow: 0 0 0 3px rgba(201, 154, 46, .16);
+  box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .16);
 }
 
 @media (max-width: 960px) {
@@ -3180,11 +2851,11 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   pointer-events: none;
   background:
     radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .9) 0 38%, rgba(234, 243, 247, .55) 100%),
-    repeating-conic-gradient(from 45deg at 0 0, rgba(201, 154, 46, .13) 0deg 90deg, transparent 90deg 180deg) 0 0/30px 30px,
-    radial-gradient(circle at 0 0, transparent 68%, rgba(201, 154, 46, .16) 69% 71%, transparent 72%) 0 0/30px 30px,
-    radial-gradient(circle at 100% 100%, transparent 68%, rgba(201, 154, 46, .16) 69% 71%, transparent 72%) 0 0/30px 30px,
-    repeating-linear-gradient(45deg, rgba(201, 154, 46, .07) 0 1px, transparent 1px 15px),
-    repeating-linear-gradient(-45deg, rgba(201, 154, 46, .07) 0 1px, transparent 1px 15px);
+    repeating-conic-gradient(from 45deg at 0 0, rgb(var(--c-sky-400) / .13) 0deg 90deg, transparent 90deg 180deg) 0 0/30px 30px,
+    radial-gradient(circle at 0 0, transparent 68%, rgb(var(--c-sky-400) / .16) 69% 71%, transparent 72%) 0 0/30px 30px,
+    radial-gradient(circle at 100% 100%, transparent 68%, rgb(var(--c-sky-400) / .16) 69% 71%, transparent 72%) 0 0/30px 30px,
+    repeating-linear-gradient(45deg, rgb(var(--c-sky-400) / .07) 0 1px, transparent 1px 15px),
+    repeating-linear-gradient(-45deg, rgb(var(--c-sky-400) / .07) 0 1px, transparent 1px 15px);
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -3221,7 +2892,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .succ-page input:focus {
   outline: none;
   border-color: var(--gold) !important;
-  box-shadow: 0 0 0 3px rgba(201, 154, 46, .16);
+  box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .16);
 }
 .mia-scope .succ-link:hover { border-color: var(--gold); color: var(--deep); }
 .mia-scope .succ-link2:hover { background: var(--gold); color: #fff; }
@@ -3260,7 +2931,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   inset-inline: 0;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(to right, rgba(201, 154, 46, .2), var(--gold), rgba(201, 154, 46, .2));
+  background: linear-gradient(to right, rgb(var(--c-sky-400) / .2), var(--gold), rgb(var(--c-sky-400) / .2));
 }
 
 .mia-scope .vg-card { transition: transform .2s cubic-bezier(.22,.61,.36,1), box-shadow .2s ease; }
@@ -3299,7 +2970,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .crs-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 24px 58px rgba(0, 42, 59, .16);
-  border-color: rgba(201, 154, 46, .55);
+  border-color: rgb(var(--c-sky-400) / .55);
   color: var(--deep);
 }
 .mia-scope .crs-cover { transition: transform .32s cubic-bezier(.22,.61,.36,1); }
@@ -3331,7 +3002,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .bk-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 16px 36px rgba(0, 42, 59, .1);
-  border-color: rgba(201, 154, 46, .45);
+  border-color: rgb(var(--c-sky-400) / .45);
 }
 @media (prefers-reduced-motion: reduce) { .mia-scope .bk-card { animation: none; } }
 
@@ -3447,7 +3118,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 
 @keyframes rest-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes rest-bar { from { width: 0; } }
-@keyframes rest-glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 14px rgba(201, 154, 46, .7); } }
+@keyframes rest-glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 14px rgb(var(--c-sky-400) / .7); } }
 
 .mia-scope .rest-in { animation: rest-in .5s cubic-bezier(.22,.61,.36,1) both; }
 .mia-scope .rest-in-1 { animation-delay: .08s; }
@@ -3502,7 +3173,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 
 .mia-scope .zk-back:hover { color: var(--gold); }
 .mia-scope .zk-unit { transition: border-color .18s ease, box-shadow .18s ease; }
-.mia-scope .zk-unit:hover { border-color: rgba(201, 154, 46, .45); box-shadow: 0 12px 30px rgba(0, 42, 59, .07); }
+.mia-scope .zk-unit:hover { border-color: rgb(var(--c-sky-400) / .45); box-shadow: 0 12px 30px rgba(0, 42, 59, .07); }
 
 @media (max-width: 900px) {
   .mia-scope #zk-hero { grid-template-columns: minmax(0, 1fr) !important; padding: 40px 24px 46px !important; }
@@ -3553,7 +3224,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .pdc-shake > * {
   animation: pdc-shake .55s cubic-bezier(.36,.07,.19,.97) both;
   border-color: var(--gold) !important;
-  box-shadow: 0 0 0 3px rgba(201, 154, 46,.38);
+  box-shadow: 0 0 0 3px rgb(var(--c-sky-400) / .38);
 }
 .mia-scope .pdc-shake > *:nth-child(2) { animation-delay: .04s; }
 .mia-scope .pdc-shake > *:nth-child(3) { animation-delay: .08s; }
@@ -3568,7 +3239,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .pdc-hint {
   display: inline-flex; align-items: center; gap: 6px; justify-self: start;
   margin-top: -4px; padding: 4px 11px; border-radius: 999px;
-  background: rgba(201, 154, 46,.2); border: 1px solid rgba(201, 154, 46,.6);
+  background: rgb(var(--c-sky-400) / .2); border: 1px solid rgb(var(--c-sky-400) / .6);
   color: #FBE3AE; font-size: 12.5px; font-weight: 900;
   animation: fq-fade .25s ease;
 }
@@ -3583,7 +3254,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .fq-panel {
   position: relative; width: min(500px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
   border-radius: 22px; background: var(--ivory);
-  box-shadow: 0 40px 100px rgba(0,0,0,.45), 0 0 0 1px rgba(201, 154, 46,.35);
+  box-shadow: 0 40px 100px rgba(0,0,0,.45), 0 0 0 1px rgb(var(--c-sky-400) / .35);
   animation: fq-rise .38s cubic-bezier(.2,.9,.3,1.15);
   cursor: default;
 }
@@ -3591,7 +3262,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   position: relative; overflow: hidden; isolation: isolate;
   padding: 30px 24px 22px; text-align: center; color: #fff;
   background: radial-gradient(120% 95% at 50% 0%, #1E3D4C 0%, var(--deep) 62%, #0B171E 100%);
-  border-bottom: 1px solid rgba(201, 154, 46,.45);
+  border-bottom: 1px solid rgb(var(--c-sky-400) / .45);
 }
 .mia-scope .fq-hero-pattern {
   position: absolute; inset: -40px; z-index: -1; pointer-events: none;
@@ -3601,7 +3272,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .fq-hero-glow {
   position: absolute; z-index: -1; left: 50%; top: -210px; width: 380px; height: 380px;
   translate: -50% 0; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, rgba(201, 154, 46,.5), rgba(201, 154, 46,0) 65%);
+  background: radial-gradient(circle, rgb(var(--c-sky-400) / .5), rgb(var(--c-sky-400) / 0) 65%);
   animation: fq-glow 4s ease-in-out infinite;
 }
 .mia-scope .fq-close {
@@ -3611,7 +3282,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   transition: background .18s ease, transform .18s ease;
 }
 .mia-scope .fq-close:hover { background: rgba(255,255,255,.18); transform: rotate(90deg); }
-.mia-scope .fq-star { display: block; margin: 0 auto 10px; filter: drop-shadow(0 0 12px rgba(201, 154, 46,.55)); animation: fq-spin 24s linear infinite; }
+.mia-scope .fq-star { display: block; margin: 0 auto 10px; filter: drop-shadow(0 0 12px rgb(var(--c-sky-400) / .55)); animation: fq-spin 24s linear infinite; }
 .mia-scope .fq-eyebrow { display: block; font-size: 12px; font-weight: 900; letter-spacing: .06em; color: var(--gold); }
 .mia-scope .fq-title { margin: 6px 0 8px; font-size: clamp(21px, 4.6vw, 26px); line-height: 1.35; font-weight: 900; color: #fff; }
 .mia-scope .fq-lead { margin: 0 auto; max-width: 38ch; font-size: 14px; line-height: 1.75; color: rgba(255,255,255,.78); }
@@ -3620,9 +3291,9 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .fq-hadith {
   position: relative; margin: 16px auto 0; padding: 12px 16px 10px; max-width: 400px;
   border-radius: 14px; background: rgba(255,255,255,.06);
-  border: 1px solid rgba(201, 154, 46,.4);
+  border: 1px solid rgb(var(--c-sky-400) / .4);
 }
-.mia-scope .fq-hadith blockquote { margin: 0; font-family: var(--font-quran); font-size: clamp(19px, 4.4vw, 23px); line-height: 1.7; color: #F6DFA6; }
+.mia-scope .fq-hadith blockquote { margin: 0; font-family: var(--font-quran); font-size: clamp(19px, 4.4vw, 23px); line-height: 1.7; color: var(--wave-5); }
 .mia-scope .fq-hadith-meaning { margin-top: 2px; font-size: 12.5px; font-style: italic; color: rgba(255,255,255,.75); }
 .mia-scope .fq-hadith-source { margin-top: 4px; font-size: 11.5px; font-weight: 800; color: rgba(255,255,255,.55); }
 
@@ -3640,11 +3311,11 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .fq-option:nth-child(3) { animation-delay: .12s; }
 .mia-scope .fq-option:nth-child(4) { animation-delay: .18s; }
 .mia-scope .fq-option:hover,
-.mia-scope .fq-option:focus-visible { outline: 0; transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 10px 26px rgba(201, 154, 46,.22); }
+.mia-scope .fq-option:focus-visible { outline: 0; transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 10px 26px rgb(var(--c-sky-400) / .22); }
 .mia-scope .fq-option--featured {
   padding-top: 18px; border: 1.5px solid var(--gold);
   background: linear-gradient(135deg, #FFF8E8 0%, #fff 55%);
-  box-shadow: 0 8px 24px rgba(201, 154, 46,.18);
+  box-shadow: 0 8px 24px rgb(var(--c-sky-400) / .18);
 }
 .mia-scope .fq-option--featured::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -3654,13 +3325,13 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .fq-badge {
   position: absolute; top: -10px; inset-inline-start: 14px;
   padding: 3px 10px; border-radius: 999px; background: var(--gold); color: var(--deep);
-  font-size: 11px; font-weight: 900; box-shadow: 0 4px 10px rgba(201, 154, 46,.4);
+  font-size: 11px; font-weight: 900; box-shadow: 0 4px 10px rgb(var(--c-sky-400) / .4);
 }
 .mia-scope .fq-icon {
   flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
   background: var(--deep); color: var(--gold);
 }
-.mia-scope .fq-option--featured .fq-icon { background: linear-gradient(145deg, var(--gold), #AC7F22); color: #fff; }
+.mia-scope .fq-option--featured .fq-icon { background: linear-gradient(145deg, var(--gold), var(--gold-2)); color: #fff; }
 .mia-scope .fq-text { flex: 1 1 auto; display: grid; gap: 2px; min-width: 0; }
 .mia-scope .fq-text b { font-size: 15.5px; font-weight: 900; }
 .mia-scope .fq-text small { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
@@ -3676,7 +3347,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 }
 .mia-scope .fq-option--selected { border: 2px solid var(--deep); box-shadow: 0 0 0 4px rgba(0, 42, 59,.07), 0 10px 26px rgba(0, 42, 59,.12); }
 .mia-scope .fq-option--selected .fq-radio { border-color: var(--deep); box-shadow: inset 0 0 0 4px #fff; background: var(--gold); }
-.mia-scope .fq-option--selected .fq-icon { background: linear-gradient(145deg, var(--gold), #AC7F22); color: #fff; }
+.mia-scope .fq-option--selected .fq-icon { background: linear-gradient(145deg, var(--gold), var(--gold-2)); color: #fff; }
 
 /* An action pressed with nothing chosen: the options shake and light up. */
 .mia-scope .fq-options--nudge > .fq-option { animation: pdc-shake .55s cubic-bezier(.36,.07,.19,.97) both; border-color: var(--gold); }
@@ -3694,7 +3365,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   transition: filter .18s ease, transform .18s ease, background .18s ease;
 }
 .mia-scope .fq-cta:hover { transform: translateY(-1px); }
-.mia-scope .fq-cta:focus-visible { outline: 3px solid rgba(201, 154, 46,.6); outline-offset: 2px; }
+.mia-scope .fq-cta:focus-visible { outline: 3px solid rgb(var(--c-sky-400) / .6); outline-offset: 2px; }
 .mia-scope .fq-cta--donate { border: 0; background: var(--red); color: #fff; box-shadow: 0 8px 20px rgba(0, 125, 165,.28); }
 .mia-scope .fq-cta--donate:hover { filter: brightness(1.08); }
 .mia-scope .fq-cta--cart { border: 1.5px solid var(--deep); background: #fff; color: var(--deep); }
@@ -3817,7 +3488,7 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
   display: flex; align-items: center; gap: 12px; width: min(420px, calc(100vw - 32px));
   padding: 10px 10px 10px 12px; border-radius: 16px;
   background: var(--deep); color: #fff;
-  border: 1px solid rgba(201, 154, 46,.55);
+  border: 1px solid rgb(var(--c-sky-400) / .55);
   box-shadow: 0 18px 44px rgba(0, 42, 59,.35);
   animation: fq-toast-in .45s cubic-bezier(.2,.9,.3,1.3) both;
 }
@@ -3866,8 +3537,8 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 @keyframes mia-cart-nod { 0%, 70%, 100% { transform: none; } 76% { transform: rotate(-12deg); } 84% { transform: rotate(9deg); } 92% { transform: rotate(-4deg); } }
 @keyframes mia-cart-beat { 0%, 70%, 100% { transform: scale(1); } 78% { transform: scale(1.25); } }
 @keyframes mia-cart-flash {
-  0% { background: rgba(201, 154, 46,.95); box-shadow: 0 0 0 0 rgba(201, 154, 46,.7); }
-  100% { background: rgba(255,255,255,.1); box-shadow: 0 0 0 22px rgba(201, 154, 46,0); }
+  0% { background: rgb(var(--c-sky-400) / .95); box-shadow: 0 0 0 0 rgb(var(--c-sky-400) / .7); }
+  100% { background: rgba(255,255,255,.1); box-shadow: 0 0 0 22px rgb(var(--c-sky-400) / 0); }
 }
 @keyframes mia-cart-jump {
   0% { transform: none; }
@@ -3898,73 +3569,8 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
  * own rules, so it wins where it has to without each rule needing !important.
  * ───────────────────────────────────────────────────────────────────────────── */
 
-/* Header: the menu and the language panel become a drawer that opens flush
-   under the header and fills the screen, over a dimmed page. The header's own
-   height is written to --mia-head-h by Header.tsx. */
-.mia-head .mia-pop-backdrop { display: none; }
-@media (max-width: 700px) {
-  .mia-head .mia-pop-backdrop {
-    display: block;
-    position: fixed;
-    inset: var(--mia-head-h, 64px) 0 0 0;
-    z-index: 79;
-    background: rgba(0, 42, 59, .48);
-    animation: cg-fade .2s ease both;
-  }
-  .mia-head .mia-pop {
-    top: var(--mia-head-h, 64px) !important;
-    inset-inline: 0 !important;
-    bottom: 0;
-    max-height: none !important;
-    border-radius: 0 0 18px 18px !important;
-    border-inline: 0 !important;
-    border-top: 0 !important;
-    overscroll-behavior: contain;
-    animation: mia-drawer-in .22s cubic-bezier(.22, .61, .36, 1) both;
-  }
-  /* The drawer ends where its content does when that is shorter than the screen. */
-  .mia-head .mia-pop--menu {
-    bottom: 0;
-    height: calc(100dvh - var(--mia-head-h, 64px));
-    max-height: calc(100dvh - var(--mia-head-h, 64px)) !important;
-    overflow-y: auto !important;
-    padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
-    gap: 16px 14px !important;
-    border-radius: 0 !important;
-  }
-  .mia-head .mia-pop--locale {
-    bottom: 0;
-    height: calc(100dvh - var(--mia-head-h, 64px));
-    max-height: calc(100dvh - var(--mia-head-h, 64px)) !important;
-    overflow-y: auto !important;
-    border-radius: 0 !important;
-  }
-  /* Labels wrap instead of being cut ("القدس والبلدة القدي…"), and every row
-     is a comfortable thumb target. */
-  .mia-head .mia-pop--menu .mia-menu-link {
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    min-height: 44px;
-    padding: 10px 8px !important;
-    font-size: 14.5px !important;
-    line-height: 1.45;
-  }
-  .mia-head .mia-pop--menu .mia-menu-cat > span { white-space: normal !important; }
-  /* The drawer already scrolls; a second scroller inside it hid categories. */
-  .mia-head .mia-pop--menu .mia-menu-cats { max-height: none; overflow: visible; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mia-head .mia-pop--locale button.mia-row { height: 44px; }
-}
-@media (max-width: 460px) {
-  .mia-head .mia-pop--menu,
-  .mia-head .mia-pop--locale { grid-template-columns: minmax(0, 1fr) !important; }
-  .mia-head .mia-pop--menu .mia-menu-cats { grid-template-columns: minmax(0, 1fr) !important; }
-  .mia-head .mia-pop--locale > div:first-child { border-inline-end: 0 !important; border-bottom: 1px solid rgba(0, 42, 59,.1); }
-}
-@keyframes mia-drawer-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-
 /* While a drawer is open the floating buttons step aside. */
-html[data-mia-drawer="open"] .mia-wa-fab,
+
 html[data-mia-drawer="open"] .mia-scope .cg-launch-wrap,
 html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; }
 
@@ -3991,9 +3597,8 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
   /* The pill clips its overflow (for the light sweep), so a corner tag would be cut. */
   .mia-scope .cg-launcher-badge { display: none; }
   .mia-scope .cg-launch-wrap { inset-inline-end: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
-  .mia-wa-fab { inset-inline-start: 14px !important; bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
-  .mia-scope:has(.mia-qb-sec) .cg-launch-wrap,
-  .mia-scope:has(.mia-qb-sec) .mia-wa-fab {
+
+  .mia-scope:has(.mia-qb-sec) .cg-launch-wrap{
     bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
@@ -4031,13 +3636,6 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
 
 /* Footer: the copyright line wraps rather than ending in "…", and the photo
    window is shorter on small phones. */
-@media (max-width: 720px) {
-  .mia-foot--photo > div:last-child { white-space: normal !important; line-height: 1.7; padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
-  .mia-foot--photo > div:last-child > span { overflow: visible !important; text-overflow: clip !important; }
-  .mia-foot .mia-foot-window { height: clamp(180px, 56vw, 300px) !important; }
-  .mia-foot div.cols#footcols > div:first-child p { font-size: 13.5px !important; }
-  .mia-foot div.cols#footcols > div:first-child > div { flex-wrap: wrap; }
-}
 
 /* Projects list: filter chips keep their size inside the sideways-scrolling
    row (they were shrinking until the labels overlapped). */
@@ -4084,7 +3682,6 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
   .mia-scope #pd-top h1 { font-size: 25px !important; }
   .mia-scope #pd-top p { font-size: 15.5px !important; line-height: 1.85 !important; }
 }
-
 
 /* ── Mobile donor-flow hardening: prevent horizontal drift, undersized taps,
    and cramped transactional controls without changing the visual design. ── */
@@ -4317,16 +3914,13 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
   }
 }
 
-
 /* ── Mobile donor-flow ordering: keep desktop unchanged. ── */
 @media (max-width: 760px) {
   /* Recurring donation: the donor came to build a plan, so the builder comes
      before the explanatory video on phones. */
   .mia-scope #rc-grid .rc-builder { order: 1; }
   .mia-scope #rc-grid .rc-video { order: 2; }
-
 }
-
 
 /* ── Mobile homepage spacing + full-section visibility fixes. ── */
 @media (max-width: 768px) {
@@ -4469,7 +4063,6 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
     padding-top: 10px !important;
   }
 }
-
 
 /* ── Comprehensive mobile responsiveness pass: preserve page order/design,
    but normalize spacing, stacking, visibility and motion on phones. ── */
@@ -4669,141 +4262,23 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
   }
 }
 
-
 /* ── Mobile bottom navigation ───────────────────────────────────────────── */
-.mia-mobile-bottom-nav { display: none; }
 
 @media (max-width: 760px) {
   .mia-scope {
-    --mia-mobile-nav-h: 74px;
+    --mia-mobile-nav-h: 70px;
     padding-bottom: calc(var(--mia-mobile-nav-h) + env(safe-area-inset-bottom, 0px));
-  }
-
-  .mia-mobile-bottom-nav {
-    position: fixed;
-    inset-inline: 10px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-    z-index: 120;
-    display: block;
-    pointer-events: none;
-  }
-
-  .mia-mobile-bottom-nav__inner {
-    pointer-events: auto;
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    align-items: end;
-    gap: 2px;
-    min-height: 62px;
-    padding: 7px 7px 6px;
-    border: 1px solid rgba(0, 42, 59,.08);
-    border-radius: 24px;
-    background: rgba(255,255,255,.96);
-    box-shadow: 0 12px 34px rgba(0, 42, 59,.18), 0 1px 0 rgba(255,255,255,.95) inset;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-
-  .mia-mobile-bottom-nav__item {
-    position: relative;
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    min-height: 48px;
-    border-radius: 17px;
-    color: #48626D;
-    text-decoration: none;
-    transition: color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .mia-mobile-bottom-nav__item:active {
-    transform: scale(.94);
-  }
-
-  .mia-mobile-bottom-nav__icon {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 14px;
-  }
-
-  .mia-mobile-bottom-nav__item.is-active {
-    color: var(--deep);
-    background: rgba(201, 154, 46,.13);
-  }
-
-  .mia-mobile-bottom-nav__item.is-active .mia-mobile-bottom-nav__icon {
-    color: var(--deep);
-  }
-
-  .mia-mobile-bottom-nav__item.is-home {
-    min-height: 56px;
-    margin-top: -11px;
-  }
-
-  .mia-mobile-bottom-nav__item.is-home .mia-mobile-bottom-nav__icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 17px;
-    color: #fff;
-    background: var(--deep);
-    box-shadow: 0 7px 18px rgba(0, 42, 59,.24);
-  }
-
-  .mia-mobile-bottom-nav__item.is-home.is-active .mia-mobile-bottom-nav__icon {
-    background: var(--gold);
-    color: var(--deep);
-    box-shadow: 0 8px 20px rgba(201, 154, 46,.28);
   }
 
   /* Floating actions rise above the nav instead of competing with it. */
   .mia-scope .cg-launch-wrap {
     bottom: calc(var(--mia-mobile-nav-h) + 16px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  .mia-scope .mia-wa-fab {
-    bottom: calc(var(--mia-mobile-nav-h) + 16px + env(safe-area-inset-bottom, 0px)) !important;
-  }
 
-  .mia-scope:has(.mia-qb-sec) .cg-launch-wrap,
-  .mia-scope:has(.mia-qb-sec) .mia-wa-fab {
+  .mia-scope:has(.mia-qb-sec) .cg-launch-wrap{
     bottom: calc(var(--mia-mobile-nav-h) + 94px + env(safe-area-inset-bottom, 0px)) !important;
   }
-
-  html[data-mia-drawer="open"] .mia-mobile-bottom-nav {
-    display: none !important;
-  }
 }
-
-@media (max-width: 390px) {
-  .mia-mobile-bottom-nav {
-    inset-inline: 6px;
-  }
-  .mia-mobile-bottom-nav__inner {
-    gap: 0;
-    padding-inline: 4px;
-    border-radius: 21px;
-  }
-  .mia-mobile-bottom-nav__item {
-    min-height: 46px;
-  }
-  .mia-mobile-bottom-nav__icon {
-    width: 34px;
-    height: 34px;
-  }
-  .mia-mobile-bottom-nav__item.is-home .mia-mobile-bottom-nav__icon {
-    width: 46px;
-    height: 46px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mia-mobile-bottom-nav__item {
-    transition: none;
-  }
-}
-
 
 /* ── Homepage refinement: mobile hierarchy, impact, shared banners and waqf. ── */
 .mia-scope .mia-hero-actions--mobile { display: none; }
@@ -4929,7 +4404,7 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
   .mia-scope #waqf-grid > div:first-child {
     gap: 11px !important;
     padding: 18px 16px;
-    border: 1px solid rgba(201, 154, 46,.24);
+    border: 1px solid rgb(var(--c-sky-400) / .24);
     border-radius: 14px;
     background: rgba(255,255,255,.62);
     box-shadow: 0 8px 24px rgba(0, 42, 59,.045);
@@ -4971,7 +4446,6 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
     min-height: 300px !important;
   }
 }
-
 
 /* Projects catalogue — phone/tablet viewport fix (2026-10-08).
    Scoped to this page to leave the homepage and desktop untouched. */
@@ -5067,52 +4541,13 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
   .mia-scope .mia-projects-page .pdc-card .pdc-body b { overflow-wrap: anywhere; }
   .mia-scope .mia-projects-page .proj-filters-wrap::after { display: none !important; }
   /* The donation card content remains accessible above the global bottom bar. */
-  .mia-scope:has(.mia-projects-page) .mia-wa-fab {
-    bottom: calc(var(--mia-mobile-nav-h, 74px) + 22px + env(safe-area-inset-bottom, 0px)) !important;
-  }
+
   .mia-scope:has(.mia-projects-page) .cg-launch-wrap[data-draggable="1"] {
     bottom: calc(var(--mia-mobile-nav-h, 74px) + 78px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
-
 /* === Oct 2026 mobile visual audit: search + balanced public pages ========== */
-.mia-head .mia-header-search { position: relative; flex: 0 0 auto; z-index: 84; }
-.mia-head .mia-header-search__toggle {
-  display: grid; place-items: center; width: 42px; height: 42px;
-  border: 1px solid rgba(255,255,255,.36); border-radius: 50%;
-  background: rgba(255,255,255,.09); color: #fff; cursor: pointer;
-}
-.mia-head .mia-header-search__toggle:hover,
-.mia-head .mia-header-search__toggle[aria-expanded="true"] { border-color: #C99A2E; background: rgba(255,255,255,.18); }
-.mia-head .mia-header-search__panel {
-  position: absolute; top: calc(100% + 17px); inset-inline-end: 0; z-index: 90;
-  width: min(450px, calc(100vw - 28px)); padding: 15px;
-  border-radius: 16px; border: 1px solid rgba(201, 154, 46,.28);
-  background: #fff; color: var(--deep); box-shadow: 0 22px 55px rgba(0, 42, 59,.24);
-}
-.mia-head .mia-header-search__form { display: grid; gap: 9px; }
-.mia-head .mia-header-search__form > label { font-size: 13px; font-weight: 900; color: var(--deep); }
-.mia-head .mia-header-search__input {
-  display: flex; align-items: center; gap: 9px; border-radius: 11px;
-  border: 1px solid rgba(0, 42, 59,.2); padding: 5px 6px 5px 12px; min-height: 48px;
-}
-.mia-head .mia-header-search__input:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 154, 46,.12); }
-.mia-head .mia-header-search__input > span { display: grid; place-items: center; color: var(--gold-2); }
-.mia-head .mia-header-search__input > input { width: 100%; min-width: 0; flex: 1 1 auto; border: 0; outline: none; background: transparent; font-size: 14px; }
-.mia-head .mia-header-search__input > button {
-  flex: 0 0 auto; border: 0; border-radius: 8px; padding: 10px 15px;
-  min-height: 40px; color: #fff; background: var(--deep); cursor: pointer; font-weight: 800;
-}
-.mia-head .mia-header-search__input > button:disabled { opacity: .4; cursor: not-allowed; }
-.mia-head .mia-header-search__results { margin-top: 8px; display: grid; max-height: min(48dvh, 325px); overflow-y: auto; }
-.mia-head .mia-header-search__results > a { display: grid; gap: 2px; padding: 12px 9px; border-bottom: 1px solid var(--border); border-radius: 8px; }
-.mia-head .mia-header-search__results > a:hover,
-.mia-head .mia-header-search__results > a:focus-visible { background: var(--sand); }
-.mia-head .mia-header-search__results small { color: var(--gold-2); font-size: 11px; font-weight: 900; }
-.mia-head .mia-header-search__results b { color: var(--deep); font-size: 13.5px; line-height: 1.45; }
-.mia-head .mia-header-search__results p { color: var(--muted); padding: 13px 4px; font-size: 13px; margin: 0; }
-.mia-head .mia-header-search__all { display: block; width: 100%; border-radius: 9px; border: 0; background: var(--sand); color: var(--deep); min-height: 42px; font-weight: 900; margin-top: 8px; cursor: pointer; }
 
 /* ── Phone header ─────────────────────────────────────────────────────────────
  * Up to 700px the header row holds only the logo, the cart, the language and
@@ -5120,53 +4555,9 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
  * the account move to the top of the burger menu. `mia-desk-only` /
  * `mia-phone-only` switch the two layouts; the desktop pieces carry inline
  * `display`, hence `!important`. */
-.mia-head .mia-phone-only { display: none !important; }
-@media (max-width: 700px) {
-  .mia-head .mia-desk-only,
-  .mia-head .mia-main-row > .mia-header-search,
-  .mia-head .mia-main-row > span[aria-hidden="true"] { display: none !important; }
-  .mia-head svg.mia-phone-only { display: block !important; }
-  .mia-head .mia-main-row [data-pop="locale"] { flex: 0 1 auto !important; min-width: 0; }
-  .mia-head .mia-phone-pills { display: flex !important; align-items: center; gap: 6px; }
-  .mia-head .mia-phone-pill { min-width: 0; }
-  .mia-head .mia-phone-pill:last-child { flex: 0 0 auto; }
-  .mia-head .mia-menu-phone-tools { display: grid !important; }
-}
-.mia-head .mia-phone-pill {
-  display: inline-flex; align-items: center; gap: 5px;
-  height: 40px; padding: 0 10px; border-radius: 999px;
-  border: 1px solid rgba(255,255,255,.42); background: rgba(255,255,255,.12);
-  color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; line-height: 1;
-  white-space: nowrap; cursor: pointer; transition: background .18s ease, border-color .18s ease;
-}
-.mia-head .mia-phone-pill[aria-expanded="true"] { border-color: #C99A2E; background: rgba(255,255,255,.22); }
-.mia-head .mia-phone-pill__value { min-width: 0; max-width: 76px; overflow: hidden; text-overflow: ellipsis; unicode-bidi: isolate; }
-.mia-head .mia-phone-pill__value b { color: #F0DBA6; font-weight: 900; }
-@media (max-width: 430px) {
-  .mia-head .mia-phone-pill { padding: 0 8px; gap: 4px; font-size: 12px; }
-  .mia-head .mia-phone-pill > svg:first-child:not(:last-child) { display: none; }
-  .mia-head .mia-phone-pill__value { max-width: 62px; }
-  .mia-head .mia-main-row img[src*="logo-horizontal"] { max-width: 84px !important; }
-}
 
 /* Search and the account, first in the phone menu. */
-.mia-head .mia-menu-phone-tools {
-  grid-column: 1 / -1; gap: 10px; padding-bottom: 14px;
-  border-bottom: 1px solid rgba(0, 42, 59,.1);
-}
-.mia-head .mia-header-search--inline { z-index: auto; }
-.mia-head .mia-header-search--inline .mia-header-search__panel {
-  position: static; width: auto; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
-}
-.mia-head .mia-menu-account {
-  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px;
-  border-radius: 12px; border: 1px solid rgba(201, 154, 46,.45); background: #F5F9FB;
-  color: #002A3B; font-size: 14.5px; font-weight: 900; text-decoration: none;
-}
-.mia-head .mia-menu-account__icon {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  background: rgba(201, 154, 46,.16); color: #8a5d16; flex: 0 0 auto;
-}
+
 .mia-scope .mia-site-search-page { min-height: 55vh; background: var(--ivory); padding: 48px 16px 70px; }
 .mia-scope .mia-site-search-page__inner { max-width: 1050px; margin-inline: auto; }
 .mia-scope .mia-site-search-page h1 { font-size: clamp(24px,3vw,36px); margin: 0 0 22px; }
@@ -5177,7 +4568,7 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
 .mia-scope .mia-site-search-page__result { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 12px; padding: 9px; border: 1px solid var(--border); background: #fff; border-radius: 14px; min-width: 0; overflow: hidden; }
 .mia-scope .mia-site-search-page__image { display: block; width: 120px; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; background: var(--sand); }
 .mia-scope .mia-site-search-page__image > span { display: block; width: 100%; height: 100%; background-position: center; background-size: cover; }
-.mia-scope .mia-site-search-page__image--empty { background: linear-gradient(145deg,var(--sand),rgba(201, 154, 46,.21)); }
+.mia-scope .mia-site-search-page__image--empty { background: linear-gradient(145deg,var(--sand),rgb(var(--c-sky-400) / .21)); }
 .mia-scope .mia-site-search-page__copy { min-width: 0; display: grid; gap: 5px; align-content: center; }
 .mia-scope .mia-site-search-page__copy small { color: var(--gold-2); font-weight: 900; }
 .mia-scope .mia-site-search-page__copy b { color: var(--deep); line-height: 1.45; overflow-wrap: anywhere; }
@@ -5206,10 +4597,6 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
 }
 
 @media (max-width: 760px) {
-  .mia-head .mia-header-search__toggle { width: 44px; height: 44px; }
-  .mia-head .mia-header-search__panel {
-    position: fixed; inset-inline: 12px; width: auto; top: calc(var(--mia-head-h,64px) + 8px); max-height: calc(100dvh - var(--mia-head-h,64px) - 20px); overflow: auto;
-  }
   .mia-scope .mia-site-search-page { padding: 28px 16px calc(110px + env(safe-area-inset-bottom, 0px)); }
   .mia-scope .mia-site-search-page__grid { grid-template-columns: minmax(0,1fr); }
   .mia-scope .blog-page section > div, .mia-scope .news-page section > div { max-width: 100%; padding-inline: 16px !important; }
@@ -5226,9 +4613,6 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
 }
 
 @media (max-width: 560px) {
-  .mia-head .mia-main-row { gap: 5px !important; padding-inline: 9px !important; }
-  .mia-head .mia-main-row .mia-header-search__toggle { width: 40px; height: 40px; }
-  .mia-head .mia-main-row img[src*="logo-horizontal"] { max-width: 94px !important; }
   .mia-scope .mia-projects-page .mia-projects-hero .proj-hero-stage { height: clamp(180px, 48vw, 215px) !important; }
   .mia-scope .mia-projects-page .proj-hero-stage > div > div > div { padding-inline: 12px !important; }
   .mia-scope .mia-projects-page .proj-hero-copy h2 { font-size: clamp(18px,5vw,24px) !important; max-width: 100%; }
@@ -5251,29 +4635,12 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
   .mia-scope .mia-site-search-page__copy > span { display: none; }
 }
 
-@media (max-width: 365px) {
-  .mia-head .mia-main-row { gap: 3px !important; padding-inline: 5px !important; }
-  .mia-head .mia-main-row img[src*="logo-horizontal"] { max-width: 56px !important; }
-  .mia-head .mia-main-row .mia-circle { width: 40px !important; height: 40px !important; }
-  .mia-head .mia-phone-pills { gap: 4px !important; }
-  .mia-head .mia-phone-pill { padding-inline: 6px; gap: 3px; font-size: 11px; }
-  .mia-head .mia-main-row .mia-header-search__toggle { width: 36px; height: 36px; }
-}
-
 /* All public phone routes retain the same navigation, including checkout and receipts.
    Keep the global control unobstructed without changing desktop layout. */
 @media (max-width: 760px) {
-  .mia-scope { --mia-mobile-nav-h: 82px; }
+  .mia-scope { --mia-mobile-nav-h: 70px; }
   .mia-scope main { padding-bottom: max(14px, env(safe-area-inset-bottom, 0px)); }
-  .mia-scope .mia-mobile-bottom-nav {
-    position: fixed !important;
-    inset-inline: 8px !important;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
-    z-index: 260 !important;
-    display: block !important;
-    visibility: visible !important;
-  }
-  .mia-scope .mia-mobile-bottom-nav__inner { width: 100%; max-width: 540px; margin-inline: auto; }
+
   .mia-scope :is(.mia-qb-sec,.cg-launch-wrap,.mia-wa-fab) {
     max-width: calc(100vw - 24px);
   }
@@ -5281,23 +4648,16 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
     bottom: calc(var(--mia-mobile-nav-h) + 6px + env(safe-area-inset-bottom, 0px)) !important;
     z-index: 94 !important;
   }
-  .mia-scope .cg-launch-wrap,
-  .mia-scope .mia-wa-fab {
+  .mia-scope .cg-launch-wrap{
     bottom: calc(var(--mia-mobile-nav-h) + 18px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  .mia-scope:has(.mia-qb-sec) .cg-launch-wrap,
-  .mia-scope:has(.mia-qb-sec) .mia-wa-fab {
+  .mia-scope:has(.mia-qb-sec) .cg-launch-wrap{
     bottom: calc(var(--mia-mobile-nav-h) + 96px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 /* Drawers intentionally overlay the navigation; they do not remove it from
    the shared shell, so it returns at exactly the same position on close. */
-@media (max-width: 760px) {
-  html[data-mia-drawer="open"] .mia-scope .mia-mobile-bottom-nav {
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-}
+
 /* The original hero includes an almost opaque navy gradient; reduce it on
    phones so valid CMS cover photography is actually visible. */
 @media (max-width: 760px) {
@@ -5557,7 +4917,6 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
 /* Cart and checkout on a phone: the floating WhatsApp and assistant buttons
  * covered amount chips and form fields there (`useQuietFloatingButtons`). */
 @media (max-width: 700px) {
-  html[data-mia-form="1"] .mia-wa-fab,
   html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
 }
 
@@ -5599,13 +4958,12 @@ html[data-mia-drawer="open"] .mia-scope .mia-qb-sec { display: none !important; 
  * WhatsApp button and the assistant launcher with its teaser bubble sat on
  * top of the main button on desktop too. The assistant stays on every other
  * page; WhatsApp stays reachable from the footer. */
-html[data-mia-form="1"] .mia-wa-fab,
+
 html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
 
 /* Homepage hero on a phone: floating buttons step aside while the hero's own
  * buttons are on screen (`useQuietFloatingButtonsWhileVisible`). */
 @media (max-width: 700px) {
-  html[data-mia-hero-cta="1"] .mia-wa-fab,
   html[data-mia-hero-cta="1"] .mia-scope .cg-launch-wrap { display: none !important; }
 }
 
@@ -5756,19 +5114,11 @@ html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
    3) each bottom-bar icon carries its name;
    4) the page ends above the bottom bar, so the footer is never under it. */
 @media (max-width: 767px) {
-  .cg-launch-wrap, .mia-scope .mia-wa-fab { transition: opacity .2s ease, transform .2s ease; }
-  html[data-mia-scrolling="1"] .cg-launch-wrap,
-  html[data-mia-scrolling="1"] .mia-scope .mia-wa-fab { opacity: 0 !important; transform: translateY(14px) !important; pointer-events: none !important; }
+  .cg-launch-wrap{ transition: opacity .2s ease, transform .2s ease; }
+  html[data-mia-scrolling="1"] .cg-launch-wrap{ opacity: 0 !important; transform: translateY(14px) !important; pointer-events: none !important; }
   /* Only a dialog that is really open: scroll locked by it, or open by its own state. A dialog kept in the page
      while closed must never hide the bar. */
-  body[data-scroll-locked] .mia-mobile-bottom-nav, body[style*="overflow: hidden"] .mia-mobile-bottom-nav,
-  body:has([role="dialog"][data-state="open"]) .mia-mobile-bottom-nav, body:has([role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"]):not([data-open="0"])) .mia-mobile-bottom-nav,
-  body[data-scroll-locked] .mia-scope .mia-wa-fab, body[style*="overflow: hidden"] .mia-scope .mia-wa-fab,
-  body:has([role="dialog"][data-state="open"]) .mia-scope .mia-wa-fab, body:has([role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"]):not([data-open="0"])) .mia-scope .mia-wa-fab { display: none !important; }
-  .mia-mobile-bottom-nav__item { gap: 1px; padding-block: 2px; }
-  .mia-mobile-bottom-nav__icon { width: 30px; height: 30px; }
-  .mia-mobile-bottom-nav__label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9.5px; line-height: 1.15; font-weight: 600; }
-  .mia-mobile-bottom-nav__item.is-active .mia-mobile-bottom-nav__label { font-weight: 800; }
+
   .mia-scope::after { content: ""; display: block; height: calc(86px + env(safe-area-inset-bottom, 0px)); }
 }
 
@@ -5781,10 +5131,6 @@ html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
 
 /* Clarity 2026-11-22: the hottest dead/rage taps on the home page sat just below the 40 px menu button (the thumb
    lands a little low and hits the section underneath). The button keeps its look; its touch area grows, mostly down. */
-@media (max-width: 767px) {
-  .mia-head .mia-menu-btn { position: relative; }
-  .mia-head .mia-menu-btn::after { content: ""; position: absolute; inset: -8px -10px -18px -10px; }
-}
 
 /* ── Clarity 7 days 2026-11-22 ─────────────────────────────────────────────────────────────────────────
    69% of home visitors never scroll; the donate buttons sat under the film at 75% of the first screen, so on phones
@@ -5802,8 +5148,7 @@ html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -6px 24px rgba(15,22,30,.12); }
   .cart-sticky-pay .cart-sticky-total { font-weight: 900; font-size: 17px; color: var(--deep); white-space: nowrap; }
   .cart-sticky-pay > a, .cart-sticky-pay > button { flex: 0 1 62%; }
-  html[data-mia-finishing="1"] .mia-mobile-bottom-nav,
-  html[data-mia-finishing="1"] .mia-scope .mia-wa-fab,
+
   html[data-mia-finishing="1"] .cg-launch-wrap { display: none !important; }
 }
 
@@ -5812,10 +5157,6 @@ html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
    labelled bar above the bottom bar; the bottom bar steps away while the page scrolls and returns when it stops,
    like Facebook. Both use data-mia-scrolling, set by MobileBottomNav. */
 @media (max-width: 767px) {
-  .mia-wa-fab { display: none !important; }
-  .mia-head .mia-wa-head { display: grid !important; }
-  .mia-mobile-bottom-nav { transition: translate .25s ease, opacity .25s ease; }
-  html[data-mia-scrolling="1"] .mia-mobile-bottom-nav { translate: 0 140%; opacity: 0; pointer-events: none; }
   .mia-scope .cg-launch-wrap { left: 0 !important; right: 0 !important; top: auto !important; inset-inline: 0 !important; align-items: center !important;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 86px) !important; }
   .mia-scope .cg-launcher { height: 38px !important; width: auto !important; padding: 0 14px 0 6px !important; border-radius: 999px !important; font-size: 13.5px !important; }
@@ -5825,10 +5166,7 @@ html[data-mia-form="1"] .mia-scope .cg-launch-wrap { display: none !important; }
 
 /* UI/UX batch 1 2026-11-22: cart icon touch area (dead taps), recurring frequency tabs wrap instead of running off
    the phone, impact sector figures always sit above their unit. */
-@media (max-width: 767px) {
-  .mia-head .mia-cart { position: relative; }
-  .mia-head .mia-cart::after { content: ""; position: absolute; inset: -8px -6px -16px -6px; }
-}
+
 div:has(> .rc-seg) { flex-wrap: wrap; }
 .rc-seg { flex: 1 1 auto; white-space: nowrap; }
 .mia-impact-sector > span:has(> .mia-impact-sector-value) { display: grid !important; gap: 2px; }
@@ -5848,18 +5186,6 @@ div:has(> .rc-seg) { flex-wrap: wrap; }
 }
 
 /* Top strip above the header (owner, 2026-11-30): bank accounts, gift, zakat. */
-.mia-topstrip { position: relative; z-index: 2; background: #003D55; border-bottom: 1px solid rgba(201, 154, 46, .45); }
-.mia-topstrip__in { max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.mia-topstrip__in::-webkit-scrollbar { display: none; }
-.mia-topstrip a { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; height: 26px; border-radius: 999px; color: #fff; font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.mia-topstrip a:hover, .mia-topstrip a:focus-visible { background: rgba(255, 255, 255, .09); }
-.mia-topstrip a svg { color: #C99A2E; flex: 0 0 auto; }
-.mia-topstrip a + a::before { content: ""; position: absolute; inset-inline-start: -2px; top: 7px; bottom: 7px; width: 1px; background: rgba(255, 255, 255, .22); }
-@media (max-width: 640px) {
-  .mia-topstrip__in { justify-content: center; padding: 0 8px; height: 32px; gap: 0; }
-  .mia-topstrip a { padding: 0 9px; font-size: 12px; gap: 5px; }
-}
-@media (max-width: 360px) { .mia-topstrip a svg { display: none; } }
 
 /* UX batch 2026-11-30. (a) The phone header squeezed the language pill to
    23px ("AR" cut). Both pills keep 44px; the logo gives way instead. (b) The
@@ -5867,13 +5193,7 @@ div:has(> .rc-seg) { flex-wrap: wrap; }
    display:flex !important) outranked every rule that hides it on payment forms,
    over the homepage hero buttons and with the menu open. Same selectors, one
    step stronger. */
-@media (max-width: 420px) {
-  .mia-head .mia-phone-pill { flex: 0 0 auto !important; min-width: 44px; justify-content: center; }
-  .mia-head .mia-phone-pill__value b { display: none; }
-  .mia-head .mia-phone-pill > svg:last-child:not(:first-child) { display: none; }
-  .mia-head .mia-main-row > a:first-child { flex: 0 1 auto !important; min-width: 0; }
-  .mia-head .mia-main-row img[src*="logo-horizontal"] { max-width: 100% !important; width: auto !important; height: auto !important; max-height: 30px; }
-}
+
 html[data-mia-form="1"] body .mia-scope .cg-launch-wrap[data-draggable],
 html[data-mia-drawer="open"] body .mia-scope .cg-launch-wrap[data-draggable] { display: none !important; }
 @media (max-width: 700px) {

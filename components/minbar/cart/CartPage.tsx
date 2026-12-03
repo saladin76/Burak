@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_COLORS } from "@/lib/site-config";
 import { mixedCartNotice } from "@/lib/donations/mixed-cart-copy";
 import { useQuietFloatingButtons } from "@/hooks/useQuietFloatingButtons";
 import { decimalAmount } from "@/lib/minbar/numeric-input";
@@ -416,7 +417,7 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
               <div style={{ display: "grid", gap: 0, background: "#fff", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", boxShadow: "0 10px 30px rgba(0, 42, 59,.06)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "15px 22px", background: "var(--navy)", color: "#fff" }}>
                   <b style={{ display: "inline-flex", alignItems: "center", gap: 9, fontSize: 14.5, fontWeight: 900 }}>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke={SITE_COLORS.accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <circle cx="9" cy="21" r="1" />
                       <circle cx="20" cy="21" r="1" />
                       <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
@@ -507,7 +508,7 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
                             <span dir="ltr" style={{ unicodeBidi: "isolate", display: "inline-flex", alignItems: "center", padding: "0 14px", height: 40, fontSize: 16.5, fontWeight: 900, whiteSpace: "nowrap", color: "var(--deep)", fontVariantNumeric: "tabular-nums" }}>
                               {supportReady ? formatLocal(lineValue(item), { maximumFractionDigits: 2 }) : formatLine(item)}
                             </span>
-                            <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 34, background: "rgba(201, 154, 46,.14)", borderInlineStart: "1px solid rgba(201, 154, 46,.35)", color: "var(--gold)" }}>
+                            <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 34, background: "rgb(var(--c-sky-400) / .14)", borderInlineStart: "1px solid rgb(var(--c-sky-400) / .35)", color: "var(--gold)" }}>
                               <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                 <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                               </svg>
@@ -565,14 +566,14 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
               </div>
 
               {/* Cross-sell */}
-              <div style={{ position: "relative", overflow: "hidden", display: "grid", gap: 14, padding: 22, background: "var(--sand)", border: "1px dashed rgba(201, 154, 46,.55)", borderRadius: 12 }}>
+              <div style={{ position: "relative", overflow: "hidden", display: "grid", gap: 14, padding: 22, background: "var(--sand)", border: "1px dashed rgb(var(--c-sky-400) / .55)", borderRadius: 12 }}>
                 <span
                   aria-hidden="true"
                   data-aqsa-pattern=""
                   style={{ position: "absolute", inset: 0, backgroundImage: "url('/minbar/assets/patterns/aqsa-white-pattern.webp')", backgroundRepeat: "repeat", backgroundSize: "260px 260px", opacity: 0.04, pointerEvents: "none" }}
                 />
                 <b style={{ position: "relative", display: "inline-flex", alignItems: "center", gap: 10, fontSize: 16, fontWeight: 900, color: "var(--deep)" }}>
-                  <span aria-hidden="true" style={{ flex: "0 0 auto", display: "grid", placeItems: "center", width: 26, height: 26, borderRadius: 8, background: "rgba(201, 154, 46,.18)", color: "var(--gold)" }}>
+                  <span aria-hidden="true" style={{ flex: "0 0 auto", display: "grid", placeItems: "center", width: 26, height: 26, borderRadius: 8, background: "rgb(var(--c-sky-400) / .18)", color: "var(--gold)" }}>
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                       <path d="M12 5v14M5 12h14" />
                     </svg>
@@ -615,7 +616,7 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
                           placeholder={t("suggestedAmount")}
                           aria-label={t("suggestedAmount")}
                           className="upsell-custom-input"
-                          style={{ flex: "1 1 auto", width: "auto", minWidth: 0, height: 44, padding: "0 12px", borderRadius: 999, border: "1px dashed rgba(201, 154, 46,.65)", background: "#fff", fontFamily: "inherit", fontSize: 13, fontWeight: 800, color: "var(--deep)", boxSizing: "border-box" }}
+                          style={{ flex: "1 1 auto", width: "auto", minWidth: 0, height: 44, padding: "0 12px", borderRadius: 999, border: "1px dashed rgb(var(--c-sky-400) / .65)", background: "#fff", fontFamily: "inherit", fontSize: 13, fontWeight: 800, color: "var(--deep)", boxSizing: "border-box" }}
                         />
                         <button
                           type="button"
@@ -728,7 +729,7 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
               {settings && teamSupportEnabled ? (
                 <div
                   id="cart-team-support"
-                  style={{ display: "grid", gap: 10, padding: "16px 18px", borderRadius: 12, background: "#fff", border: "1px solid rgba(201, 154, 46,.45)" }}
+                  style={{ display: "grid", gap: 10, padding: "16px 18px", borderRadius: 12, background: "#fff", border: "1px solid rgb(var(--c-sky-400) / .45)" }}
                 >
                   <b style={{ fontSize: 15, fontWeight: 900, color: "var(--deep)" }}>{tTeam("title")}</b>
                   <span style={{ fontSize: 12.5, color: "var(--muted)", lineHeight: 1.7 }}>{tTeam("lead")}</span>
@@ -776,7 +777,7 @@ export default function CartPage({ projects, categories }: { projects: MinbarPro
                       dir="ltr"
                       placeholder={`${tTeam("customAmount")} (${code})`}
                       aria-label={`${tTeam("customAmount")} (${code})`}
-                      style={{ flex: "0 1 auto", width: "11ch", minWidth: "8ch", height: 44, padding: "0 10px", borderRadius: 999, border: `1px dashed ${teamAmount > 0 && !teamAmounts.includes(teamAmount) ? "var(--green)" : "rgba(201, 154, 46,.65)"}`, background: "#fff", fontFamily: "inherit", fontSize: 13, fontWeight: 800, color: "var(--deep)", boxSizing: "border-box" }}
+                      style={{ flex: "0 1 auto", width: "11ch", minWidth: "8ch", height: 44, padding: "0 10px", borderRadius: 999, border: `1px dashed ${teamAmount > 0 && !teamAmounts.includes(teamAmount) ? "var(--green)" : "rgb(var(--c-sky-400) / .65)"}`, background: "#fff", fontFamily: "inherit", fontSize: 13, fontWeight: 800, color: "var(--deep)", boxSizing: "border-box" }}
                     />
                   </div>
                   {/* A recurring basket lets the donor decide whether the

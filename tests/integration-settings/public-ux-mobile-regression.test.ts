@@ -11,12 +11,14 @@ test("mobile public UX keeps donation touch targets at least 44px", () => {
   assert.match(css, /pdc-amounts > button[\s\S]*min-height: 44px/);
   assert.match(css, /#pd-aside :is\(button, input, select\) \{ min-height: 44px/);
   assert.match(css, /#proj-filters > \.proj-cat \{ min-height: 44px/);
-  assert.match(css, /mia-main-row \.mia-circle \{ width: 44px !important; height: 44px/);
+  // The design header's icon buttons and CTAs are 44px (h-11).
+  assert.match(read("components/minbar/shell/Header.tsx"), /grid h-11 w-11 place-items-center/);
 });
 
 test("mobile menu owns the remaining viewport and clears floating controls", () => {
   const css = read("styles/minbar/minbar.css");
-  assert.match(css, /mia-pop--menu[\s\S]*height: calc\(100dvh - var\(--mia-head-h, 64px\)\)/);
+  const header = read("components/minbar/shell/Header.tsx");
+  assert.match(header, /root\.setAttribute\("data-mia-drawer", "open"\)/);
   assert.match(css, /data-mia-drawer="open"[\s\S]*mia-qb-sec/);
 });
 
@@ -141,28 +143,23 @@ test("mobile giving assistant stays fully visible and draggable", () => {
   assert.match(css, /cg-launcher-badge[\s\S]*display: inline-flex !important/);
 });
 
-test("mobile bottom navigation exposes the seven requested destinations", () => {
+test("mobile donate bar carries donate, the giving assistant and WhatsApp (design MobileDonateBar)", () => {
   const nav = read("components/minbar/shell/MobileBottomNav.tsx");
   const layout = read("app/[locale]/layout.tsx");
   assert.match(layout, /<MobileBottomNav signedIn=/);
-  assert.match(nav, /route: "account"/);
-  assert.match(nav, /route: "projects"/);
-  assert.match(nav, /route: "news"/);
-  assert.match(nav, /route: "home"/);
-  assert.match(nav, /route: "waqf"/);
-  assert.match(nav, /route: "recurring"/);
-  assert.match(nav, /route: "zakatCalculator"/);
+  assert.match(nav, /miaPath\("projects", locale\)/);
+  assert.match(nav, /onClick=\{\(\) => openConcierge\(\)\}/);
+  assert.match(nav, /href=\{WHATSAPP_URL\}/);
 });
 
-test("mobile bottom navigation persists through payment flows and clears floating actions", () => {
+test("mobile donate bar stays out of the finishing flow and is the only floating element", () => {
   const nav = read("components/minbar/shell/MobileBottomNav.tsx");
   const css = read("styles/minbar/minbar.css");
-  assert.doesNotMatch(nav, /HIDDEN_ROUTES|return null/);
-  assert.match(css, /mia-mobile-bottom-nav[\s\S]*z-index: 260 !important/);
-  assert.match(css, /--mia-mobile-nav-h: 74px/);
-  assert.match(css, /cg-launch-wrap[\s\S]*var\(--mia-mobile-nav-h\)/);
-  assert.match(css, /mia-wa-fab[\s\S]*var\(--mia-mobile-nav-h\)/);
-  assert.match(css, /data-mia-drawer="open"[\s\S]*mia-mobile-bottom-nav/);
+  const brand = read("styles/brand.css");
+  for (const route of ["cart", "checkout", "account", "donationSuccess", "receipt"]) assert.match(nav, new RegExp(`"${route}",`));
+  assert.match(nav, /HIDDEN_ROUTES\.has\(current\)/);
+  assert.match(css, /--mia-mobile-nav-h: 70px/);
+  assert.match(brand, /max-width: 1023\.98px[\s\S]*\.cg-launch-wrap[\s\S]*display: none !important/);
 });
 
 
@@ -209,16 +206,11 @@ test("mobile catalogue hero removes dead bands while preserving desktop markup",
   assert.match(css, /\.mia-projects-page \.proj-hero-stage > div\[aria-hidden\] > span\[role="img"\]/);
 });
 
-test("public header search exposes suggestions and localized routes without donor records", () => {
-  const header = read("components/minbar/shell/Header.tsx");
-  const control = read("components/minbar/shell/HeaderSearch.tsx");
+test("public search exposes localized routes without donor records", () => {
+  // The design's header has no search box; the search page and API remain.
   const page = read("app/[locale]/search/page.tsx");
   const api = read("app/api/minbar/search/route.ts");
   const source = read("lib/minbar/public-search.ts");
-  assert.match(header, /<HeaderSearch \/>/);
-  assert.match(control, /aria-expanded=\{open\}/);
-  assert.match(control, /aria-controls="mia-header-search-panel"/);
-  assert.match(control, /AbortController/);
   assert.match(page, /searchPublicContent/);
   assert.match(api, /SUPPORTED_LOCALES/);
   assert.match(source, /listProjects\(locale\)/);

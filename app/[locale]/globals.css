@@ -15,8 +15,7 @@ html {
 /* The platform's faces. `.mia-scope` sets font-family on itself, so this governs
    the dashboard and the auth pages  everything outside the public site. */
 body {
-  font-family: var(--font-cairo), Cairo, Almarai, var(--font-montserrat), Montserrat,
-    'Segoe UI', system-ui, sans-serif;
+  font-family: var(--font-plex), "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* Scrollbar utilities */

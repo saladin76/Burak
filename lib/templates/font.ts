@@ -1,13 +1,22 @@
+import { SITE_FONTS } from "../site-config";
 import { EMAIL_SYMBOL_FONT, markEmailSymbols } from "./email-symbols";
 
 /**
- * Email font stacks, with Cairo for Arabic and readable client fallbacks.
+ * Email font stacks, from the identity in `lib/site-config.ts`: the brand body
+ * face (it carries Arabic, Latin and Turkish glyphs) in every locale, the brand
+ * Kufi face for headings, and readable client fallbacks.
  * This is what email recipients should see by default.
  */
 export const APP_FONT_STACK =
-  '"Poppins", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif';
+  `"${SITE_FONTS.family.body}", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif`;
 
-export const ARABIC_EMAIL_FONT_STACK = '"Cairo", Tahoma, Arial, sans-serif';
+/** Body stack of every automatic email (the name is historical: it serves all locales). */
+export const ARABIC_EMAIL_FONT_STACK: string = SITE_FONTS.stack.email;
+
+/** Heading stack for emails: the brand Kufi face, then the body stack. */
+export const EMAIL_HEADING_FONT_STACK = `"${SITE_FONTS.family.heading}", ${SITE_FONTS.stack.email}`;
+
+const HEADING_TAG = /^<h[1-6]\b/i;
 
 /**
  * What @usewaypoint/email-builder renders for the default `MODERN_SANS` enum.
@@ -19,18 +28,23 @@ export const MODERN_SANS_STACK =
   '"Helvetica Neue", "Arial Nova", "Nimbus Sans", Arial, sans-serif';
 
 /** Stylesheet URL used by emails AND the editor preview. */
-export const APP_FONT_GOOGLE_LINK =
-  "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap";
+export const APP_FONT_GOOGLE_LINK: string = SITE_FONTS.googleCss;
 
 export function applyAppFont(html: string, locale?: string): string {
   const arabic = locale?.toLowerCase().split(/[-_]/)[0] === "ar";
   let out = html.replace(/<[a-z][^>]*>/gi, tag => {
     const symbolic = /data-email-symbol=["']true["']/i.test(tag);
+    const heading = HEADING_TAG.test(tag);
     return tag.replace(/\bstyle\s*=\s*(["'])(.*?)\1/gi, (_attribute, quote: string, css: string) => {
       const decoded = css.replace(/&quot;/g, '"').replace(/&#(?:39|x27);/gi, "'").replace(/&amp;/g, "&");
-      const next = arabic && !symbolic
-        ? decoded.replace(/font-family\s*:\s*[^;]*/gi, `font-family:${ARABIC_EMAIL_FONT_STACK}`)
-        : decoded.split(MODERN_SANS_STACK).join(APP_FONT_STACK);
+      let next = arabic && !symbolic
+        ? decoded.replace(/font-family\s*:\s*[^;]*/gi, `font-family:${heading ? EMAIL_HEADING_FONT_STACK : ARABIC_EMAIL_FONT_STACK}`)
+        : decoded.split(MODERN_SANS_STACK).join(heading ? EMAIL_HEADING_FONT_STACK : APP_FONT_STACK);
+      // A heading that only inherits the layout font gets the brand Kufi face.
+      if (heading && !symbolic && !/font-family\s*:/i.test(next)) {
+        const base = next.replace(/;\s*$/, "");
+        next = `${base}${base.trim() ? ";" : ""}font-family:${EMAIL_HEADING_FONT_STACK}`;
+      }
       const escaped = next.replace(/&/g, "&amp;").replace(quote === '"' ? /"/g : /'/g, quote === '"' ? "&quot;" : "&#39;");
       return `style=${quote}${escaped}${quote}`;
     });
@@ -60,7 +74,7 @@ export function automaticEmailHtml(html: string, locale?: string): string {
     const symbolLineHeight = symbolic ? /(?:^|;)\s*line-height\s*:\s*([^;]+)/i.exec(css)?.[1] : null;
     css = css.replace(/(?:^|;)\s*(?:font-family|font-size|line-height|-webkit-text-size-adjust)\s*:[^;]*/gi, "");
     css = css.replace(/;{2,}/g, ";").replace(/^;|;$/g, "");
-    css += `${css ? ";" : ""}font-family:${symbolic ? EMAIL_SYMBOL_FONT : font};font-size:${size}px;line-height:${symbolLineHeight || (heading ? "1.5" : "1.8")};-webkit-text-size-adjust:100%`;
+    css += `${css ? ";" : ""}font-family:${symbolic ? EMAIL_SYMBOL_FONT : heading ? EMAIL_HEADING_FONT_STACK : font};font-size:${size}px;line-height:${symbolLineHeight || (heading ? "1.5" : "1.8")};-webkit-text-size-adjust:100%`;
     const rest = attrs.replace(/\bstyle\s*=\s*(["'])(.*?)\1/i, "").trim();
     return `<${tag}${rest ? ` ${rest}` : ""} style="${css.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">`;
   });

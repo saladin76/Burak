@@ -1,0 +1,166 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+ * Burak design utilities, ported from `../Burak-design/app/globals.css`
+ * (Tailwind 4 there; plain CSS here so Tailwind 3 and the public stylesheet
+ * share them). Colours resolve through the variables the Tailwind plugin
+ * generates from `lib/site-config.ts` (`--navy`, `--red` = action, `--gold` =
+ * UI accent, `--brass`, `--sun`, `--wave-*`). The SVG data URIs cannot read
+ * CSS variables; their strokes are the identity's wave-5 (#8acbda) and action
+ * (#007da5) colours.
+ *
+ * Page-level rules (selection, focus ring) stay under `.mia-scope` so the
+ * dashboard is untouched.
+ * ───────────────────────────────────────────────────────────────────────────── */
+
+.mia-scope ::selection { background: var(--wave-5); color: var(--navy); }
+.mia-scope :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+
+/* Eight-point star (khatam) background pattern. */
+.pattern-khatam {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%238acbda' stroke-width='1' opacity='.45'%3E%3Crect x='24' y='24' width='24' height='24'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Cpath d='M0 0l12 12M72 0L60 12M0 72l12-12M72 72L60 60'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+.pattern-khatam-teal {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23007da5' stroke-width='1' opacity='.18'%3E%3Crect x='24' y='24' width='24' height='24'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Cpath d='M0 0l12 12M72 0L60 12M0 72l12-12M72 72L60 60'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* Jerusalem stone courses. */
+.pattern-stone {
+  background-color: var(--sand);
+  background-image:
+    linear-gradient(rgba(13, 42, 54, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 42, 54, .08) 1px, transparent 1px);
+  background-size: 120px 44px, 120px 88px;
+  background-position: 0 0, 60px 44px;
+}
+
+/* Battlements of the Old City wall. */
+.crenellation {
+  height: 14px;
+  background:
+    linear-gradient(90deg, currentColor 0 55%, transparent 55% 100%) 0 0 / 28px 8px repeat-x,
+    linear-gradient(currentColor, currentColor) 0 8px / 100% 6px no-repeat;
+}
+
+/* Arches. */
+.arch { border-radius: 999px 999px 20px 20px; }
+.arch-pointed { clip-path: polygon(0 100%, 0 38%, 6% 24%, 16% 12%, 30% 4%, 50% 0, 70% 4%, 84% 12%, 94% 24%, 100% 38%, 100% 100%); }
+
+/* Figures in the Kufi face. */
+.num { font-family: var(--font-display, var(--font-kufi)); font-variant-numeric: tabular-nums; }
+
+/* The foundation's posts: a headline set on a solid colour band. */
+.brand-label {
+  display: inline;
+  background: var(--red);
+  color: #fff;
+  padding: .04em .32em .1em;
+  line-height: 1.55;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: 4px;
+}
+.brand-label-navy { background: var(--navy); color: #fff; }
+.brand-label-sun { background: var(--sun); color: var(--navy); }
+.brand-tag {
+  display: inline-flex; align-items: center; gap: .4em;
+  background: var(--red); color: #fff;
+  font-weight: 600; font-size: 13px; line-height: 1;
+  padding: .5em .75em; border-radius: 4px;
+}
+/* A brand-blue band over the bottom of a photograph. */
+.photo-band::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 42%;
+  background: linear-gradient(to top, rgba(0, 61, 85, .85), rgba(0, 125, 165, .35) 55%, transparent);
+  pointer-events: none;
+}
+
+/* Light sweep across primary buttons. */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+
+/* Fine grain over dark grounds. */
+.grain::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Edge fade for marquees. */
+.marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+/* Torn-receipt edge under the cart summary. */
+.receipt-edge {
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 20px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 20px 10px repeat-x;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+@keyframes bk-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes bk-twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes bk-ringturn { to { transform: rotate(360deg); } }
+@keyframes bk-ripple { 0% { transform: scale(.35); opacity: 0; } 15% { opacity: .55; } 100% { transform: scale(1.45); opacity: 0; } }
+@keyframes bk-floaty { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -14px, 0); } }
+@keyframes bk-drift { from { transform: translate3d(0, 0, 0); opacity: 0; } 15% { opacity: .9; } to { transform: translate3d(var(--dx, 20px), -120vh, 0); opacity: 0; } }
+@keyframes bk-marquee { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes bk-marquee-rtl { to { transform: translate3d(50%, 0, 0); } }
+@keyframes bk-shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+@keyframes bk-draw { from { stroke-dashoffset: var(--len, 1000); } to { stroke-dashoffset: var(--to, 0); } }
+@keyframes bk-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes bk-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: bk-rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+  .rise-2 { animation: bk-rise .8s .12s cubic-bezier(.2, .7, .2, 1) both; }
+  .rise-3 { animation: bk-rise .8s .24s cubic-bezier(.2, .7, .2, 1) both; }
+  .twinkle { animation: bk-twinkle 3.5s ease-in-out infinite; }
+  .ring-live > g { transform-origin: 200px 200px; animation: bk-ringturn var(--d, 80s) linear infinite; }
+  .ring-live > g:nth-child(even) { animation-direction: reverse; }
+  .ripple > span { animation: bk-ripple 4.8s cubic-bezier(.2, .6, .3, 1) infinite; }
+  .ripple > span:nth-child(2) { animation-delay: 1.6s; }
+  .ripple > span:nth-child(3) { animation-delay: 3.2s; }
+  .floaty { animation: bk-floaty 6s ease-in-out infinite; }
+  .particle { animation: bk-drift var(--t, 14s) linear infinite; animation-delay: var(--delay, 0s); }
+  .marquee-track { animation: bk-marquee var(--dur, 90s) linear infinite; }
+  [dir="rtl"] .marquee-track { animation-name: bk-marquee-rtl; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .draw { animation: bk-draw 2.2s cubic-bezier(.2, .7, .2, 1) .3s both; }
+  .orbit-comet { transform-origin: 200px 200px; animation: bk-ringturn 12s linear infinite; }
+  [dir="rtl"] .orbit-comet { animation-direction: reverse; }
+  .glow { animation: bk-glow 3.5s ease-in-out infinite; }
+  .lift { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
+  .lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -32px rgba(0, 61, 85, .55); }
+  .btn-shine:hover::after { animation: bk-shine .9s ease; }
+  .slide-progress { animation: bk-grow 6s linear both; }
+}
+@media (prefers-reduced-motion: reduce) { .slide-progress { display: none; } }
+
+/* ── Print: receipts (A4 portrait) and certificates (A4 landscape) ─────────── */
+@page cert { size: A4 landscape; margin: 0; }
+@page receipt { size: A4 portrait; margin: 0; }
+.cert-page { page: cert; }
+.receipt-page { page: receipt; }
+@media print {
+  .bk-head, .bk-foot, .no-print { display: none !important; }
+}
+
+/* Phones: the design's MobileDonateBar (donate, assistant, WhatsApp) is the
+   only floating element, so the separate assistant launcher and the
+   quick-donate pill step aside below the `lg` breakpoint. */
+@media (max-width: 1023.98px) {
+  .mia-scope .cg-launch-wrap,
+  .mia-scope .mia-qb-sec { display: none !important; }
+}
+
+/* The phone bar steps aside under the open phone menu and under a dialog that
+   is really open (scroll locked by it, or open by its own state). A dialog kept
+   in the page while closed must never hide it. */
+@media (max-width: 1023.98px) {
+  html[data-mia-drawer="open"] .bk-mobile-bar,
+  body[data-scroll-locked] .bk-mobile-bar, body[style*="overflow: hidden"] .bk-mobile-bar,
+  body:has([role="dialog"][data-state="open"]) .bk-mobile-bar,
+  body:has([role="dialog"][aria-modal="true"]:not([hidden]):not([aria-hidden="true"]):not([data-open="0"])) .bk-mobile-bar { display: none !important; }
+}
