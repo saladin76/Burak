@@ -39,7 +39,7 @@ for (const scenario of ["healthy", "mismatch", "dirty", "build-failed", "rollbac
     ].join("\n"));
     try {
       const argv = [join(app, "scripts", "deploy-reviewed-dashboard.sh"), target];
-      const lockRoot = join(root, "minberi-release-jobs");
+      const lockRoot = join(root, "burak-release-jobs");
       if (scenario === "locked") mkdirSync(lockRoot);
       const result = spawnSync(scenario === "locked" ? "flock" : "bash", scenario === "locked" ? [join(lockRoot, "release.lock"), "bash", ...argv] : argv, {
         cwd: app, encoding: "utf8", timeout: 10_000,
@@ -54,7 +54,7 @@ for (const scenario of ["healthy", "mismatch", "dirty", "build-failed", "rollbac
       else {
         assert.notEqual(result.status, 0); assert.equal(readFileSync(join(app, ".next", "version"), "utf8").trim(), "old-build");
         if (scenario.startsWith("rollback")) {
-          assert.match(calls, new RegExp(`git switch --detach ${previous}`)); assert.match(calls, /pm2 restart minberiaksa --update-env/);
+          assert.match(calls, new RegExp(`git switch --detach ${previous}`)); assert.match(calls, /pm2 restart burak --update-env/);
           assert.equal(readFileSync(join(app, "node_modules", "version"), "utf8").trim(), "old-dependencies");
         } else if (scenario !== "build-failed") { assert.equal(calls.includes("deploy "), false); assert.equal(existsSync(join(root, "backups")), false); }
       }

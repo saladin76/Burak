@@ -53,7 +53,7 @@ export default function VideoModal({ embed, onClose }: { embed: string | null; o
         position: "fixed",
         inset: 0,
         zIndex: 300,
-        background: "rgba(16,33,43,.82)",
+        background: "rgba(0, 42, 59,.82)",
         display: "grid",
         placeItems: "center",
         padding: 20,

@@ -24,7 +24,7 @@ function fixture(signedIn = true, duplicate = false) {
   const mod = { exports: {} as { GET: () => Promise<Response>; POST: (request: Request) => Promise<Response> } };
   const source = ts.transpileModule(readFileSync("app/api/credit-cards/route.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   new vm.Script(source).runInNewContext({ module: mod, exports: mod.exports, require: (id: string) => { assert.ok(id in deps, id); return deps[id]; } });
-  return { rows, calls, get: mod.exports.GET, post: (body: unknown) => mod.exports.POST(new Request("https://minberiaksa.org/api/credit-cards", { method: "POST", body: JSON.stringify(body) })) };
+  return { rows, calls, get: mod.exports.GET, post: (body: unknown) => mod.exports.POST(new Request("https://burakdernegi.org/api/credit-cards", { method: "POST", body: JSON.stringify(body) })) };
 }
 const valid = { cardNumber: "4242 4242 4242 4242", expiryDate: "12/30", cvc: "123", cardholderName: "Sample Donor" };
 test("saving a valid card stores encrypted PAN, never CVC, and returns only the masked suffix", async () => {

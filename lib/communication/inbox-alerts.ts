@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 /**
  * WhatsApp inbox alerts in the dashboard (owner decision, 2026-11-18): a short sound, a browser notification
  * when the dashboard tab is in the background, and the unread count in the tab title. Per staff member and
@@ -53,7 +54,7 @@ export function alertOnNewInboxMessages(previous: number | null, next: number, t
   chime();
   if (notificationPermission() === "granted" && typeof document !== "undefined" && document.hidden) {
     try {
-      const n = new Notification(text.title, { body: text.body, tag: "mia-inbox", icon: "/minbar/assets/logo-mark.png" });
+      const n = new Notification(text.title, { body: text.body, tag: "mia-inbox", icon: SITE_CONFIG.logo.icon });
       n.onclick = () => { window.focus(); window.location.assign(text.href); n.close(); };
     } catch { /* some browsers only allow notifications from a service worker */ }
   }

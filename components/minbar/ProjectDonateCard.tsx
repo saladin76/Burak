@@ -215,7 +215,7 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
         overflow: "hidden",
         background: "var(--deep)",
         border: "1px solid var(--border)",
-        boxShadow: "0 1px 2px rgba(16,33,43,.04)",
+        boxShadow: "0 1px 2px rgba(0, 42, 59,.04)",
         transition: "transform .22s ease, box-shadow .22s ease",
       }}
     >
@@ -230,7 +230,7 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(0deg, rgba(16,33,43,.96) 26%, rgba(16,33,43,.72) 52%, rgba(16,33,43,.18) 82%)",
+            "linear-gradient(0deg, rgba(0, 42, 59,.96) 26%, rgba(0, 42, 59,.72) 52%, rgba(0, 42, 59,.18) 82%)",
           pointerEvents: "none",
         }}
       />
@@ -242,7 +242,7 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
             top: 14,
             padding: "5px 11px",
             borderRadius: 999,
-            background: "rgba(16,33,43,.72)",
+            background: "rgba(0, 42, 59,.72)",
             color: "#fff",
             fontSize: 11,
             fontWeight: 900,
@@ -263,7 +263,7 @@ export default function ProjectDonateCard({ project, width, tag }: ProjectDonate
           </Link>
           {shares ? (
             /* The price of one share sits beside the name it buys. */
-            <span style={{ flex: "0 0 auto", padding: "5px 11px", borderRadius: 999, background: "rgba(211,154,39,.2)", border: "1px solid rgba(211,154,39,.55)", color: "#fff", fontSize: 12, fontWeight: 900, whiteSpace: "nowrap" }}>
+            <span style={{ flex: "0 0 auto", padding: "5px 11px", borderRadius: 999, background: "rgba(201, 154, 46,.2)", border: "1px solid rgba(201, 154, 46,.55)", color: "#fff", fontSize: 12, fontWeight: 900, whiteSpace: "nowrap" }}>
               {tShares("pricePer", { price: sharePrice?.label ?? format(shares.priceUSD), unit: unitWord(1) })}
             </span>
           ) : null}

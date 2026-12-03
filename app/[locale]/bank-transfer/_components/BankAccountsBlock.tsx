@@ -1,4 +1,5 @@
 "use client";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -80,7 +81,7 @@ function CopyButton({
       className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-all ${
         copied
           ? "border-green-200 bg-green-50 text-green-600"
-          : "border-gray-200 bg-gray-50 text-gray-500 hover:bg-[#A5243D] hover:border-[#A5243D] hover:text-white"
+          : "border-gray-200 bg-gray-50 text-gray-500 hover:bg-[#007DA5] hover:border-[#007DA5] hover:text-white"
       }`}
     >
       {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
@@ -124,7 +125,7 @@ function BankCard({ bank, t }: { bank: Bank; t: ReturnType<typeof useTranslation
       </div>
 
       {/* Account holder */}
-      <div className="flex items-center justify-between gap-4 px-6 py-4 bg-[#A5243D]/[0.03] border-b border-gray-100">
+      <div className="flex items-center justify-between gap-4 px-6 py-4 bg-[#007DA5]/[0.03] border-b border-gray-100">
         <div className="min-w-0">
           <p className="text-[10px] uppercase tracking-widest text-gray-400 font-semibold mb-0.5">{t("accountHolder")}</p>
           <p className="text-sm font-bold text-gray-900">{bank.accountName}</p>
@@ -203,8 +204,8 @@ export default function BankAccountsBlock() {
         : banks.map((bank) => <BankCard key={bank.name + bank.swift} bank={bank} t={t} />)}
       <p className="text-center text-sm text-gray-400 pt-2">
         {t("footer")}{" "}
-        <a href="mailto:info@minberiaksa.org" className="text-[#A5243D] font-semibold hover:underline">
-          info@minberiaksa.org
+        <a href={`mailto:${SITE_CONFIG.contact.email}`} className="text-brand-600 font-semibold hover:underline">
+          {SITE_CONFIG.contact.email}
         </a>
       </p>
     </div>

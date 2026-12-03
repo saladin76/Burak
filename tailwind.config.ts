@@ -1,77 +1,60 @@
 import type { Config } from "tailwindcss";
 import stockColors from "tailwindcss/colors";
 import plugin from "tailwindcss/plugin";
+import { SITE_COLORS, SITE_SHADES } from "./lib/site-config";
 
-/* ── Accent ramps: Minbar on the public site, vivid in the dashboard ─────────────────
+/* ── Colours: one source ───────────────────────────────────────────────────────────
  *
- * The chromatic ramps below were remapped onto Minbar's four colours so that Tailwind
- * utilities could never drift off-palette. That suits the public site, but inside the
- * dashboard it desaturated every accent and collapsed distinct hues into one another
- * (teal = cyan = emerald, blue = sky = indigo, violet = bronze), so KPI cards and charts
- * read as one flat wash.
+ * Every brand colour comes from the central site config (`lib/site-config.ts` →
+ * `SITE_COLORS`). This file turns it into:
+ *   - Tailwind theme colours (`deep`, `gold`, `brand-*`, neutrals …),
+ *   - the accent ramps' CSS variables on `:root`,
+ *   - the shadcn HSL tokens on `:root` (Button, Card, Input …),
+ *   - the public-site tokens on `.mia-scope` (`--deep`, `--gold`, `--red` …).
+ * No stylesheet hardcodes a brand hex value.
  *
- * Each accent class therefore resolves through a CSS variable. `:root` carries the Minbar
- * ramps, so every page keeps them by default; `.dash-vivid`  set by the dashboard shell
- * only  swaps in Tailwind's stock ramps. Opacity modifiers (`bg-blue-500/40`) keep working
- * through `<alpha-value>`. Neutrals and `brand` are not part of this: they stay Minbar
- * everywhere, which is what keeps the dashboard recognisably on-brand.
+ * Accent ramps: the teal/cyan/blue family maps onto the brand petrol ramp and
+ * amber/yellow onto the brass ramp; every other hue keeps the stock Tailwind ramp
+ * (reds stay red, so errors still read as errors). Each accent class resolves through
+ * a CSS variable, so `.dash-vivid` (set by the dashboard shell only) can swap in the
+ * stock ramps for charts and KPI cards. Opacity modifiers keep working through
+ * `<alpha-value>`.
  */
-const SHADES = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"] as const;
+const SHADES = SITE_SHADES;
 type Ramp = Record<(typeof SHADES)[number], string>;
+const { teal: TEAL, brass: BRASS, stone: STONE } = SITE_COLORS.ramps;
+const stock = stockColors as unknown as Record<string, Ramp>;
 
-// Warning / highlight → Aqsa Gold. 500 is --gold, 600 is --gold-2.
-const MINBAR_GOLD: Ramp = {
-	50:  '#FDF9F0', 100: '#FAF0D8', 200: '#F4DEAB', 300: '#ECC977',
-	400: '#E1B24B', 500: '#D39A27', 600: '#B8811C', 700: '#96681A',
-	800: '#79551A', 900: '#634718', 950: '#382709',
+const ACCENT_HUES = ["amber", "yellow", "emerald", "green", "teal", "cyan", "lime", "red", "rose", "pink", "blue", "sky", "indigo", "violet", "purple", "fuchsia", "orange"] as const;
+const BRAND_ACCENTS: Record<string, Ramp> = {
+	...Object.fromEntries(ACCENT_HUES.map((hue) => [hue, stock[hue]])),
+	amber: BRASS, yellow: BRASS,
+	teal: TEAL, cyan: TEAL, blue: TEAL, sky: TEAL,
 };
-// Success → Zakat Green. 600 is --green.
-const MINBAR_GREEN: Ramp = {
-	50:  '#EFF8F3', 100: '#D8EEE2', 200: '#B2DCC6', 300: '#82C5A4',
-	400: '#4FA77E', 500: '#2C8B5D', 600: '#1F7A4D', 700: '#1A6340',
-	800: '#164E34', 900: '#13402B', 950: '#082418',
-};
-// Destructive / urgent → Minber Red. 600 is --red, 800 is --red-2.
-const MINBAR_RED: Ramp = {
-	50:  '#FCF3F2', 100: '#F8E2DF', 200: '#F1C3BC', 300: '#E59B90',
-	400: '#D3705F', 500: '#BC4B3B', 600: '#A93428', 700: '#8E2A20',
-	800: '#7C2318', 900: '#661E15', 950: '#380F0A',
-};
-// Informational → a lighter navy rather than a blue the palette does not contain.
-const MINBAR_INFO: Ramp = {
-	50:  '#EEF5F9', 100: '#D8E8F0', 200: '#B2D0E0', 300: '#83B2C9',
-	400: '#548FAC', 500: '#35708F', 600: '#295A75', 700: '#234A60',
-	800: '#1F3D50', 900: '#1B3443', 950: '#10212B',
-};
-// Hues with no counterpart in a four-colour identity: bronze sits between gold and red.
-const MINBAR_BRONZE: Ramp = {
-	50:  '#FAF4EF', 100: '#F3E6D9', 200: '#E5CAB1', 300: '#D2A981',
-	400: '#BC8755', 500: '#A06B3C', 600: '#8A5D16', 700: '#6F4A14',
-	800: '#5A3C14', 900: '#4A3213', 950: '#291B09',
-};
-const MINBAR_TERRACOTTA: Ramp = {
-	50:  '#FDF5F0', 100: '#FAE7DA', 200: '#F3CBB2', 300: '#E8A783',
-	400: '#D9825A', 500: '#C6613C', 600: '#B04A2C', 700: '#8F3A23',
-	800: '#74301F', 900: '#5F291C', 950: '#34140C',
-};
-
-const MINBAR_ACCENTS: Record<string, Ramp> = {
-	amber: MINBAR_GOLD, yellow: MINBAR_GOLD,
-	emerald: MINBAR_GREEN, green: MINBAR_GREEN, teal: MINBAR_GREEN, cyan: MINBAR_GREEN, lime: MINBAR_GREEN,
-	red: MINBAR_RED, rose: MINBAR_RED, pink: MINBAR_RED,
-	blue: MINBAR_INFO, sky: MINBAR_INFO, indigo: MINBAR_INFO,
-	violet: MINBAR_BRONZE, purple: MINBAR_BRONZE, fuchsia: MINBAR_BRONZE,
-	orange: MINBAR_TERRACOTTA,
-};
-const ACCENT_HUES = Object.keys(MINBAR_ACCENTS);
-
-const VIVID_ACCENTS: Record<string, Ramp> = Object.fromEntries(
-	ACCENT_HUES.map((hue) => [hue, (stockColors as unknown as Record<string, Ramp>)[hue]]),
-);
+const VIVID_ACCENTS: Record<string, Ramp> = Object.fromEntries(ACCENT_HUES.map((hue) => [hue, stock[hue]]));
 
 function rgbTriplet(hex: string): string {
 	const n = parseInt(hex.replace('#', ''), 16);
 	return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+}
+
+/** `#RRGGBB` → `H S% L%`, the form shadcn composes as `hsl(var(--token))`. */
+function hslTriplet(hex: string): string {
+	const n = parseInt(hex.replace('#', ''), 16);
+	const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+	const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+	let h = 0, s = 0;
+	if (max !== min) {
+		const d = max - min;
+		s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+		h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+		h /= 6;
+	}
+	return `${Math.round(h * 360)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
+}
+
+function rgba(hex: string, alpha: number): string {
+	return `rgba(${rgbTriplet(hex).replace(/ /g, ', ')}, ${alpha})`;
 }
 
 function accentVars(ramps: Record<string, Ramp>): Record<string, string> {
@@ -82,6 +65,61 @@ function accentVars(ramps: Record<string, Ramp>): Record<string, string> {
 	return vars;
 }
 
+const C = SITE_COLORS;
+
+/** shadcn tokens for every primitive in the dashboard (light theme). */
+function shadcnVars(): Record<string, string> {
+	return {
+		'--background': hslTriplet(C.ground),
+		'--foreground': hslTriplet(C.ink),
+		'--card': hslTriplet(C.white),
+		'--card-foreground': hslTriplet(C.ink),
+		'--popover': hslTriplet(C.white),
+		'--popover-foreground': hslTriplet(C.ink),
+		'--primary': hslTriplet(C.navy),
+		'--primary-light': hslTriplet(C.soft),
+		'--primary-foreground': hslTriplet(C.white),
+		'--secondary': hslTriplet(C.accent),
+		'--secondary-light': hslTriplet(BRASS[300]),
+		'--secondary-foreground': hslTriplet(C.deep),
+		'--muted': hslTriplet(C.groundAlt),
+		'--muted-foreground': hslTriplet(C.muted),
+		'--accent': hslTriplet(C.groundAlt),
+		'--accent-foreground': hslTriplet(C.ink),
+		'--destructive': hslTriplet(C.danger),
+		'--destructive-foreground': hslTriplet(C.white),
+		'--border': hslTriplet(STONE[200]),
+		'--input': hslTriplet(STONE[200]),
+		'--ring': hslTriplet(C.action),
+		'--chart-1': hslTriplet(C.action),
+		'--chart-2': hslTriplet(C.accent),
+		'--chart-3': hslTriplet(C.success),
+		'--chart-4': hslTriplet(C.navy),
+		'--chart-5': hslTriplet(TEAL[300]),
+	};
+}
+
+/** Public-site tokens, read by `styles/minbar/minbar.css` under `.mia-scope`. */
+function siteVars(): Record<string, string> {
+	return {
+		'--deep': C.deep,
+		'--navy': C.navy,
+		'--gold': C.accent,
+		'--gold-2': C.accentDark,
+		/* The design's action colour (donate buttons, urgent states). */
+		'--red': C.action,
+		'--red-2': C.actionDark,
+		'--green': C.success,
+		'--ivory': C.ground,
+		'--sand': C.groundAlt,
+		'--white': C.white,
+		'--ink': C.ink,
+		'--muted': C.muted,
+		'--border': rgba(C.ink, 0.12),
+		'--border-2': rgba(C.ink, 0.08),
+	};
+}
+
 const accentColors = Object.fromEntries(
 	ACCENT_HUES.map((hue) => [
 		hue,
@@ -89,10 +127,11 @@ const accentColors = Object.fromEntries(
 	]),
 );
 
-const accentVarsPlugin = plugin(({ addBase }) => {
+const brandVarsPlugin = plugin(({ addBase }) => {
 	addBase({
-		':root': accentVars(MINBAR_ACCENTS),
+		':root': { ...accentVars(BRAND_ACCENTS), ...shadcnVars() },
 		'.dash-vivid': accentVars(VIVID_ACCENTS),
+		'.mia-scope': siteVars(),
 	});
 });
 
@@ -109,9 +148,7 @@ export default {
   		 * The platform's faces: Cairo for Arabic, Montserrat for Latin.
   		 *
   		 * `font-arabic` sits on `<body>` in `app/layout.tsx`, so it is the default
-  		 * for the dashboard and the auth pages. It pointed at `--font-arabic`
-  		 * (Tajawal), which is the legacy face  Minbar's Arabic stack is Cairo, with
-  		 * Tajawal kept only as a fallback. The public site is unaffected either way:
+  		 * for the dashboard and the auth pages. The public site is unaffected:
   		 * `.mia-scope` sets `font-family` on itself.
   		 */
   		fontFamily: {
@@ -121,89 +158,46 @@ export default {
   			poppins: ["var(--font-poppins)"],
   		},
   		colors: {
-  			/* ── Minbar Al-Aqsa identity ───────────────────────────────────────────
-			 * The locked palette from `styles/minbar/minbar.css`:
-			 *   Navy #10212B · Gold #D39A27 · Red #A93428 · Green #1F7A4D
-			 *   Ivory #FFFDF8 · Sand #F7F2EA · Muted #52616B
-			 *
-			 * Why the palette moves rather than the pages: the dashboard is ~190 files
-			 * of Tailwind utilities  `text-slate-500` alone appears 416 times  while
-			 * the public Minbar pages use inline styles under `.mia-scope` and not one
-			 * Tailwind colour utility. Retuning the ramps therefore restyles the whole
-			 * dashboard and cannot reach the public site. The same reasoning is already
-			 * recorded below for `brand`, where ~750 literals were folded into a scale.
-			 *
-			 * Role mapping, following Minbar's own rules (red is "donate CTA + urgent
-			 * states only", so it stays destructive here rather than becoming every
-			 * primary button):
-			 *   navy  → chrome, primary actions      gold  → accents, highlights
-			 *   red   → destructive, urgent          green → success, confirmed
+  			/* ── Brand identity (from SITE_COLORS) ────────────────────────────────
+			 * Role mapping:
+			 *   navy/deep → chrome, primary actions    gold  → accents, highlights
+			 *   burgundy  → the design's action colour (donate CTA)
+			 * Legacy names (`burgundy`, `offwhite`) are kept so existing classes
+			 * follow the palette without a sweep.
 			 */
-			deep: '#10212B',
-			navy: '#132C38',
-			soft: '#1F3F4F',
-			burgundy: '#A93428',
-			burgundyDark: '#7C2318',
-			gold: '#D39A27',
-			goldDark: '#B8811C',
-			offwhite: '#FFFDF8',
-			sand: '#F7F2EA',
-			ink: '#10212B',
-			ice: '#DDE4E8',
-			// Brand palette. Previously the brand blue was pasted as a raw `#025EB8` literal
-			// in ~750 places across ~170 dashboard files, so a palette change meant editing
-			// every one of them. The scale keys are unchanged  only the colours move, from
-			// the old blue onto Minbar navy, so every existing `bg-brand-600` follows.
+			deep: C.deep,
+			navy: C.navy,
+			soft: C.soft,
+			burgundy: C.action,
+			burgundyDark: C.actionDark,
+			gold: C.accent,
+			goldDark: C.accentDark,
+			offwhite: C.ground,
+			sand: C.groundAlt,
+			ink: C.ink,
+			ice: STONE[200],
+			// Brand scale: every `bg-brand-600` in the dashboard follows the logo petrol.
 			brand: {
-				DEFAULT: '#1F3F4F',
-				dark: '#19323F',
-				50:  '#F0F4F6',
-				100: '#DBE4E9',
-				200: '#B7C8D1',
-				300: '#8AA5B2',
-				400: '#587C8C',
-				500: '#35586A',
-				600: '#1F3F4F',
-				700: '#19323F',
-				800: '#142834',
-				900: '#10212B',
-				950: '#0A161D',
+				DEFAULT: TEAL[700],
+				dark: TEAL[800],
+				...TEAL,
 			},
 			// Deliberately NOT named `accent`  that key is already the shadcn neutral-gray
-			// token used by every `hover:bg-accent` ghost button. Overloading it would
-			// turn every ghost hover gold.
+			// token used by every `hover:bg-accent` ghost button.
 			'brand-orange': {
-				DEFAULT: '#D39A27',
-				50:  '#FDF9F0',
-				100: '#FAF0D8',
-				200: '#F4DEAB',
-				300: '#ECC977',
-				400: '#E1B24B',
-				500: '#D39A27',
-				600: '#B8811C',
-				700: '#96681A',
-				800: '#79551A',
-				900: '#634718',
+				DEFAULT: BRASS[500],
+				...BRASS,
 			},
 
 			/* ── Stock ramps, retuned ───────────────────────────────────────────────
 			 * Each is replaced whole: `extend` merges one level deep, so a partial
 			 * object would delete the shades it omits and break every class using one.
+			 * Neutrals carry the brand tint so greys sit under the brand.
 			 */
+			slate: STONE, gray: STONE, zinc: STONE, neutral: STONE, stone: STONE,
 
-			// Neutrals carry a navy tint so greys sit under the brand rather than
-			// beside it. 600 is Minbar's own --muted and 950 its --deep.
-			...(() => {
-				const neutral = {
-					50:  '#F7F9FA', 100: '#EEF2F4', 200: '#DDE4E8', 300: '#C3CED4',
-					400: '#96A6AF', 500: '#6E818B', 600: '#52616B', 700: '#3E4C55',
-					800: '#2B3941', 900: '#1A2831', 950: '#10212B',
-				};
-				return { slate: neutral, gray: neutral, zinc: neutral, neutral, stone: neutral };
-			})(),
-
-			// Chromatic ramps resolve through CSS variables  Minbar by default, Tailwind's
-			// stock ramps under `.dash-vivid`. See the note above `accentColors`.
+			// Chromatic ramps resolve through CSS variables  brand by default, stock
+			// ramps under `.dash-vivid`. See the note above.
 			...accentColors,
 
 			background: 'hsl(var(--background))',
@@ -253,19 +247,17 @@ export default {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)',
-  			/* Minbar's --r-md, for the larger cards. */
   			xl: 'calc(var(--radius) + 6px)',
   			pill: '999px'
   		},
-  		/* Minbar's elevation, from `styles/minbar/minbar.css`: shadows are tinted
-  		   with the navy rather than neutral black, which is what stops a card
-  		   reading as grey against the ivory ground. */
+  		/* Shadows are tinted with the brand ink rather than neutral black, so a
+  		   card does not read as grey against the pale ground. */
   		boxShadow: {
-  			soft: '0 2px 8px rgba(16, 33, 43, .06)',
-  			card: '0 18px 50px rgba(16, 33, 43, .12)',
-  			lift: '0 18px 50px rgba(16, 33, 43, .12)',
+  			soft: `0 2px 8px ${rgba(C.ink, 0.06)}`,
+  			card: `0 18px 50px ${rgba(C.ink, 0.12)}`,
+  			lift: `0 18px 50px ${rgba(C.ink, 0.12)}`,
   			pop: '0 22px 48px rgba(0, 0, 0, .28)',
-  			cta: '0 12px 26px rgba(169, 52, 40, .32)'
+  			cta: `0 12px 26px ${rgba(C.action, 0.32)}`
   		},
   		keyframes: {
   			'accordion-down': {
@@ -290,8 +282,6 @@ export default {
   			'accordion-up': 'accordion-up 0.2s ease-out'
   		},
   		backgroundImage: {
-			'logo': "url('logo.png')",
-			'logo_white': "url('logo.png')",
   			'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
   			'gradient-conic':
   				'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
@@ -300,6 +290,6 @@ export default {
   },
   plugins: [
     require("tailwindcss-animate"),
-    accentVarsPlugin,
+    brandVarsPlugin,
   ],
 } satisfies Config;

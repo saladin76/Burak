@@ -2,7 +2,7 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 
 /**
  * Small label used for project categories (Gaza / Al-Quds / Waqf / Zakat), the
- * "Official Minber" tag over project images, and status pills.
+ * "Official" tag over project images, and status pills.
  *
  * Ported from the design-system bundle
  * (`Minbar/_ds/<ds>/_ds_bundle.js` → `components/badges/Badge.jsx`). The tone
@@ -12,11 +12,11 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 export type BadgeTone = "gold" | "red" | "green" | "deep" | "onImage";
 
 const TONES: Record<BadgeTone, { fg: string; bg: string; bd: string }> = {
-  gold: { fg: "var(--gold)", bg: "rgba(211,154,39,.12)", bd: "rgba(211,154,39,.32)" },
-  red: { fg: "var(--red)", bg: "rgba(169,52,40,.10)", bd: "rgba(169,52,40,.30)" },
-  green: { fg: "var(--green)", bg: "rgba(31,122,77,.12)", bd: "rgba(31,122,77,.30)" },
-  deep: { fg: "var(--deep)", bg: "rgba(16,33,43,.06)", bd: "var(--border)" },
-  onImage: { fg: "var(--red)", bg: "rgba(255,253,248,.92)", bd: "transparent" },
+  gold: { fg: "var(--gold)", bg: "rgba(201, 154, 46,.12)", bd: "rgba(201, 154, 46,.32)" },
+  red: { fg: "var(--red)", bg: "rgba(0, 125, 165,.10)", bd: "rgba(0, 125, 165,.30)" },
+  green: { fg: "var(--green)", bg: "rgba(86, 105, 58,.12)", bd: "rgba(86, 105, 58,.30)" },
+  deep: { fg: "var(--deep)", bg: "rgba(0, 42, 59,.06)", bd: "var(--border)" },
+  onImage: { fg: "var(--red)", bg: "rgba(245, 249, 251,.92)", bd: "transparent" },
 };
 
 export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {

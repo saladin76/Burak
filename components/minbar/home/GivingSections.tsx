@@ -20,7 +20,7 @@ export function WaqfSection() {
   const areas = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => t(`waqfArea${n}`));
 
   return (
-    <section id="waqf" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.34), rgba(247,242,234,.72))", borderTop: "1px solid var(--border)", padding: "48px 0", overflow: "hidden" }}>
+    <section id="waqf" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.34), rgba(234, 243, 247,.72))", borderTop: "1px solid var(--border)", padding: "48px 0", overflow: "hidden" }}>
       {/* A minaret drawn in gold line, faded toward the start edge. */}
       <svg
         viewBox="0 0 200 260"
@@ -37,7 +37,7 @@ export function WaqfSection() {
           maskImage: "linear-gradient(to left, rgba(0,0,0,.95), transparent 78%)",
         }}
       >
-        <g fill="none" stroke="#D39A27" strokeWidth="2">
+        <g fill="none" stroke="#C99A2E" strokeWidth="2">
           <path d="M100 24c34 0 62 26 62 60v152H38V84c0-34 28-60 62-60Z" />
           <path d="M100 62c20 0 36 15 36 34v140H64V96c0-19 16-34 36-34Z" />
           <path d="M100 100c11 0 20 9 20 20v116H80V120c0-11 9-20 20-20Z" />
@@ -64,10 +64,10 @@ export function WaqfSection() {
                   minHeight: 50,
                   padding: "10px 14px",
                   background: "#fff",
-                  border: "1px solid rgba(211,154,39,.32)",
+                  border: "1px solid rgba(201, 154, 46,.32)",
                   borderInlineStart: "3px solid var(--gold)",
                   borderRadius: 8,
-                  boxShadow: "0 6px 16px rgba(16,33,43,.05)",
+                  boxShadow: "0 6px 16px rgba(0, 42, 59,.05)",
                   fontSize: 13.5,
                   fontWeight: 800,
                   color: "var(--deep)",
@@ -92,7 +92,7 @@ export function RecurringSection() {
   const tCommon = useTranslations("common");
 
   return (
-    <section id="monthly" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(19,44,56,.05), rgba(247,242,234,.66))", borderTop: "1px solid var(--border)", padding: "48px 0", overflow: "hidden" }}>
+    <section id="monthly" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(0, 61, 85,.05), rgba(234, 243, 247,.66))", borderTop: "1px solid var(--border)", padding: "48px 0", overflow: "hidden" }}>
       <div
         aria-hidden="true"
         data-aqsa-pattern=""
@@ -106,7 +106,7 @@ export function RecurringSection() {
           pointerEvents: "none",
         }}
       />
-      <span aria-hidden="true" style={{ position: "absolute", insetInlineStart: 0, top: 0, bottom: 0, width: 4, background: "linear-gradient(180deg, var(--navy), rgba(19,44,56,.2))", pointerEvents: "none" }} />
+      <span aria-hidden="true" style={{ position: "absolute", insetInlineStart: 0, top: 0, bottom: 0, width: 4, background: "linear-gradient(180deg, var(--navy), rgba(0, 61, 85,.2))", pointerEvents: "none" }} />
       <div id="monthly-grid" style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 32, alignItems: "center" }}>
         <div style={{ display: "grid", gap: 12, minWidth: 0 }}>
           <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>{t("recurringTitle")}</h2>
@@ -144,7 +144,7 @@ export function AccountSection({ signedIn }: { signedIn: boolean }) {
   const signInHref = `/auth/signin?callbackUrl=${encodeURIComponent(accountHref)}`;
 
   return (
-    <section id="account" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.50), rgba(247,242,234,.76))", padding: "48px 0", borderTop: "1px solid var(--border)", overflow: "hidden" }}>
+    <section id="account" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.50), rgba(234, 243, 247,.76))", padding: "48px 0", borderTop: "1px solid var(--border)", overflow: "hidden" }}>
       <div id="account-grid" style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "minmax(0,.82fr) minmax(0,1.18fr)", gap: 44, alignItems: "center" }}>
         <div style={{ display: "grid", gap: 14, justifyItems: "start" }}>
           <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>{t("accountTitle")}</h2>
@@ -176,7 +176,7 @@ export function AccountSection({ signedIn }: { signedIn: boolean }) {
               className="mia-lift"
               style={{ display: "grid", gap: 9, alignContent: "start", padding: "22px 20px", background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 12 }}
             >
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#D39A27" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#C99A2E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={feature.path} />
               </svg>
               <b style={{ fontSize: 15.5, lineHeight: 1.45 }}>{t(feature.titleKey)}</b>

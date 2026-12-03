@@ -65,7 +65,7 @@ export default function EditSuperCategoryPage({ params }: { params: Promise<{ id
           verseAttribution: row.verseAttribution ?? '',
           heroImage: row.heroImage ?? '',
           logoImage: row.logoImage ?? '',
-          accentColor: row.accentColor ?? '#7C2318',
+          accentColor: row.accentColor ?? '#006A8C',
           heroVideoId: row.heroVideoId ?? '',
           heroVideoLocales: Array.isArray(row.heroVideoLocales) ? row.heroVideoLocales : [],
           ctaPrimaryLabel: row.ctaPrimaryLabel ?? '',

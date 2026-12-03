@@ -8,7 +8,7 @@ import { resolveCommunicationCampaignId } from "../../lib/communication/campaign
 const campaign = { id: "000000000000000000000007", channel: "WHATSAPP" };
 test("a reviewed copy replaces shared static tracking, preserves the localized destination, and resolves to the actual campaign at send time", () => {
   for (const locale of ["ar", "tr", "en", "fr"]) {
-    const old = `https://minberiaksa.org/${locale}/bagislar?utm_campaign=shared-old&campaign_id=old&utm_id=old&ref=fixture`;
+    const old = `https://burakdernegi.org/${locale}/bagislar?utm_campaign=shared-old&campaign_id=old&utm_id=old&ref=fixture`;
     const input = [{ type: "URL", text: "Donate", url: old }, { type: "QUICK_REPLY", text: "Stop" }];
     const draft = trackedTemplateButtons(input, locale);
     assert.equal(input[0].url, old, "approved source remains immutable");
@@ -33,14 +33,14 @@ test("a reviewed copy replaces shared static tracking, preserves the localized d
 });
 
 test("a new language-specific copy fixes the old language suffix without borrowing body variables", () => {
-  const url = trackedTemplateButtonUrl("https://minberiaksa.org/tr/bagislar?language={{1}}", "tr")!;
+  const url = trackedTemplateButtonUrl("https://burakdernegi.org/tr/bagislar?language={{1}}", "tr")!;
   assert.ok(url.includes("language=tr"));
   assert.ok(url.endsWith("utm_id={{1}}"));
   assert.equal(trackedTemplateButtonUrl(url, "tr"), url, "preparing an already tracked link is idempotent");
 });
 
 test("outside, credential-bearing, private, fragment and unrelated dynamic URLs remain unchanged", () => {
-  for (const url of ["https://other.example/donate", "https://minberiaksa.org/ar/success/fixture?t=secret", "https://minberiaksa.org/api/receipt", "https://minberiaksa.org/ar/bagislar#details", "https://minberiaksa.org/ar/bagislar/{{1}}", "https://minberiaksa.org/ar/bagislar?ref={{2}}", "https://user:pass@minberiaksa.org/ar/bagislar"]) {
+  for (const url of ["https://other.example/donate", "https://burakdernegi.org/ar/success/fixture?t=secret", "https://burakdernegi.org/api/receipt", "https://burakdernegi.org/ar/bagislar#details", "https://burakdernegi.org/ar/bagislar/{{1}}", "https://burakdernegi.org/ar/bagislar?ref={{2}}", "https://user:pass@burakdernegi.org/ar/bagislar"]) {
     assert.equal(trackedTemplateButtonUrl(url, "ar"), null, url);
     const draft = trackedTemplateButtons([{ type: "URL", url }], "ar");
     assert.equal(draft.buttons[0].url, url);

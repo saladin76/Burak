@@ -64,15 +64,15 @@ export default function ImpactCard(props: ImpactCardProps) {
   }[] = [
     {
       Icon: HandHeart,
-      accent: "text-[#A5243D]",
-      bg: "from-[#A5243D]/10 to-[#A5243D]/5 border-[#A5243D]/20",
+      accent: "text-[#007DA5]",
+      bg: "from-[#007DA5]/10 to-[#007DA5]/5 border-[#007DA5]/20",
       label: t("acrossDonations", { count: props.totalDonationsCount ?? 0 }),
       value: String(props.totalDonationsCount ?? 0),
     },
     {
       Icon: Repeat,
       accent: "text-[#D8AA55]",
-      bg: "from-[#A5243D]/10 to-[#A5243D]/5 border-[#D8AA55]/20",
+      bg: "from-[#007DA5]/10 to-[#007DA5]/5 border-[#D8AA55]/20",
       label: t("monthlyMrr"),
       value: mrr,
       hint: t("acrossSubs", { count: props.activeSubscriptionsCount ?? 0 }),
@@ -145,8 +145,8 @@ export default function ImpactCard(props: ImpactCardProps) {
 export function ImpactCompact(props: ImpactCardProps) {
   const t = useTranslations("Profile.impact");
   return (
-    <div className="flex flex-col items-stretch gap-2 mt-4 p-3 rounded-xl bg-[#A5243D]/5 border border-[#A5243D]/10">
-      <div className="flex items-center gap-2 text-xs text-[#A5243D]">
+    <div className="flex flex-col items-stretch gap-2 mt-4 p-3 rounded-xl bg-[#007DA5]/5 border border-[#007DA5]/10">
+      <div className="flex items-center gap-2 text-xs text-[#007DA5]">
         <TrendingUp className="w-3.5 h-3.5" />
         <span className="uppercase font-semibold tracking-wider">{t("acrossSubs", { count: props.activeSubscriptionsCount ?? 0 })}</span>
       </div>

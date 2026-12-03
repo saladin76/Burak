@@ -6,8 +6,8 @@ import { payForHash, verifyPayForRequestEcho } from "../../lib/payfor";
 const PASS = "merchant-pass-fixture";
 const ID = "6af674e2d1cd34cbb9de7d1a";
 const echo = (over: Record<string, string> = {}) => {
-  const f = { MbrId: "5", OrderId: ID, PurchAmount: "250.00", OkUrl: `https://minberiaksa.org/api/payfor/3dpay/ok?donationId=${ID}&locale=ar`,
-    FailUrl: `https://minberiaksa.org/api/payfor/3dpay/fail?donationId=${ID}&locale=ar`, TxnType: "Auth", InstallmentCount: "0", Rnd: "1763460000000", ProcReturnCode: "V034", ...over };
+  const f = { MbrId: "5", OrderId: ID, PurchAmount: "250.00", OkUrl: `https://burakdernegi.org/api/payfor/3dpay/ok?donationId=${ID}&locale=ar`,
+    FailUrl: `https://burakdernegi.org/api/payfor/3dpay/fail?donationId=${ID}&locale=ar`, TxnType: "Auth", InstallmentCount: "0", Rnd: "1763460000000", ProcReturnCode: "V034", ...over };
   const Hash = payForHash({ mbrId: f.MbrId, orderId: f.OrderId, purchAmount: f.PurchAmount, okUrl: f.OkUrl, failUrl: f.FailUrl, txnType: f.TxnType, installmentCount: f.InstallmentCount, rnd: f.Rnd, merchantPass: PASS });
   return { ...f, Hash };
 };

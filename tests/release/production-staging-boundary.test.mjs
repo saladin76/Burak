@@ -18,13 +18,13 @@ test("production build rejects staging before any migration or compile", () => {
       name + " must deny staging before any work");
   }
   const blocked = spawnSync(process.execPath, ["scripts/reject-staging-production-build.mjs"], {
-    env: { MINBER_RUNTIME_ROLE: "staging", STAGING_BUILD_APPROVED: "1" },
+    env: { APP_RUNTIME_ROLE: "staging", STAGING_BUILD_APPROVED: "1" },
     encoding: "utf8",
   });
   assert.equal(blocked.status, 1);
   assert.match(blocked.stderr, /PRODUCTION_BUILD_DENIED_IN_STAGING/);
   const permitted = spawnSync(process.execPath, ["scripts/reject-staging-production-build.mjs"], {
-    env: { MINBER_RUNTIME_ROLE: "production" },
+    env: { APP_RUNTIME_ROLE: "production" },
     encoding: "utf8",
   });
   assert.equal(permitted.status, 0);

@@ -3,19 +3,19 @@ import { pickLocaleSlug } from "./slug";
 import { clipSeoDescription } from "@/lib/seo-description";
 import type { Metadata } from "next";
 import { SUPPORTED_LOCALES, isValidLocale, type SupportedLocale } from "@/lib/locales";
-import { MINBAR_LOCALE_SEO, MINBAR_OG_LOCALES } from "@/lib/seo-minbar.generated";
+import { SITE_CONFIG, seoFor, ogLocaleFor, type LocaleSeo } from "@/lib/site-config";
 
 /* The bare domain is the one the site is served, signed in (NEXTAUTH_URL) and
    tested on; `www` 301s to it (next.config.ts). Canonicals and hreflang used to
    name `www`, which PageSpeed read as a page whose canonical points at another
    hreflang location. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://minberiaksa.org").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.url).replace(/\/$/, "");
 
 /**
  * Only the production deployment is meant to be found. Preview and
  * development deployments say noindex three ways  the `X-Robots-Tag` header
  * in `next.config.ts`, `app/robots.ts`, and the root layout's metadata  and
- * all three key off this (`DEPLOYED_VS_DESIGN_AUDIT.md` § P1.1).
+ * all three key off this.
  *
  * On Vercel, `VERCEL_ENV` tells production from previews. The VPS has no
  * Vercel variables at all, and this used to read that as "not production", so
@@ -30,8 +30,8 @@ export const isProductionDeployment = (): boolean => {
 
 /** Vercel Analytics / Speed Insights only exist on Vercel; elsewhere their scripts 404. */
 export const isVercelDeployment = (): boolean => Boolean(process.env.VERCEL);
-export const SITE_NAME = MINBAR_LOCALE_SEO.ar.siteName;
-export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const SITE_NAME = seoFor("ar").siteName;
+export const OG_IMAGE = `${SITE_URL}${SITE_CONFIG.logo.ogImage}`;
 
 // Locales derive from the single source of truth (`lib/locales.ts`). The
 // per-locale maps below are `Record<Locale, …>`, so enabling a new public locale
@@ -40,35 +40,15 @@ export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const LOCALES = SUPPORTED_LOCALES;
 export type Locale = SupportedLocale;
 
-export const OG_LOCALE_MAP: Record<Locale, string> = MINBAR_OG_LOCALES;
+export const OG_LOCALE_MAP = Object.fromEntries(LOCALES.map((l) => [l, ogLocaleFor(l)])) as Record<Locale, string>;
 
-type LocaleSEO = {
-  siteName: string;
-  title: string;
-  description: string;
-  keywords: string[];
-  titleTemplate: string;
-  campaigns: { title: string; description: string };
-  about: { title: string; description: string };
-  contact: { title: string; description: string };
-  blog: { title: string; description: string };
-};
+type LocaleSEO = LocaleSeo;
 
 /**
- * Institutional SEO for every public locale.
- *
- * All 19 come from `lib/seo-minbar.generated.ts`, which
- * `scripts/generate-minbar-seo.mjs` derives from the handoff's translated
- * bundles. There used to be a second, hand-written source here for the
- * original 8 locales, and it still described the organisation's retired
- * regional programme; because `buildPageMetadata()` falls back to
- * `seo.keywords`, those keywords reached every page that did not pass its
- * own. One source, one generator, and
- * `tests/integration-settings/seo-legacy-contamination.test.ts` failing the
- * build if the old terms return  it scans this file's text too, which is why
- * the programme is not named here (`DEPLOYED_VS_DESIGN_AUDIT.md` § P0.3).
+ * Institutional SEO for every public locale, from the central site config
+ * (`lib/site-config.ts`). Locales without brand copy use the English copy.
  */
-export const LOCALE_SEO: Record<Locale, LocaleSEO> = MINBAR_LOCALE_SEO;
+export const LOCALE_SEO = Object.fromEntries(LOCALES.map((l) => [l, seoFor(l)])) as Record<Locale, LocaleSEO>;
 
 /**
  * Canonical paths never include a language prefix or tracking parameters.

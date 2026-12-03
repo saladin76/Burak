@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 /**
  * The homepage's arrangement, as the dashboard configures it
  * (`/dashboard/homepage-layout`): which sections show, in what order, and
@@ -38,8 +39,6 @@ export const HOME_SECTION_IDS = [
   "courses",
   "impact",
   "bannersMiddle",
-  "travel",
-  "ibadan",
   "urgent",
   "categories",
   "zakat",
@@ -91,18 +90,16 @@ export const HOME_SECTIONS: Record<HomeSectionId, HomeSectionMeta> = {
   courses: { label: "دوراتنا", description: "الدورات والندوات.", kind: "list", lists: ["courses"], editHref: "/dashboard/courses" },
   impact: { label: "أثرنا في القدس", description: "أرقام الأثر الرسمية.", kind: "static", lists: [] },
   bannersMiddle: { label: "البانرات — الموضع الأوسط", description: "البانرات المنشورة على الصفحة الرئيسية في الموضع الأوسط.", kind: "banners", lists: [], editHref: "/dashboard/urgent-banners" },
-  travel: { label: "بانر شد الرحال", description: "بانر الجمعة وشد الرحال إلى الأقصى.", kind: "static", lists: [] },
-  ibadan: { label: "بانر «عبادًا لنا»", description: "بانر برنامج عبادًا لنا وآية الإسراء ٥.", kind: "static", lists: [] },
   urgent: { label: "مشاريع عاجلة", description: "شريط المشاريع مع زر التبرع المباشر.", kind: "list", lists: ["projects"], editHref: "/dashboard/campaigns" },
   categories: { label: "الحملات والدول", description: "بطاقات الحملات والدول تحت المشاريع العاجلة.", kind: "list", lists: ["categories"], editHref: "/dashboard/categories" },
   zakat: { label: "بانر الزكاة", description: "بانر الزكاة وحاسبتها.", kind: "static", lists: [] },
-  waqf: { label: "صندوق منبر الأقصى الوقفي", description: "قسم الوقف.", kind: "static", lists: [] },
+  waqf: { label: "الصندوق الوقفي", description: "قسم الوقف.", kind: "static", lists: [] },
   recurring: { label: "عطاء منتظم يستمر أثره", description: "قسم التبرع المتكرر.", kind: "static", lists: [] },
   regions: { label: "بطاقات المناطق", description: "مشاريع القدس، مشاريع الأقصى، والإغاثة العاجلة.", kind: "static", lists: [] },
-  account: { label: "حسابك في منبر الأقصى", description: "دعوة إنشاء حساب أو تسجيل الدخول.", kind: "static", lists: [] },
+  account: { label: `حسابك في ${SITE_CONFIG.name.ar}`, description: "دعوة إنشاء حساب أو تسجيل الدخول.", kind: "static", lists: [] },
   bannersBottom: { label: "البانرات — الموضع السفلي", description: "البانرات المنشورة على الصفحة الرئيسية في الموضع السفلي.", kind: "banners", lists: [], editHref: "/dashboard/urgent-banners" },
   articles: { label: "المدونة", description: "أحدث المقالات.", kind: "list", lists: ["articles"], editHref: "/dashboard/blog" },
-  news: { label: "الأخبار", description: "أخبار المنبر.", kind: "list", lists: ["news"], editHref: "/dashboard/blog" },
+  news: { label: "الأخبار", description: "أخبار المؤسسة.", kind: "list", lists: ["news"], editHref: "/dashboard/blog" },
   faqs: { label: "الأسئلة الشائعة", description: "الأسئلة الشائعة مع تصفية حسب الموضوع.", kind: "list", lists: ["faqs"], editHref: "/dashboard/faqs" },
 };
 
@@ -173,16 +170,12 @@ export const HOME_LIST_MAX_LIMIT = 60;
 export const HOME_LIST_MAX_IDS = 60;
 
 /**
- * The three conference recordings `فعالياتنا` showed before events were CMS
- * content. They stay selectable under these ids, ahead of the event videos.
+ * Recordings built into the site and selectable for `فعالياتنا` ahead of the
+ * CMS event videos. None yet: every event is CMS content.
  */
-export const BUILTIN_EVENT_IDS = ["builtin:khatib", "builtin:conf3", "builtin:conf2"] as const;
+export const BUILTIN_EVENT_IDS = [] as const;
 export type BuiltinEventId = (typeof BUILTIN_EVENT_IDS)[number];
-export const BUILTIN_EVENT_LABELS: Record<BuiltinEventId, string> = {
-  "builtin:khatib": "كلمة خطيب المسجد الأقصى — المؤتمر الثالث",
-  "builtin:conf3": "المؤتمر الثالث (قائمة تشغيل)",
-  "builtin:conf2": "المؤتمر الثاني",
-};
+export const BUILTIN_EVENT_LABELS: Record<BuiltinEventId, string> = {};
 export function isBuiltinEventId(id: string): id is BuiltinEventId {
   return (BUILTIN_EVENT_IDS as readonly string[]).includes(id);
 }

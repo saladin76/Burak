@@ -33,7 +33,7 @@ for (const locale of SUPPORTED_LOCALES) test(`${locale}: manual-document WhatsAp
   const canonical = buildStandardMetaComponents({ body: manualDocumentTemplate("ar"), header: { type: "NONE" }, headerText: "", footerText: "", buttons: [] });
   const translated = buildStandardMetaComponents({ body, header: { type: "NONE" }, headerText: "", footerText: "", buttons: [] });
   const scopedNames = Object.fromEntries(canonical.bindings.map(row => [`${row.scope}.${row.position}`, row.key]));
-  const values = { "document.title": "Document", "document.recipientName": "Recipient", "document.serial": "MIA-MAN-2026-000001", "document.date": "2026-10-29", "document.url": "https://minberiaksa.org/api/certificates/issued/111111111111111111111111?token=fixture" };
+  const values = { "document.title": "Document", "document.recipientName": "Recipient", "document.serial": "MIA-MAN-2026-000001", "document.date": "2026-10-29", "document.url": "https://burakdernegi.org/api/certificates/issued/111111111111111111111111?token=fixture" };
   assert.equal(canonical.bindings.length, 5);
   assert.equal(buildMetaComponents({ componentsSchema: translated.components, values, positionalNames: canonical.bindings.map(row => row.key), scopedNames }).ok, true);
 });

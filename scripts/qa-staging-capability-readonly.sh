@@ -3,9 +3,9 @@
 # It NEVER starts Docker/mongod, touches a database, reads credential values,
 # calls payments, modifies services, deploys, installs or pulls anything.
 set -Eeuo pipefail
-ROOT=/root/minberiaksa
+ROOT=/root/burak
 die(){ printf 'BLOCKED: %s\n' "$*" >&2; exit 1; }
-test -d "$ROOT/.git" || test -f "$ROOT/.git" || die "Minber source checkout not found"
+test -d "$ROOT/.git" || test -f "$ROOT/.git" || die "App source checkout not found"
 command -v node >/dev/null 2>&1 || die "Node.js unavailable"
 cd "$ROOT"
 before=$(git rev-parse HEAD)
@@ -40,18 +40,18 @@ if command -v mongosh >/dev/null 2>&1; then
 else
   printf 'MONGOSH_BINARY=UNAVAILABLE\n'
 fi
-if [ -d /root/minber-media-recovery/translation-seo-browser-qa/browsers ]; then
+if [ -d /root/burak-media-recovery/translation-seo-browser-qa/browsers ]; then
   printf 'ISOLATED_CHROMIUM_CACHE=YES\n'
 else
   printf 'ISOLATED_CHROMIUM_CACHE=NO\n'
 fi
 # Existence tests only. Do not source, cat, grep, or print staging or live ENV.
-for candidate in /root/minber-staging /opt/minber-staging /srv/minber-staging /root/minber-media-recovery/staging; do
+for candidate in /root/burak-staging /opt/burak-staging /srv/burak-staging /root/burak-media-recovery/staging; do
   if [ -d "$candidate" ]; then
     case "$candidate" in
-      /root/minber-staging) label=ROOT ;;
-      /opt/minber-staging) label=OPT ;;
-      /srv/minber-staging) label=SRV ;;
+      /root/burak-staging) label=ROOT ;;
+      /opt/burak-staging) label=OPT ;;
+      /srv/burak-staging) label=SRV ;;
       *) label=RECOVERY ;;
     esac
     printf 'EXISTING_STAGING_DIR_%s=YES\n' "$label"
@@ -66,7 +66,7 @@ if [ -n "$(printenv QA_STAGING_BASE_URL || true)" ]; then
       const u = new URL(raw);
       const h = u.hostname.toLowerCase().replace(/\.$/, "");
       if (!["http:", "https:"].includes(u.protocol) || u.username || u.password || u.search || u.hash) process.exit(1);
-      if (["minberiaksa.org", "www.minberiaksa.org", "176.53.96.235"].includes(h)) process.exit(1);
+      if (["burakdernegi.org", "www.burakdernegi.org"].includes(h)) process.exit(1);
       if (u.protocol === "http:" && !["localhost", "127.0.0.1", "::1"].includes(h)) process.exit(1);
       if (u.pathname !== "/" || u.port === "3000") process.exit(1);
     } catch { process.exit(1); }

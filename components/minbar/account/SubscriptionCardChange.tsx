@@ -35,7 +35,7 @@ export function SubscriptionCardChange({ subscriptionId, locale }: { subscriptio
   }
   const inputClass = "w-full min-w-0 rounded-lg border px-3 py-2 text-base";
   return <details open={open} onToggle={event => { const next = event.currentTarget.open; if (!busy) { setOpen(next); if (!next) clear(); } }} className="rounded-xl border p-4">
-    <summary onClick={event => { if (busy) event.preventDefault(); }} aria-disabled={busy} className="cursor-pointer font-semibold text-[#A5243D]">{cp("title")}</summary>
+    <summary onClick={event => { if (busy) event.preventDefault(); }} aria-disabled={busy} className="cursor-pointer font-semibold text-[#007DA5]">{cp("title")}</summary>
     {open ? <form onSubmit={submit} className="mt-4 space-y-4" data-clarity-mask="True" data-hj-suppress="" data-private="">
       <p className="text-sm leading-6 text-slate-600">{cp("description")}</p>
       <SavedCardPicker cards={cards} value={selected} disabled={busy} onChange={value => {setSelected(value); setCvc("");}} />

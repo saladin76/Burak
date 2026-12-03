@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
  * Ramadan scheduling on the homepage: a banner (top banner slot) and a section. Shown only when
  * the dashboard has switched on the service AND the matching homepage switch; the server decides.
  */
-const RED = "#7A2419", BRICK = "#AB422F", GOLD = "#CD8B2B", CREAM = "#FBF6EE";
+const RED = "#005F80", BRICK = "#007DA5", GOLD = "#CD8B2B", CREAM = "#FBF6EE";
 type Props = { locale: string; hijriYear: number; daysLeft: number; startLabel: string; startDate: string };
 const href = (locale: string) => `/${locale}/ramadan`;
 const STYLE = `

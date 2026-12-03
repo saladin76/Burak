@@ -17,7 +17,7 @@ import { SHELL_NAMESPACES, pickNamespaces } from "@/i18n/locale-messages";
  *
  * @example
  *   <MinbarMessages locale={locale} namespaces={["homepage", "achievements", "quran"]}>
- *     <ZakatPage />
+ *     <ZakatCalculator />
  *   </MinbarMessages>
  */
 export default function MinbarMessages({

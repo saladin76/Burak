@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { safeAcquisitionLandingPage } from "@/lib/attribution/sanitize";
 import * as ga4Session from "./ga4-session";
 import { prisma } from "@/lib/prisma";
@@ -119,7 +120,7 @@ export async function sendDonationServerConversions(donationId: string, options:
 
     const creds = await getMetaCapiCredentials();
     const attribution = (row.attribution ?? undefined) as Attribution | undefined;
-    const eventSourceUrl = safeAcquisitionLandingPage(attribution ?? null) ?? "https://minberiaksa.org/";
+    const eventSourceUrl = safeAcquisitionLandingPage(attribution ?? null) ?? `${SITE_CONFIG.url}/`;
     const eventTime = Math.floor((row.paidAt ?? new Date()).getTime() / 1000);
     const currency = (row.currency || "USD").toUpperCase();
     const contentName = primaryContentName(row);
@@ -195,7 +196,7 @@ export async function sendDonationFailedConversions(donationId: string, options:
     }
 
     const attribution = (row.attribution ?? undefined) as Attribution | undefined;
-    const eventSourceUrl = safeAcquisitionLandingPage(attribution ?? null) ?? "https://minberiaksa.org/";
+    const eventSourceUrl = safeAcquisitionLandingPage(attribution ?? null) ?? `${SITE_CONFIG.url}/`;
     const eventTime = Math.floor(((row as { updatedAt?: Date }).updatedAt ?? row.createdAt ?? new Date()).getTime() / 1000);
     const contentName = primaryContentName(row);
     const { ids, contents } = buildContents(row);

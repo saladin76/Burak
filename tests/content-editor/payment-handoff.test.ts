@@ -7,14 +7,14 @@ import * as handoff from "../../lib/minbar/payment-handoff";
 const id = "a".repeat(24);
 
 test("successful bank handoff tolerates a www alias, preserves the current session host and token", () => {
-  const target = handoff.paymentResultTarget(`https://www.minberiaksa.org/api/albaraka/2d/result?donationId=${id}&t=secret`, "https://minberiaksa.org");
-  assert.equal(target, `https://minberiaksa.org/api/albaraka/2d/result?donationId=${id}&t=secret`);
-  assert.equal(handoff.paymentResultTarget("https://minberiaksa.org/ar/success/123", "https://www.minberiaksa.org"), "https://www.minberiaksa.org/ar/success/123");
+  const target = handoff.paymentResultTarget(`https://www.burakdernegi.org/api/albaraka/2d/result?donationId=${id}&t=secret`, "https://burakdernegi.org");
+  assert.equal(target, `https://burakdernegi.org/api/albaraka/2d/result?donationId=${id}&t=secret`);
+  assert.equal(handoff.paymentResultTarget("https://burakdernegi.org/ar/success/123", "https://www.burakdernegi.org"), "https://www.burakdernegi.org/ar/success/123");
 });
 
 test("result navigation rejects other sites, schemes, credentials and arbitrary local endpoints", () => {
-  for (const target of ["https://evil.invalid/api/albaraka/2d/result", "https://minberiaksa.org.evil.invalid/api/albaraka/2d/result", "https://user:password@minberiaksa.org/api/albaraka/2d/result", "http://minberiaksa.org/api/albaraka/2d/result", "javascript:alert(1)", "/api/albaraka/3d/initiate", "/ar/cart"]) {
-    assert.throws(() => handoff.paymentResultTarget(target, "https://minberiaksa.org"));
+  for (const target of ["https://evil.invalid/api/albaraka/2d/result", "https://burakdernegi.org.evil.invalid/api/albaraka/2d/result", "https://user:password@burakdernegi.org/api/albaraka/2d/result", "http://burakdernegi.org/api/albaraka/2d/result", "javascript:alert(1)", "/api/albaraka/3d/initiate", "/ar/cart"]) {
+    assert.throws(() => handoff.paymentResultTarget(target, "https://burakdernegi.org"));
   }
 });
 
@@ -47,11 +47,11 @@ for (const [paidAt, status, expected] of [[new Date(), "PAID", "paid"], [null, "
       "next/server": { NextResponse: { json: (body: unknown, init?: ResponseInit) => new Response(JSON.stringify(body), init) } },
       "next-auth": { getServerSession: async () => { throw new Error("Token access must not wait for a session"); } },
       "@/app/api/auth/[...nextauth]/options": { authOptions: {} },
-      "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://minberiaksa.org" },
+      "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://burakdernegi.org" },
       "@/lib/donations/access-token": { donationTokenMatches: (a: string, b: string) => a === b, withDonationToken: () => { throw new Error("No redirect during status read"); } },
       "@/lib/prisma": { prisma: { donation: { findUnique: async () => ({ paidAt, status, accessToken: "secret", donorId: "owner" }) } } },
     });
-    const response = await result.GET(new Request(`https://minberiaksa.org/api/albaraka/2d/result?donationId=${id}&t=secret&view=status`)) as Response;
+    const response = await result.GET(new Request(`https://burakdernegi.org/api/albaraka/2d/result?donationId=${id}&t=secret&view=status`)) as Response;
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("cache-control"), "private, no-store");
     assert.deepEqual(await response.json(), { state: expected });
@@ -63,11 +63,11 @@ for (const session of [null, { user: { id: "other" } }, { user: { id: "owner" } 
     const result = load("app/api/albaraka/2d/result/route.ts", {
       "next/server": { NextResponse: { json: (body: unknown, init?: ResponseInit) => new Response(JSON.stringify(body), init) } },
       "next-auth": { getServerSession: async () => session }, "@/app/api/auth/[...nextauth]/options": { authOptions: {} },
-      "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://minberiaksa.org" },
+      "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://burakdernegi.org" },
       "@/lib/donations/access-token": { donationTokenMatches: () => false },
       "@/lib/prisma": { prisma: { donation: { findUnique: async () => ({ paidAt: new Date(), status: "PAID", accessToken: "secret", donorId: "owner" }) } } },
     });
-    const response = await result.GET(new Request(`https://minberiaksa.org/api/albaraka/2d/result?donationId=${id}&view=status`)) as Response;
+    const response = await result.GET(new Request(`https://burakdernegi.org/api/albaraka/2d/result?donationId=${id}&view=status`)) as Response;
     assert.equal(response.status, session?.user.id === "owner" ? 200 : 403);
   });
 }
@@ -116,7 +116,7 @@ test("the actual browser driver recovers an HTTP 500 after capture using the sam
     "@/lib/donations/recurring-schedule": {}, "@/lib/ai/concierge/client": {}, "@/lib/attribution/client-payload": {},
   }, {
     AbortSignal,
-    window: { location: { origin: "https://minberiaksa.org", assign: (url: string) => navigated.push(url) } },
+    window: { location: { origin: "https://burakdernegi.org", assign: (url: string) => navigated.push(url) } },
     fetch: async (endpoint: string, options: { method: string; body: string; signal: AbortSignal }) => {
       assert.equal(endpoint, "/api/albaraka/3d/initiate");
       assert.equal(options.method, "POST");
@@ -137,7 +137,7 @@ test("the actual browser driver recovers an HTTP 500 after capture using the sam
   }
   assert.equal(posts, 1);
   assert.deepEqual(navigated, [handoff.albarakaResultPath(id, "ar", "secret")]);
-  driver.submitGatewayForm({ method: "GET", actionUrl: `https://www.minberiaksa.org/api/albaraka/2d/result?donationId=${id}&t=secret`, fields: {} });
-  assert.equal(navigated[1], `https://minberiaksa.org/api/albaraka/2d/result?donationId=${id}&t=secret`);
+  driver.submitGatewayForm({ method: "GET", actionUrl: `https://www.burakdernegi.org/api/albaraka/2d/result?donationId=${id}&t=secret`, fields: {} });
+  assert.equal(navigated[1], `https://burakdernegi.org/api/albaraka/2d/result?donationId=${id}&t=secret`);
   assert.equal(posts, 1);
 });

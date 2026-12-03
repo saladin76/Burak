@@ -53,7 +53,7 @@ try {
   await section("deployment", async () => {
     const sha = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8", timeout: 4000 }).trim();
     const list = JSON.parse(execFileSync("pm2", ["jlist"], { encoding: "utf8", timeout: 5000 }));
-    const app = list.find(a => a.name === "minberiaksa");
+    const app = list.find(a => a.name === "burak");
     return { gitSha: sha, pm2: app ? {
       online: app.pm2_env.status === "online",
       restartsTotal: app.pm2_env.restart_time ?? null,
@@ -126,7 +126,7 @@ try {
       installed = [...new Set(tab.split("\n").filter(l => !l.startsWith("#")).flatMap(l =>
         l.match(/\/api\/cron\/[a-z0-9-]+/g) || []))].sort();
     } catch {}
-    const logFile = "/var/log/minberiaksa-cron.log";
+    const logFile = "/var/log/burak-cron.log";
     const logs = existsSync(logFile) ? readFileSync(logFile, "utf8").slice(-5_300_000) : "";
     return {
       maintenanceHoldPresent: existsSync(resolve(cwd, ".cron-maintenance-hold")),

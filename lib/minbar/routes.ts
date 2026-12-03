@@ -1,5 +1,5 @@
 /**
- * Route map for the Minbar Al-Aqsa site.
+ * Route map for the public site.
  *
  * The handoff pages link to each other by filename (`المشاريع.dc.html`), which
  * has no meaning once the design is running on a router. Every one of those
@@ -25,27 +25,17 @@ export type MinbarRoute =
   | "home"
   | "projects"
   | "projectDetail"
-  | "zakat"
   | "zakatCalculator"
   | "waqf"
   | "recurring"
-  | "aqsa"
-  | "jerusalem"
-  | "reports"
-  | "reportDetail"
   | "blog"
   | "article"
   | "news"
   | "programs"
-  | "achievementVideos"
-  | "endorsementVideos"
   | "publications"
   | "courses"
-  | "zenkiCourse"
-  | "about"
   | "contact"
   | "volunteer"
-  | "partner"
   | "bankAccounts"
   | "cart"
   | "checkout"
@@ -58,8 +48,6 @@ export type MinbarRoute =
   | "receipt"
   | "waqfCertificate"
   | "thanksCertificate"
-  | "restorationProject"
-  | "ibadanProject"
   | "terms"
   | "privacy"
   | "donationPolicy"
@@ -72,27 +60,17 @@ export const SLUGS: Record<MinbarRoute, string> = {
   home: "",
   projects: "bagislar",
   projectDetail: "bagislar",
-  zakat: "pay-zakat-to-palestine",
   zakatCalculator: "zakat-calculator",
   waqf: "msharya-alqds-alwqfy",
   recurring: "recurring-donation",
-  aqsa: "al-aqsa-mosque",
-  jerusalem: "al-quds-and-the-old-city",
-  reports: "achievements-and-reports",
-  reportDetail: "achievements-and-reports",
   blog: "blog",
   article: "blog",
   news: "news",
   programs: "video-programmes",
-  achievementVideos: "achievements-in-video",
-  endorsementVideos: "endorsements-in-video",
   publications: "publications",
   courses: "courses",
-  zenkiCourse: "courses/nur-ad-din-zengi",
-  about: "about-us",
   contact: "contact-us",
   volunteer: "volunteer",
-  partner: "become-a-partner",
   bankAccounts: "bank-accounts",
   cart: "cart",
   checkout: "checkout",
@@ -109,8 +87,6 @@ export const SLUGS: Record<MinbarRoute, string> = {
   receipt: "receipt",
   waqfCertificate: "certificates/waqf",
   thanksCertificate: "certificates/thanks",
-  restorationProject: "bagislar/al-quds-home-restoration",
-  ibadanProject: "bagislar/ibadan-lana",
   terms: "terms",
   privacy: "privacy",
   donationPolicy: "donation-policy",
@@ -130,27 +106,16 @@ export const LEGACY_SLUGS: Partial<Record<SupportedLocale, Partial<Record<Minbar
   ar: {
     projects: "المشاريع",
     projectDetail: "المشاريع",
-    zakat: "الزكاة",
     zakatCalculator: "حاسبة-الزكاة",
-    waqf: "الأوقاف",
     recurring: "التبرع-الدوري",
-    aqsa: "المسجد-الأقصى",
-    jerusalem: "القدس-والبلدة-القديمة",
-    reports: "إنجازات-وتقارير-المؤسسة",
-    reportDetail: "إنجازات-وتقارير-المؤسسة",
     blog: "المدونة",
     article: "المدونة",
     news: "الأخبار",
     programs: "برامجنا-المصورة",
-    achievementVideos: "إنجازاتنا-بالفيديو",
-    endorsementVideos: "تزكياتنا-بالفيديو",
     publications: "كتيبات-المؤسسة",
     courses: "دوراتنا",
-    zenkiCourse: "دوراتنا/دورة-نور-الدين-زنكي",
-    about: "من-نحن",
     contact: "تواصل-معنا",
     volunteer: "تطوع-معنا",
-    partner: "كن-شريكا",
     bankAccounts: "الحسابات-البنكية",
     cart: "السلة",
     checkout: "بيانات-الدفع",
@@ -162,8 +127,6 @@ export const LEGACY_SLUGS: Partial<Record<SupportedLocale, Partial<Record<Minbar
   en: {
     projects: "projects",
     projectDetail: "projects",
-    zakat: "zakat",
-    waqf: "waqf",
   },
 };
 
@@ -199,21 +162,12 @@ export const NOINDEX_ROUTES: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>([
  * donation control in reach.
  */
 export const QUICK_DONATE_ROUTES: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>([
-  "aqsa",
-  "jerusalem",
-  "reports",
-  "reportDetail",
   "news",
   "programs",
-  "achievementVideos",
-  "endorsementVideos",
   "publications",
   "courses",
-  "zenkiCourse",
-  "about",
   "contact",
   "volunteer",
-  "partner",
 ]);
 
 /**
@@ -231,7 +185,7 @@ export function routeForPathname(pathname: string): MinbarRoute | null {
   if (rest === "") return "home";
 
   /* A list page and its detail page share a slug; the child segment decides. */
-  const DETAIL_OF: Partial<Record<MinbarRoute, MinbarRoute>> = { projects: "projectDetail", blog: "article", reports: "reportDetail" };
+  const DETAIL_OF: Partial<Record<MinbarRoute, MinbarRoute>> = { projects: "projectDetail", blog: "article" };
   const DETAIL_ROUTES = new Set<MinbarRoute>(Object.values(DETAIL_OF) as MinbarRoute[]);
 
   let best: { route: MinbarRoute; length: number } | null = null;

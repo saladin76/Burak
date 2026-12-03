@@ -39,9 +39,9 @@ test("observed invalid macros are blocked even when URL encoded twice", () => {
 });
 
 test("saved ad templates split into website URL and parameters while preserving project, currency and referral", () => {
-  const result = policy.splitTrackingUrl("https://minberiaksa.org/tr/bagislar/gaza-bread?currency=TRY&ref=team&utm_source=facebook&utm_campaign=%7B%7Bcampaign.name%7D%7D&campaign_id=%7B%7Bcampaign.id%7D%7D");
+  const result = policy.splitTrackingUrl("https://burakdernegi.org/tr/bagislar/gaza-bread?currency=TRY&ref=team&utm_source=facebook&utm_campaign=%7B%7Bcampaign.name%7D%7D&campaign_id=%7B%7Bcampaign.id%7D%7D");
   assert.ok(result);
-  assert.equal(result.destination, "https://minberiaksa.org/tr/bagislar/gaza-bread?currency=TRY&ref=team");
+  assert.equal(result.destination, "https://burakdernegi.org/tr/bagislar/gaza-bread?currency=TRY&ref=team");
   assert.equal(new URLSearchParams(result.parameters).get("campaign_id"), "{{campaign.id}}");
   assert.equal(policy.hasTrackingMacros(result.parameters), true);
   assert.equal(policy.hasTrackingMacros(result.destination), false);
@@ -71,12 +71,10 @@ test("link builder supports large sections and all primary public page routes", 
   assert.equal(buildPath("campaigns_legacy", opts), "/campaigns");
   assert.equal(buildPath("bank_transfer", opts), "/bank-transfer");
   for (const [kind, route] of [
-    ["zakat", "zakat"], ["zakat_calculator", "zakatCalculator"], ["waqf", "waqf"],
-    ["recurring", "recurring"], ["aqsa", "aqsa"], ["jerusalem", "jerusalem"],
-    ["reports", "reports"], ["news", "news"], ["programs", "programs"],
-    ["achievement_videos", "achievementVideos"], ["endorsement_videos", "endorsementVideos"],
+    ["zakat_calculator", "zakatCalculator"], ["waqf", "waqf"],
+    ["recurring", "recurring"], ["news", "news"], ["programs", "programs"],
     ["publications", "publications"], ["courses", "courses"], ["volunteer", "volunteer"],
-    ["partner", "partner"], ["bank_accounts", "bankAccounts"], ["cart", "cart"],
+    ["bank_accounts", "bankAccounts"], ["cart", "cart"],
     ["terms", "terms"], ["privacy", "privacy"], ["donation_policy", "donationPolicy"],
     ["cookies", "cookies"], ["accessibility", "accessibility"],
   ] as const) {
@@ -149,13 +147,13 @@ function routeFixture(authorized = true) {
 }
 
 test("actual save API rejects invalid macros and non-web URLs before a registry write", async () => {
-  for (const url of ["https://minberiaksa.org/ar?device=%7B%7Bdevice_platform%7D%7D", "https://minberiaksa.org/ar?platform={{publisher_platform}}", "javascript:alert(1)"]) {
+  for (const url of ["https://burakdernegi.org/ar?device=%7B%7Bdevice_platform%7D%7D", "https://burakdernegi.org/ar?platform={{publisher_platform}}", "javascript:alert(1)"]) {
     const fixture = routeFixture();
     assert.equal((await fixture.post({ json: async () => ({ url, platform: "meta" }) })).status, 400);
     assert.equal(fixture.writes.length, 0);
   }
   const fixture = routeFixture();
-  assert.equal((await fixture.post({ json: async () => ({ url: "https://minberiaksa.org/ar/bagislar/gaza-bread?campaign_id={{campaign.id}}", platform: "meta", campaignId: "{{campaign.id}}", adId: "{{ad.id}}" }) })).status, 200);
+  assert.equal((await fixture.post({ json: async () => ({ url: "https://burakdernegi.org/ar/bagislar/gaza-bread?campaign_id={{campaign.id}}", platform: "meta", campaignId: "{{campaign.id}}", adId: "{{ad.id}}" }) })).status, 200);
   assert.equal(fixture.writes.length, 1);
   assert.equal((fixture.writes[0] as Record<string, unknown>).campaignId, null);
   assert.equal((fixture.writes[0] as Record<string, unknown>).adId, null);

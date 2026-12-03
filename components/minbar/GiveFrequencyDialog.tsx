@@ -160,12 +160,12 @@ export default function GiveFrequencyDialog({
 
           {/* Eight-pointed star  the two squares of the rub el hizb. */}
           <svg className="fq-star" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
-            <g fill="none" stroke="#D39A27" strokeWidth="2" strokeLinejoin="round">
+            <g fill="none" stroke="#C99A2E" strokeWidth="2" strokeLinejoin="round">
               <rect x="14" y="14" width="36" height="36" rx="2" />
               <rect x="14" y="14" width="36" height="36" rx="2" transform="rotate(45 32 32)" />
               <circle cx="32" cy="32" r="9" />
             </g>
-            <circle cx="32" cy="32" r="3.2" fill="#D39A27" />
+            <circle cx="32" cy="32" r="3.2" fill="#C99A2E" />
           </svg>
 
           <span className="fq-eyebrow">{t("eyebrow")}</span>

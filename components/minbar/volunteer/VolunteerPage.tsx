@@ -6,8 +6,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
 import { localeDirection } from "@/lib/locales";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 
 /**
  * Volunteer with us  ported from `Minbar/تطوع معنا.dc.html`.
@@ -102,7 +100,7 @@ export default function VolunteerPage() {
   const emailValid = EMAIL_RE.test(email);
   const chosen = TRACKS[trackIndex] ?? TRACKS[0];
   const chosenTitle = t(chosen.title);
-  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #7C2318, #A93428)`;
+  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #006A8C, #007DA5)`;
 
   const fail = () => {
     setError(t("errorValidation"));
@@ -205,7 +203,7 @@ export default function VolunteerPage() {
                 className="vl-track"
                 style={{ display: "grid", gap: 8, alignContent: "start", padding: 22, background: "var(--sand)", borderTop: "3px solid var(--gold)" }}
               >
-                <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(211,154,39,.14)", color: "var(--gold)" }}>
+                <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(201, 154, 46,.14)", color: "var(--gold)" }}>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {ICONS[item.icon]}
                   </svg>
@@ -221,8 +219,8 @@ export default function VolunteerPage() {
       <section style={{ background: "var(--sand)", padding: "60px 0" }}>
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "0 24px" }}>
           {submitted ? (
-            <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: "44px 30px", textAlign: "center", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, boxShadow: "0 12px 32px rgba(16,33,43,.08)" }}>
-              <span className="vl-pop" style={{ display: "grid", placeItems: "center", width: 56, height: 56, borderRadius: "50%", background: "rgba(31,122,77,.12)", color: "var(--green)" }}>
+            <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: "44px 30px", textAlign: "center", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, boxShadow: "0 12px 32px rgba(0, 42, 59,.08)" }}>
+              <span className="vl-pop" style={{ display: "grid", placeItems: "center", width: 56, height: 56, borderRadius: "50%", background: "rgba(86, 105, 58,.12)", color: "var(--green)" }}>
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
@@ -246,7 +244,7 @@ export default function VolunteerPage() {
               onSubmit={onSubmit}
               noValidate
               className={`vl-in vl-in-2${shake ? " vl-shake" : ""}`}
-              style={{ display: "grid", gap: 16, padding: 32, background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 12, boxShadow: "0 12px 32px rgba(16,33,43,.08)" }}
+              style={{ display: "grid", gap: 16, padding: 32, background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 12, boxShadow: "0 12px 32px rgba(0, 42, 59,.08)" }}
             >
               <h2 style={{ margin: "0 0 4px", fontSize: 22, fontWeight: 900 }}>{t("formTitle")}</h2>
 
@@ -330,8 +328,6 @@ export default function VolunteerPage() {
       </section>
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

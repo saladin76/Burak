@@ -32,7 +32,7 @@ export default function PublicationsPage({ booklets }: { booklets: CmsDocument[]
   const dir = localeDirection(locale);
   const t = useTranslations("common");
 
-  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #7C2318, #A93428)`;
+  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #006A8C, #007DA5)`;
 
   return (
     <div className="bk-page">
@@ -54,7 +54,7 @@ export default function PublicationsPage({ booklets }: { booklets: CmsDocument[]
             <div
               key={booklet.id}
               className="bk-card"
-              style={{ display: "grid", alignContent: "start", width: "100%", maxWidth: 260, marginInline: "auto", background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 1px 2px rgba(16,33,43,.04)" }}
+              style={{ display: "grid", alignContent: "start", width: "100%", maxWidth: 260, marginInline: "auto", background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}
             >
               {/* The booklet has no cover artwork in the handoff, so the panel is
                   the sand ground with its gold rule rather than a stand-in
@@ -62,7 +62,7 @@ export default function PublicationsPage({ booklets }: { booklets: CmsDocument[]
               <span aria-hidden="true" style={{ position: "relative", display: "block", aspectRatio: "3 / 4", background: "var(--sand)", overflow: "hidden", borderBottom: "3px solid var(--gold)", backgroundImage: booklet.coverImage ? `url('${booklet.coverImage}')` : undefined, backgroundSize: "cover", backgroundPosition: "center" }} />
 
               <span style={{ display: "grid", gap: 9, padding: 15 }}>
-                <span style={{ display: "inline-flex", width: "fit-content", padding: "4px 12px", borderRadius: 999, background: "rgba(211,154,39,.14)", border: "1px solid rgba(211,154,39,.4)", color: "#8A5D16", fontSize: 9, fontWeight: 900, letterSpacing: ".02em", whiteSpace: "nowrap" }}>
+                <span style={{ display: "inline-flex", width: "fit-content", padding: "4px 12px", borderRadius: 999, background: "rgba(201, 154, 46,.14)", border: "1px solid rgba(201, 154, 46,.4)", color: "#8A5D16", fontSize: 9, fontWeight: 900, letterSpacing: ".02em", whiteSpace: "nowrap" }}>
                   {t("bookletTagFoundation")}
                 </span>
                 {/* A book title and an author's name keep their own script and

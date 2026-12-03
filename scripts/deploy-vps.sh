@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Deploy on the VPS without changing the live build or dependencies while it builds.
 #
-#   bash scripts/deploy-vps.sh            (from the app folder, e.g. /root/minberiaksa)
+#   bash scripts/deploy-vps.sh            (from the app folder, e.g. /root/burak)
 #
 # Next builds into `.next-build`; only a successful build is swapped into `.next`.
 # If the installed direct dependencies differ from package-lock.json, a detached
 # worktree gets a clean `npm ci` so the running app's node_modules stay untouched
 # until the build is ready to activate.
 #
-# Env: PM2_APP (default: minberiaksa), BRANCH (default: main).
+# Env: PM2_APP (default: burak), BRANCH (default: main).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -91,13 +91,13 @@ ensure_node_toolchain() {
 
 ensure_node_toolchain
 
-APP="${PM2_APP:-minberiaksa}"
+APP="${PM2_APP:-burak}"
 BRANCH="${BRANCH:-main}"
 export GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never
 
 lock_before="$(sha1sum package-lock.json | cut -d' ' -f1)"
-if [[ -n "${MINBER_REVIEWED_SOURCE_SHA:-}" ]]; then
-  if [[ ! "$MINBER_REVIEWED_SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]] || [[ "$(git rev-parse HEAD)" != "$MINBER_REVIEWED_SOURCE_SHA" ]]; then
+if [[ -n "${APP_REVIEWED_SOURCE_SHA:-}" ]]; then
+  if [[ ! "$APP_REVIEWED_SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]] || [[ "$(git rev-parse HEAD)" != "$APP_REVIEWED_SOURCE_SHA" ]]; then
     echo "Reviewed source does not match HEAD; nothing built or activated." >&2
     exit 1
   fi

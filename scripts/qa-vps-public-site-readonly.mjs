@@ -7,7 +7,7 @@
  */
 import { writeFileSync } from "node:fs";
 
-const ORIGIN = "https://minberiaksa.org";
+const ORIGIN = "https://burakdernegi.org";
 const MAX_REQUESTS = 230;
 const PAUSE_MS = 175;
 const FINDINGS_LIMIT = 120;

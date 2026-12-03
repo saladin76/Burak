@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 const steps = ["setup-paypal-webhook.mjs", "prepare-gift-whatsapp.mjs", "upgrade-notification-templates.mjs", "prepare-document-whatsapp.mjs", "cleanup-retired-templates.mjs", "prepare-greeting-whatsapp.mjs", "prepare-donor-login-whatsapp.mjs"];
 function fixture(broken = false) {
-  const root = mkdtempSync(join(tmpdir(), "minberi-metadata-"));
+  const root = mkdtempSync(join(tmpdir(), "burak-metadata-"));
   mkdirSync(join(root, "scripts")); mkdirSync(join(root, "lib/communication"), { recursive: true }); mkdirSync(join(root, "lib/certificates")); mkdirSync(join(root, "lib/donations")); mkdirSync(join(root, "node_modules"));
   for (const file of ["finalize-reviewed-dashboard.mjs", "release-metadata-runtime.mjs"]) cpSync(join("scripts", file), join(root, "scripts", file));
   writeFileSync(join(root, "package.json"), JSON.stringify({ engines: { node: `${process.versions.node.split(".")[0]}.x` } }));
@@ -84,7 +84,7 @@ test("a misspelled or empty metadata selector never falls back to running every 
 });
 
 test("a login shell with a different Node major selects the project engine from NVM", () => {
-  const root = mkdtempSync(join(tmpdir(), "minberi-node-selector-"));
+  const root = mkdtempSync(join(tmpdir(), "burak-node-selector-"));
   try {
     const major = process.versions.node.split(".")[0], bin = join(root, "nvm/versions/node", `v${major}.0.0/bin`);
     // The shell must be simulated with a DIFFERENT major from the project

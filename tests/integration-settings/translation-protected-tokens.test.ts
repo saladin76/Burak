@@ -30,8 +30,8 @@ test("locale number formatting is not a change", () => {
 });
 
 test("a URL keeps its identity with or without a trailing full stop", () => {
-  ok("زوروا https://minberiaksa.org/campaigns.", "Visit https://minberiaksa.org/campaigns");
-  ok("راسلونا info@minberiaksa.org", "Write to INFO@minberiaksa.org");
+  ok("زوروا https://burakdernegi.org/campaigns.", "Visit https://burakdernegi.org/campaigns");
+  ok("راسلونا info@burakdernegi.org", "Write to INFO@burakdernegi.org");
 });
 
 test("placeholders, ICU variables, tags and currency codes must survive", () => {
@@ -47,8 +47,8 @@ test("a changed or dropped number, link or email is still rejected", () => {
   rejected("الهدف 10,000 دولار", "Goal 1,000 dollars");
   rejected("ساهم بـ ١٠٠", "Donate 10");
   rejected("بناء 3 آبار و 5 مدارس", "Build 3 wells and schools");
-  rejected("زوروا https://minberiaksa.org/a", "Visit https://minberiaksa.org/b");
-  rejected("راسلونا info@minberiaksa.org", "Write to us");
+  rejected("زوروا https://burakdernegi.org/a", "Visit https://burakdernegi.org/b");
+  rejected("راسلونا info@burakdernegi.org", "Write to us");
 });
 
 test("a translation may add a number the source spelled in words", () => {

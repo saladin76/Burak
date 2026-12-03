@@ -2,9 +2,9 @@
 # Isolated QA for integration PR #149. NO merge/deployment, migration, cron,
 # payments, database write, or inherited production secrets.
 set -Eeuo pipefail
-ROOT=/root/minberiaksa
+ROOT=/root/burak
 BRANCH=${QA_BRANCH:-integration/translation-seo-20261107}
-QA_ROOT=/root/minber-media-recovery/translation-seo-qa
+QA_ROOT=/root/burak-media-recovery/translation-seo-qa
 die(){ printf 'STOP: %s\n' "$*" >&2; exit 1; }
 test -d "$ROOT/.git" || test -f "$ROOT/.git" || die "Missing production Git checkout."
 test -d "$ROOT/node_modules" || die "Dependencies missing; do not install on production."
@@ -44,7 +44,7 @@ run(){
   if (cd "$work" && env -i \
     HOME=/root PATH="$PATH" \
     NODE_ENV=production NODE_OPTIONS=--max-old-space-size=8192 \
-    DATABASE_URL='mongodb://127.0.0.1:27018/minberi_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500' \
+    DATABASE_URL='mongodb://127.0.0.1:27018/burak_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500' \
     GOOGLE_CLIENT_ID=fixture-client GOOGLE_CLIENT_SECRET=fixture-secret \
     NEXTAUTH_SECRET=fixture-auth-build-secret NEXTAUTH_URL=http://127.0.0.1:3106 \
     STRIPE_SECRET_KEY=sk_test_fixture_no_network \

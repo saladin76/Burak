@@ -33,7 +33,7 @@ const routes = [
   ["/dashboard/communication/conversations-other", false],
 ];
 for (const [pathname, allowed] of routes) {
-  const response = await unstable_getResponseFromNextConfig({ url: `https://minberiaksa.org${pathname}`, nextConfig });
+  const response = await unstable_getResponseFromNextConfig({ url: `https://burakdernegi.org${pathname}`, nextConfig });
   const policy = response.headers.get("permissions-policy");
   assert.ok(policy?.includes(allowed ? "microphone=(self)" : "microphone=()"), pathname);
   for (const directive of ["camera=()", "geolocation=()", "browsing-topics=()"]) assert.ok(policy.includes(directive), pathname);

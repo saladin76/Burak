@@ -13,8 +13,6 @@ import { ImpactSection, PathSection, RegionCards, UrgentProjectsSection } from "
 import { AccountSection, RecurringSection, WaqfSection } from "./GivingSections";
 import { ArticlesSection, FaqSection, NewsSection } from "./KnowledgeSections";
 import CategoriesSection from "./CategoriesSection";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
 
 /**
@@ -61,8 +59,6 @@ export default function HomePage({
     courses: () => <CoursesRail onPlay={video.open} courses={lists.courses} />,
     impact: () => <ImpactSection />,
     bannersMiddle: () => banners.middle,
-    travel: () => <TravelBanner />,
-    ibadan: () => <IbadanBanner />,
     urgent: () => <UrgentProjectsSection projects={lists.projects} />,
     categories: () => <CategoriesSection categories={lists.categories} />,
     zakat: () => <ZakatBanner />,

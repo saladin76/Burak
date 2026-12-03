@@ -34,7 +34,7 @@ const NAMESPACES = ["CampaignsPage", "homepage", "projects", "cart"] as const;
 export const revalidate = 60;
 
 /** Where each bound category is published. */
-const TEMPLATE_ROUTES: Record<CategoryPageTemplate, MinbarRoute> = { aqsa: "aqsa", zakat: "zakat" };
+const TEMPLATE_ROUTES: Partial<Record<CategoryPageTemplate, MinbarRoute>> = {};
 
 async function fetchCategoryForSeo(idOrSlug: string) {
   return prisma.category.findFirst({
@@ -172,7 +172,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       /* Localised slugs are Arabic in Arabic, and a `Location` header must be
          ASCII, so the path is encoded segment by segment. */
       // Both redirects keep the query: ad links carry utm_* / gclid / fbclid.
-      if (template) redirect(withIncomingQuery(encodeURI(miaPath(TEMPLATE_ROUTES[template], locale)), query));
+      const templateRoute = template ? TEMPLATE_ROUTES[template] : undefined;
+      if (templateRoute) redirect(withIncomingQuery(encodeURI(miaPath(templateRoute, locale)), query));
 
       const canonical = pickLocaleSlug(category.slug, category.translations, locale) ?? category.id;
       if (id !== canonical && (isObjectId(id) || id !== category.id)) {

@@ -102,7 +102,7 @@ export default function BadgesPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<BadgeForm>({
     name: "",
-    color: "#35708f",
+    color: "#007DA5",
     criteria: defaultCriteria(),
   });
   const [saving, setSaving] = useState(false);
@@ -130,7 +130,7 @@ export default function BadgesPage() {
     setEditingId(null);
     setForm({
       name: "",
-      color: "#35708f",
+      color: "#007DA5",
       criteria: defaultCriteria(),
       });
     setDialogOpen(true);
@@ -143,7 +143,7 @@ export default function BadgesPage() {
       const b = res.data;
       setForm({
         name: b.name ?? "",
-        color: b.color ?? "#35708f",
+        color: b.color ?? "#007DA5",
         criteria: {
           type: (b.criteria?.type as BadgeCriteriaType) ?? "TOTAL_LIFETIME",
           amountMinUSD: b.criteria?.amountMinUSD,

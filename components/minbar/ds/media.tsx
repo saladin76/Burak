@@ -40,7 +40,7 @@ export function ReelCard({ title, image, href = "#", badge, playLabel, style }: 
         style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(0deg, rgba(16,33,43,.78), transparent 55%)",
+          background: "linear-gradient(0deg, rgba(0, 42, 59,.78), transparent 55%)",
         }}
       />
       <span
@@ -55,7 +55,7 @@ export function ReelCard({ title, image, href = "#", badge, playLabel, style }: 
           width: 38,
           height: 38,
           borderRadius: "50%",
-          background: "rgba(255,253,248,.92)",
+          background: "rgba(245, 249, 251,.92)",
           color: "var(--red)",
         }}
       >
@@ -71,7 +71,7 @@ export function ReelCard({ title, image, href = "#", badge, playLabel, style }: 
             top: 14,
             insetInlineStart: 14,
             borderRadius: "var(--r)",
-            background: "rgba(255,253,248,.92)",
+            background: "rgba(245, 249, 251,.92)",
             color: "var(--red)",
             padding: "6px 9px",
             fontSize: 11,

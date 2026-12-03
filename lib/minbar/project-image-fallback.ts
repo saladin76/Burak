@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { imageSrcSet, imageUrl } from "./image-url";
 
 /** An editor may use one cover for each language, but the original campaign
@@ -25,7 +26,7 @@ export function selectProjectImages(
 const RETIRED_CLOUDINARY_IMAGE = /^https:\/\/res\.cloudinary\.com\/z9drzccl\//i;
 
 /** A neutral, locally hosted brand placeholder, never unrelated photography. */
-export const PUBLIC_CAMPAIGN_IMAGE_PLACEHOLDER = "/minbar/assets/logo-mark.png";
+export const PUBLIC_CAMPAIGN_IMAGE_PLACEHOLDER = SITE_CONFIG.logo.mark;
 
 /** Public-facing images only. Database CMS values remain untouched so the
  * lost originals can be restored later. This is shared by legacy and modern

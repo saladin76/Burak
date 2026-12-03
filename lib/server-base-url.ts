@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { headers } from "next/headers";
 
 /**
@@ -30,5 +31,5 @@ export async function getServerBaseUrl(): Promise<string> {
   }
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
 
-  return (process.env.NEXT_PUBLIC_SITE_URL || "https://minberiaksa.org").replace(/\/$/, "");
+  return (process.env.NEXT_PUBLIC_SITE_URL || SITE_CONFIG.url).replace(/\/$/, "");
 }

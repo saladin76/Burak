@@ -7,8 +7,6 @@ import { miaPath } from "@/lib/minbar/routes";
 import { localeDirection } from "@/lib/locales";
 import type { MinbarArticle, MinbarPostCategory } from "@/lib/minbar/posts";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 import { NoResults, ContentError, ContentSkeleton } from "@/components/minbar/states/ContentStates";
 
 /**
@@ -48,8 +46,8 @@ function chipStyle(active: boolean) {
     border: "1px solid transparent",
     borderInlineStartWidth: 3,
     borderInlineStartColor: active ? "var(--gold)" : "transparent",
-    background: active ? "rgba(211,154,39,.12)" : "transparent",
-    color: active ? "#10212B" : "var(--muted)",
+    background: active ? "rgba(201, 154, 46,.12)" : "transparent",
+    color: active ? "#002A3B" : "var(--muted)",
     transition: "all .18s ease",
   };
 }
@@ -62,7 +60,7 @@ export default function BlogPage({ initialArticles, initialCursor, categories }:
 
   /* The hero gradient deepens away from the reader, so it flips with the
      writing direction rather than always pointing left. */
-  const heroGradient = `linear-gradient(to ${localeDirection(locale) === "rtl" ? "left" : "right"}, #7C2318, #A93428)`;
+  const heroGradient = `linear-gradient(to ${localeDirection(locale) === "rtl" ? "left" : "right"}, #006A8C, #007DA5)`;
 
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [articles, setArticles] = useState(initialArticles);
@@ -210,7 +208,7 @@ export default function BlogPage({ initialArticles, initialCursor, categories }:
                     onClick={loadMore}
                     disabled={loading}
                     className="blog-more"
-                    style={{ height: 48, padding: "0 30px", borderRadius: 8, border: "1px solid var(--gold)", background: "#fff", color: "#10212B", fontFamily: "inherit", fontSize: 14, fontWeight: 800, cursor: loading ? "not-allowed" : "pointer", transition: "background .18s ease" }}
+                    style={{ height: 48, padding: "0 30px", borderRadius: 8, border: "1px solid var(--gold)", background: "#fff", color: "#002A3B", fontFamily: "inherit", fontSize: 14, fontWeight: 800, cursor: loading ? "not-allowed" : "pointer", transition: "background .18s ease" }}
                   >
                     {t("loadMore")}
                   </button>
@@ -222,8 +220,6 @@ export default function BlogPage({ initialArticles, initialCursor, categories }:
       </section>
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

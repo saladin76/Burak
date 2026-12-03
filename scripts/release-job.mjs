@@ -10,7 +10,7 @@ import { dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const args = process.argv.slice(2), mode = args[0];
 const root = resolve(process.env.APP_DIR || process.cwd());
-const jobs = resolve(process.env.RELEASE_JOBS_DIR || join(dirname(root), "minberi-release-jobs"));
+const jobs = resolve(process.env.RELEASE_JOBS_DIR || join(dirname(root), "burak-release-jobs"));
 const stateFile = dir => join(dir, "status.json");
 const read = dir => JSON.parse(readFileSync(stateFile(dir), "utf8"));
 const terminalPhases = new Set(["SUCCEEDED", "FAILED", "BLOCKED_BY_RUNNING_RELEASE"]);
@@ -244,7 +244,7 @@ if (mode === "start" || mode === "recover-providers") {
     const wrapper = spawnSync("git", ["show", `${options.target}:scripts/deploy-reviewed-dashboard.sh`], { cwd: options.root, encoding: "utf8" });
     if (wrapper.status !== 0 || !wrapper.stdout.startsWith("#!/usr/bin/env bash")) throw new Error("Reviewed deployment wrapper is unavailable.");
     const script = join(dir, "deploy-reviewed.sh"); writeFileSync(script, wrapper.stdout, { mode: 0o700 });
-    const deploy = spawnSync("bash", [script, options.target], { cwd: options.root, env: sourceEnvironment({ ...process.env, APP_DIR: options.root, MINBER_RELEASE_JOB_LOCK_HELD: "1" }), stdio: "inherit" });
+    const deploy = spawnSync("bash", [script, options.target], { cwd: options.root, env: sourceEnvironment({ ...process.env, APP_DIR: options.root, APP_RELEASE_JOB_LOCK_HELD: "1" }), stdio: "inherit" });
     if (deploy.error || deploy.status !== 0) throw new Error("Reviewed deployment did not complete; provider setup was not started.");
     save(dir, { phase: "CONFIGURING_PROVIDERS", runtimeActivated: true });
     run(nodePath(), ["scripts/finalize-reviewed-dashboard.mjs", "--apply", ...(options.publish ? ["--publish"] : []), ...(options.activate ? ["--activate-approved"] : [])], options.root);

@@ -59,7 +59,7 @@ export default function ProgramsPage({ playlists }: { playlists: CmsPlaylist[] }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="prg-all"
-                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgba(211,154,39,.5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
                   onClick={(event) => {
                     if (!list || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
                     event.preventDefault();
@@ -97,7 +97,7 @@ export default function ProgramsPage({ playlists }: { playlists: CmsPlaylist[] }
                         style={{ position: "absolute", inset: 0, backgroundImage: `url('${episode.thumbnail || (episode.youtubeId ? youtubeThumb(episode.youtubeId) : "")}')`, backgroundSize: "cover", backgroundPosition: "center" }}
                       />
                       <span aria-hidden="true" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-                        <span className="prg-play" style={{ width: 48, height: 48, borderRadius: "50%", background: "rgba(16,33,43,.55)", display: "grid", placeItems: "center", border: "1.5px solid rgba(255,255,255,.6)" }}>
+                        <span className="prg-play" style={{ width: 48, height: 48, borderRadius: "50%", background: "rgba(0, 42, 59,.55)", display: "grid", placeItems: "center", border: "1.5px solid rgba(255,255,255,.6)" }}>
                           <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true">
                             <path d="M8 5v14l11-7z" />
                           </svg>

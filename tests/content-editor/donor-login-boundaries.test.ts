@@ -11,7 +11,7 @@ const json = (body: Record<string, unknown>, options?: { status?: number }): Rep
 // host. The real requireLoginOrigin security guard still checks exact origin.
 const fixtureOrigin = process.env.NEXTAUTH_URL
   ? new URL(process.env.NEXTAUTH_URL).origin
-  : "https://minberiaksa.org";
+  : "https://burakdernegi.org";
 function load<T>(path: string, imports: Record<string, unknown>): T {
   const fixtureModule = { exports: {} };
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(path, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,

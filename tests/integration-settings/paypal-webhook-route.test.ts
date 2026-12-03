@@ -16,7 +16,7 @@ function fixture(options: { signature?: boolean; configured?: boolean; providerF
   const mod = { exports: {} as { POST: (request: Request) => Promise<Response> } };
   const code = ts.transpileModule(readFileSync("app/api/webhooks/paypal/route.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   new vm.Script(code).runInNewContext({ module: mod, exports: mod.exports, process: { env: {} }, require: (id: string) => { assert.ok(id in deps, id); return deps[id]; } });
-  return { run: (body: unknown) => mod.exports.POST(new Request("https://minberiaksa.org/api/webhooks/paypal", { method: "POST", body: JSON.stringify(body) })), stats: () => ({ verified, reads, settled }), ids };
+  return { run: (body: unknown) => mod.exports.POST(new Request("https://burakdernegi.org/api/webhooks/paypal", { method: "POST", body: JSON.stringify(body) })), stats: () => ({ verified, reads, settled }), ids };
 }
 test("PayPal webhook rejects an invalid signature before accessing or settling any donation", async () => {
   const f = fixture({ signature: false }); const response = await f.run({ event_type: "PAYMENT.CAPTURE.COMPLETED", resource: { id: "FAKECAPTURE" } });

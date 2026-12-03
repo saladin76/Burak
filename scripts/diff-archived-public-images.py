@@ -17,9 +17,9 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ARCHIVE = Path("/root/deploy-backups/minberiaksa-20261008-233604.tar.gz")
+ARCHIVE = Path("/root/deploy-backups/burak-20261008-233604.tar.gz")
 APP = Path.cwd()
-OUT = Path("/root/minber-media-recovery/from-drive/server-source-discovery/october-public-media-diff.json")
+OUT = Path("/root/burak-media-recovery/from-drive/server-source-discovery/october-public-media-diff.json")
 IMAGE = re.compile(r"\.(jpe?g|png|webp|avif|gif|heic|heif|bmp|tiff?)$", re.I)
 MAX_FILES = 25000
 MAX_MEMBER_BYTES = 40 * 1024 * 1024
@@ -45,7 +45,7 @@ def valid_project_path(name):
     if normalized.startswith("/"):
         return None
     parts = normalized.split("/")
-    if parts and parts[0] == "minberiaksa":
+    if parts and parts[0] == "burak":
         parts.pop(0)
     if not parts or any(p in ("", ".", "..") for p in parts):
         return None
@@ -97,7 +97,7 @@ def live_files():
 def run():
     if (not (APP / "lib/minbar/content/media.ts").is_file()
         or not (APP / "package.json").is_file()):
-        raise RuntimeError("RUN_FROM_PROJECT_ROOT: cd /root/minberiaksa")
+        raise RuntimeError("RUN_FROM_PROJECT_ROOT: cd /root/burak")
     if not ARCHIVE.is_file() or ARCHIVE.is_symlink():
         raise RuntimeError("ARCHIVE_MISSING_OR_LINK")
     started = time.monotonic()

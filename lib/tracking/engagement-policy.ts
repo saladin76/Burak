@@ -1,3 +1,4 @@
+import { SITE_HOSTS } from "@/lib/site-config";
 /**
  * Measurement-only policy. Never use these URLs to navigate, create an order,
  * change a currency cookie, or attribute a server-confirmed donation.
@@ -15,7 +16,7 @@ export function isMeasurementHost(
   if (environment !== "production") return false;
   const hosts = allowedHosts?.trim()
     ? allowedHosts.split(",").map((host) => host.trim().toLowerCase())
-    : ["minberiaksa.org", "www.minberiaksa.org"];
+    : [...SITE_HOSTS];
   const current = hostname.toLowerCase().replace(/\.$/, "");
   return hosts.some((host) => /^[a-z0-9.-]+$/.test(host) && host === current);
 }

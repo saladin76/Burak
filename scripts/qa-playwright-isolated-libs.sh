@@ -8,8 +8,8 @@ test "$#" -eq 3 || die "Usage: qa-playwright-isolated-libs.sh <browser> <prefix>
 browser="$1"
 prefix="$2"
 cache="$3"
-case "$prefix" in /root/minber-media-recovery/translation-seo-browser-qa/*) ;; *) die "Library prefix must be in the QA root" ;; esac
-case "$cache" in /root/minber-media-recovery/translation-seo-browser-qa/*) ;; *) die "Download cache must be in the QA root" ;; esac
+case "$prefix" in /root/burak-media-recovery/translation-seo-browser-qa/*) ;; *) die "Library prefix must be in the QA root" ;; esac
+case "$cache" in /root/burak-media-recovery/translation-seo-browser-qa/*) ;; *) die "Download cache must be in the QA root" ;; esac
 test -f "$browser" || die "Chromium headless shell not found"
 test "$(uname -m)" = x86_64 || die "Unsupported architecture for this QA tool"
 test -x "$(command -v apt-get)" && test -x "$(command -v dpkg-deb)" || die "Missing apt-get or dpkg-deb"

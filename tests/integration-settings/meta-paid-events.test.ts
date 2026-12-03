@@ -70,7 +70,7 @@ test("confirmed payment emits Donate and Purchase with independent IDs and one c
   const f = fixture();
   assert.equal((await f.server.sendDonationServerConversions(f.row.id)).ok, true);
   assert.deepEqual(f.metaCalls.map(c => c.event_name), ["Donate", "Purchase"]);
-  assert.ok(f.metaCalls.every(c => c.event_source_url === "https://minberiaksa.org/"), "never leak private or fictitious receipt URLs to Meta");
+  assert.ok(f.metaCalls.every(c => c.event_source_url === "https://burakdernegi.org/"), "never leak private or fictitious receipt URLs to Meta");
   assert.deepEqual(f.metaCalls.map(c => c.event_id), [canonical.metaDonationEventId(f.row.id, "success"), canonical.metaPurchaseEventId(f.row.id)]);
   for (const event of f.metaCalls) {
     assert.equal(event.custom_data.value, 13); assert.equal(event.custom_data.currency, "TRY");
@@ -84,12 +84,12 @@ test("confirmed payment emits Donate and Purchase with independent IDs and one c
   assert.ok(f.row.conversionEventsSentAt);
 });
 test("Meta CAPI excludes private receipt paths and preserves approved campaign landings", async () => {
-  const publicLanding = "https://minberiaksa.org/ar/projects/winter-2026?utm_source=google&utm_campaign=winter&gclid=synthetic-click";
+  const publicLanding = "https://burakdernegi.org/ar/projects/winter-2026?utm_source=google&utm_campaign=winter&gclid=synthetic-click";
   const f = fixture({
     attribution: {
-      landing_page: "https://minberiaksa.org/ar/receipt/guest-secret?utm_source=google",
+      landing_page: "https://burakdernegi.org/ar/receipt/guest-secret?utm_source=google",
       first_landing_page: publicLanding,
-      conversion_page: "https://minberiaksa.org/ar/success/abc123?t=guest-secret",
+      conversion_page: "https://burakdernegi.org/ar/success/abc123?t=guest-secret",
     },
   });
   const result = await f.server.sendDonationServerConversions(f.row.id);
@@ -102,10 +102,10 @@ test("Meta CAPI excludes private receipt paths and preserves approved campaign l
   assert.equal(f.metaCalls.length, 2, "same IDs must not be sent twice");
 
   const onlyPrivate = fixture({
-    attribution: { landing_page: "https://minberiaksa.org/ar/receipt/guest-secret" },
+    attribution: { landing_page: "https://burakdernegi.org/ar/receipt/guest-secret" },
   });
   await onlyPrivate.server.sendDonationServerConversions(onlyPrivate.row.id);
-  assert.ok(onlyPrivate.metaCalls.every(e => e.event_source_url === "https://minberiaksa.org/"));
+  assert.ok(onlyPrivate.metaCalls.every(e => e.event_source_url === "https://burakdernegi.org/"));
   assert.doesNotMatch(JSON.stringify(onlyPrivate.metaCalls), /guest-secret/);
 });
 

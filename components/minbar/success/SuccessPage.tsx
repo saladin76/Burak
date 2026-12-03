@@ -1,4 +1,5 @@
 "use client";
+import { siteName } from "@/lib/site-config";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -132,7 +133,7 @@ export default function SuccessPage({
     const text = t("successShareText");
     try {
       if (navigator.share) {
-        await navigator.share({ title: tCommon("orgOfficialName"), text, url });
+        await navigator.share({ title: siteName(locale), text, url });
         return;
       }
       await navigator.clipboard.writeText(`${text}\n${url}`);
@@ -185,7 +186,7 @@ export default function SuccessPage({
       height: 44,
       borderRadius: 8,
       border: `1px solid ${active ? "var(--gold)" : "var(--border)"}`,
-      background: active ? "rgba(211,154,39,.14)" : "#fff",
+      background: active ? "rgba(201, 154, 46,.14)" : "#fff",
       color: "var(--deep)",
       fontFamily: "inherit",
       fontWeight: 800,
@@ -198,13 +199,13 @@ export default function SuccessPage({
       <Confetti />
 
       {/* ── The confirmation ──────────────────────────────────────────── */}
-      <section className="succ-hero" style={{ position: "relative", overflow: "hidden", background: "linear-gradient(180deg, #10212B 0%, #132C38 100%)", color: "#fff" }}>
+      <section className="succ-hero" style={{ position: "relative", overflow: "hidden", background: "linear-gradient(180deg, #002A3B 0%, #003D55 100%)", color: "#fff" }}>
         <div aria-hidden="true" data-aqsa-pattern="" style={{ position: "absolute", inset: 0, backgroundImage: "url('/minbar/assets/patterns/aqsa-white-pattern.webp')", backgroundRepeat: "repeat", backgroundSize: "420px 420px", opacity: 0.07, pointerEvents: "none" }} />
-        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 70% at 50% 0%, rgba(211,154,39,.28), transparent 70%)", pointerEvents: "none" }} />
-        <span aria-hidden="true" style={{ position: "absolute", bottom: 0, insetInline: 0, height: 1, background: "linear-gradient(90deg, transparent, rgba(211,154,39,.7), transparent)" }} />
+        <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 60% 70% at 50% 0%, rgba(201, 154, 46,.28), transparent 70%)", pointerEvents: "none" }} />
+        <span aria-hidden="true" style={{ position: "absolute", bottom: 0, insetInline: 0, height: 1, background: "linear-gradient(90deg, transparent, rgba(201, 154, 46,.7), transparent)" }} />
 
         <div style={{ position: "relative", maxWidth: 720, margin: "0 auto", padding: "56px 24px 48px", display: "grid", justifyItems: "center", gap: 18, textAlign: "center" }}>
-          <span className="succ-mark" aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 84, height: 84, borderRadius: "50%", background: "linear-gradient(135deg, #F1C766, #D39A27)", color: "#10212B", boxShadow: "0 18px 44px rgba(211,154,39,.35), 0 0 0 10px rgba(211,154,39,.12)" }}>
+          <span className="succ-mark" aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 84, height: 84, borderRadius: "50%", background: "linear-gradient(135deg, #F1C766, #C99A2E)", color: "#002A3B", boxShadow: "0 18px 44px rgba(201, 154, 46,.35), 0 0 0 10px rgba(201, 154, 46,.12)" }}>
             <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 6 9 17l-5-5" />
             </svg>
@@ -221,14 +222,14 @@ export default function SuccessPage({
           {/* Al-Baqarah 261  the verse on spending in the way of Allah. Always
               in Arabic and the Qur'anic face; the meaning follows in the
               visitor's language outside Arabic sessions. */}
-          <figure className="succ-in succ-in-2" style={{ margin: 0, maxWidth: 640, display: "grid", gap: 10, padding: "18px 22px", background: "rgba(255,255,255,.06)", border: "1px solid rgba(211,154,39,.35)", borderRadius: 14 }}>
+          <figure className="succ-in succ-in-2" style={{ margin: 0, maxWidth: 640, display: "grid", gap: 10, padding: "18px 22px", background: "rgba(255,255,255,.06)", border: "1px solid rgba(201, 154, 46,.35)", borderRadius: 14 }}>
             <blockquote dir="rtl" style={{ margin: 0, fontFamily: "var(--font-quran)", fontSize: "clamp(18px,2.1vw,24px)", lineHeight: 1.95, color: "#FFE8B0", fontWeight: 700, textWrap: "balance" }}>
               {verse.arabic}
             </blockquote>
             {verse.translation ? (
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.8, color: "rgba(255,255,255,.78)", textWrap: "pretty" }}>{verse.translation}</p>
             ) : null}
-            <figcaption dir="rtl" style={{ fontSize: 11.5, fontWeight: 900, color: "#D39A27", unicodeBidi: "isolate" }}>{verse.label}</figcaption>
+            <figcaption dir="rtl" style={{ fontSize: 11.5, fontWeight: 900, color: "#C99A2E", unicodeBidi: "isolate" }}>{verse.label}</figcaption>
           </figure>
 
           <p className="succ-in succ-in-3" style={{ margin: 0, display: "grid", gap: 2, fontSize: 14.5, lineHeight: 1.8, color: "rgba(255,255,255,.86)" }}>
@@ -245,13 +246,13 @@ export default function SuccessPage({
           </p>
 
           {/* ── What was given, line by line ───────────────────────────── */}
-          <div className="succ-in succ-in-3" style={{ width: "100%", display: "grid", gap: 14, padding: 22, background: "#fff", border: "1px solid var(--border)", borderRadius: 14, textAlign: "start", boxShadow: "0 12px 34px rgba(16,33,43,.06)" }}>
+          <div className="succ-in succ-in-3" style={{ width: "100%", display: "grid", gap: 14, padding: 22, background: "#fff", border: "1px solid var(--border)", borderRadius: 14, textAlign: "start", boxShadow: "0 12px 34px rgba(0, 42, 59,.06)" }}>
             <b style={{ fontSize: 15, fontWeight: 900 }}>{t("successDetails")}</b>
 
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
               {(donation.lines.length ? donation.lines : [{ title: tCart("typeProject"), amount: donation.donationAmount, image: null, shares: null }]).map((line, i) => (
                 <li key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", background: "var(--sand)", borderRadius: 10 }}>
-                  <span aria-hidden="true" style={{ flex: "0 0 auto", width: 44, height: 44, borderRadius: 9, background: line.image ? `url('${line.image}') center/cover` : "rgba(211,154,39,.16)", display: "grid", placeItems: "center", color: "var(--gold)" }}>
+                  <span aria-hidden="true" style={{ flex: "0 0 auto", width: 44, height: 44, borderRadius: 9, background: line.image ? `url('${line.image}') center/cover` : "rgba(201, 154, 46,.16)", display: "grid", placeItems: "center", color: "var(--gold)" }}>
                     {line.image ? null : (
                       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7.5 3c0 5.3-7.5 10-7.5 10Z" /></svg>
                     )}
@@ -309,7 +310,7 @@ export default function SuccessPage({
 
           {donation.recurring ? (
             <div style={{ position: "relative", width: "100%", display: "flex", alignItems: "center", gap: 14, padding: "20px 24px", background: "var(--deep)", borderRadius: 12, textAlign: "start" }}>
-              <span aria-hidden="true" style={{ flex: "0 0 auto", width: 44, height: 44, borderRadius: "50%", background: "rgba(31,122,77,.22)", color: "var(--green)", display: "grid", placeItems: "center" }}>
+              <span aria-hidden="true" style={{ flex: "0 0 auto", width: 44, height: 44, borderRadius: "50%", background: "rgba(86, 105, 58,.22)", color: "var(--green)", display: "grid", placeItems: "center" }}>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
@@ -348,7 +349,7 @@ export default function SuccessPage({
           ) : (
             <div style={{ width: "100%", display: "grid", gap: 18, padding: "22px 24px", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, textAlign: "start" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span aria-hidden="true" style={{ flex: "0 0 auto", width: 40, height: 40, borderRadius: "50%", background: "rgba(211,154,39,.14)", color: "var(--gold)", display: "grid", placeItems: "center" }}>
+                <span aria-hidden="true" style={{ flex: "0 0 auto", width: 40, height: 40, borderRadius: "50%", background: "rgba(201, 154, 46,.14)", color: "var(--gold)", display: "grid", placeItems: "center" }}>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M21 12a9 9 0 1 1-3-6.7" />
                     <path d="M21 3v6h-6" />
@@ -380,7 +381,7 @@ export default function SuccessPage({
                 </div>
 
                 {freq ? (
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, width: "fit-content", padding: "8px 16px", borderRadius: 999, background: "rgba(211,154,39,.14)", border: "1px solid rgba(211,154,39,.4)", color: "var(--deep)", fontWeight: 800, fontSize: 13.5 }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: 8, width: "fit-content", padding: "8px 16px", borderRadius: 999, background: "rgba(201, 154, 46,.14)", border: "1px solid rgba(201, 154, 46,.4)", color: "var(--deep)", fontWeight: 800, fontSize: 13.5 }}>
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M20 6 9 17l-5-5" />
                     </svg>

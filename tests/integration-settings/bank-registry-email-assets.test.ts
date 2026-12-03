@@ -107,15 +107,15 @@ test("email delivery replaces embedded institution logos and makes relative imag
   );
   assert.ok(
     result.includes(
-      'src="https://minberiaksa.org/minbar/assets/logo-horizontal.png"',
+      'src="https://burakdernegi.org/minbar/assets/logo-horizontal.png"',
     ),
   );
   assert.ok(
-    result.includes('src="https://minberiaksa.org/photos/project.png"'),
+    result.includes('src="https://burakdernegi.org/photos/project.png"'),
   );
   assert.ok(
     result.includes(
-      'href="https://minberiaksa.org/ar/donation-failed?t=secret"',
+      'href="https://burakdernegi.org/ar/donation-failed?t=secret"',
     ),
   );
   assert.equal(result.includes("base64"), false);
@@ -160,7 +160,7 @@ test("automatic email logo class repairs the embedded logo without changing othe
   const result = normalizeEmailAssets(html);
   assert.ok(
     result.includes(
-      "https://minberiaksa.org/minbar/assets/logo-horizontal.png",
+      "https://burakdernegi.org/minbar/assets/logo-horizontal.png",
     ),
   );
   assert.ok(result.includes("data:image/png;base64,a2VlcA=="));

@@ -1,3 +1,4 @@
+import { siteName } from "@/lib/site-config";
 import { automaticEmailHtml } from "@/lib/templates/font";
 import "server-only";
 
@@ -59,7 +60,7 @@ const COPY: Record<"ar" | "en" | "tr" | "fr", Copy> = {
     },
     amount: "المبلغ",
     reference: "رقم الطلب",
-    signature: "مؤسسة منبر الأقصى الدولية",
+    signature: siteName("ar"),
   },
   en: {
     received: {
@@ -86,7 +87,7 @@ const COPY: Record<"ar" | "en" | "tr" | "fr", Copy> = {
     },
     amount: "Amount",
     reference: "Order number",
-    signature: "Minbar Al-Aqsa International Foundation",
+    signature: siteName("en"),
   },
   tr: {
     received: {
@@ -113,7 +114,7 @@ const COPY: Record<"ar" | "en" | "tr" | "fr", Copy> = {
     },
     amount: "Tutar",
     reference: "Sipariş numarası",
-    signature: "Minber-i Aksa Uluslararası Vakfı",
+    signature: siteName("tr"),
   },
   fr: {
     received: {
@@ -140,7 +141,7 @@ const COPY: Record<"ar" | "en" | "tr" | "fr", Copy> = {
     },
     amount: "Montant",
     reference: "Numéro de commande",
-    signature: "Fondation internationale Minbar Al-Aqsa",
+    signature: siteName("fr"),
   },
 };
 
@@ -151,14 +152,14 @@ function escapeHtml(value: string): string {
 function layout(lang: string, title: string, paragraphs: string[], button: { label: string; href: string } | null, extraLink: { label: string; href: string } | null, footer: string): string {
   const dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr";
   const align = dir === "rtl" ? "right" : "left";
-  return automaticEmailHtml(`<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#f4efe6;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#10212b">
+  return automaticEmailHtml(`<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#f4efe6;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#002A3B">
 <main style="max-width:560px;margin:auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e7dfd0">
-  <div style="height:6px;background:#d39a27"></div>
+  <div style="height:6px;background:#C99A2E"></div>
   <div style="padding:28px 28px 8px;text-align:${align}">
     <h1 style="margin:0 0 14px;font-size:22px;line-height:1.4">${escapeHtml(title)}</h1>
     ${paragraphs.map((p) => `<p style="margin:0 0 12px;font-size:15px;line-height:1.8">${p}</p>`).join("")}
-    ${button ? `<p style="margin:22px 0 6px"><a href="${button.href}" style="display:inline-block;padding:12px 22px;background:#a5243d;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">${escapeHtml(button.label)}</a></p>` : ""}
-    ${extraLink ? `<p style="margin:6px 0 0;font-size:14px"><a href="${extraLink.href}" style="color:#a5243d">${escapeHtml(extraLink.label)}</a></p>` : ""}
+    ${button ? `<p style="margin:22px 0 6px"><a href="${button.href}" style="display:inline-block;padding:12px 22px;background:#007DA5;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">${escapeHtml(button.label)}</a></p>` : ""}
+    ${extraLink ? `<p style="margin:6px 0 0;font-size:14px"><a href="${extraLink.href}" style="color:#007DA5">${escapeHtml(extraLink.label)}</a></p>` : ""}
   </div>
   <div style="padding:16px 28px 26px;font-size:12px;color:#6b6b6b;text-align:${align}">${escapeHtml(footer)}</div>
 </main></body></html>`, lang);

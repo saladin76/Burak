@@ -5,7 +5,7 @@ umask 077
 
 SOURCE="$(git rev-parse --show-toplevel 2>/dev/null || true)"
 if [[ -z "$SOURCE" || "$PWD" != "$SOURCE" || ! -f package.json ]]; then
-  echo 'ERROR: run from the root of an isolated minberiaksa QA clone.'
+  echo 'ERROR: run from the root of an isolated burak QA clone.'
   exit 2
 fi
 if [[ "$(git branch --show-current 2>/dev/null)" != 'qa/checkout-phone-field-20261112' ]]; then
@@ -36,7 +36,7 @@ run() {
   fi
 }
 
-printf 'MINBER QA (READ-ONLY / ISOLATED)\n'
+printf 'BURAK QA (READ-ONLY / ISOLATED)\n'
 printf 'UTC: %s\n' "$(date -u +%FT%TZ)"
 printf 'QA HEAD: %s\n' "$(git rev-parse HEAD)"
 printf 'QA branch: %s\n' "$(git branch --show-current)"
@@ -78,7 +78,7 @@ else
   skip 'Nginx not in PATH'
 fi
 
-SITE='https://minberiaksa.org'
+SITE='https://burakdernegi.org'
 for locale in ar tr en fr; do
   code="$(curl -sS -L --max-time 25 -o /dev/null -w '%{http_code}' "$SITE/$locale/checkout" 2> "$OUT/curl-$locale.log" || true)"
   if [[ "$code" == '200' ]]; then pass "Public /$locale/checkout HTTP 200";

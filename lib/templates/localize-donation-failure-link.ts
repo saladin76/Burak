@@ -1,3 +1,4 @@
+import { SITE_DOMAIN_PATTERN } from "@/lib/site-config";
 import { isValidLocale, SUPPORTED_LOCALES, type SupportedLocale } from "../locales";
 
 const SUPPORTED_LOCALE_PATTERN = SUPPORTED_LOCALES.join("|");
@@ -11,7 +12,7 @@ export function localizeDonationFailureLinks(content: string, locale: string): s
   if (!content || !isValidLocale(locale)) return content;
 
   const expression = new RegExp(
-    `(^|[^A-Za-z0-9.:/-])(https?:\\/\\/(?:www\\.)?minberiaksa\\.org)?\\/(?:${SUPPORTED_LOCALE_PATTERN})\\/donation-failed(?=[?#/\\s"'<>)]|$)`,
+    `(^|[^A-Za-z0-9.:/-])(https?:\\/\\/(?:www\\.)?${SITE_DOMAIN_PATTERN})?\\/(?:${SUPPORTED_LOCALE_PATTERN})\\/donation-failed(?=[?#/\\s"'<>)]|$)`,
     "gi",
   );
 

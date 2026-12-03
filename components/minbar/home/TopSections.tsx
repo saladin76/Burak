@@ -49,7 +49,7 @@ export function VerseStrip() {
         <div id="verse-meta" className="mia-verse-meta">
           <span dir="rtl" className="mia-verse-cite">{verse.label || t("verseCitation")}</span>
           {verse.attribution ? <span className="mia-verse-attr">{verse.attribution}</span> : null}
-          <Link href={miaPath("aqsa", locale)} className="mia-pill-link mia-verse-link">
+          <Link href={miaPath("projects", locale)} className="mia-pill-link mia-verse-link">
             {t("aqsaPage")}
             <ArrowGlyph />
           </Link>
@@ -134,12 +134,10 @@ export function StoriesRail() {
 
   const fallback = [
     { label: t("storyGaza"), image: IMG.parcels, href: `${miaPath("projects", locale)}#gaza` },
-    { label: t("regionAqsa"), image: IMG.aqsa, href: miaPath("aqsa", locale) },
+    { label: t("regionAqsa"), image: IMG.aqsa, href: miaPath("projects", locale) },
     { label: t("storyFriday"), image: IMG.meals, href: miaPath("recurring", locale) },
     { label: tNav("waqf"), image: IMG.quds, href: miaPath("waqf", locale) },
-    { label: tNav("zakat"), image: IMG.minber, href: miaPath("zakat", locale) },
-    { label: t("storyReports"), image: IMG.redline, href: miaPath("reports", locale) },
-    { label: t("storyField"), image: IMG.parcels, href: miaPath("about", locale) },
+    { label: tNav("zakatCalculator"), image: IMG.quds, href: miaPath("zakatCalculator", locale) },
   ];
 
   const useCms = cms !== null && cms.length > 0;
@@ -298,13 +296,21 @@ export function Hero({ onPlayIntro }: { onPlayIntro: (embed: string) => void }) 
           <div className="mia-hero-media">
             <span aria-hidden="true" className="mia-hero-media-back" />
             <div className="mia-hero-frame">
+              {!introVideoId(locale) ? (
+                /* No intro film configured (`SITE_CONFIG.introVideo`): show the photograph alone. */
+                <div className="mia-hero-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local hero photograph */}
+                  <img src={poster.src} srcSet={poster.srcSet} sizes={poster.sizes} alt="" className="mia-hero-poster" width={1024} height={768} decoding="async" fetchPriority="high" />
+                  <span aria-hidden="true" className="mia-hero-shade" />
+                </div>
+              ) : (
               <button
                 type="button"
                 className="mia-hero-card"
                 onClick={() => onPlayIntro(youtubeEmbed(introVideoId(locale), { autoplay: true }))}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- the poster is a local, per-edition frame */}
-                <img src={poster.src} srcSet={poster.srcSet} sizes={poster.sizes} alt="" className="mia-hero-poster" width={1280} height={720} decoding="async" fetchPriority="high" />
+                <img src={poster.src} srcSet={poster.srcSet} sizes={poster.sizes} alt="" className="mia-hero-poster" width={1024} height={768} decoding="async" fetchPriority="high" />
                 <span aria-hidden="true" className="mia-hero-shade" />
 
                 <span className="mia-hero-chip">
@@ -325,6 +331,7 @@ export function Hero({ onPlayIntro }: { onPlayIntro: (embed: string) => void }) 
                   <span>{t("videoCaption")}</span>
                 </span>
               </button>
+              )}
             </div>
           </div>
 

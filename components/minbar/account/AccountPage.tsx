@@ -202,7 +202,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
         <div aria-hidden="true" className="acc-pattern" />
         <div className="acc-in" style={{ ...SECTION, position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", background: "#fff", color: "var(--deep)", fontSize: 22, fontWeight: 900, border: "2px solid rgba(211,154,39,.5)", boxShadow: "0 8px 18px rgba(16,33,43,.08)" }}>
+            <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 64, height: 64, borderRadius: "50%", background: "#fff", color: "var(--deep)", fontSize: 22, fontWeight: 900, border: "2px solid rgba(201, 154, 46,.5)", boxShadow: "0 8px 18px rgba(0, 42, 59,.08)" }}>
               {donorName.trim().charAt(0)}
             </span>
             <div>
@@ -217,7 +217,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
           {/* The handoff points this at the contact page  plainly a placeholder.
               It leads to the real settings screen, where a donor can also change
               their password, country and notification preferences. */}
-          <Link href={`/${locale}/profile?tab=settings`} className="acc-settings" style={{ display: "inline-flex", alignItems: "center", gap: 7, height: 40, padding: "0 16px", borderRadius: 8, border: "1px solid rgba(211,154,39,.5)", background: "#fff", fontSize: 13.5, fontWeight: 800, color: "var(--deep)", transition: "all .18s ease" }}>
+          <Link href={`/${locale}/profile?tab=settings`} className="acc-settings" style={{ display: "inline-flex", alignItems: "center", gap: 7, height: 40, padding: "0 16px", borderRadius: 8, border: "1px solid rgba(201, 154, 46,.5)", background: "#fff", fontSize: 13.5, fontWeight: 800, color: "var(--deep)", transition: "all .18s ease" }}>
             <Icon name="settings" />
             {t("settings")}
           </Link>
@@ -254,10 +254,10 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
                 {pendingTransfers.map((transfer) => {
                   const tone =
                     transfer.status === "REJECTED"
-                      ? { color: "var(--red)", background: "rgba(169,52,40,.1)" }
+                      ? { color: "var(--red)", background: "rgba(0, 125, 165,.1)" }
                       : transfer.status === "UNDER_REVIEW"
-                        ? { color: "var(--green)", background: "rgba(31,122,77,.1)" }
-                        : { color: "var(--gold)", background: "rgba(211,154,39,.16)" };
+                        ? { color: "var(--green)", background: "rgba(86, 105, 58,.1)" }
+                        : { color: "var(--gold)", background: "rgba(201, 154, 46,.16)" };
                   const label =
                     transfer.status === "REJECTED"
                       ? tTransfer("statusRejected")
@@ -265,7 +265,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
                         ? tTransfer("statusReview")
                         : tTransfer("statusAwaiting");
                   return (
-                    <div key={transfer.donationId} className="acc-row acc-card acc-in" style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 18px", background: "#fff", border: `1px solid ${transfer.status === "REJECTED" ? "rgba(169,52,40,.35)" : "rgba(211,154,39,.4)"}`, borderRadius: 10 }}>
+                    <div key={transfer.donationId} className="acc-row acc-card acc-in" style={{ display: "flex", alignItems: "center", gap: 16, padding: "16px 18px", background: "#fff", border: `1px solid ${transfer.status === "REJECTED" ? "rgba(0, 125, 165,.35)" : "rgba(201, 154, 46,.4)"}`, borderRadius: 10 }}>
                       <span style={{ flex: "1 1 auto", minWidth: 0 }}>
                         <b style={{ display: "block", fontSize: 15 }}>
                           {transfer.titles.length ? transfer.titles.join("، ") : t("dearDonor")}
@@ -314,7 +314,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
                   <div className="mt-4 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-3 sm:grid-cols-2 xl:flex xl:flex-wrap">
                     {(["receipt", "thanks"] as const).map(kind => (
                       <button key={kind} type="button" disabled={downloading !== null} aria-busy={downloading === `${donation.id}:${kind}`} onClick={() => void download(donation.id, kind)}
-                        className={`acc-receipt inline-flex min-h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition disabled:opacity-50 ${kind === "receipt" ? "border-[#A5243D]/20 bg-[#A5243D]/5 text-[#A5243D]" : "border-[var(--border)] bg-white text-[var(--deep)]"}`}>
+                        className={`acc-receipt inline-flex min-h-11 min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition disabled:opacity-50 ${kind === "receipt" ? "border-[#007DA5]/20 bg-[#007DA5]/5 text-[#007DA5]" : "border-[var(--border)] bg-white text-[var(--deep)]"}`}>
                         <span className="shrink-0"><Icon name="receipt" size={15} /></span>
                         {downloading === `${donation.id}:${kind}` ? tSystem("processing") : tSystem(kind === "receipt" ? "downloadReceipt" : "downloadThankYouCert")}
                       </button>
@@ -352,7 +352,7 @@ export default function AccountPage({ summary }: { summary: MinbarAccountSummary
                     <EditField label={t("address")} value={form.address} onChange={(v) => setForm((f) => ({ ...f, address: v }))} autoComplete="address-level2" />
                   </span>
                   <span style={{ display: "flex", gap: 8, marginTop: 4 }}>
-                    <button type="button" onClick={save} disabled={saving} style={{ flex: "1 1 auto", height: 38, border: 0, borderRadius: 8, background: "var(--gold)", color: "#10212B", fontFamily: "inherit", fontWeight: 900, fontSize: 13, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
+                    <button type="button" onClick={save} disabled={saving} style={{ flex: "1 1 auto", height: 38, border: 0, borderRadius: 8, background: "var(--gold)", color: "#002A3B", fontFamily: "inherit", fontWeight: 900, fontSize: 13, cursor: saving ? "not-allowed" : "pointer", opacity: saving ? 0.7 : 1 }}>
                       {t("save")}
                     </button>
                     <button type="button" onClick={cancel} style={{ flex: "0 0 auto", height: 38, padding: "0 14px", borderRadius: 8, border: "1px solid var(--border)", background: "#fff", color: "var(--muted)", fontFamily: "inherit", fontWeight: 800, fontSize: 13, cursor: "pointer" }}>

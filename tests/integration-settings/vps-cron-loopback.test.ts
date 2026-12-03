@@ -12,7 +12,7 @@ async function isolatedCronScript(dir: string) {
   await mkdir(join(dir, "scripts"));
   const script = join(dir, "scripts/vps-cron-run.sh");
   // Scope lock files to the fixture rather than a shared or unavailable /tmp.
-  await writeFile(script, (await readFile("scripts/vps-cron-run.sh", "utf8")).replace("/tmp/minberiaksa-cron", join(dir, "minberiaksa-cron")));
+  await writeFile(script, (await readFile("scripts/vps-cron-run.sh", "utf8")).replace("/tmp/burak-cron", join(dir, "burak-cron")));
   return script;
 }
 

@@ -211,7 +211,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
         border: "1px solid var(--border)",
         borderTop: "3px solid var(--red)",
         borderRadius: 14,
-        boxShadow: "0 12px 32px rgba(16,33,43,.07)",
+        boxShadow: "0 12px 32px rgba(0, 42, 59,.07)",
       }}
     >
       {hasFinancials ? (
@@ -224,7 +224,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
               {t("raisedOfGoal", { raised: format(project.raised), goal: format(project.goal as number) })}
             </span>
           </span>
-          <span style={{ display: "block", height: 7, borderRadius: 999, background: "rgba(169,52,40,.13)", overflow: "hidden" }}>
+          <span style={{ display: "block", height: 7, borderRadius: 999, background: "rgba(0, 125, 165,.13)", overflow: "hidden" }}>
             <span style={{ display: "block", height: "100%", borderRadius: 999, width: `${pct}%`, background: "linear-gradient(-90deg, var(--red), var(--gold))" }} />
           </span>
           <span style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 12, fontWeight: 800, color: "var(--muted)", flexWrap: "wrap" }}>
@@ -266,7 +266,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             padding: "10px 12px",
             borderRadius: 10,
             background: "var(--sand)",
-            border: "1px solid rgba(211,154,39,.42)",
+            border: "1px solid rgba(201, 154, 46,.42)",
             fontSize: 14,
             fontWeight: 900,
             color: "#8a5d16",
@@ -341,7 +341,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             gap: 11,
             padding: 12,
             borderRadius: 11,
-            border: `1px solid ${giftOpen ? "rgba(211,154,39,.6)" : "var(--border)"}`,
+            border: `1px solid ${giftOpen ? "rgba(201, 154, 46,.6)" : "var(--border)"}`,
             background: giftOpen ? "var(--sand)" : "#fff",
             cursor: "pointer",
             fontFamily: "inherit",
@@ -349,7 +349,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             textAlign: "start",
           }}
         >
-          <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(211,154,39,.16)", border: "1px solid rgba(211,154,39,.45)", flex: "0 0 auto" }}>
+          <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(201, 154, 46,.16)", border: "1px solid rgba(201, 154, 46,.45)", flex: "0 0 auto" }}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8a5d16" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13" />
               <path d="M12 7S9.5 3.5 7.5 4.6C5.8 5.5 7 7 7 7M12 7s2.5-3.5 4.5-2.4C18.2 5.5 17 7 17 7" />
@@ -368,9 +368,9 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
           </span>
         </button>
 
-        {giftError && !giftReady ? <p role="alert" style={{ color: "#a93428", fontSize: 13 }}>{tGift("validationError")}</p> : null}
+        {giftError && !giftReady ? <p role="alert" style={{ color: "#007DA5", fontSize: 13 }}>{tGift("validationError")}</p> : null}
         {giftOpen ? (
-          <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(211,154,39,.42)", borderRadius: 11 }}>
+          <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.42)", borderRadius: 11 }}>
             <span style={{ display: "grid", gap: 5 }}>
               <span style={{ fontSize: 11.5, fontWeight: 900, color: "#8a5d16" }}>{tCart("giftRecipientName")}</span>
               <input value={giftName} onChange={(e) => setGiftName(e.target.value)} placeholder={tCart("certNamePh")} style={field} />
@@ -450,7 +450,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             </span>
 
             {giftReady ? (
-              <span style={{ display: "grid", gap: 6, padding: "12px 14px", background: "#fff", border: "1px solid rgba(31,122,77,.35)", borderInlineStart: "3px solid var(--green)", borderRadius: 8 }}>
+              <span style={{ display: "grid", gap: 6, padding: "12px 14px", background: "#fff", border: "1px solid rgba(86, 105, 58,.35)", borderInlineStart: "3px solid var(--green)", borderRadius: 8 }}>
                 <span style={{ fontSize: 11, fontWeight: 900, color: "var(--green)" }}>{tCart("certPreview")}</span>
                 <b style={{ fontSize: 13.5, lineHeight: 1.6 }}>{tCart("inNameOf", { name: giftName })}</b>
                 <span style={{ fontSize: 12.5, lineHeight: 1.75, color: "var(--muted)" }}>
@@ -549,7 +549,7 @@ export default function DonationPanel({ project, donorCount = 0, preview = false
             gap: 8,
             border: `1px solid ${added ? "var(--green)" : "var(--border)"}`,
             borderRadius: 10,
-            background: added ? "rgba(31,122,77,.08)" : "#fff",
+            background: added ? "rgba(86, 105, 58,.08)" : "#fff",
             color: added ? "var(--green)" : "var(--deep)",
             fontFamily: "inherit",
             fontSize: 14,

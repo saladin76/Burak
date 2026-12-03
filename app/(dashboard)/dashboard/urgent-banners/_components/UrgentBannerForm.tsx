@@ -145,10 +145,10 @@ function useCampaignOptions() {
 }
 
 const TONE_SWATCH: Record<BannerTone, string> = {
-  red: '#A93428',
-  navy: '#132C38',
-  gold: '#D39A27',
-  green: '#1F7A4D',
+  red: '#007DA5',
+  navy: '#003D55',
+  gold: '#C99A2E',
+  green: '#56693A',
 };
 
 /** Page × slot picker: one row per page, its slots as toggles. */

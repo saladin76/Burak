@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "./lib/site-config";
 import { execFileSync } from "node:child_process";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
@@ -73,27 +74,6 @@ const marketingRedirects = [
   ["/dashboard/platform-connections/logs", "/dashboard/platform-connections/health"],
 ] as const;
 
-/* توحيد تصنيفات المدونة (29 → 16): حزم المقالات 179–258 جاءت بتصنيفات canonical
-   مختلفة عن تصنيفات الـ178 الأصلية، فتراكمت أزواج تعني الشيء ذاته («التعليم» و«التعليم
-   والطفولة»، «رمضان» و«رمضان والمواسم»، …). دُمجت في scripts/merge-blog-categories.ts،
-   والـslugs المحذوفة تُعاد توجيهًا دائمًا إلى وجهتها كي لا تسقط صفحة تصنيف مفهرسة في 404.
-   «المياه-والصحة» كان خليط مياه وطب فقُسِّم على تصنيفين؛ فيذهب إلى وجهة الأغلبية. */
-const blogCategoryRedirects = [
-  ["المياه-والصحة", "المياه-والصرف-الصحي"],
-  ["ذو-الحجة-والأضاحي", "الحج-والأضاحي"],
-  ["الثقة-والشفافية-والعمل-المؤسسي", "الثقة-والشفافية"],
-  ["القرآن-والعبادات", "إيمانيات-وتزكية"],
-  ["رمضان", "رمضان-والمواسم"],
-  ["إيمانيات-وأسرة", "إيمانيات-وتزكية"],
-  ["التعليم", "التعليم-والطفولة"],
-  ["سبل-العيش-والاستدامة", "سبل-العيش-والبيئة"],
-  ["غزة-والإغاثة-والطوارئ", "الإغاثة-والطوارئ"],
-  ["التمكين-وسبل-العيش", "سبل-العيش-والبيئة"],
-  ["الأمن-الغذائي-وسبل-العيش", "سبل-العيش-والبيئة"],
-  ["البيئة-والمناخ", "سبل-العيش-والبيئة"],
-  ["الأيتام-وحماية-الطفل", "الأيتام-والتكافل"],
-] as const;
-
 /* Mirrors `isProductionDeployment()` in lib/seo.ts (this file cannot use the
    `@/` alias): Vercel production, or any production build off Vercel (the VPS)
    unless SITE_INDEXING=off. Keying on VERCEL_ENV alone sent `noindex` from the
@@ -137,7 +117,7 @@ const HEAD_METADATA_BOTS = /Googlebot|[\w-]+-Google|Google-[\w-]+|Chrome-Lightho
 
 const nextConfig: NextConfig = {
   htmlLimitedBots: HEAD_METADATA_BOTS,
-  env: { MINBER_BUILD_SHA: buildSourceSha() },
+  env: { APP_BUILD_SHA: buildSourceSha() },
   /* `scripts/deploy-vps.sh` builds into a separate folder (NEXT_DIST_DIR) while
      the live server keeps reading `.next`, then swaps the two. Building over the
      `.next` a running server reads left it serving half of each build: missing
@@ -170,7 +150,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "res.cloudinary.com" },     
       { protocol: "https", hostname: "drive.google.com" },
       { protocol: "https", hostname: "i.ibb.co" },
-      { protocol: "https", hostname: "minberiaksa.org" },
+      { protocol: "https", hostname: "burakdernegi.org" },
       { protocol: "https", hostname: "picsum.photos" },
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "via.placeholder.com" },
@@ -238,41 +218,22 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      /* Large, immutable public PDFs live in the pinned Git commit CDN rather than
-         every Vercel build output. Public URLs stay unchanged for users, database
-         rows and search engines while previews no longer upload ~90 MB each time. */
-      { source: "/minbar/reports/:path*", destination: "https://cdn.jsdelivr.net/gh/saladin76/minberiaksa@c58f7414e55f964462a37aa0979ba5723311ed2b/public/minbar/reports/:path*" },
-      { source: "/minbar/assets/books/isharat-altanzil.pdf", destination: "https://cdn.jsdelivr.net/gh/saladin76/minberiaksa@c58f7414e55f964462a37aa0979ba5723311ed2b/public/minbar/assets/books/isharat-altanzil.pdf" },
       { source: "/api/admin/subscriptions/chart", destination: "/api/admin/subscriptions/overview/chart" },
       { source: "/api/admin/subscriptions/stats", destination: "/api/admin/subscriptions/overview/stats" },
     ];
   },
   async redirects() {
     return [
-      { source: "/iletisim", destination: "/tr/contact-us", permanent: true },
       /* One host. `www` served the same pages as the bare domain, so every page
          existed twice for crawlers; canonicals name the bare domain (lib/seo.ts). */
       {
         source: "/:path*",
-        has: [{ type: "host" as const, value: "www.minberiaksa.org" }],
-        destination: "https://minberiaksa.org/:path*",
+        has: [{ type: "host" as const, value: `www.${SITE_CONFIG.domain}` }],
+        destination: `${SITE_CONFIG.url}/:path*`,
         permanent: true,
       },
       ...marketingRedirects.map(([source, destination]) => ({ source, destination, permanent: false })),
-      ...blogCategoryRedirects.map(([from, to]) => ({
-        source: `/:locale/blog/category/${from}`,
-        destination: `/:locale/blog/category/${to}`,
-        permanent: true,
-      })),
-      { source: "/page/biz-kimiz", destination: "/tr/about-us", permanent: true },
-      { source: "/page/saglik", destination: "/tr", permanent: true },
-      { source: "/page/yardim", destination: "/tr/contact-us", permanent: true },
-      { source: "/ar/mshrwa-twrya-alkhbr-wdam-almkhabr", destination: "/ar/bagislar/gaza-bread", permanent: true },
-      { source: "/ar/ghr", destination: "/ar/bagislar", permanent: true },
-      { source: "/ar/monthly-donate", destination: "/ar/recurring-donation", permanent: true },
-      { source: "/ar/donates", destination: "/ar/campaigns", permanent: true },
-      { source: "/donates", destination: "/en/campaigns", permanent: true },
-      // Old ad and platform links → their pages (2026-11-21): lib/seo/legacy-redirects.ts
+      // Old links → their pages: lib/seo/legacy-redirects.ts
       ...LEGACY_REDIRECTS,
     ];
   },

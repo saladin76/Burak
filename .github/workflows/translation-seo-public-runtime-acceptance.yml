@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          ROOT=/tmp/minber-translation-seo-mongo-qa
+          ROOT=/tmp/burak-translation-seo-mongo-qa
           mkdir -p "$ROOT/worktrees/source" "$ROOT/tools" "$ROOT/binaries" "$ROOT/npm-cache"
           tar -c --exclude=.git --exclude=node_modules -f - . | tar -x -C "$ROOT/worktrees/source"
           cd "$ROOT/worktrees/source"
@@ -81,7 +81,7 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          ROOT=/tmp/minber-translation-seo-mongo-qa
+          ROOT=/tmp/burak-translation-seo-mongo-qa
           cd "$ROOT/worktrees/source"
           env -i HOME="$HOME" PATH="$PATH" NODE_ENV=test NODE_OPTIONS=--max-old-space-size=4096 \
             QA_MONGO_ROOT="$ROOT" MONGOMS_VERSION=8.0.28 \

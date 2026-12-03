@@ -6,7 +6,6 @@ import { useLocale, useTranslations } from "next-intl";
 import Rail from "@/components/minbar/Rail";
 import { miaPath } from "@/lib/minbar/routes";
 import { youtubeEmbed, youtubeThumb } from "@/lib/minbar/content/media";
-import { CONFERENCE_2_EMBED, CONFERENCE_3_EMBED, khatibEmbed } from "@/lib/minbar/content/catalog";
 import type { CmsCourse, CmsPlaylist, CmsVideo } from "@/lib/minbar/cms";
 import type { HomeEvent } from "@/lib/minbar/home-layout-read";
 import type { BuiltinEventId } from "@/lib/minbar/home-layout";
@@ -83,9 +82,9 @@ function EventVideo({ src, title, playLabel }: { src: string; title: string; pla
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`${playLabel}: ${title}`}
-          style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", width: "100%", height: "100%", padding: 0, border: 0, background: "linear-gradient(to top, rgba(16,33,43,.45), rgba(16,33,43,.05) 60%)", cursor: "pointer" }}
+          style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", width: "100%", height: "100%", padding: 0, border: 0, background: "linear-gradient(to top, rgba(0, 42, 59,.45), rgba(0, 42, 59,.05) 60%)", cursor: "pointer" }}
         >
-          <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 60, height: 60, borderRadius: "50%", background: "rgba(255,253,248,.94)", color: "var(--red)", boxShadow: "0 8px 22px rgba(0,0,0,.28)" }}>
+          <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 60, height: 60, borderRadius: "50%", background: "rgba(245, 249, 251,.94)", color: "var(--red)", boxShadow: "0 8px 22px rgba(0,0,0,.28)" }}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
               <path d="M8 5.5v13l11-6.5-11-6.5Z" />
             </svg>
@@ -97,16 +96,11 @@ function EventVideo({ src, title, playLabel }: { src: string; title: string; pla
 }
 
 export function EventsSection({ events }: { events: HomeEvent[] }) {
-  const locale = useLocale();
   const t = useTranslations("homepage");
 
   if (events.length === 0) return null;
 
-  const builtin: Record<BuiltinEventId, { src: string; title: string }> = {
-    "builtin:khatib": { src: khatibEmbed(locale), title: t("eventKhatibTitle") },
-    "builtin:conf3": { src: CONFERENCE_3_EMBED, title: t("eventConf3Title") },
-    "builtin:conf2": { src: CONFERENCE_2_EMBED, title: t("eventConf2Title") },
-  };
+  const builtin: Record<BuiltinEventId, { src: string; title: string }> = {};
   const cards = events.map((event) => ({ id: event.id, ...(event.builtin ? builtin[event.builtin] : { src: event.src, title: event.title }) }));
 
   return (
@@ -122,7 +116,7 @@ export function EventsSection({ events }: { events: HomeEvent[] }) {
             <div
               key={card.id}
               className="mia-lift"
-              style={{ display: "grid", gridTemplateRows: "auto 1fr", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", boxShadow: "0 14px 40px rgba(16,33,43,.08)" }}
+              style={{ display: "grid", gridTemplateRows: "auto 1fr", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", boxShadow: "0 14px 40px rgba(0, 42, 59,.08)" }}
             >
               <EventVideo src={card.src} title={card.title} playLabel={t("watch")} />
               <div style={{ display: "grid", padding: "16px 20px 18px" }}>
@@ -186,10 +180,10 @@ function ReelRail({
             {image ? (
               <DeferredPhoto src={image} label={label} width={232} />
             ) : null}
-            <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(16,33,43,.94) 8%, rgba(16,33,43,.55) 44%, rgba(16,33,43,.05) 74%)" }} />
+            <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(0, 42, 59,.94) 8%, rgba(0, 42, 59,.55) 44%, rgba(0, 42, 59,.05) 74%)" }} />
             {playable ? (
               <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-                <span style={{ display: "grid", placeItems: "center", width: 52, height: 52, borderRadius: "50%", background: "rgba(255,253,248,.94)", color: "var(--red)", boxShadow: "0 8px 22px rgba(0,0,0,.28)" }}>
+                <span style={{ display: "grid", placeItems: "center", width: 52, height: 52, borderRadius: "50%", background: "rgba(245, 249, 251,.94)", color: "var(--red)", boxShadow: "0 8px 22px rgba(0,0,0,.28)" }}>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
                     <path d="M8 5.5v13l11-6.5-11-6.5Z" />
                   </svg>
@@ -220,7 +214,7 @@ function ReelRail({
           overflow: "hidden",
           background: "var(--deep)",
           border: "1px solid var(--border)",
-          boxShadow: "0 1px 2px rgba(16,33,43,.05)",
+          boxShadow: "0 1px 2px rgba(0, 42, 59,.05)",
           padding: 0,
         };
 
@@ -265,14 +259,14 @@ export function ReelsSection({
   if (endorsements.length === 0 && achievements.length === 0) return null;
 
   return (
-    <section style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.14), rgba(247,242,234,.42))", borderTop: "1px solid var(--border)", padding: "48px 0", overflow: "hidden" }}>
+    <section style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.14), rgba(234, 243, 247,.42))", borderTop: "1px solid var(--border)", padding: "48px 0", overflow: "hidden" }}>
       <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: 46 }}>
         {endorsements.length > 0 && (
           <ReelRail
             id="reels-a"
             title={t("ourTestimonials")}
             viewAllLabel={t("endViewAll")}
-            viewAllHref={miaPath("endorsementVideos", locale)}
+            viewAllHref={miaPath("programs", locale)}
             videos={endorsements}
             showMeta
             watchLabel={t("watch")}
@@ -284,7 +278,7 @@ export function ReelsSection({
             id="reels-b"
             title={t("ourAchievements")}
             viewAllLabel={t("achViewAll")}
-            viewAllHref={miaPath("achievementVideos", locale)}
+            viewAllHref={miaPath("programs", locale)}
             videos={achievements}
             showMeta={false}
             watchLabel={t("watchImplementation")}
@@ -325,10 +319,10 @@ export function ProgramsRail({ playlists }: { playlists: CmsPlaylist[] }) {
               {...(program.youtubePlaylistUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               style={{ flex: "0 0 285px", scrollSnapAlign: "start", display: "grid", gap: 10, textDecoration: "none", color: "var(--deep)" }}
             >
-              <span style={{ position: "relative", display: "block", width: "100%", aspectRatio: "16/9", borderRadius: 10, overflow: "hidden", background: "var(--sand)", boxShadow: "0 12px 30px rgba(16,33,43,.12)" }}>
+              <span style={{ position: "relative", display: "block", width: "100%", aspectRatio: "16/9", borderRadius: 10, overflow: "hidden", background: "var(--sand)", boxShadow: "0 12px 30px rgba(0, 42, 59,.12)" }}>
                 <DeferredPhoto src={program.coverImage || program.episodes[0]?.thumbnail || youtubeThumb(program.episodes[0]?.youtubeId ?? "")} label={program.title} width={285} />
-                <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(16,33,43,.35), transparent 55%)" }} />
-                <span aria-hidden="true" style={{ position: "absolute", insetInlineStart: 10, bottom: 10, display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: "50%", background: "rgba(255,253,248,.92)", color: "var(--red)" }}>
+                <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0, 42, 59,.35), transparent 55%)" }} />
+                <span aria-hidden="true" style={{ position: "absolute", insetInlineStart: 10, bottom: 10, display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: "50%", background: "rgba(245, 249, 251,.92)", color: "var(--red)" }}>
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
                     <path d="M8 5.5v13l11-6.5-11-6.5Z" />
                   </svg>
@@ -369,10 +363,10 @@ export function CoursesRail({ onPlay, courses }: { onPlay: (embed: string) => vo
             const label = course.title;
             const cover = course.coverImage || (course.introVideoId ? youtubeThumb(course.introVideoId) : "");
             const inner = (
-              <span style={{ position: "relative", display: "block", width: "100%", aspectRatio: "16/9", borderRadius: 10, overflow: "hidden", background: "var(--navy)", boxShadow: "0 12px 30px rgba(16,33,43,.12)" }}>
+              <span style={{ position: "relative", display: "block", width: "100%", aspectRatio: "16/9", borderRadius: 10, overflow: "hidden", background: "var(--navy)", boxShadow: "0 12px 30px rgba(0, 42, 59,.12)" }}>
                 <DeferredPhoto src={cover} label={label} width={285} />
-                <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(16,33,43,.55), transparent 60%)" }} />
-                <b style={{ position: "absolute", insetInlineStart: 12, bottom: 10, color: "#fff", fontSize: 14.5, fontWeight: 900, textShadow: "0 1px 8px rgba(16,33,43,.6)" }}>{label}</b>
+                <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0, 42, 59,.55), transparent 60%)" }} />
+                <b style={{ position: "absolute", insetInlineStart: 12, bottom: 10, color: "#fff", fontSize: 14.5, fontWeight: 900, textShadow: "0 1px 8px rgba(0, 42, 59,.6)" }}>{label}</b>
               </span>
             );
             const style: React.CSSProperties = {
@@ -389,11 +383,11 @@ export function CoursesRail({ onPlay, courses }: { onPlay: (embed: string) => vo
             };
 
             /* Where a card leads follows the row's flags, in this order: a course
-               with its own page goes there (the Zengi course is the one built);
+               with its own page goes there (the courses page);
                one hosted elsewhere opens that site; one with only an intro film
                plays it in place; anything else goes to the courses page. */
             if (course.hasDetailPage) {
-              const href = course.slug === "zenki" ? miaPath("zenkiCourse", locale) : miaPath("courses", locale);
+              const href = miaPath("courses", locale);
               return <Link key={course.id} href={href} style={style}>{inner}</Link>;
             }
             if (course.isExternal && course.externalUrl) {

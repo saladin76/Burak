@@ -84,7 +84,7 @@ export default function ProjectsHero({ slides }: { slides: ProjectSlide[] }) {
   );
 
   return (
-    <section className="mia-projects-hero" style={{ position: "relative", background: "var(--deep)", borderBottom: "1px solid rgba(211,154,39,.5)", overflow: "hidden" }}>
+    <section className="mia-projects-hero" style={{ position: "relative", background: "var(--deep)", borderBottom: "1px solid rgba(201, 154, 46,.5)", overflow: "hidden" }}>
       <div
         className="proj-hero-stage"
         role="group"
@@ -122,7 +122,7 @@ export default function ProjectsHero({ slides }: { slides: ProjectSlide[] }) {
                 style={{ position: "absolute", inset: 0, display: "block", backgroundImage: `url('${slide.image}')`, backgroundSize: "cover", backgroundPosition: "center", }}
               />
             ) : null}
-            <span style={{ position: "absolute", inset: 0, background: "linear-gradient(-90deg, rgba(16,33,43,.94) 8%, rgba(16,33,43,.6) 56%, rgba(16,33,43,.25))", pointerEvents: "none" }} />
+            <span style={{ position: "absolute", inset: 0, background: "linear-gradient(-90deg, rgba(0, 42, 59,.94) 8%, rgba(0, 42, 59,.6) 56%, rgba(0, 42, 59,.25))", pointerEvents: "none" }} />
             <div style={{ position: "absolute", inset: 0, display: "grid", alignContent: "center" }}>
               <div style={{ maxWidth: 1240, width: "100%", margin: "0 auto", padding: "0 84px" }}>
                 <div className="proj-hero-copy" style={{ display: "grid", gap: 14, justifyItems: "start", maxWidth: "60%" }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { SITE_CONFIG } from "@/lib/site-config";
 import { trackedTemplateButtons } from "@/lib/communication/tracked-template-draft";
 import { templateButtonProblem } from "@/lib/communication/template-locale-media";
 import { explainMetaTemplateError, metaTemplateFormatProblems } from "@/lib/communication/meta-template-messages";
@@ -604,7 +605,7 @@ export function WhatsappTemplateEditorDialog({ initialKind, id, open, onOpenChan
       buttons: [
         ...current.buttons,
         type === "URL"
-          ? { type, text: dt("زيارة الموقع"), url: "https://minberiaksa.org" }
+          ? { type, text: dt("زيارة الموقع"), url: SITE_CONFIG.url }
           : type === "PHONE_NUMBER"
             ? { type, text: dt("اتصل بنا"), phoneNumber: "+90" }
             : { type, text: dt("رد سريع") },

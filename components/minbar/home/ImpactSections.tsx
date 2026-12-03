@@ -19,7 +19,6 @@ import { cssImage } from "@/lib/minbar/image-url";
  * The step numbers are formatted for the locale (١٢٣ in Arabic and Urdu, 123
  * elsewhere) so a French or Swedish session does not show Arabic-Indic digits. */
 export function PathSection() {
-  const locale = useLocale();
   const t = useTranslations("homepage");
   const { formatNumber } = useMinbarMoney();
 
@@ -30,11 +29,10 @@ export function PathSection() {
   }));
 
   return (
-    <section id="path" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.11), rgba(247,242,234,.36))", padding: "48px 0", overflow: "hidden" }}>
+    <section id="path" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.11), rgba(234, 243, 247,.36))", padding: "48px 0", overflow: "hidden" }}>
       <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "0 24px" }}>
         <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 20, flexWrap: "wrap", marginBottom: 22 }}>
           <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>{t("howItWorksTitle")}</h2>
-          <ViewAllLink href={miaPath("reports", locale)}>{t("viewReports")}</ViewAllLink>
         </div>
         <div id="path-steps" style={{ display: "grid", gridTemplateColumns: "repeat(5,minmax(0,1fr))" }}>
           {steps.map((step, i) => (
@@ -77,7 +75,6 @@ const SECTORS = [
 ] as const;
 
 export function ImpactSection() {
-  const locale = useLocale();
   const t = useTranslations("homepage");
   const tAch = useTranslations("achievements");
   const { formatNumber } = useMinbarMoney();
@@ -95,11 +92,10 @@ export function ImpactSection() {
   ];
 
   return (
-    <section id="stats" className="mia-impact-section" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.16), rgba(247,242,234,.46))", padding: "48px 0", borderTop: "1px solid var(--border)", overflow: "hidden" }}>
+    <section id="stats" className="mia-impact-section" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.16), rgba(234, 243, 247,.46))", padding: "48px 0", borderTop: "1px solid var(--border)", overflow: "hidden" }}>
       <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "0 24px" }}>
         <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 24, flexWrap: "wrap", marginBottom: 22 }}>
           <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>{t("ourImpact")}</h2>
-          <ViewAllLink href={miaPath("reports", locale)}>{t("reportsPage")}</ViewAllLink>
         </div>
 
         <div id="impact-metrics" className="mia-impact-summary" style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", borderTop: "1px solid var(--border)" }}>
@@ -127,7 +123,7 @@ export function ImpactSection() {
 
         <div id="sector-metrics" className="mia-impact-sectors" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))", gap: 14, marginTop: 34 }}>
           {SECTORS.map((sector) => (
-            <div key={sector.key} className="mia-impact-sector" style={{ display: "grid", gap: 5, alignContent: "start", padding: "18px 20px", background: "#fff", border: "1px solid var(--border)", borderRadius: 8, boxShadow: "0 10px 30px rgba(16,33,43,.06)" }}>
+            <div key={sector.key} className="mia-impact-sector" style={{ display: "grid", gap: 5, alignContent: "start", padding: "18px 20px", background: "#fff", border: "1px solid var(--border)", borderRadius: 8, boxShadow: "0 10px 30px rgba(0, 42, 59,.06)" }}>
               <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, fontWeight: 900, color: "#8a5d16" }}>
                 <span aria-hidden="true" style={{ flex: "0 0 auto", width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                 {tAch(sector.key)}
@@ -164,7 +160,7 @@ export function UrgentProjectsSection({ projects }: { projects: MinbarProject[] 
   if (!projects.length) return null;
 
   return (
-    <section id="urgent" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.20), rgba(247,242,234,.50))", borderBottom: "1px solid var(--border)", padding: "44px 0 36px", overflow: "hidden" }}>
+    <section id="urgent" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.20), rgba(234, 243, 247,.50))", borderBottom: "1px solid var(--border)", padding: "44px 0 36px", overflow: "hidden" }}>
       <div style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "0 24px" }}>
         <Rail
           id="urgent-rail"
@@ -196,7 +192,7 @@ export function RegionCards({ images }: { images: { quds: string; aqsa: string; 
       text: t("qudsProjectsText"),
       href: miaPath("projects", locale),
       image: images.quds,
-      overlay: "linear-gradient(-90deg, rgba(16,33,43,.9) 8%, rgba(16,33,43,.45) 70%, rgba(16,33,43,.25))",
+      overlay: "linear-gradient(-90deg, rgba(0, 42, 59,.9) 8%, rgba(0, 42, 59,.45) 70%, rgba(0, 42, 59,.25))",
       ctaBackground: "var(--gold)",
       ctaColor: "var(--deep)",
     },
@@ -204,9 +200,9 @@ export function RegionCards({ images }: { images: { quds: string; aqsa: string; 
       title: t("aqsaProjectsTitle"),
       cta: t("aqsaProjectsCta"),
       text: t("aqsaProjectsText"),
-      href: miaPath("aqsa", locale),
+      href: miaPath("projects", locale),
       image: images.aqsa,
-      overlay: "linear-gradient(-90deg, rgba(16,33,43,.9) 8%, rgba(16,33,43,.45) 70%, rgba(16,33,43,.25))",
+      overlay: "linear-gradient(-90deg, rgba(0, 42, 59,.9) 8%, rgba(0, 42, 59,.45) 70%, rgba(0, 42, 59,.25))",
       ctaBackground: "var(--deep)",
       ctaColor: "#fff",
     },
@@ -216,20 +212,20 @@ export function RegionCards({ images }: { images: { quds: string; aqsa: string; 
       text: t("urgentProjectsText"),
       href: miaPath("projects", locale),
       image: images.relief,
-      overlay: "linear-gradient(-90deg, rgba(76,22,14,.92) 8%, rgba(76,22,14,.5) 70%, rgba(16,33,43,.3))",
+      overlay: "linear-gradient(-90deg, rgba(76,22,14,.92) 8%, rgba(76,22,14,.5) 70%, rgba(0, 42, 59,.3))",
       ctaBackground: "var(--red)",
       ctaColor: "#fff",
     },
   ];
 
   return (
-    <section id="regions-section" className="mia-regions-section" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.36), rgba(247,242,234,.64))", padding: "48px 0 0" }}>
+    <section id="regions-section" className="mia-regions-section" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.36), rgba(234, 243, 247,.64))", padding: "48px 0 0" }}>
       <div id="regions" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 18 }}>
         {cards.map((card) => (
           /* The card is a column the full height of the row: title and copy at
              the top, the button pinned to the foot  so the three buttons sit
              on one line however long each card's copy runs. */
-          <Link key={card.title} href={card.href} className="mia-region-card" style={{ position: "relative", display: "flex", flexDirection: "column", minHeight: 260, overflow: "hidden", background: "var(--deep)", borderRadius: 14, boxShadow: "0 12px 28px rgba(16,33,43,.12)" }}>
+          <Link key={card.title} href={card.href} className="mia-region-card" style={{ position: "relative", display: "flex", flexDirection: "column", minHeight: 260, overflow: "hidden", background: "var(--deep)", borderRadius: 14, boxShadow: "0 12px 28px rgba(0, 42, 59,.12)" }}>
             <span role="img" aria-label={card.title} style={{ position: "absolute", inset: 0, display: "block", backgroundImage: cssImage(card.image, 420), backgroundSize: "cover", backgroundPosition: "center" }} />
             <span style={{ position: "absolute", inset: 0, background: card.overlay }} />
             <span className="mia-region-card__body" style={{ position: "relative", flex: "1 1 auto", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12, padding: 32 }}>

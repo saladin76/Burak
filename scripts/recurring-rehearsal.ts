@@ -24,7 +24,7 @@ async function main() {
     if (flags.has("--detach")) {
       const preview = await runRecurringRehearsal({ ...options, execute: false });
       if (preview.state !== "PREVIEW") { console.log(JSON.stringify(preview, null, 2)); return; }
-      const folder = resolve(process.env.RECURRING_REHEARSAL_LOG_DIR || "../minberi-recurring-rehearsals", options.runId!);
+      const folder = resolve(process.env.RECURRING_REHEARSAL_LOG_DIR || "../burak-recurring-rehearsals", options.runId!);
       mkdirSync(folder, { recursive: true, mode: 0o700 });
       const log = resolve(folder, "run.log"), output = openSync(log, "a", 0o600);
       try {

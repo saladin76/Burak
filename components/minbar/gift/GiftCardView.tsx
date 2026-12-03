@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import type { CSSProperties } from "react";
 import type { GiftCard } from "@/lib/donations/gift-order";
 import { CARD_THEMES } from "@/lib/minbar/gift-page";
@@ -5,13 +6,13 @@ import { CARD_THEMES } from "@/lib/minbar/gift-page";
 const SERIF = "Amiri, 'Noto Naskh Arabic', 'Traditional Arabic', serif";
 const FONTS: Record<GiftCard["font"], string> = { naskh: SERIF, ruqaa: "'Aref Ruqaa', " + SERIF, modern: "inherit" };
 const SIZES = { s: 15, m: 17, l: 20 } as const;
-export const GIFT_LOGO_SRC = "/minbar/assets/logo-horizontal.png";
-export const GIFT_SEAL_SRC = "/minbar/assets/cert-seal-alpha.png";
+export const GIFT_LOGO_SRC = SITE_CONFIG.logo.ar;
+export const GIFT_SEAL_SRC = SITE_CONFIG.logo.mark;
 
 export type GiftCardLabels = { to: string; from: string; wishes: string; about: string; value: string; backNote: string; number: string; logo: string; seal: string };
 
 /**
- * The gift card as designed (canvas "صفحة الإهداء"): the Minber logo on top, the text centred in
+ * The gift card as designed (canvas "صفحة الإهداء"): the foundation's logo on top, the text centred in
  * the middle, the giver and the gold seal at the foot. Used by the gift page (live preview) and by
  * the page the recipient opens; it renders the stored `giftCard` exactly, older cards included.
  */

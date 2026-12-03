@@ -41,7 +41,7 @@ export function flyToCart(from: DOMRect | HTMLElement | null): void {
   const coin = document.createElement("span");
   coin.setAttribute("aria-hidden", "true");
   coin.innerHTML =
-    '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#10212B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 8 2 11h12l2-11H4Z"/><path d="m9 8 3-4 3 4"/></svg>';
+    '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#002A3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 8 2 11h12l2-11H4Z"/><path d="m9 8 3-4 3 4"/></svg>';
   Object.assign(coin.style, {
     position: "fixed",
     left: `${x0}px`,
@@ -51,8 +51,8 @@ export function flyToCart(from: DOMRect | HTMLElement | null): void {
     display: "grid",
     placeItems: "center",
     borderRadius: "50%",
-    background: "radial-gradient(circle at 35% 30%, #F4D58A, #D39A27 60%, #B8811C)",
-    boxShadow: "0 0 0 3px rgba(211,154,39,.35), 0 10px 24px rgba(211,154,39,.55)",
+    background: "radial-gradient(circle at 35% 30%, #F4D58A, #C99A2E 60%, #AC7F22)",
+    boxShadow: "0 0 0 3px rgba(201, 154, 46,.35), 0 10px 24px rgba(201, 154, 46,.55)",
     zIndex: "400",
     pointerEvents: "none",
   } satisfies Partial<CSSStyleDeclaration>);

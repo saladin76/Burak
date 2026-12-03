@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import "server-only";
 import crypto from "node:crypto";
 import type { Prisma } from "@prisma/client";
@@ -59,16 +60,16 @@ export function formatAmount(amount: number, currency: string, locale: string): 
 export function giftEmailHtml(m: GiftMessages, vars: Record<string, string>, showAmount: boolean, message: string | null, projectUrl: string): string {
   const rtl = /[؀-ۿ]/.test(vars.recipientName + (m.title ?? ""));
   const lines = [
-    `<h2 style="margin:0 0 12px;font-size:20px;color:#10212b">${escapeHtml(fill(m.emailTitle, vars))}</h2>`,
+    `<h2 style="margin:0 0 12px;font-size:20px;color:#002A3B">${escapeHtml(fill(m.emailTitle, vars))}</h2>`,
     `<p style="margin:0 0 12px;font-size:15px;line-height:1.8;color:#22313a">${escapeHtml(fill(m.emailBody, vars))}</p>`,
     showAmount ? `<p style="margin:0 0 12px;font-size:15px;line-height:1.8;color:#22313a">${escapeHtml(fill(m.emailAmount, vars))}</p>` : "",
     message
-      ? `<blockquote style="margin:0 0 16px;padding:12px 16px;border-inline-start:3px solid #d39a27;background:#faf6ec;font-size:15px;line-height:1.8;color:#22313a">${escapeHtml(message)}</blockquote>`
+      ? `<blockquote style="margin:0 0 16px;padding:12px 16px;border-inline-start:3px solid #C99A2E;background:#faf6ec;font-size:15px;line-height:1.8;color:#22313a">${escapeHtml(message)}</blockquote>`
       : "",
     `<p style="margin:0 0 16px;font-size:14px;line-height:1.8;color:#5b6b75">${escapeHtml(fill(m.emailAttachment, vars))}</p>`,
-    `<p style="margin:0"><a href="${escapeHtml(projectUrl)}" style="display:inline-block;padding:11px 18px;border-radius:999px;background:#d39a27;color:#10212b;font-weight:800;text-decoration:none">${escapeHtml(m.emailCta ?? "")}</a></p>`,
+    `<p style="margin:0"><a href="${escapeHtml(projectUrl)}" style="display:inline-block;padding:11px 18px;border-radius:999px;background:#C99A2E;color:#002A3B;font-weight:800;text-decoration:none">${escapeHtml(m.emailCta ?? "")}</a></p>`,
   ];
-  return `<!doctype html><html dir="${rtl ? "rtl" : "ltr"}"><body style="margin:0;padding:24px;background:#f5f1e8;font-family:Segoe UI,Tahoma,Arial,sans-serif"><div style="max-width:560px;margin:0 auto;padding:28px;background:#fff;border-radius:14px;border:1px solid rgba(211,154,39,.35)">${lines.join("")}</div></body></html>`;
+  return `<!doctype html><html dir="${rtl ? "rtl" : "ltr"}"><body style="margin:0;padding:24px;background:#f5f1e8;font-family:Segoe UI,Tahoma,Arial,sans-serif"><div style="max-width:560px;margin:0 auto;padding:28px;background:#fff;border-radius:14px;border:1px solid rgba(201, 154, 46,.35)">${lines.join("")}</div></body></html>`;
 }
 
 export interface GiftDeliveryResult {
@@ -119,7 +120,7 @@ async function deliverProjectGifts(donationId: string, options: { approvalBlocke
   if (!docs) return result;
   const locale = docs.locale;
   const m = giftMessages(locale);
-  const base = paymentPublicOrigin("https://minberiaksa.org");
+  const base = paymentPublicOrigin(SITE_CONFIG.url);
   const sendConfig = await resolveTriggerSendConfig();
   const emailSender = resolveTriggerSender(sendConfig, "EMAIL", { locale, purpose: "TRANSACTIONAL" });
   const whatsappSender = resolveTriggerSender(sendConfig, "WHATSAPP", { locale, purpose: "TRANSACTIONAL" });

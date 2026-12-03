@@ -15,7 +15,7 @@ const planId = "507f1f77bcf86cd799439011", campaign = "customers/1234567890/camp
 const original = { headlines: ["Support winter", "Give warmth", "Donate today"], descriptions: ["Support the published winter project.", "Give through the foundation website."] };
 const creative = { headlines: ["Bring winter warmth", "Help families", "Support this winter"], descriptions: ["Help the published winter project.", "Support families through the website."] };
 const proposal = { campaigns: [{ locale: "en", adGroups: [{ name: "Warmth", projectId: planId, ...original, keywords: [{ text: "winter donation", matchType: "EXACT" }], negativeKeywords: ["jobs"] }] }] };
-const destination = { projectId: planId, locale: "en", title: "Winter support", description: "Published winter project", url: "https://minberiaksa.org/en/bagislar/winter" };
+const destination = { projectId: planId, locale: "en", title: "Winter support", description: "Published winter project", url: "https://burakdernegi.org/en/bagislar/winter" };
 function fixture(options: { outside?: boolean; aiFail?: boolean; duplicate?: boolean } = {}) {
   const rows = { campaign: { resourceName: campaign, name: `Minber ${planId} | en | Winter` }, adGroup: { resourceName: adGroup, name: "Warmth", status: "ENABLED" } };
   const keywords: Row[] = [{ ...rows, adGroupCriterion: { resourceName: "customers/1234567890/adGroupCriteria/12~1", status: "ENABLED", keyword: { text: "winter donation", matchType: "EXACT" } } }, { ...rows, adGroupCriterion: { negative: true, keyword: { text: "jobs", matchType: "PHRASE" } } }];
@@ -33,7 +33,7 @@ test("opt-in expansion adds at most three relevant, nonduplicate exact keywords 
   const h = fixture(), result = await h.collect();
   assert.equal(result.keywords.length, 3); assert.equal(result.ads.length, 1); assert.equal(h.count(), 1);
   assert.ok(result.keywords.every((k: Row) => k.adGroup === adGroup && k.matchType === "EXACT" && !/jobs|crypto|123456|@/.test(k.text)));
-  const url = new URL(result.ads[0].url); assert.equal(url.hostname, "minberiaksa.org"); assert.equal(url.pathname, "/en/bagislar/winter"); assert.equal(url.searchParams.get("utm_campaign"), `gs-${planId}`);
+  const url = new URL(result.ads[0].url); assert.equal(url.hostname, "burakdernegi.org"); assert.equal(url.pathname, "/en/bagislar/winter"); assert.equal(url.searchParams.get("utm_campaign"), `gs-${planId}`);
   const operations = h.operations(result); assert.equal(operations.length, 4); assert.ok(operations.every((op: Row) => !op.campaignBudgetOperation && !op.campaignOperation));
 });
 test("feature flags prevent new keywords/creative; a failed model does not discard keyword review; reordered duplicate ads are skipped", async () => {

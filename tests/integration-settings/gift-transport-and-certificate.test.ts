@@ -88,7 +88,7 @@ function certificate(options: { paid?: boolean; allowOwner?: boolean; itemId?: s
     "@/lib/certificates/http": { authorizeDonationAccess: async () => { calls.authorize++; return options.allowOwner ? null : new Response(null, { status: 403 }); }, pdfErrorResponse: () => new Response(null, { status: 503 }) },
     "@/lib/certificates/issue": { ensureDonationDocuments: async () => docs },
     "@/lib/certificates/generate": { generateThanksPdf: async (copy: typeof docs) => { calls.pdf++; if (options.pdfFails) throw new Error("renderer unavailable"); calls.name = copy.thanks.donorName; return { pdf: Buffer.from("%PDF-fixture"), filename: "gift.pdf" }; } },
-    "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://minberiaksa.org" },
+    "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://burakdernegi.org" },
   });
   return { calls, docs, itemId, donationId, get: (token = "") => { const url = new URL("https://localhost:3000/api/gifts/" + itemId + "/certificate"); url.searchParams.set("giftToken", token); return route.GET({ url: url.href, nextUrl: url }, { params: Promise.resolve({ id: itemId }) }); } };
 }
@@ -128,7 +128,7 @@ for (const locale of SUPPORTED_LOCALES) test(`${locale}: the gift draft contains
   const variant = buildStandardMetaComponents({ body, header: { type: "NONE" }, headerText: "", footerText: "", buttons: [] });
   assert.equal(canonical.bindings.length, 6);
   const scopedNames = Object.fromEntries(canonical.bindings.map(binding => [`${binding.scope}.${binding.position}`, binding.key]));
-  const values = { "gift.recipientName": "Recipient", "gift.donorName": "Donor", "gift.project": "Project", "gift.amount": "20 TRY", "gift.message": "For you", "gift.certificateUrl": "https://minberiaksa.org/api/gifts/fixture/certificate?giftToken=fixture" };
+  const values = { "gift.recipientName": "Recipient", "gift.donorName": "Donor", "gift.project": "Project", "gift.amount": "20 TRY", "gift.message": "For you", "gift.certificateUrl": "https://burakdernegi.org/api/gifts/fixture/certificate?giftToken=fixture" };
   const prepared = buildMetaComponents({ componentsSchema: variant.components, values, positionalNames: canonical.bindings.map(binding => binding.key), scopedNames });
   assert.equal(prepared.ok, true, JSON.stringify(prepared));
   const successor = giftDraft.giftTemplateVariant(messagesFor(locale).Gift, locale);

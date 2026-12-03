@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { prisma } from "@/lib/prisma";
 import { queueAuditLog } from "@/lib/audit-log";
 import { googleSearchClient, searchCredentials } from "./client";
@@ -22,8 +23,8 @@ export async function emergencyPauseSearchPlan(id: string) {
       if (recorded.some(value => typeof value !== "string" || !new RegExp(`^customers/${client.id}/campaigns/\\d+$`).test(value))) throw new Error("INVALID_RESOURCE_SCOPE");
       names = [...new Set(recorded as string[])];
     } else if (["CREATING", "CHANGING", "RECONCILE_REQUIRED", "PARTIAL_PROVIDER_STATE", "PAUSING"].includes(plan.status)) {
-      const discovered = await client.query(`SELECT campaign.resource_name, campaign.name FROM campaign WHERE campaign.name LIKE 'Minber ${id} | %' AND campaign.status != 'REMOVED'`);
-      if (discovered.some(row => !String(row.campaign.name).startsWith(`Minber ${id} | `) || !new RegExp(`^customers/${client.id}/campaigns/\\d+$`).test(row.campaign.resourceName))) throw new Error("INVALID_RESOURCE_SCOPE");
+      const discovered = await client.query(`SELECT campaign.resource_name, campaign.name FROM campaign WHERE campaign.name LIKE '${SITE_CONFIG.shortName} ${id} | %' AND campaign.status != 'REMOVED'`);
+      if (discovered.some(row => !String(row.campaign.name).startsWith(`${SITE_CONFIG.shortName} ${id} | `) || !new RegExp(`^customers/${client.id}/campaigns/\\d+$`).test(row.campaign.resourceName))) throw new Error("INVALID_RESOURCE_SCOPE");
       names = [...new Set(discovered.map(row => row.campaign.resourceName))];
     }
     if (names.length) {

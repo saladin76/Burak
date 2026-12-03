@@ -15,7 +15,7 @@ import { useEffect, useRef } from "react";
  * package in for the one page that uses it is not worth the kilobytes.
  */
 
-const COLOURS = ["#D39A27", "#F1C766", "#A93428", "#FFFDF8", "#10212B", "#E8D7A8"];
+const COLOURS = ["#C99A2E", "#F1C766", "#007DA5", "#F5F9FB", "#002A3B", "#E8D7A8"];
 
 interface Piece {
   x: number;

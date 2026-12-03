@@ -287,7 +287,7 @@ export function CampaignCard({ campaign, className, onClick, isFeatured = false,
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(0deg, rgba(16,33,43,.96) 26%, rgba(16,33,43,.72) 52%, rgba(16,33,43,.18) 82%)",
+              "linear-gradient(0deg, rgba(0, 42, 59,.96) 26%, rgba(0, 42, 59,.72) 52%, rgba(0, 42, 59,.18) 82%)",
           }}
         />
 

@@ -28,7 +28,7 @@ export function BannerPreview({
   const matches =
     placements.includes(placement) || placements.includes(`all:${slot}`);
   const color: Record<string, string> = {
-    red: "#7c2318",
+    red: "#006A8C",
     navy: "#15263c",
     gold: "#91691b",
     green: "#1c6651",

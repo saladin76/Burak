@@ -139,7 +139,7 @@ body {
 .hero-pattern {
   background:
     radial-gradient(circle at 80% 20%, rgba(216, 170, 85, 0.16), transparent 30%),
-    radial-gradient(circle at 10% 90%, rgba(165, 36, 61, 0.2), transparent 28%),
+    radial-gradient(circle at 10% 90%, rgba(0, 125, 165, 0.2), transparent 28%),
     #021d32;
 }
 .image-overlay {
@@ -148,61 +148,9 @@ body {
 
 
 @layer base {
+  /* Light-theme shadcn tokens (--background, --primary …) are generated from the
+     central site config by the plugin in `tailwind.config.ts`. */
   :root {
-    /* ── Minbar Al-Aqsa identity ──────────────────────────────────────────────
-       These drive every shadcn primitive in the dashboard (Button, Card, Input,
-       Dialog, Tooltip…), so they move with the Tailwind ramps rather than being
-       left on the previous brand. Values are the locked palette from
-       `styles/minbar/minbar.css`, expressed in HSL because shadcn composes them
-       as `hsl(var(--token))`. */
-
-    /* Ivory #FFFDF8  the design's page ground, not a flat white. */
-    --background: 44 100% 99%;
-    /* Trust Navy #10212B */
-    --foreground: 203 46% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 203 46% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 203 46% 12%;
-
-    /* Primary: Trust Navy #10212B. Minber Red is reserved by the design for the
-       donate CTA and urgent states, so it stays on `--destructive` here rather
-       than becoming every primary button in an admin UI. */
-    --primary: 203 46% 12%;
-    --primary-light: 202 43% 21%;
-    /* A *-foreground token must be the contrast colour that sits ON TOP of its pair.
-       `ui/button.tsx` already hardcodes `text-white` on the default variant, but
-       tooltip/checkbox/calendar do consume this token, so it must stay a contrast
-       colour rather than a lighter tint of the pair. */
-    --primary-foreground: 0 0% 100%;
-
-    /* Secondary: Aqsa Gold #D39A27 */
-    --secondary: 40 69% 49%;
-    --secondary-light: 40 69% 62%;
-    /* Deep navy reads on gold; white does not. */
-    --secondary-foreground: 203 46% 12%;
-
-    /* Soft Sand #F7F2EA  the design's quiet surface  with Muted #52616B on it. */
-    --muted: 38 41% 94%;
-    --muted-foreground: 203 13% 37%;
-    --accent: 38 41% 94%;
-    --accent-foreground: 203 46% 12%;
-    /* Minber Red #A93428 */
-    --destructive: 6 61% 41%;
-    --destructive-foreground: 44 100% 99%;
-    /* Minbar's hairline is rgba(16,33,43,.12) over ivory  this is its flat equivalent. */
-    --border: 203 17% 88%;
-    --input: 203 17% 88%;
-    --ring: 203 46% 12%;
-    /* Charts run navy → gold → green → red → bronze: the identity's own order,
-       so a series stays readable without introducing colours the brand lacks. */
-    --chart-1: 202 43% 21%;
-    --chart-2: 40 69% 49%;
-    --chart-3: 152 60% 30%;
-    --chart-4: 6 61% 41%;
-    --chart-5: 37 72% 32%;
-    /* Minbar's --r is 8px. It was already 0.5rem here, so the two agree; naming
-       the source keeps them from drifting apart. */
     --radius: 0.5rem;
   }
   .dark {

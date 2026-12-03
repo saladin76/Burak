@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Read-only public URL inventory for Minber Al-Aqsa.
+ * Read-only public URL inventory for Burak Foundation.
  *
  * Usage:
  *   node scripts/qa-public-url-inventory.mjs
@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { writeFile } from "node:fs/promises";
 
-export const ORIGIN = "https://minberiaksa.org";
+export const ORIGIN = "https://burakdernegi.org";
 const MAX_SHARDS = 200;
 const MAX_URLS = 20000;
 const PRIVATE_PATH_RE = /\/(?:api|dashboard|account|profile|cart|checkout|payment(?:-(?:failed|cancelled|processing|pending))?|receipt|success|certificates|auth|donation-failed)(?:\/|$)/i;
@@ -78,7 +78,7 @@ async function retrieve(url, options = {}) {
     method: options.method || "GET",
     redirect: "manual",
     signal: AbortSignal.timeout(12000),
-    headers: { "user-agent": "Minber-Readonly-URL-Audit/1.0" },
+    headers: { "user-agent": "Burak-Readonly-URL-Audit/1.0" },
   });
   return response;
 }

@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * Homepage  the Minbar Al-Aqsa design, ported from
+ * Homepage  the public-site design, ported from
  * `Minbar/الصفحة الرئيسية.dc.html`.
  *
  * Projects are read here rather than fetched from the client so the urgent rail

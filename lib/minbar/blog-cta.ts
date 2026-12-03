@@ -18,17 +18,17 @@ import type { MinbarRoute } from "@/lib/minbar/routes";
 
 /** The eleven calls, each naming the two routes it sends the reader to. */
 export const CTA_ROUTES: Record<string, { primary: MinbarRoute; secondary: MinbarRoute }> = {
-  waqf: { primary: "waqf", secondary: "jerusalem" },
-  zakat: { primary: "zakat", secondary: "zakatCalculator" },
+  waqf: { primary: "waqf", secondary: "projects" },
+  zakat: { primary: "zakatCalculator", secondary: "projects" },
   orphans: { primary: "projects", secondary: "recurring" },
   gaza: { primary: "projects", secondary: "recurring" },
   water: { primary: "projects", secondary: "recurring" },
   ramadan: { primary: "recurring", secondary: "projects" },
-  dhulhijjah: { primary: "projects", secondary: "zakat" },
-  quran: { primary: "projects", secondary: "ibadanProject" },
+  dhulhijjah: { primary: "projects", secondary: "zakatCalculator" },
+  quran: { primary: "projects", secondary: "courses" },
   iman: { primary: "projects", secondary: "recurring" },
   family: { primary: "waqf", secondary: "projects" },
-  trust: { primary: "about", secondary: "projects" },
+  trust: { primary: "contact", secondary: "projects" },
 };
 
 /** Category slug fragments that identify each call. First match wins. */

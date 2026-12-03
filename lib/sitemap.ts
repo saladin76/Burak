@@ -43,17 +43,12 @@ export type SitemapEntry = {
 const ROUTE_WEIGHTS: Partial<Record<MinbarRoute, { changeFrequency: string; priority: number }>> = {
   home: { changeFrequency: "daily", priority: 1.0 },
   projects: { changeFrequency: "daily", priority: 0.9 },
-  zakat: { changeFrequency: "weekly", priority: 0.9 },
   waqf: { changeFrequency: "weekly", priority: 0.85 },
-  aqsa: { changeFrequency: "weekly", priority: 0.85 },
-  jerusalem: { changeFrequency: "weekly", priority: 0.8 },
   recurring: { changeFrequency: "weekly", priority: 0.8 },
   zakatCalculator: { changeFrequency: "monthly", priority: 0.75 },
-  reports: { changeFrequency: "weekly", priority: 0.75 },
   news: { changeFrequency: "daily", priority: 0.75 },
   blog: { changeFrequency: "weekly", priority: 0.8 },
   bankAccounts: { changeFrequency: "monthly", priority: 0.75 },
-  about: { changeFrequency: "monthly", priority: 0.7 },
   contact: { changeFrequency: "monthly", priority: 0.6 },
   terms: { changeFrequency: "yearly", priority: 0.3 },
   privacy: { changeFrequency: "yearly", priority: 0.3 },
@@ -64,7 +59,7 @@ const ROUTE_WEIGHTS: Partial<Record<MinbarRoute, { changeFrequency: string; prio
 const DEFAULT_WEIGHT = { changeFrequency: "monthly", priority: 0.6 };
 
 /** Routes whose slug is only the head of a dynamic path, listed by their own shard. */
-const DETAIL_HEADS: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>(["projectDetail", "reportDetail", "article"]);
+const DETAIL_HEADS: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>(["projectDetail", "article"]);
 
 const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: number }> = [
   ...(Object.keys(SLUGS) as MinbarRoute[])
@@ -72,10 +67,9 @@ const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: num
     // published static pages. Listing them here can leak inactive/404 or noindex
     // editions when a row is unpublished. Their real eligible records are
     // emitted by the campaign or super-category shards instead.
-    .filter((route) => !NOINDEX_ROUTES.has(route) && !DETAIL_HEADS.has(route)
-      && route !== "restorationProject" && route !== "ibadanProject")
+    .filter((route) => !NOINDEX_ROUTES.has(route) && !DETAIL_HEADS.has(route))
     .map((route) => ({ path: SLUGS[route] ? `/${SLUGS[route]}` : "", ...(ROUTE_WEIGHTS[route] ?? DEFAULT_WEIGHT) })),
-  /* Pages from before the Minbar design that still serve and still rank. */
+  /* Older pages that still serve. */
   { path: "/campaigns", changeFrequency: "daily", priority: 0.9 },
   { path: "/bank-transfer", changeFrequency: "monthly", priority: 0.75 },
 ];
@@ -191,8 +185,7 @@ export async function buildShard(id: string): Promise<SitemapEntry[] | null> {
       // Same reasoning as listShardIds: a database blip must not empty the shard.
     }
 
-    /* A programme the route map names (`ibadanProject`) is also a super
-       category row; one listing per URL. */
+    /* A super category may also be a static route; one listing per URL. */
     const seen = new Set<string>();
     const entries = [...supers, ...statics].filter((entry) => !seen.has(entry.loc) && seen.add(entry.loc));
     try {

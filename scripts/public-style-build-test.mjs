@@ -16,7 +16,7 @@ const port = probe.address().port; await new Promise(resolve => probe.close(reso
 const base = `http://127.0.0.1:${port}`;
 const preload = path.join(artifacts, "fixture-prisma.mjs");
 await writeFile(preload, `const read = new Set(['find','aggregate','distinct','getMore','count']);const model = {findMany:async()=>[],findFirst:async()=>null,findUnique:async()=>null,count:async()=>0,aggregate:async()=>({_sum:{}})};globalThis.prisma = new Proxy({$runCommandRaw:async command=>{if(!Object.keys(command).some(key=>read.has(key)))throw new Error('Fixture forbids database writes');return {cursor:{firstBatch:[],nextBatch:[]},values:[],n:0}},$disconnect:async()=>{}},{get:(target,key)=>key in target?target[key]:model});globalThis.prismaBankLedgerPrivate=globalThis.prisma;`);
-const server = spawn(process.execPath, ["--import", preload, "node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], { env: { ...process.env, DATABASE_URL: "mongodb://127.0.0.1:27018/minberi_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500", NEXTAUTH_URL: base, NEXTAUTH_SECRET: "fixture-auth-build-secret", GOOGLE_CLIENT_ID: "fixture-client", GOOGLE_CLIENT_SECRET: "fixture-secret", STRIPE_SECRET_KEY: "sk_test_fixture_no_network" }, stdio: ["ignore", "pipe", "pipe"] });
+const server = spawn(process.execPath, ["--import", preload, "node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], { env: { ...process.env, DATABASE_URL: "mongodb://127.0.0.1:27018/burak_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500", NEXTAUTH_URL: base, NEXTAUTH_SECRET: "fixture-auth-build-secret", GOOGLE_CLIENT_ID: "fixture-client", GOOGLE_CLIENT_SECRET: "fixture-secret", STRIPE_SECRET_KEY: "sk_test_fixture_no_network" }, stdio: ["ignore", "pipe", "pipe"] });
 let output = "", browser; const errors = [];
 server.stdout.on("data", data => { output += data; }); server.stderr.on("data", data => { output += data; });
 try {
@@ -42,7 +42,7 @@ try {
     const about = await fetch(`${base}/${locale}/about-us`); assert.equal(about.status, 200);
     const markup = await about.text(); const name = MINBAR_LOCALE_SEO[locale].siteName;
     assert.ok(/<title>([^<]+)<\/title>/.exec(markup)?.[1].includes(name), `${locale} internal title must identify the institution`);
-    assert.ok(markup.includes(`https://minberiaksa.org/${locale}/about-us`));
+    assert.ok(markup.includes(`https://burakdernegi.org/${locale}/about-us`));
   }
   const oldContact = await fetch(`${base}/iletisim`, {redirect:"manual"});
   assert.equal(oldContact.status,308);assert.equal(oldContact.headers.get("location"),"/tr/contact-us");

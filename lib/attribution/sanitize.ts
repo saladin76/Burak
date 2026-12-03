@@ -1,3 +1,4 @@
+import { isOwnHost } from "@/lib/site-config";
 import type { Prisma } from "@prisma/client";
 
 export const DONATION_ATTRIBUTION_KEYS = [
@@ -154,7 +155,7 @@ export function safeAcquisitionLandingPage(attribution: Record<string, unknown> 
     const safe = safeAttributionUrl(candidate);
     if (!safe || isPaymentReturnPage(safe)) continue;
     const host = new URL(safe).hostname.toLowerCase();
-    if (host === "minberiaksa.org" || host.endsWith(".minberiaksa.org") || host === "minberiaksa.vercel.app") {
+    if (isOwnHost(host)) {
       return safe;
     }
   }

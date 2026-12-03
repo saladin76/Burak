@@ -27,8 +27,8 @@ const localize = loaded.exports.localizeDonationFailureLinks as Localizer;
 test("donation-failure template links follow each supported recipient language", () => {
   for (const locale of SUPPORTED_LOCALES) {
     assert.equal(
-      localize("https://minberiaksa.org/ar/donation-failed?donationId=abc#help", locale),
-      `https://minberiaksa.org/${locale}/donation-failed?donationId=abc#help`,
+      localize("https://burakdernegi.org/ar/donation-failed?donationId=abc#help", locale),
+      `https://burakdernegi.org/${locale}/donation-failed?donationId=abc#help`,
     );
     assert.equal(
       localize("<a href='/ar/donation-failed'>retry</a>", locale),
@@ -59,16 +59,16 @@ test("authored body and static Meta URL buttons use the same language in every l
   const normalize = loaded.exports.localizeDonationFailureDraft as <T extends { body: string; buttons: Array<{ url?: string; text: string }> }>(value: T, locale: string) => T;
   for (const locale of SUPPORTED_LOCALES) {
     const original = {
-      body: "Retry https://minberiaksa.org/ar/donation-failed?donationId={{donation.id}}",
+      body: "Retry https://burakdernegi.org/ar/donation-failed?donationId={{donation.id}}",
       buttons: [
-        { text: "Retry", url: "https://minberiaksa.org/ar/donation-failed?token={{token}}" },
+        { text: "Retry", url: "https://burakdernegi.org/ar/donation-failed?token={{token}}" },
         { text: "Contact", url: "https://example.org/ar/contact" },
       ],
     };
     const value = normalize(original, locale);
-    assert.equal(value.body, `Retry https://minberiaksa.org/${locale}/donation-failed?donationId={{donation.id}}`);
-    assert.equal(value.buttons[0].url, `https://minberiaksa.org/${locale}/donation-failed?token={{token}}`);
+    assert.equal(value.body, `Retry https://burakdernegi.org/${locale}/donation-failed?donationId={{donation.id}}`);
+    assert.equal(value.buttons[0].url, `https://burakdernegi.org/${locale}/donation-failed?token={{token}}`);
     assert.equal(value.buttons[1].url, original.buttons[1].url);
-    assert.equal(original.buttons[0].url, "https://minberiaksa.org/ar/donation-failed?token={{token}}");
+    assert.equal(original.buttons[0].url, "https://burakdernegi.org/ar/donation-failed?token={{token}}");
   }
 });

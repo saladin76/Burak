@@ -5,9 +5,9 @@
  *
  * Usage:
  * node scripts/seo-build-review-manifest.mjs \
- *   /tmp/minber-public-urls-20261111.json \
- *   /tmp/minber-seo-historical-urls.json \
- *   > /tmp/minber-seo-review-manifest.json
+ *   /tmp/burak-public-urls-20261111.json \
+ *   /tmp/burak-seo-historical-urls.json \
+ *   > /tmp/burak-seo-review-manifest.json
  *
  * No database/network access. A route must be manually approved before a
  * future application can consume it as a redirect. Do not deploy this file.
@@ -34,9 +34,9 @@ STATIC_ROUTES.set("bank-transfer","bank-transfer");
 function publicPath(value) {
   const text = typeof value === "string" ? value : value?.loc || value?.url;
   if (typeof text !== "string") throw new Error("INVALID_URL_ROW");
-  const url = new URL(text,"https://minberiaksa.org");
+  const url = new URL(text,"https://burakdernegi.org");
   if (url.protocol !== "https:" ||
-      !["minberiaksa.org","www.minberiaksa.org"].includes(url.hostname) ||
+      !["burakdernegi.org","www.burakdernegi.org"].includes(url.hostname) ||
       url.username || url.password || url.search || url.hash) throw new Error("UNSAFE_SOURCE_URL");
   const loc = url.pathname.split("/")[1];
   if (!localeSet.has(loc)) throw new Error("UNKNOWN_LOCALE");

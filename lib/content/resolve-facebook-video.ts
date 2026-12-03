@@ -10,7 +10,7 @@ export async function resolveFacebookVideoUrl(input: string, fetcher: typeof fet
   for (let hop = 0; hop < 4; hop++) {
     if (seen.has(url.href)) return input; seen.add(url.href);
     try {
-      const response = await fetcher(url.href, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(4000), headers: { "User-Agent": "MinberVideoPreview/1.0" } });
+      const response = await fetcher(url.href, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(4000), headers: { "User-Agent": "SiteVideoPreview/1.0" } });
       if (![301, 302, 303, 307, 308].includes(response.status)) return response.ok ? url.href : input;
       const location = response.headers.get("location"); if (!location) return input;
       const next = facebookVideoUrl(new URL(location, url.href).href); if (!next) return input;

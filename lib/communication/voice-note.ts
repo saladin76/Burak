@@ -7,7 +7,7 @@ import { join } from "node:path";
 /** Browser WebM is converted to the OGG/Opus format required for a native voice message. */
 export async function prepareVoiceNote(file: Blob): Promise<Blob> {
   if (!file.size || file.size > 16 * 1024 * 1024) throw new Error("VOICE_INVALID_SIZE");
-  const directory = await mkdtemp(join(tmpdir(), "minber-voice-"));
+  const directory = await mkdtemp(join(tmpdir(), "voice-note-"));
   const input = join(directory, "recording"), output = join(directory, "voice.ogg");
   try {
     await writeFile(input, Buffer.from(await file.arrayBuffer()), { mode: 0o600 });

@@ -9,7 +9,7 @@ loadEnvConfig(process.cwd(), false);
 const apply = process.argv.includes("--apply");
 const { prisma } = await loadReleaseModule("lib/prisma.ts");
 const { retiredTemplateDisposition } = await loadReleaseModule("lib/communication/retired-template-policy.ts");
-const backupRoot = resolve(process.env.TEMPLATE_CLEANUP_BACKUPS_DIR || join(dirname(process.cwd()), "minberi-template-cleanups"));
+const backupRoot = resolve(process.env.TEMPLATE_CLEANUP_BACKUPS_DIR || join(dirname(process.cwd()), "burak-template-cleanups"));
 const backup = join(backupRoot, `${new Date().toISOString().replace(/[:.]/g, "-")}.jsonl`);
 const results = [];
 try {

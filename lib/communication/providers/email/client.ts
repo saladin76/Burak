@@ -1,3 +1,4 @@
+import { siteName } from "@/lib/site-config";
 import { normalizeCampaignContact } from "../../campaign-contact-validation";
 import type { ElasticEmailRuntimeConfig } from "../elastic-email/client";
 import type { EmailAttachmentInput } from "../elastic-email/types";
@@ -43,16 +44,10 @@ export type { EmailAttachmentInput };
  * wording as the header of the automatic e-mails. Other languages use the English form. A sender name set
  * explicitly (a campaign, for instance) always wins; with no language either, the configured name is used.
  */
-const INSTITUTION_SENDER_NAMES: Record<string, string> = {
-  ar: "مؤسسة منبر الأقصى الدولية",
-  tr: "Uluslararası Minber-i Aksâ Derneği",
-  en: "Minbar al-Aqsa International Association",
-  fr: "Association internationale Minbar al-Aqsa",
-};
 export function institutionSenderName(locale: string | null | undefined): string | null {
   const lang = (locale ?? "").trim().toLowerCase().split(/[-_]/)[0];
   if (!lang) return null;
-  return INSTITUTION_SENDER_NAMES[lang] ?? INSTITUTION_SENDER_NAMES.en;
+  return siteName(lang);
 }
 
 export type EmailSendResult =

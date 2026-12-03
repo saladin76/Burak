@@ -1,15 +1,13 @@
 "use client";
+import { SITE_CONFIG, WHATSAPP_URL } from "@/lib/site-config";
 import { useContactAuthDraft } from "@/hooks/useContactAuthDraft";
 
 import { type FormEvent, type ReactElement, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { track } from "@vercel/analytics";
 import { localeDirection } from "@/lib/locales";
-import { ORG, ORG_WHATSAPP } from "@/lib/minbar/org";
 import type { MessageSubject } from "@/lib/messages/subjects";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 
 /**
  * Contact us  ported from `Minbar/تواصل معنا.dc.html`.
@@ -58,9 +56,9 @@ const ICONS: Record<string, ReactElement> = {
  * keeps a leading `+` from being pushed to the wrong end of the number.
  */
 const CARDS: ReadonlyArray<{ icon: keyof typeof ICONS; labelKey: string; value: string; dir: "rtl" | "ltr" }> = [
-  { icon: "pin", labelKey: "addressLabel", value: ORG.address, dir: "ltr" },
-  { icon: "mail", labelKey: "emailLabel", value: ORG.email, dir: "ltr" },
-  { icon: "phone", labelKey: "phoneLabel", value: ORG.phone, dir: "ltr" },
+  { icon: "pin", labelKey: "addressLabel", value: SITE_CONFIG.contact.address, dir: "ltr" },
+  { icon: "mail", labelKey: "emailLabel", value: SITE_CONFIG.contact.email, dir: "ltr" },
+  { icon: "phone", labelKey: "phoneLabel", value: SITE_CONFIG.contact.phone, dir: "ltr" },
 ];
 
 const EMAIL_RE = /\S+@\S+\.\S+/;
@@ -100,7 +98,7 @@ export default function ContactPage() {
 
   const emailValid = EMAIL_RE.test(email);
   const chosen = SUBJECTS[subjectIndex] ?? SUBJECTS[0];
-  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #7C2318, #A93428)`;
+  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #006A8C, #007DA5)`;
 
   const fail = (text: string) => {
     setError(text);
@@ -179,8 +177,8 @@ export default function ContactPage() {
       <section style={{ background: "#fff", padding: "60px 0" }}>
         <div className="cf-two" style={{ ...SECTION, display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,.8fr)", gap: 46, alignItems: "start" }}>
           {submitted ? (
-            <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: "44px 30px", textAlign: "center", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, boxShadow: "0 12px 32px rgba(16,33,43,.08)" }}>
-              <span className="cf-pop" style={{ display: "grid", placeItems: "center", width: 56, height: 56, borderRadius: "50%", background: "rgba(31,122,77,.12)", color: "var(--green)" }}>
+            <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: "44px 30px", textAlign: "center", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, boxShadow: "0 12px 32px rgba(0, 42, 59,.08)" }}>
+              <span className="cf-pop" style={{ display: "grid", placeItems: "center", width: 56, height: 56, borderRadius: "50%", background: "rgba(86, 105, 58,.12)", color: "var(--green)" }}>
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
@@ -203,7 +201,7 @@ export default function ContactPage() {
               onSubmit={onSubmit}
               noValidate
               className={`cf-in cf-in-2${shake ? " cf-shake" : ""}`}
-              style={{ display: "grid", gap: 16, padding: 30, background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 12, boxShadow: "0 12px 32px rgba(16,33,43,.08)" }}
+              style={{ display: "grid", gap: 16, padding: 30, background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 12, boxShadow: "0 12px 32px rgba(0, 42, 59,.08)" }}
             >
               <h2 style={{ margin: "0 0 4px", fontSize: 22, fontWeight: 900 }}>{t("formTitle")}</h2>
 
@@ -287,7 +285,7 @@ export default function ContactPage() {
                 className="cf-card cf-in"
                 style={{ display: "flex", alignItems: "flex-start", gap: 12, padding: "20px 22px", background: "var(--sand)", borderInlineStart: "3px solid var(--gold)" }}
               >
-                <span aria-hidden="true" style={{ flex: "0 0 auto", display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 9, background: "rgba(211,154,39,.14)", color: "var(--gold)" }}>
+                <span aria-hidden="true" style={{ flex: "0 0 auto", display: "grid", placeItems: "center", width: 34, height: 34, borderRadius: 9, background: "rgba(201, 154, 46,.14)", color: "var(--gold)" }}>
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                     {ICONS[card.icon]}
                   </svg>
@@ -302,7 +300,7 @@ export default function ContactPage() {
             ))}
 
             <a
-              href={ORG_WHATSAPP}
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="cf-in cf-in-2 cf-whatsapp"
@@ -318,8 +316,6 @@ export default function ContactPage() {
       </section>
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

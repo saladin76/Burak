@@ -18,11 +18,11 @@ type Item = {
 const ITEMS: readonly Item[] = [
   { route: "account", labelKey: "account", icon: "account" },
   { route: "projects", labelKey: "projects", icon: "projects" },
-  { route: "achievementVideos", labelKey: "reports", icon: "video" },
+  { route: "news", labelKey: "news", icon: "video" },
   { route: "home", labelKey: "home", icon: "home" },
   { route: "waqf", labelKey: "waqf", icon: "waqf" },
   { route: "recurring", labelKey: "recurring", icon: "recurring" },
-  { route: "zakat", labelKey: "zakat", icon: "zakat" },
+  { route: "zakatCalculator", labelKey: "zakatCalculator", icon: "zakat" },
 ];
 
 function NavIcon({ name }: { name: Item["icon"] }) {
@@ -148,7 +148,7 @@ export default function MobileBottomNav({ signedIn = false }: { signedIn?: boole
             item.route === "account"
               ? signedIn ? profileHref(locale) : `/auth/signin?callbackUrl=${encodeURIComponent(profileHref(locale))}`
               : miaPath(item.route, locale);
-          const ariaLabel = item.route === "achievementVideos" ? label("reports") : label(item.labelKey);
+          const ariaLabel = label(item.labelKey);
 
           return (
             <Link

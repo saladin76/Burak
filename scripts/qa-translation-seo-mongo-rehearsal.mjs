@@ -15,8 +15,8 @@ const root = process.env.QA_MONGO_ROOT || "";
 // Only these disposable QA roots are permitted. The runner never reads
 // production environment files or accepts a production MongoDB URI.
 assert.ok([
-  "/root/minber-media-recovery/translation-seo-mongo-qa",
-  "/tmp/minber-translation-seo-mongo-qa",
+  "/root/burak-media-recovery/translation-seo-mongo-qa",
+  "/tmp/burak-translation-seo-mongo-qa",
 ].includes(root), "Unapproved MongoDB QA root");
 assert.ok(process.cwd().startsWith(root + "/worktrees/"), "Must run in a detached QA worktree");
 assert.equal(process.env.NODE_ENV, "test");
@@ -31,7 +31,7 @@ const json = value => JSON.parse(JSON.stringify(value));
 const rich = value => JSON.stringify({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: value }] }] });
 const locales = [...SUPPORTED_LOCALES];
 assert.equal(locales.length, 19, "Expected all 19 public locales");
-const dbName = "minber_qa_" + randomUUID().replaceAll("-", "").slice(0, 14);
+const dbName = "burak_qa_" + randomUUID().replaceAll("-", "").slice(0, 14);
 const binaryDir = path.join(root, "binaries");
 fs.mkdirSync(binaryDir, { recursive: true });
 let replset, prisma;

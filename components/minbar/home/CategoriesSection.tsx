@@ -59,7 +59,7 @@ export default function CategoriesSection({ categories }: { categories: MinbarCa
             <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>
               {t("sectionTitle")}
             </h2>
-            <p style={{ margin: 0, color: "var(--muted, #52616B)", fontSize: 15, lineHeight: 1.8, maxWidth: "60ch" }}>{t("sectionLead")}</p>
+            <p style={{ margin: 0, color: "var(--muted, #48626D)", fontSize: 15, lineHeight: 1.8, maxWidth: "60ch" }}>{t("sectionLead")}</p>
           </div>
           <ViewAllLink href={miaPath("projects", locale)}>{tProjects("allProjects")}</ViewAllLink>
         </div>

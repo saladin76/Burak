@@ -34,28 +34,17 @@ export function isStoryCtaKind(v: unknown): v is StoryCtaKindValue {
 export const STORY_PAGE_TARGETS: ReadonlyArray<{ key: MinbarRoute; label: string }> = [
   { key: "home", label: "الرئيسية" },
   { key: "projects", label: "المشاريع" },
-  { key: "zakat", label: "الزكاة" },
   { key: "zakatCalculator", label: "حاسبة الزكاة" },
   { key: "waqf", label: "الأوقاف" },
   { key: "recurring", label: "التبرع الدوري" },
-  { key: "aqsa", label: "المسجد الأقصى" },
-  { key: "jerusalem", label: "القدس والبلدة القديمة" },
-  { key: "reports", label: "الإنجازات والتقارير" },
   { key: "blog", label: "المدونة" },
   { key: "news", label: "الأخبار" },
   { key: "programs", label: "برامجنا المصورة" },
-  { key: "achievementVideos", label: "فيديوهات الإنجازات" },
-  { key: "endorsementVideos", label: "فيديوهات التزكيات" },
   { key: "publications", label: "كتيبات المؤسسة" },
   { key: "courses", label: "دوراتنا" },
-  { key: "zenkiCourse", label: "دورة نور الدين زنكي" },
-  { key: "about", label: "من نحن" },
   { key: "contact", label: "تواصل معنا" },
   { key: "volunteer", label: "تطوع معنا" },
-  { key: "partner", label: "كن شريكًا" },
   { key: "bankAccounts", label: "الحسابات البنكية" },
-  { key: "restorationProject", label: "مشروع الترميم" },
-  { key: "ibadanProject", label: "مشروع عبادًا لنا" },
 ];
 
 const PAGE_KEYS = new Set<string>(STORY_PAGE_TARGETS.map((p) => p.key));

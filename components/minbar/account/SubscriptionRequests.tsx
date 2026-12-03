@@ -61,7 +61,7 @@ export default function SubscriptionRequests({ subscriptionId }: { subscriptionI
       {open ? <p role="status" className="text-sm leading-7 text-amber-800">{follow[5]}</p> : <>
         {kind === "AMOUNT_CHANGE" && <label className="grid gap-1 text-sm">{copy[4]} <bdi>{plan.currency}</bdi><input type="number" min="1" max={plan.amount} step="0.01" inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value)} disabled={loading || sending} className="min-h-11 rounded-lg border p-2" /><span className="text-xs leading-6 text-slate-600">{follow[6]}</span></label>}
         <label className="grid gap-1 text-sm">{copy[5]}<textarea maxLength={2000} value={note} onChange={event => setNote(event.target.value)} disabled={loading || sending} className="min-h-20 rounded-lg border p-2" /></label>
-        <button type="button" disabled={loading || sending || error || kind === "AMOUNT_CHANGE" && !validReduction(Number(amount), plan.amount)} aria-busy={sending} onClick={() => void mutate()} className="min-h-11 rounded-lg bg-[#a93428] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{copy[6]}</button>
+        <button type="button" disabled={loading || sending || error || kind === "AMOUNT_CHANGE" && !validReduction(Number(amount), plan.amount)} aria-busy={sending} onClick={() => void mutate()} className="min-h-11 rounded-lg bg-[#007DA5] px-4 py-2 text-sm font-bold text-white disabled:opacity-50">{copy[6]}</button>
       </>}
     </>}
     {received && <p role="status" className="text-sm text-emerald-700">{copy[7]}</p>}

@@ -33,7 +33,7 @@ test("SEO dashboard marks deliberate noindex and warns if an OG image has no alt
   const issues = reviewSeoDraft({
     locale: "ar", seoTitle: "مبادرات إنسانية لدعم الأسر في غزة",
     metaDescription: "تعرف على المشاريع الإنسانية ومجالات الدعم المتاحة للأسر المحتاجة والمبادرات المرتبطة بها.",
-    ogImage: "https://minberiaksa.org/photo.jpg", seoNoIndex: "true",
+    ogImage: "https://burakdernegi.org/photo.jpg", seoNoIndex: "true",
   });
   assert.ok(codes(issues).includes("noindex-enabled"));
   assert.ok(codes(issues).includes("missing-alt"));
@@ -57,7 +57,7 @@ test("SEO dashboard rejects untrusted OG protocols but accepts internal and HTTP
   for (const link of ["javascript:alert(1)", "data:image/svg+xml,abc", "//example.net/image.jpg", "http://example.com/cover.png"]) {
     assert.ok(codes(reviewSeoDraft({ locale: "en", ogImage: link })).includes("unsafe-og-url"));
   }
-  for (const link of ["/uploads/cover.png", "https://minberiaksa.org/cover.webp"]) {
+  for (const link of ["/uploads/cover.png", "https://burakdernegi.org/cover.webp"]) {
     assert.ok(!codes(reviewSeoDraft({ locale: "en", ogImage: link })).includes("unsafe-og-url"));
   }
 });

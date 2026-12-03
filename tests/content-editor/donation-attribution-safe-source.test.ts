@@ -5,8 +5,8 @@ import { safeAttributionUrl, isPaymentReturnPage, safeAcquisitionLandingPage, sa
 import { detectDonationSource } from "../../lib/attribution/detect-source";
 import { resolveAttribution } from "../../lib/tracking/attribution-resolver";
 
-const success = "https://minberiaksa.org/ar/success/6ae6c4ba1deaf72888498661?t=private-receipt-token&code=private-oauth-code";
-const first = "https://minberiaksa.org/ar/?utm_id=97760_v0&utm_source=instagram&utm_medium=social";
+const success = "https://burakdernegi.org/ar/success/6ae6c4ba1deaf72888498661?t=private-receipt-token&code=private-oauth-code";
+const first = "https://burakdernegi.org/ar/?utm_id=97760_v0&utm_source=instagram&utm_medium=social";
 const instagram = "https://l.instagram.com/";
 
 test("receipt tokens, credentials and hashes never survive attribution URL sanitization", () => {
@@ -30,17 +30,17 @@ test("receipt tokens, credentials and hashes never survive attribution URL sanit
     "/ar/projects/eyJhbGciOiJIUzI1NiJ9eyJzdWIiOiIxMjM0NTY3ODkwIn0abcdef12345",
     "/ar/projects/abcdefghijklmnopqrstuvwxyz0123456789",
   ]) {
-    assert.equal(safeAttributionUrl(`https://minberiaksa.org${path}?utm_campaign=winter&fbclid=known`), null, path);
+    assert.equal(safeAttributionUrl(`https://burakdernegi.org${path}?utm_campaign=winter&fbclid=known`), null, path);
   }
-  assert.equal(safeAttributionUrl("https://minberiaksa.org/ar/projects/winter-2026?utm_source=google&utm_campaign=winter&gclid=click"),
-    "https://minberiaksa.org/ar/projects/winter-2026?utm_source=google&utm_campaign=winter&gclid=click");
-  assert.equal(safeAcquisitionLandingPage({ landing_page: "https://minberiaksa.org/ar/receipt/guest-secret", first_landing_page: first }), first);
-  assert.equal(safeAcquisitionLandingPage({ landing_page: "https://minberiaksa.org/ar/receipt/guest-secret" }), null);
+  assert.equal(safeAttributionUrl("https://burakdernegi.org/ar/projects/winter-2026?utm_source=google&utm_campaign=winter&gclid=click"),
+    "https://burakdernegi.org/ar/projects/winter-2026?utm_source=google&utm_campaign=winter&gclid=click");
+  assert.equal(safeAcquisitionLandingPage({ landing_page: "https://burakdernegi.org/ar/receipt/guest-secret", first_landing_page: first }), first);
+  assert.equal(safeAcquisitionLandingPage({ landing_page: "https://burakdernegi.org/ar/receipt/guest-secret" }), null);
 
 
   // Query names are untrusted: denylist-only sanitizers miss aliases and new tokens.
   for (const key of ["receiptToken", "guest_token", "id_token", "authKey", "sessionId", "privateCredential", "unknown_param", "utm_receipt_token"]) {
-    const input = new URL("https://minberiaksa.org/ar/?utm_source=instagram&fbclid=click123");
+    const input = new URL("https://burakdernegi.org/ar/?utm_source=instagram&fbclid=click123");
     input.searchParams.set(key, "secret-synthetic-value");
     const safe = safeAttributionUrl(input.toString());
     assert.ok(safe);
@@ -48,10 +48,10 @@ test("receipt tokens, credentials and hashes never survive attribution URL sanit
     assert.equal(new URL(safe).searchParams.get("utm_source"), "instagram");
     assert.equal(new URL(safe).searchParams.get("fbclid"), "click123");
   }
-  const campaign = "https://minberiaksa.org/ar/?utm_source=google&utm_medium=cpc&utm_campaign=winter&utm_id=123&gclid=click&id_token=secret";
-  assert.equal(safeAttributionUrl(campaign), "https://minberiaksa.org/ar/?utm_source=google&utm_medium=cpc&utm_campaign=winter&utm_id=123&gclid=click");
+  const campaign = "https://burakdernegi.org/ar/?utm_source=google&utm_medium=cpc&utm_campaign=winter&utm_id=123&gclid=click&id_token=secret";
+  assert.equal(safeAttributionUrl(campaign), "https://burakdernegi.org/ar/?utm_source=google&utm_medium=cpc&utm_campaign=winter&utm_id=123&gclid=click");
   assert.equal(safeAcquisitionLandingPage({ landing_page: campaign }),
-    "https://minberiaksa.org/ar/?utm_source=google&utm_medium=cpc&utm_campaign=winter&utm_id=123&gclid=click");
+    "https://burakdernegi.org/ar/?utm_source=google&utm_medium=cpc&utm_campaign=winter&utm_id=123&gclid=click");
 
 });
 

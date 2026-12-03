@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { economicalAiFetch } from "@/lib/ai/core/economical-fetch";
 import { getOpenAiRuntime } from "@/lib/ai/core/connection-settings";
 import "server-only";
@@ -104,7 +105,7 @@ export async function gatherInsightCorpus(range: ConciergeRange, filters: Conver
 
 function buildInsightPrompt(corpus: string, catalogLines: string[], meta: { from: string; to: string; total: number; sent: number }): string {
   return [
-    `You analyse conversations between visitors and the giving assistant ("مساعد العطاء") of Minbar Al-Aqsa, a Turkish charity foundation (Al-Quds, Gaza, Syria, Sudan, Africa, the Balkans). The team wants to improve the website and the assistant from what visitors actually ask.`,
+    `You analyse conversations between visitors and the giving assistant ("مساعد العطاء") of ${SITE_CONFIG.name.en}, a humanitarian organisation in Istanbul working for Al-Aqsa, Al-Quds and Gaza. The team wants to improve the website and the assistant from what visitors actually ask.`,
     `Write EVERYTHING in Modern Standard Arabic, concise and concrete. Reply only with the JSON object of the schema.`,
     ``,
     `Period: ${meta.from} → ${meta.to}. Conversations in the filter: ${meta.total}; transcripts below: ${meta.sent}.`,

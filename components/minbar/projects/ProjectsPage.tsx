@@ -8,8 +8,6 @@ import type { MinbarProject } from "@/lib/minbar/projects";
 import ProjectDonateCard from "@/components/minbar/ProjectDonateCard";
 import { NoResults } from "@/components/minbar/states/ContentStates";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 import CategoryIcon from "./CategoryIcons";
 import ProjectsHero, { type ProjectSlide } from "./ProjectsHero";
 import { orderProjectsInCategory } from "@/lib/content-editor/project-order";
@@ -214,8 +212,6 @@ export default function ProjectsPage({ projects, slides, filters }: ProjectsPage
       </section>
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

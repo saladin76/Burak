@@ -5,8 +5,8 @@
  *
  * Run from the existing deployment directory so createRequire resolves its
  * installed @prisma/client:
- *   cd /root/minberiaksa
- *   node /tmp/minber-seo-migration-201/scripts/seo-audit-content-slugs.mjs
+ *   cd /root/burak
+ *   node /tmp/burak-seo-migration-201/scripts/seo-audit-content-slugs.mjs
  *
  * Requires DATABASE_URL already available in the invoking environment.
  */

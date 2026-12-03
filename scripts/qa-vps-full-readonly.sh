@@ -74,7 +74,7 @@ if test -f "$CHROME"; then
   MISSING="$(ldd "$CHROME" 2>/dev/null | grep 'not found' || true)"
   if test -n "$MISSING" && command -v apt-get >/dev/null && command -v dpkg-deb >/dev/null; then
     mkdir -p "$ROOT/.qa-browser-libs" "$ROOT/.qa-browser-cache"
-    sed "s#/root/minber-media-recovery/translation-seo-browser-qa/#$ROOT/#g" \
+    sed "s#/root/burak-media-recovery/translation-seo-browser-qa/#$ROOT/#g" \
       scripts/qa-playwright-isolated-libs.sh > "$ROOT/.qa-libs-helper.sh"
     run "Download and extract Chromium libraries (no system install)" 800 \
       bash "$ROOT/.qa-libs-helper.sh" "$CHROME" "$ROOT/.qa-browser-libs" "$ROOT/.qa-browser-cache"

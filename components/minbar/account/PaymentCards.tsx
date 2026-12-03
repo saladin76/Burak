@@ -43,8 +43,8 @@ export default function PaymentCards({ locale }: { locale: string }) {
     {notice ? <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">{notice}</p> : null}
     {loading ? <div role="status" aria-label={cp("cardsTitle")} className="grid gap-4 sm:grid-cols-2">{[0, 1].map(key => <div key={key} className="h-56 animate-pulse rounded-2xl bg-slate-100" />)}</div> : <>
       {!cards.length && !error ? <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-slate-500"><CreditCard size={32} /><p className="text-sm">{cp("emptyCards")}</p></div> : null}
-      <div className="grid min-w-0 items-start gap-5 sm:grid-cols-2">{orderedCards.map(card => <article key={card.id} className={`min-w-0 overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow hover:shadow-md ${card.isDefault ? "border-[#A5243D]/35 ring-1 ring-[#A5243D]/10" : "border-slate-200"}`}>
-        <div className={`relative flex min-h-48 flex-col justify-between gap-7 overflow-hidden p-5 text-white ${card.isDefault ? "bg-gradient-to-br from-[#8C2035] via-[#A5243D] to-[#C24A60]" : "bg-gradient-to-br from-[#162F3B] to-[#34525D]"}`}>
+      <div className="grid min-w-0 items-start gap-5 sm:grid-cols-2">{orderedCards.map(card => <article key={card.id} className={`min-w-0 overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow hover:shadow-md ${card.isDefault ? "border-[#007DA5]/35 ring-1 ring-[#007DA5]/10" : "border-slate-200"}`}>
+        <div className={`relative flex min-h-48 flex-col justify-between gap-7 overflow-hidden p-5 text-white ${card.isDefault ? "bg-gradient-to-br from-[#8C2035] via-[#007DA5] to-[#C24A60]" : "bg-gradient-to-br from-[#162F3B] to-[#34525D]"}`}>
           <div aria-hidden="true" className="pointer-events-none absolute -end-12 -top-20 h-64 w-64 rounded-full border border-white/10" />
           <div className="relative flex flex-wrap items-center justify-between gap-2">
             <span dir="ltr" className="text-sm font-bold uppercase tracking-wider">{card.cardType}</span>
@@ -59,12 +59,12 @@ export default function PaymentCards({ locale }: { locale: string }) {
           </div>
         </div>
         <div className="space-y-3 p-4">
-          {!card.isDefault ? <button type="button" disabled={busy || loading} onClick={() => void mutate(`/api/credit-cards/${card.id}`, "PATCH", { isDefault: true })} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#A5243D]/25 bg-[#A5243D]/5 px-3 text-sm font-semibold text-[#A5243D] transition hover:bg-[#A5243D]/10 disabled:opacity-50"><Star size={15} />{cp("makeDefault")}</button> : null}
+          {!card.isDefault ? <button type="button" disabled={busy || loading} onClick={() => void mutate(`/api/credit-cards/${card.id}`, "PATCH", { isDefault: true })} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#007DA5]/25 bg-[#007DA5]/5 px-3 text-sm font-semibold text-[#007DA5] transition hover:bg-[#007DA5]/10 disabled:opacity-50"><Star size={15} />{cp("makeDefault")}</button> : null}
           <details className="rounded-xl border border-slate-200 px-3">
             <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-slate-600">{cp("nickname")}</summary>
             <form className="space-y-3 pb-3" onSubmit={event => { event.preventDefault(); void mutate(`/api/credit-cards/${card.id}`, "PATCH", { nickname: card.nickname || "" }); }}>
               <label className="block space-y-1"><span className="text-xs text-slate-500">{cp("nickname")}</span><input className={field} maxLength={80} value={card.nickname || ""} disabled={busy || loading} onChange={event => setCards(previous => previous.map(row => row.id === card.id ? { ...row, nickname: event.target.value } : row))} /></label>
-              <button type="submit" disabled={busy || loading} className="min-h-11 rounded-lg bg-[#A5243D] px-4 text-sm font-semibold text-white disabled:opacity-50">{cp("save")}</button>
+              <button type="submit" disabled={busy || loading} className="min-h-11 rounded-lg bg-[#007DA5] px-4 text-sm font-semibold text-white disabled:opacity-50">{cp("save")}</button>
             </form>
           </details>
           <details className="px-1"><summary className="min-h-11 cursor-pointer py-3 text-xs text-red-700">{t("remove")}</summary><p className="mb-3 text-xs leading-6 text-slate-600">{cp("removeWarning")}</p><button type="button" disabled={busy || loading} onClick={() => void mutate(`/api/credit-cards/${card.id}`, "DELETE")} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-red-200 px-3 text-sm text-red-700 disabled:opacity-50"><Trash2 size={15} />{cp("confirmRemove")}</button></details>
@@ -73,15 +73,15 @@ export default function PaymentCards({ locale }: { locale: string }) {
     </>}
     <aside className="rounded-2xl border border-amber-200/70 bg-amber-50/60 p-4">
       <p className="text-sm leading-7 text-slate-600">{cp("cardsDescription")}</p>
-      <Link href={`/${locale}/profile?tab=subscriptions`} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#A5243D]">{cp("manageSubscriptions")}<span aria-hidden="true">↗</span></Link>
+      <Link href={`/${locale}/profile?tab=subscriptions`} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#007DA5]">{cp("manageSubscriptions")}<span aria-hidden="true">↗</span></Link>
     </aside>
-    <details onToggle={event => { if (!event.currentTarget.open) { setNumber(""); setExpiry(""); setHolder(""); setCvc(""); } }} className="rounded-2xl border bg-white p-4"><summary className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-[#A5243D]"><Plus size={18} />{cp("addCard")}</summary>
+    <details onToggle={event => { if (!event.currentTarget.open) { setNumber(""); setExpiry(""); setHolder(""); setCvc(""); } }} className="rounded-2xl border bg-white p-4"><summary className="flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-[#007DA5]"><Plus size={18} />{cp("addCard")}</summary>
       <form className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={event => { event.preventDefault(); void mutate("/api/credit-cards", "POST", { cardNumber: number, expiryDate: expiry, cardholderName: holder, cvc }); }}>
         <label className="space-y-1 sm:col-span-2"><span>{t("cardNumber")}</span><input className={field} dir="ltr" inputMode="numeric" autoComplete="cc-number" value={number} onChange={e => setNumber(e.target.value.replace(/\D/g, "").slice(0,19))} required minLength={13} disabled={busy || loading} /></label>
         <label className="space-y-1"><span>{t("cardExpiry")}</span><input className={field} dir="ltr" placeholder="MM/YY" autoComplete="cc-exp" value={expiry} onChange={e => { const v=e.target.value.replace(/\D/g, "").slice(0,4);setExpiry(v.length>2?`${v.slice(0,2)}/${v.slice(2)}`:v); }} pattern="[0-9]{2}/[0-9]{2}" required disabled={busy || loading} /></label>
         <label className="space-y-1"><span>CVC</span><input className={field} type="password" dir="ltr" autoComplete="cc-csc" inputMode="numeric" value={cvc} onChange={e => setCvc(e.target.value.replace(/\D/g, "").slice(0,4))} pattern="[0-9]{3,4}" required disabled={busy || loading} /></label>
         <label className="space-y-1 sm:col-span-2"><span>{t("cardHolder")}</span><input className={field} autoComplete="cc-name" value={holder} onChange={e => setHolder(e.target.value)} maxLength={120} required disabled={busy || loading} /></label>
-        <button type="submit" disabled={busy || loading} className="min-h-11 rounded-xl bg-[#A5243D] px-4 text-white sm:col-span-2">{busy ? "…" : cp("save")}</button>
+        <button type="submit" disabled={busy || loading} className="min-h-11 rounded-xl bg-[#007DA5] px-4 text-white sm:col-span-2">{busy ? "…" : cp("save")}</button>
       </form>
     </details>
   </section>;

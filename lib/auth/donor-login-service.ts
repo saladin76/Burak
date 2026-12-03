@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { donorMayBeClaimedByPhone, identityKey, loginContact, loginHash, newLoginCode, newLoginTicket, type LoginChannel } from "./donor-login-policy";
@@ -31,7 +32,7 @@ export async function requestDonorLogin(input: { channel: LoginChannel; contact:
     invitationUserId: input.invitationUserId || null, expiresAt: new Date(Date.now() + 10 * MINUTE) } });
   let loginUrl: string | undefined;
   if (input.invitationUserId) {
-    const origin = new URL(process.env.NEXTAUTH_URL || "https://minberiaksa.org").origin;
+    const origin = new URL(process.env.NEXTAUTH_URL || SITE_CONFIG.url).origin;
     loginUrl = `${origin}/${encodeURIComponent(input.locale)}/auth/signin?challenge=${id}&ticket=${ticket}`;
   }
   try {

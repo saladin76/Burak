@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/options";
@@ -91,10 +92,10 @@ export async function POST(request: NextRequest) {
       {
         event_name: eventName,
         event_id: eventId,
-        event_source_url: "https://www.minberiaksa.org/dashboard/platform-connections/tracking",
+        event_source_url: `${SITE_CONFIG.url}/dashboard/platform-connections/tracking`,
         test_event_code: testEventCode,
         user_data: {
-          email: "tracking-test@minberiaksa.org",
+          email: `tracking-test@${SITE_CONFIG.domain}`,
           external_id: "tracking-control-center-test",
           user_agent: "TrackingControlCenter/1.0",
         },

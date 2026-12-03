@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { proposalCampaignForResource } from "./scope";
 import { z } from "zod";
 import type { GoogleSearchClient } from "./client";
@@ -22,7 +23,7 @@ function scope(client: GoogleSearchClient, names: string[]) {
 function validAdGroup(client: GoogleSearchClient, name: string) { return new RegExp(`^customers/${client.id}/adGroups/\\d+$`).test(name); }
 function destinationUrl(url: string, planId: string, locale: string) {
   const value = new URL(url);
-  if (value.protocol !== "https:" || value.hostname !== "minberiaksa.org" || !value.pathname.startsWith(`/${locale}/`) || value.username || value.password) throw new Error("INVALID_SITE_DESTINATION");
+  if (value.protocol !== "https:" || value.hostname !== SITE_CONFIG.domain || !value.pathname.startsWith(`/${locale}/`) || value.username || value.password) throw new Error("INVALID_SITE_DESTINATION");
   value.searchParams.set("utm_source", "google"); value.searchParams.set("utm_medium", "cpc");
   value.searchParams.set("utm_campaign", `gs-${planId}`); value.searchParams.set("utm_content", locale);
   return value.toString();
@@ -45,7 +46,7 @@ export async function collectSearchImprovements(client: GoogleSearchClient, name
     const campaignKey = String(row.campaign.name).split(" | ")[1];
     const selectedCampaign=resources ? proposalCampaignForResource(proposal,resources,row.campaign.resourceName,row.campaign.name) : proposal.campaigns.find(c=>(c.country?c.locale+"-"+c.country:c.locale)===campaignKey);
     const locale=selectedCampaign?.locale;
-    if (!resources && !String(row.campaign.name).startsWith(`Minber ${planId} | `)) throw new Error("INVALID_RESOURCE_SCOPE");
+    if (!resources && !String(row.campaign.name).startsWith(`${SITE_CONFIG.shortName} ${planId} | `)) throw new Error("INVALID_RESOURCE_SCOPE");
     const matches = selectedCampaign?.adGroups.filter(g => g.name === row.adGroup.name) || [];
     if (!locale || matches.length !== 1) continue;
     const group = matches[0], destination = destinations.find(d => d.projectId === group.projectId && d.locale === locale);

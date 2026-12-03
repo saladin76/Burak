@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import type { CSSProperties } from "react";
 import type { WaqfCopy } from "@/lib/certificates/copy-defaults";
 import { giftFromLabel } from "@/lib/certificates/gift-label";
@@ -47,7 +48,7 @@ export interface WaqfCertificateSheetProps {
 const SANS = "var(--font-cairo), Cairo, sans-serif";
 const SERIF = "var(--font-amiri), Amiri, serif";
 const LATIN_SERIF = "Georgia, 'Times New Roman', var(--font-cairo), serif";
-const INK = "#10212B";
+const INK = "#002A3B";
 const RULE = "#b9b0a0";
 
 const label: CSSProperties = { fontFamily: SANS, fontSize: "clamp(8px,1.5cqw,13px)", fontWeight: 700, color: INK, whiteSpace: "nowrap" };
@@ -195,11 +196,9 @@ export default function WaqfCertificateSheet({
               <span style={{ width: "80%", borderBottom: `1px solid ${RULE}` }} />
               <span style={foot}>{copy.dateLabel}</span>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element -- the foundation's seal */}
-            <img src={asset("waqf-cert-seal-full.png")} alt="" aria-hidden="true" style={{ width: "17cqw", maxWidth: 150, height: "auto", justifySelf: "center" }} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- the foundation's mark as its seal */}
+            <img src={`${assetBase}${SITE_CONFIG.logo.mark}`} alt="" aria-hidden="true" style={{ width: "17cqw", maxWidth: 150, height: "auto", justifySelf: "center" }} />
             <div style={{ position: "relative", display: "grid", gap: "1.4cqw", justifyItems: "center" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- director's stamp and signature */}
-              <img src={asset("waqf-director-stamp.png")} alt="" aria-hidden="true" style={{ position: "absolute", bottom: "100%", left: "50%", transform: "translateX(-50%)", width: "30cqw", maxWidth: 210, height: "auto", marginBottom: "-1.6cqw", pointerEvents: "none" }} />
               <span style={foot}>{copy.directorLabel}</span>
               <span style={{ width: "80%", borderBottom: `1px solid ${RULE}` }} />
             </div>
@@ -214,7 +213,7 @@ export default function WaqfCertificateSheet({
           style={{ position: "relative", width: "100%", gridColumn: 2, aspectRatio: "845/1178", containerType: "inline-size", boxSizing: "border-box", display: "grid", alignContent: "center", justifyItems: "center", gap: details ? "2cqw" : "5.4cqw", padding: "5% 7%", textAlign: "center" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- the foundation's full logotype */}
-          <img src={asset("waqf-logo-full-hq.png")} alt="مؤسسة منبر الأقصى الدولية  Minber-i Aksâ Derneği" style={{ display: "block", width: "66cqw", maxWidth: 440, height: "auto", marginBottom: "1cqw" }} />
+          <img src={`${assetBase}${SITE_CONFIG.logo.ar}`} alt={`${SITE_CONFIG.name.ar} — ${SITE_CONFIG.contact.legalName}`} style={{ display: "block", width: "66cqw", maxWidth: 440, height: "auto", marginBottom: "1cqw" }} />
           {/* eslint-disable-next-line @next/next/no-img-element -- decorative rule */}
           <img src={asset("waqf-divider-rule-hq.png")} alt="" aria-hidden="true" style={{ display: "block", width: "80cqw", maxWidth: 480, height: "auto" }} />
           <p style={{ margin: 0, width: "92%", fontFamily: SANS, fontSize: "clamp(10px,2.9cqw,20px)", fontWeight: 700, lineHeight: 2.05, color: INK }}>{copy.aboutText}</p>

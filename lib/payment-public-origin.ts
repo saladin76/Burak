@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 /** Public payment redirects must never inherit the VPS's loopback request URL. */
 export function paymentPublicOrigin(requestUrl: string): string {
   const local = process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test";
@@ -18,5 +19,5 @@ export function paymentPublicOrigin(requestUrl: string): string {
       if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) return url.origin;
     } catch { /* Use the canonical site below. */ }
   }
-  return "https://minberiaksa.org";
+  return SITE_CONFIG.url;
 }

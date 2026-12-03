@@ -207,9 +207,9 @@ const FREQUENCY_LABEL_AR: Record<string, string> = { get DAILY() { return dt("ي
 /** One hue per cadence, reused by the cards, the stacked chart and the table badges. */
 const FREQUENCY_COLOR: Record<RecurringFrequency, string> = {
   DAILY: "#2c8b5d",
-  FRIDAY: "#d39a27",
-  MONTHLY: "#234a60",
-  RAMADAN: "#ab422f",
+  FRIDAY: "#C99A2E",
+  MONTHLY: "#005F80",
+  RAMADAN: "#007DA5",
 };
 const FREQUENCY_BADGE_CLASS: Record<RecurringFrequency, string> = {
   DAILY: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -1082,13 +1082,13 @@ function MonthlySubscriptionsDashboard() {
       name: dt("مشاريع"),
       value: stats?.campaignDonationsTotal ?? 0,
       count: stats?.campaignDonationsCount ?? 0,
-      color: "#295a75",
+      color: "#006A8C",
     },
     {
       name: dt("فئات"),
       value: stats?.categoryDonationsTotal ?? 0,
       count: stats?.categoryDonationsCount ?? 0,
-      color: "#6e818b",
+      color: "#5F8494",
     },
   ].filter((d) => d.value > 0 || d.count > 0);
 
@@ -1103,13 +1103,13 @@ function MonthlySubscriptionsDashboard() {
       name: dt("موقوفة"),
       value: stats?.pausedSubscriptionAmountUSD ?? 0,
       count: stats?.pausedSubscriptionCount ?? 0,
-      color: "#d39a27",
+      color: "#C99A2E",
     },
     {
       name: dt("ملغاة"),
       value: stats?.cancelledSubscriptionAmountUSD ?? 0,
       count: stats?.cancelledSubscriptionCount ?? 0,
-      color: "#6e818b",
+      color: "#5F8494",
     },
     {
       name: dt("تعذّر الخصم"),
@@ -1491,7 +1491,7 @@ function MonthlySubscriptionsDashboard() {
                             <Tooltip
                               contentStyle={{
                                 backgroundColor: "#fff",
-                                border: "1px solid #dde4e8",
+                                border: "1px solid #D6E6ED",
                                 borderRadius: "8px",
                                 boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
                               }}
@@ -1587,7 +1587,7 @@ function MonthlySubscriptionsDashboard() {
                             <Tooltip
                               contentStyle={{
                                 backgroundColor: "#fff",
-                                border: "1px solid #dde4e8",
+                                border: "1px solid #D6E6ED",
                                 borderRadius: "8px",
                                 boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
                               }}
@@ -1610,7 +1610,7 @@ function MonthlySubscriptionsDashboard() {
                             <Bar
                               yAxisId="amount"
                               dataKey={chartMetric}
-                              fill={chartMetric === "teamSupport" ? "#d39a27" : "#b04a2c"}
+                              fill={chartMetric === "teamSupport" ? "#C99A2E" : "#b04a2c"}
                               radius={[4, 4, 0, 0]}
                               maxBarSize={36}
                               name={chartMetric === "teamSupport" ? "دعم الفريق" : "الرسوم"}
@@ -1661,7 +1661,7 @@ function MonthlySubscriptionsDashboard() {
                           <Tooltip
                             contentStyle={{
                               backgroundColor: "#fff",
-                              border: "1px solid #dde4e8",
+                              border: "1px solid #D6E6ED",
                               borderRadius: "8px",
                               boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
                             }}
@@ -1688,9 +1688,9 @@ function MonthlySubscriptionsDashboard() {
                             dataKey={chartMetric === "amount" ? "amountUSD" : chartMetric}
                             stroke={
                               chartMetric === "amount"
-                                ? "#295a75"
+                                ? "#006A8C"
                                 : chartMetric === "teamSupport"
-                                  ? "#d39a27"
+                                  ? "#C99A2E"
                                   : "#b04a2c"
                             }
                             strokeWidth={2}
@@ -1748,7 +1748,7 @@ function MonthlySubscriptionsDashboard() {
                           <Tooltip
                             contentStyle={{
                               backgroundColor: "#fff",
-                              border: "1px solid #dde4e8",
+                              border: "1px solid #D6E6ED",
                               borderRadius: "8px",
                               boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
                             }}
@@ -1775,16 +1775,16 @@ function MonthlySubscriptionsDashboard() {
                             dataKey={chartMetric === "amount" ? "amountUSD" : chartMetric}
                             stroke={
                               chartMetric === "amount"
-                                ? "#295a75"
+                                ? "#006A8C"
                                 : chartMetric === "teamSupport"
-                                  ? "#d39a27"
+                                  ? "#C99A2E"
                                   : "#b04a2c"
                             }
                             fill={
                               chartMetric === "amount"
-                                ? "#83b2c9"
+                                ? "#8ACBDA"
                                 : chartMetric === "teamSupport"
-                                  ? "#ecc977"
+                                  ? "#EBCD7A"
                                   : "#e8a783"
                             }
                             fillOpacity={0.4}

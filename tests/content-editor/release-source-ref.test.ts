@@ -41,8 +41,8 @@ for (const scenario of ["default", "offline-reviewed", "explicit-branch", "branc
         '[[ ! -v APP_DIR ]] || { echo "APP_DIR leaked into the build" >&2; exit 92; }',
         '[[ "$BRANCH" == "$FIXTURE_TARGET" ]] || exit 93',
         // The verified wrapper supplies its already-fetched immutable source.
-        '[[ "$MINBER_REVIEWED_SOURCE_SHA" == "$BRANCH" ]] || exit 94',
-        '[[ "$(git rev-parse HEAD)" == "$MINBER_REVIEWED_SOURCE_SHA" ]] || exit 95',
+        '[[ "$APP_REVIEWED_SOURCE_SHA" == "$BRANCH" ]] || exit 94',
+        '[[ "$(git rev-parse HEAD)" == "$APP_REVIEWED_SOURCE_SHA" ]] || exit 95',
         'printf "build %s\\n" "$(git rev-parse HEAD)" >> "$FIXTURE_RECORD"',
         "mv .next .next-previous", "mkdir .next", "cp reviewed-marker .next/runtime",
       ].join("\n"));

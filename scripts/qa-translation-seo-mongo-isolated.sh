@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Temporary localhost MongoDB acceptance test. No production credentials.
 set -Eeuo pipefail
-ROOT=/root/minberiaksa
-QA_ROOT=/root/minber-media-recovery/translation-seo-mongo-qa
+ROOT=/root/burak
+QA_ROOT=/root/burak-media-recovery/translation-seo-mongo-qa
 BRANCH="fix/translation-seo-release-gates-20261107"
 die(){ printf 'BLOCKED: %s\n' "$*" >&2; exit 1; }
 test -d "$ROOT/.git" || die "Production checkout absent"
@@ -65,7 +65,7 @@ if (cd "$work" && env -i \
   HOME=/root PATH="$PATH" NODE_ENV=test NODE_OPTIONS=--max-old-space-size=4096 \
   QA_MONGO_ROOT="$QA_ROOT" MONGOMS_DOWNLOAD_DIR="$QA_ROOT/binaries" \
   MONGOMS_VERSION=8.0.28 MONGOMS_DISABLE_POSTINSTALL=1 \
-  DATABASE_URL='mongodb://127.0.0.1:27018/minber_qa_unreachable?serverSelectionTimeoutMS=500&connectTimeoutMS=500' \
+  DATABASE_URL='mongodb://127.0.0.1:27018/burak_qa_unreachable?serverSelectionTimeoutMS=500&connectTimeoutMS=500' \
   GOOGLE_CLIENT_ID=fixture-client GOOGLE_CLIENT_SECRET=fixture-secret \
   NEXTAUTH_SECRET=fixture-auth-secret NEXTAUTH_URL=http://127.0.0.1:3106 \
   ./node_modules/.bin/tsx scripts/qa-translation-seo-mongo-rehearsal.mjs \

@@ -11,7 +11,7 @@ import { collectSearchGrowth } from "../../lib/marketing/google-search/growth";
 const id = "507f1f77bcf86cd799439011", projectId = "507f1f77bcf86cd799439012";
 const request: SearchPlanRequest = { connectionId: id, prompt: "Winter donation campaign", locales: ["ar"], countries: ["TR"], projectIds: [projectId], dailyBudget: 10, containsEuPoliticalAdvertising: false };
 const proposal: SearchProposal = { summary: "Measured proposal", campaigns: [{ locale: "ar", name: "Winter", dailyBudgetMicros: 10000000, adGroups: [{ name: "Warmth", projectId, headlines: ["Warm winter", "Support families", "Donate today"], descriptions: ["Support the published winter project.", "Give through the foundation's website."], keywords: [{ text: "winter donation", matchType: "EXACT" }], negativeKeywords: ["jobs"], rationale: "Relevant published destination" }] }], expansion: [] };
-const destinations = [{ projectId, locale: "ar", title: "Winter", description: "Published description", url: "https://minberiaksa.org/ar/bagislar/winter" }];
+const destinations = [{ projectId, locale: "ar", title: "Winter", description: "Published description", url: "https://burakdernegi.org/ar/bagislar/winter" }];
 const operationInput = { customerId: "1234567890", planId: id, request, proposal, destinations, languages: { ar: "languageConstants/1019" }, locations: { TR: "geoTargetConstants/2792" } };
 test("Google Search creation has one budget allocation, paused campaigns, scoped destinations and unique temporary IDs", () => {
   const operations = buildSearchOperations(operationInput);
@@ -24,7 +24,7 @@ test("Google Search creation has one budget allocation, paused campaigns, scoped
   const names = rows.flatMap(row => Object.values(row).map(op => op.create.resourceName).filter(Boolean));
   assert.equal(new Set(names).size, names.length);
   const ad = rows.find(row => row.adGroupAdOperation)!.adGroupAdOperation.create.ad as { finalUrls: string[] };
-  const url = new URL(ad.finalUrls[0]); assert.equal(url.hostname, "minberiaksa.org"); assert.equal(url.searchParams.get("utm_campaign"), `gs-${id}`);
+  const url = new URL(ad.finalUrls[0]); assert.equal(url.hostname, "burakdernegi.org"); assert.equal(url.searchParams.get("utm_campaign"), `gs-${id}`);
   assert.equal(rows.some(row => row.remove), false);
 });
 test("Search plans refuse budget overflow, unselected languages/projects, long copy, duplicate copy and external destinations", () => {
@@ -119,7 +119,7 @@ test('automatic Search monitoring is opt-in, bounded to five owned keywords, and
 
 test('durable multilingual planning admits one worker and resumes without repeating completed languages', async () => {
   const planRequest = { ...request, locales: ['ar', 'en', 'tr'], dailyBudget: 30 };
-  let plan = { id, connectionId:id, status:'PLANNING',version:1,request:planRequest,proposal:{summary:'',campaigns:[] as SearchProposal['campaigns'],expansion:[]},evidence:{destinations:planRequest.locales.map(locale=>({...destinations[0],locale,url:`https://minberiaksa.org/${locale}/bagislar/winter`})),report:{currency:'USD',timezone:'Europe/Istanbul'},targeting:{languages:{ar:'languageConstants/1019',en:'languageConstants/1000',tr:'languageConstants/1037'},locations:{TR:'geoTargetConstants/2792'}},keywords:[],researchWarnings:[],completedLocales:[] as string[],summaries:[] as string[]},workLeaseToken:null as string|null,workLeaseUntil:null as Date|null,lastError:null as string|null };
+  let plan = { id, connectionId:id, status:'PLANNING',version:1,request:planRequest,proposal:{summary:'',campaigns:[] as SearchProposal['campaigns'],expansion:[]},evidence:{destinations:planRequest.locales.map(locale=>({...destinations[0],locale,url:`https://burakdernegi.org/${locale}/bagislar/winter`})),report:{currency:'USD',timezone:'Europe/Istanbul'},targeting:{languages:{ar:'languageConstants/1019',en:'languageConstants/1000',tr:'languageConstants/1037'},locations:{TR:'geoTargetConstants/2792'}},keywords:[],researchWarnings:[],completedLocales:[] as string[],summaries:[] as string[]},workLeaseToken:null as string|null,workLeaseUntil:null as Date|null,lastError:null as string|null };
   const generated:string[]=[];let failEnglish=true;
   const db={marketingPlatformConnection:{findFirst:async()=>({id})},googleSearchPlan:{findUnique:async()=>structuredClone(plan),updateMany:async({where,data}:{where:Record<string,unknown>;data:Record<string,unknown>})=>{
     if(where.version!==undefined&&where.version!==plan.version||where.status!==undefined&&where.status!==plan.status||where.workLeaseToken!==undefined&&where.workLeaseToken!==plan.workLeaseToken||where.OR&&plan.workLeaseUntil&&plan.workLeaseUntil.getTime()>Date.now())return {count:0};
@@ -143,7 +143,7 @@ test("weighted language/country plans preserve every micro and scope targeting, 
  assert.equal(allocations.length,4);assert.equal(allocations.reduce((sum,row)=>sum+row.dailyBudgetMicros,0),10000001);
  assert.equal(allocations.filter(row=>row.locale==="ar").reduce((sum,row)=>sum+row.dailyBudgetMicros,0),7000000);
  const next={...proposal,biddingStrategy:"MAXIMIZE_CLICKS" as const,cpcBidCeilingMicros:500000,minCampaignDailyBudgetMicros:1000000,campaigns:allocations.map(allocation=>({...proposal.campaigns[0],...allocation}))};
- const operations=buildSearchOperations({...operationInput,request:input,proposal:next,destinations:[...destinations,{...destinations[0],locale:"en",url:"https://minberiaksa.org/en/bagislar/winter"}],languages:{ar:"languageConstants/1019",en:"languageConstants/1000"},locations:{TR:"geoTargetConstants/2792",SA:"geoTargetConstants/2682"}}) as Record<string,Record<string,Record<string,unknown>>>[];
+ const operations=buildSearchOperations({...operationInput,request:input,proposal:next,destinations:[...destinations,{...destinations[0],locale:"en",url:"https://burakdernegi.org/en/bagislar/winter"}],languages:{ar:"languageConstants/1019",en:"languageConstants/1000"},locations:{TR:"geoTargetConstants/2792",SA:"geoTargetConstants/2682"}}) as Record<string,Record<string,Record<string,unknown>>>[];
  const campaigns=operations.filter(op=>op.campaignOperation).map(op=>op.campaignOperation.create);
  assert.equal(campaigns.length,4);assert.ok(campaigns.every(row=>row.status==="PAUSED"&&!row.maximizeConversions));assert.equal((campaigns[0].targetSpend as {cpcBidCeilingMicros:string}).cpcBidCeilingMicros,"500000");
  const locationOperations=operations.filter(op=>op.campaignCriterionOperation?.create.location);assert.equal(locationOperations.length,4);

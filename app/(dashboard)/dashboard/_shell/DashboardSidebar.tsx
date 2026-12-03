@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from "@/lib/site-config";
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
@@ -108,7 +109,7 @@ export function DashboardSidebar({
       {/* Brand bar */}
       <div className="h-16 flex items-center justify-between gap-2 px-4 border-b bg-burgundy shrink-0">
         <Link href="/dashboard" className="flex items-center gap-2 min-w-0">
-            <img src="/logo.webp" alt="" className="h-12 w-auto object-contain brightness-0 invert" />
+            <img src={SITE_CONFIG.logo.latinWhite} alt="" className="h-12 w-auto object-contain" />
           </Link>
         <button
           type="button"

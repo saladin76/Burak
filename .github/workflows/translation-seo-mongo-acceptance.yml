@@ -27,7 +27,7 @@ jobs:
     env:
       CI: 'true'
       MONGOMS_VERSION: '8.0.28'
-      MONGOMS_DOWNLOAD_DIR: /tmp/minber-translation-seo-mongo-qa/binaries
+      MONGOMS_DOWNLOAD_DIR: /tmp/burak-translation-seo-mongo-qa/binaries
       MONGOMS_DISABLE_POSTINSTALL: '1'
     steps:
       - uses: actions/checkout@v4
@@ -51,17 +51,17 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          ROOT=/tmp/minber-translation-seo-mongo-qa
+          ROOT=/tmp/burak-translation-seo-mongo-qa
           mkdir -p "$ROOT/worktrees" "$ROOT/tools" "$ROOT/binaries" "$ROOT/npm-cache"
           mkdir "$ROOT/worktrees/source"
           # Copy source, omitting Git internals. Do not use secrets from repo.
           tar -c --exclude=.git --exclude=node_modules -f - . | tar -x -C "$ROOT/worktrees/source"
           cd "$ROOT/worktrees/source"
           env -i HOME="$HOME" PATH="$PATH" NODE_ENV=test \
-            DATABASE_URL='mongodb://127.0.0.1:27018/minber_qa_unreachable?serverSelectionTimeoutMS=500' \
+            DATABASE_URL='mongodb://127.0.0.1:27018/burak_qa_unreachable?serverSelectionTimeoutMS=500' \
             npm ci --ignore-scripts --no-audit --no-fund
           env -i HOME="$HOME" PATH="$PATH" NODE_ENV=test \
-            DATABASE_URL='mongodb://127.0.0.1:27018/minber_qa_unreachable?serverSelectionTimeoutMS=500' \
+            DATABASE_URL='mongodb://127.0.0.1:27018/burak_qa_unreachable?serverSelectionTimeoutMS=500' \
             ./node_modules/.bin/prisma generate --schema prisma/schema.prisma
           cd "$ROOT/tools"
           printf '{"private":true,"type":"commonjs"}\n' > package.json
@@ -71,12 +71,12 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          ROOT=/tmp/minber-translation-seo-mongo-qa
+          ROOT=/tmp/burak-translation-seo-mongo-qa
           cd "$ROOT/worktrees/source"
           env -i HOME="$HOME" PATH="$PATH" NODE_ENV=test NODE_OPTIONS=--max-old-space-size=4096 \
             QA_MONGO_ROOT="$ROOT" MONGOMS_VERSION=8.0.28 \
             MONGOMS_DOWNLOAD_DIR="$ROOT/binaries" MONGOMS_DISABLE_POSTINSTALL=1 \
-            DATABASE_URL='mongodb://127.0.0.1:27018/minber_qa_unreachable?serverSelectionTimeoutMS=500' \
+            DATABASE_URL='mongodb://127.0.0.1:27018/burak_qa_unreachable?serverSelectionTimeoutMS=500' \
             GOOGLE_CLIENT_ID=fixture-client GOOGLE_CLIENT_SECRET=fixture-secret \
             NEXTAUTH_SECRET=fixture-auth-secret NEXTAUTH_URL=http://127.0.0.1:3106 \
             ./node_modules/.bin/tsx scripts/qa-translation-seo-mongo-rehearsal.mjs

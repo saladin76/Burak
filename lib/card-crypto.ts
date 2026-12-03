@@ -1,6 +1,6 @@
 import crypto from "crypto";
 const LEGACY_ALGO = "aes-256-cbc";
-const AAD = Buffer.from("minber:saved-card:v2");
+const AAD = Buffer.from("burak:saved-card:v2");
 function getKey(): Buffer {
  const configured=process.env.CARD_ENCRYPTION_KEY||process.env.NEXTAUTH_SECRET;
  if(!configured&&process.env.NODE_ENV==="production")throw new Error("CARD_ENCRYPTION_NOT_CONFIGURED");

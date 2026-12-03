@@ -756,7 +756,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
               </div>
 
               {donor ? (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, width: "fit-content", padding: "6px 12px", borderRadius: 999, background: "rgba(31,122,77,.1)", color: "var(--green)", fontSize: 12.5, fontWeight: 800 }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 6, width: "fit-content", padding: "6px 12px", borderRadius: 999, background: "rgba(86, 105, 58,.1)", color: "var(--green)", fontSize: 12.5, fontWeight: 800 }}>
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
@@ -806,7 +806,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
               </div>
 
               {method === "bank" && selectedBank ? (
-                <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(211,154,39,.4)", borderRadius: 10 }}>
+                <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.4)", borderRadius: 10 }}>
                   <b style={{ fontSize: 13.5 }}>{t("bankHeading")}</b>
                   <label style={{ display: "grid", gap: 6 }}>
                     <span style={{ fontSize: 11, fontWeight: 800, color: "var(--muted)" }}>{t("bank")}</span>
@@ -1005,7 +1005,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
             {requiresVerificationChoice ? <AlbarakaVerificationChoice value={verificationMode} onChange={setVerificationMode} disabled={submitting} invalid={!verificationMode && error === t("verificationRequired")} /> : method === "card" && (gateway === "PAYFOR" || (gateway === "ALBARAKA" && planFrequency)) ? <AlbarakaVerificationChoice value={gateway === "PAYFOR" ? "3D" : albarakaSecurityMode} onChange={() => {}} fixed /> : null}
 
             {belowMinimum ? (
-              <div role="alert" style={{ display: "grid", gap: 6, fontSize: 13, lineHeight: 1.7, fontWeight: 800, color: "var(--red)", padding: "10px 12px", background: "rgba(169,52,40,.06)", border: "1px solid rgba(169,52,40,.3)", borderRadius: 8 }}>
+              <div role="alert" style={{ display: "grid", gap: 6, fontSize: 13, lineHeight: 1.7, fontWeight: 800, color: "var(--red)", padding: "10px 12px", background: "rgba(0, 125, 165,.06)", border: "1px solid rgba(0, 125, 165,.3)", borderRadius: 8 }}>
                 {tGive("belowMinCheckout", { amount: minLabel })}
                 <Link href={miaPath("cart", locale)} style={{ color: "var(--deep)", textDecoration: "underline" }}>
                   {tGive("editInCart")}
@@ -1015,7 +1015,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
 
             {planFrequency && items.some(item => item.freqKey === "once") ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm leading-7 text-emerald-900">{mixedCartNotice(locale)}</p> : null}
             {planFrequency && nextChargeText ? (
-              <div className="pay-recurring-terms" style={{ display: "grid", gap: 2, fontSize: 12.5, lineHeight: 1.7, color: "var(--deep)", padding: "10px 12px", background: "var(--sand)", border: "1px solid rgba(211,154,39,.4)", borderRadius: 8 }}>
+              <div className="pay-recurring-terms" style={{ display: "grid", gap: 2, fontSize: 12.5, lineHeight: 1.7, color: "var(--deep)", padding: "10px 12px", background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.4)", borderRadius: 8 }}>
                 <b>{tCommon(planFrequency === "DAILY" ? "freqDaily" : planFrequency === "FRIDAY" ? "freqFriday" : "freqMonthly")}</b>
                 <span>{tRecurring("firstChargeToday", { cadence: tRecurring(planFrequency === "DAILY" ? "cadenceDaily" : planFrequency === "FRIDAY" ? "cadenceFriday" : "cadenceMonthly") })}</span>
                 <span>{recurringBillingPolicy(locale, planFrequency)}</span>
@@ -1028,10 +1028,10 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
                 type="submit"
                 disabled={submitting || !items.length || !pricingReady || belowMinimum}
                 className="pay-paypal"
-                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%", height: 52, border: 0, borderRadius: 8, background: "#FFC439", color: "#10212B", fontFamily: "inherit", fontWeight: 900, fontSize: 15, cursor: "pointer", boxShadow: "0 6px 16px rgba(255,196,57,.35)", boxSizing: "border-box", transition: "filter .18s ease, transform .18s ease" }}
+                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%", height: 52, border: 0, borderRadius: 8, background: "#FFC439", color: "#002A3B", fontFamily: "inherit", fontWeight: 900, fontSize: 15, cursor: "pointer", boxShadow: "0 6px 16px rgba(255,196,57,.35)", boxSizing: "border-box", transition: "filter .18s ease, transform .18s ease" }}
               >
                 <b style={{ fontStyle: "italic", fontWeight: 900, color: "#253B80", letterSpacing: "-.02em" }}>PayPal</b>
-                <span aria-hidden="true" style={{ width: 1, height: 20, background: "rgba(16,33,43,.2)" }} />
+                <span aria-hidden="true" style={{ width: 1, height: 20, background: "rgba(0, 42, 59,.2)" }} />
                 {submitting ? tSystem("processing") : t("ctaComplete")}
               </button>
             ) : (

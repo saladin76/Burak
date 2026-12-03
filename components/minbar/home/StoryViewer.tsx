@@ -368,7 +368,7 @@ const ctaStyle: React.CSSProperties = {
   padding: "12px 28px",
   borderRadius: 999,
   background: "#fff",
-  color: "#10212B",
+  color: "#002A3B",
   fontWeight: 900,
   fontSize: 14,
   textDecoration: "none",

@@ -9,8 +9,6 @@ import type { MinbarArticleDetail } from "@/lib/minbar/posts";
 import { contentToBlocks } from "@/lib/blog/rich-text";
 import ArticleCta from "./ArticleCta";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 
 /**
  * An article  ported from `Minbar/تفاصيل المقال.dc.html`.
@@ -292,8 +290,6 @@ export default function ArticleDetail({ article, ctaKey }: ArticleDetailProps) {
       <ArticleCta ctaKey={ctaKey} />
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

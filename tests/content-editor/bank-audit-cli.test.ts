@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 function run(fail = false) {
-  const dir = mkdtempSync(join(tmpdir(), "minberi-bank-audit-cli-"));
+  const dir = mkdtempSync(join(tmpdir(), "burak-bank-audit-cli-"));
   const state = join(dir, "state.json");
   const script = resolve("scripts/audit-bank-operations.ts");
   const preload = join(dir, "preload.cjs");

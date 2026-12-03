@@ -108,7 +108,7 @@ export default function ProjectHeroMedia({ images, coverFallbacks = [], title, i
         <ProjectImage sources={coverFallbacks} width={760} alt={imageAlt || title} loading="eager" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
       )}
 
-      <span aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(0deg, rgba(16,33,43,.6), rgba(16,33,43,0) 52%)" }} />
+      <span aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(0deg, rgba(0, 42, 59,.6), rgba(0, 42, 59,0) 52%)" }} />
       {children}
 
       {many ? (
@@ -135,7 +135,7 @@ export default function ProjectHeroMedia({ images, coverFallbacks = [], title, i
               />
             ))}
           </div>
-          <span aria-live="polite" className="pd-hero-count" style={{ position: "absolute", insetInlineEnd: 14, top: 14, padding: "4px 10px", borderRadius: 999, background: "rgba(16,33,43,.72)", color: "#fff", fontSize: 12, fontWeight: 900, pointerEvents: "none" }}>
+          <span aria-live="polite" className="pd-hero-count" style={{ position: "absolute", insetInlineEnd: 14, top: 14, padding: "4px 10px", borderRadius: 999, background: "rgba(0, 42, 59,.72)", color: "#fff", fontSize: 12, fontWeight: 900, pointerEvents: "none" }}>
             {/* Only the figures are isolated LTR  setting `direction` on the
                 badge itself would flip which side its inline-end is. */}
             <bdi dir="ltr">

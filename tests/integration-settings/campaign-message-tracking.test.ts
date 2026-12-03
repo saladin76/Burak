@@ -6,7 +6,7 @@ import { campaignsNeedingTrackedTemplate, resolveCommunicationCampaignId } from 
 
 const id = "6ada609ef5c859cf26ebba81";
 const campaign = { id, channel: "WHATSAPP" };
-const approved = "https://minberiaksa.org/tr/bagislar?utm_source=whatsapp&utm_medium=messaging&utm_campaign=whatsapp-campaign&channel=whatsapp&language={{1}}";
+const approved = "https://burakdernegi.org/tr/bagislar?utm_source=whatsapp&utm_medium=messaging&utm_campaign=whatsapp-campaign&channel=whatsapp&language={{1}}";
 
 test("a dedicated approved campaign button cannot borrow the donor-name body parameter", () => {
   const schema = [{ type: "BODY", text: "Hello {{1}}" }, { type: "BUTTONS", buttons: [{ type: "URL", url: approved.replace("{{1}}", "tr&utm_id={{1}}") }] }];
@@ -22,7 +22,7 @@ test("a dedicated approved campaign button cannot borrow the donor-name body par
 test("an attached companion link cannot conceal a shared static approved button", () => {
   assert.deepEqual(campaignsNeedingTrackedTemplate([
     { campaignId: id, url: approved.replace("{{1}}", "tr"), origin: "whatsapp-template" },
-    { campaignId: id, url: `https://minberiaksa.org/tr/bagislar?utm_medium=communication&utm_campaign=${id}` },
+    { campaignId: id, url: `https://burakdernegi.org/tr/bagislar?utm_medium=communication&utm_campaign=${id}` },
   ]), [id]);
   assert.deepEqual(campaignsNeedingTrackedTemplate([{ campaignId: id, url: approved, origin: "whatsapp-template" }]), []);
 });
@@ -49,7 +49,7 @@ test("the actual messaging URL keeps its approved prefix and language, then reso
 test("static, external, credential-bearing and conflicting approved buttons are not modified", () => {
   for (const url of [
     approved.replace("{{1}}", "tr"),
-    approved.replace("minberiaksa.org", "other.example"),
+    approved.replace("burakdernegi.org", "other.example"),
     approved.replace("language={{1}}", "t=secret&language={{1}}"),
     approved.replace("language={{1}}", "utm_id=another-campaign&language={{1}}"),
     approved.replace("language={{1}}", "language={{1}}&fixed=value"),
@@ -71,9 +71,9 @@ test("email and SMS outgoing donation links carry campaign IDs without tagging o
   assert.equal(url.searchParams.get("utm_source"), "email");
   assert.ok(tracked.includes('href="https://outside.example/donate"'));
   assert.ok(tracked.includes('href="/api/receipt?t=secret"'));
-  assert.ok(trackCampaignBody("Donate https://minberiaksa.org/tr/bagislar", { id, channel: "SMS" }).includes(`utm_id=${id}`));
+  assert.ok(trackCampaignBody("Donate https://burakdernegi.org/tr/bagislar", { id, channel: "SMS" }).includes(`utm_id=${id}`));
   for (const pathname of ["/ar/pay-zakat-to-palestine", "/tr/msharya-alqds-alwqfy", "/en/recurring-donation"]) {
-    assert.ok(trackCampaignBody(`https://minberiaksa.org${pathname}`, { id, channel: "SMS" }).includes(`utm_id=${id}`), pathname);
+    assert.ok(trackCampaignBody(`https://burakdernegi.org${pathname}`, { id, channel: "SMS" }).includes(`utm_id=${id}`), pathname);
   }
   assert.equal(trackCampaignBody(html, campaign), html, "approved WhatsApp body is not rewritten");
 });

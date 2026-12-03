@@ -16,7 +16,7 @@ export type GiftState = { configured: boolean; ready: boolean; value: GiftDraft 
 
 const NOTE_MAX = 90;
 const field: CSSProperties = { height: 42, padding: "0 12px", borderRadius: 8, border: "1px solid var(--border)", background: "#fff", fontFamily: "inherit", fontSize: 14, fontWeight: 700, color: "var(--deep)", width: "100%", boxSizing: "border-box" };
-const chip = (active: boolean): CSSProperties => ({ height: 36, padding: "0 10px", borderRadius: 999, border: `1px solid ${active ? "var(--gold)" : "var(--border)"}`, background: active ? "rgba(211,154,39,.14)" : "#fff", color: active ? "#8a5d16" : "var(--muted)", fontFamily: "inherit", fontWeight: 800, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, fontSize: 12.5 });
+const chip = (active: boolean): CSSProperties => ({ height: 36, padding: "0 10px", borderRadius: 999, border: `1px solid ${active ? "var(--gold)" : "var(--border)"}`, background: active ? "rgba(201, 154, 46,.14)" : "#fff", color: active ? "#8a5d16" : "var(--muted)", fontFamily: "inherit", fontWeight: 800, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, fontSize: 12.5 });
 const label: CSSProperties = { fontSize: 11.5, fontWeight: 900, color: "#8a5d16" };
 
 /**
@@ -50,8 +50,8 @@ export default function GiftFields({ onChange, showError, previewLine }: { onCha
   return (
     <div style={{ display: "grid", gap: 10, paddingTop: 14, borderTop: "1px solid var(--border)" }}>
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
-        style={{ display: "flex", alignItems: "center", gap: 11, padding: 12, borderRadius: 11, border: `1px solid ${open ? "rgba(211,154,39,.6)" : "var(--border)"}`, background: open ? "var(--sand)" : "#fff", cursor: "pointer", fontFamily: "inherit", width: "100%", textAlign: "start" }}>
-        <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(211,154,39,.16)", border: "1px solid rgba(211,154,39,.45)", flex: "0 0 auto" }}>
+        style={{ display: "flex", alignItems: "center", gap: 11, padding: 12, borderRadius: 11, border: `1px solid ${open ? "rgba(201, 154, 46,.6)" : "var(--border)"}`, background: open ? "var(--sand)" : "#fff", cursor: "pointer", fontFamily: "inherit", width: "100%", textAlign: "start" }}>
+        <span style={{ display: "grid", placeItems: "center", width: 36, height: 36, borderRadius: 9, background: "rgba(201, 154, 46,.16)", border: "1px solid rgba(201, 154, 46,.45)", flex: "0 0 auto" }}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8a5d16" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13" /><path d="M12 7S9.5 3.5 7.5 4.6C5.8 5.5 7 7 7 7M12 7s2.5-3.5 4.5-2.4C18.2 5.5 17 7 17 7" />
           </svg>
@@ -63,9 +63,9 @@ export default function GiftFields({ onChange, showError, previewLine }: { onCha
           </span>
         </span>
       </button>
-      {showError && configured && !ready ? <p role="alert" style={{ color: "#a93428", fontSize: 13, margin: 0 }}>{tGift("validationError")}</p> : null}
+      {showError && configured && !ready ? <p role="alert" style={{ color: "#007DA5", fontSize: 13, margin: 0 }}>{tGift("validationError")}</p> : null}
       {open ? (
-        <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(211,154,39,.42)", borderRadius: 11 }}>
+        <div style={{ display: "grid", gap: 12, padding: 16, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.42)", borderRadius: 11 }}>
           <span style={{ display: "grid", gap: 5 }}>
             <span style={label}>{tCart("giftRecipientName")}</span>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tCart("certNamePh")} style={field} />
@@ -92,7 +92,7 @@ export default function GiftFields({ onChange, showError, previewLine }: { onCha
             <input value={note} onChange={(e) => setNote(e.target.value.slice(0, NOTE_MAX))} maxLength={NOTE_MAX} placeholder={tCart("writeYourMessagePh")} style={field} />
           </span>
           {ready ? (
-            <span style={{ display: "grid", gap: 6, padding: "12px 14px", background: "#fff", border: "1px solid rgba(31,122,77,.35)", borderInlineStart: "3px solid var(--green)", borderRadius: 8 }}>
+            <span style={{ display: "grid", gap: 6, padding: "12px 14px", background: "#fff", border: "1px solid rgba(86, 105, 58,.35)", borderInlineStart: "3px solid var(--green)", borderRadius: 8 }}>
               <span style={{ fontSize: 11, fontWeight: 900, color: "var(--green)" }}>{tCart("certPreview")}</span>
               <b style={{ fontSize: 13.5, lineHeight: 1.6 }}>{tCart("inNameOf", { name })}</b>
               <span style={{ fontSize: 12.5, lineHeight: 1.75, color: "var(--muted)" }}>{note || previewLine}</span>

@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import type { TReaderDocument } from "@usewaypoint/email-builder";
 import { dt } from "@/lib/dashboard/i18n";
 
@@ -218,7 +219,7 @@ export function defaultDocument(): EmailDocument {
     [ctaId]: {
       type: "Button",
       data: {
-        props: { text: dt("زيارة الموقع"), url: "https://minberiaksa.org", buttonStyle: "rectangle" },
+        props: { text: dt("زيارة الموقع"), url: SITE_CONFIG.url, buttonStyle: "rectangle" },
         style: {
           padding: { top: 8, bottom: 32, right: 24, left: 24 },
           backgroundColor: "#FA5D17",

@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import "server-only";
 import crypto from "node:crypto";
 import type { Prisma } from "@prisma/client";
@@ -54,7 +55,7 @@ export async function deliverWaqfGifts(donationId: string, options: { approvalBl
   if (!docs) return result;
   const locale = docs.locale;
   const m: Record<string, string> = { ...giftMessages(locale), emailAttachment: attachmentLine(locale) };
-  const base = paymentPublicOrigin("https://minberiaksa.org");
+  const base = paymentPublicOrigin(SITE_CONFIG.url);
   const sendConfig = await resolveTriggerSendConfig();
   const emailSender = resolveTriggerSender(sendConfig, "EMAIL", { locale, purpose: "TRANSACTIONAL" });
   const whatsappSender = resolveTriggerSender(sendConfig, "WHATSAPP", { locale, purpose: "TRANSACTIONAL" });

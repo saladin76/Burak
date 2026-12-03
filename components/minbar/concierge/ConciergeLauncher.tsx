@@ -1,4 +1,5 @@
 "use client";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -315,7 +316,7 @@ export default function ConciergeLauncher() {
                   <p className="cg-bubble">{t("errorGeneric")}</p>
                   <div className="cg-actions">
                     <button type="button" className="cg-chip" onClick={() => act({ type: "navigate", label: t("a_projects"), route: "projects" })}>{t("a_projects")}</button>
-                    <button type="button" className="cg-chip" onClick={() => act({ type: "navigate", label: t("a_zakat_page"), route: "zakat" })}>{t("a_zakat_page")}</button>
+                    <button type="button" className="cg-chip" onClick={() => act({ type: "navigate", label: t("a_zakat_page"), route: "zakatCalculator" })}>{t("a_zakat_page")}</button>
                     <button type="button" className="cg-chip" onClick={() => act({ type: "navigate", label: t("a_waqf_page"), route: "waqf" })}>{t("a_waqf_page")}</button>
                     <button type="button" className="cg-chip" onClick={() => act({ type: "navigate", label: t("a_recurring_page"), route: "recurring" })}>{t("a_recurring_page")}</button>
                   </div>
@@ -396,6 +397,6 @@ function SparkGlyph() {
 function ConciergeLogo({ onDark = false }: { onDark?: boolean }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/logometaminber.avif" alt="" width={22} height={22} className={`cg-logo${onDark ? " cg-logo-on-dark" : ""}`} aria-hidden="true" />
+    <img src={SITE_CONFIG.logo.mark} alt="" width={22} height={22} className={`cg-logo${onDark ? " cg-logo-on-dark" : ""}`} aria-hidden="true" />
   );
 }

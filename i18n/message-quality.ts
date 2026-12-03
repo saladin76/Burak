@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 type MessageValue = string | number | boolean | null | MessageObject | MessageValue[];
 export type MessageObject = { [key: string]: MessageValue };
 
@@ -74,7 +75,7 @@ const AR_CORRECTIONS: CorrectionMap = {
   "CampaignsSlider.sharesMode": "أسهم  {currency}{price} للسهم",
   "QuickDonate.hadithQuote": "قال رسول الله ﷺ",
   "QuickDonate.customAmount": "أو أدخل مبلغًا مخصصًا",
-  "Footer.description": "مؤسسة منبر الأقصى الدولية الدولية للتضامن جمعية عاملة للنفع العام، تقف إلى جانب المحتاجين منذ عام 1961 في مجالات الصحة والإغاثة العاجلة والاستجابة للكوارث والتعليم.",
+  "Footer.description": SITE_CONFIG.description.ar,
   "AboutUs.ctaTitle": "كن جزءًا من التغيير",
   "AboutUs.ctaDesc": "انضم إلينا في رحلتنا لبناء مستقبل أفضل للأطفال حول العالم.",
   "ContactUs.successMessage": "شكرًا لتواصلك معنا، سنرد عليك قريبًا.",
@@ -87,14 +88,14 @@ const AR_CORRECTIONS: CorrectionMap = {
 const EN_CORRECTIONS: CorrectionMap = {
   "Navbar.donate": "Donate Now",
   "HomePage.donationCategories": "Donation Areas",
-  "HomePage.faq2Question": "Is volunteering with the Minberiaksa team paid?",
+  "HomePage.faq2Question": "Is volunteering with our team paid?",
   "HomePage.featuredProjects": "Featured Projects",
   "HomePage.weHelp": "We Help",
   "HomePage.latestNews": "Latest News",
   "CampaignsSlider.sharesMode": "Shares  {currency}{price} per share",
   "QuickDonate.description": "Make your giving continuous and help change the lives of people in need. Your monthly commitment increases the impact of every donation and sustains our charitable work.",
   "QuickDonate.monthlyCommitment": "Commit to a Monthly Donation",
-  "Footer.description": "Minberiaksa International Solidarity Association is a public-benefit association that has stood beside people in need since 1961, working in healthcare, emergency relief, disaster response and education.",
+  "Footer.description": SITE_CONFIG.description.en,
   "Campaign.campaignStats": "Project Statistics",
   "Campaign.notFound": "Project not found",
   "Campaign.campaignNotFound": "Project Not Found",
@@ -265,7 +266,7 @@ const DE_CORRECTIONS: CorrectionMap = {
   "CampaignsSlider.showMore": "Weitere Projekte anzeigen",
   "CampaignsSlider.loadingMore": "Wird geladen…",
   "CampaignsSlider.loadError": "Projekte konnten nicht geladen werden. Bitte versuche es erneut.",
-  "QuickDonate.associationName": "Minberiaksa Hilfs- und Solidaritätsverein",
+  "QuickDonate.associationName": SITE_CONFIG.name.de,
   "QuickDonate.hadithQuote": "Der Gesandte Allahs ﷺ sagte",
   "QuickDonate.hadithText": "Die beste Spende ist die, die dauerhaft ist, selbst wenn sie klein ist.",
   "QuickDonate.description": "Mache deine Spende dauerhaft und hilf, das Leben bedürftiger Menschen zu verändern. Deine monatliche Unterstützung stärkt die Wirkung jeder Spende und macht unsere Hilfe nachhaltiger.",
@@ -287,7 +288,7 @@ const DE_CORRECTIONS: CorrectionMap = {
   "QuickDonate.stat3": "Jahre des Gebens",
   "QuickDonate.stat4": "Transparenzrate",
   "Footer.aboutUsDesc1": "Ein gemeinnützig tätiger Solidaritätsverein, im Dienst seit 1961.",
-  "Footer.description": "Der Minberiaksa Internationale Solidaritätsverein ist ein gemeinnützig tätiger Verein, der seit 1961 Menschen in Not zur Seite steht  im Gesundheitswesen, in der Nothilfe, in der Katastrophenhilfe und in der Bildung.",
+  "Footer.description": SITE_CONFIG.description.de,
   "Footer.messageTitle": "Sende uns eine Nachricht",
   "Footer.messageDesc": "Hast du eine Frage oder einen Vorschlag? Kontaktiere uns, wir melden uns bald bei dir.",
   "Footer.messagePlaceholder": "Schreibe deine Nachricht hier...",
@@ -306,7 +307,7 @@ const DE_CORRECTIONS: CorrectionMap = {
   "Footer.quickLinks": "Schnellzugriff",
   "Footer.categories": "Kampagnen",
   "Footer.contactUs": "Kontakt",
-  "Footer.copyright": "© {year} Minberiaksa. Alle Rechte vorbehalten.",
+  "Footer.copyright": `© {year} ${SITE_CONFIG.name.de}. Alle Rechte vorbehalten.`,
   "Footer.developedBy": "Entwickelt 2026",
   "Campaign.campaignStats": "Projektstatistiken",
   "Campaign.notFound": "Projekt nicht gefunden",

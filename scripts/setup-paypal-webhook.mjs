@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { loadReleaseModule } from "./release-metadata-runtime.mjs";
 const { loadEnvConfig } = createRequire(import.meta.url)("@next/env");
 loadEnvConfig(process.cwd(), false);
-const url = "https://minberiaksa.org/api/webhooks/paypal";
+const url = "https://burakdernegi.org/api/webhooks/paypal";
 if (!process.argv.includes("--apply")) {
   console.log(JSON.stringify({ readOnly: true, url, providerCalls: 0, paymentCaptures: 0, donorMessages: 0 }));
 } else {

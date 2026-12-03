@@ -166,9 +166,9 @@ export default function DonationFailedPage() {
             again is one step, not a hunt through the advice below. */}
         <section
           id="donate-again"
-          className="scroll-mt-6 rounded-2xl border-2 border-[#A5243D]/30 bg-white shadow-xl shadow-[#A5243D]/10 ring-4 ring-[#A5243D]/5 overflow-hidden"
+          className="scroll-mt-6 rounded-2xl border-2 border-[#007DA5]/30 bg-white shadow-xl shadow-[#007DA5]/10 ring-4 ring-[#007DA5]/5 overflow-hidden"
         >
-          <div className="bg-gradient-to-br from-[#A5243D] to-[#7D1830] px-5 py-4 sm:px-7 sm:py-5 text-white">
+          <div className="bg-gradient-to-br from-[#007DA5] to-[#7D1830] px-5 py-4 sm:px-7 sm:py-5 text-white">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
               {t("alternate.badge")}
@@ -319,7 +319,7 @@ export default function DonationFailedPage() {
           <p className="mt-3 text-white/70 text-xs sm:text-sm">{t("reassurance")}</p>
           <a
             href={route === "alternate" ? "#donate-again" : "#retry-here"}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#A5243D] shadow-lg shadow-rose-900/25 transition-transform hover:-translate-y-0.5"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#007DA5] shadow-lg shadow-rose-900/25 transition-transform hover:-translate-y-0.5"
           >
             <ShieldCheck className="w-4 h-4" />
             {route === "alternate" ? t("alternate.cta") : t("retry.title")}
@@ -387,7 +387,7 @@ export default function DonationFailedPage() {
                     <span
                       className={`shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold mt-0.5 ${
                         idx === 0
-                          ? "bg-[#A5243D] text-white"
+                          ? "bg-[#007DA5] text-white"
                           : "bg-gray-200 text-gray-600"
                       }`}
                     >
@@ -424,9 +424,9 @@ export default function DonationFailedPage() {
 
         {/* ───────────── Donation summary + Retry ────────────────────────── */}
         {!loading && donation && (
-          <Card id="retry-here" className="scroll-mt-6 p-5 sm:p-7 border-2 border-[#A5243D]/20 bg-gradient-to-br from-[#A5243D]/5 to-white">
+          <Card id="retry-here" className="scroll-mt-6 p-5 sm:p-7 border-2 border-[#007DA5]/20 bg-gradient-to-br from-[#007DA5]/5 to-white">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-9 h-9 rounded-lg bg-[#A5243D]/10 text-[#A5243D] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-lg bg-[#007DA5]/10 text-[#007DA5] flex items-center justify-center">
                 <RefreshCw className="w-4.5 h-4.5" />
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-gray-900">{t("retry.title")}</h3>
@@ -451,7 +451,7 @@ export default function DonationFailedPage() {
                 </div>
                 <Badge
                   variant="outline"
-                  className="border-[#A5243D]/30 text-[#A5243D] bg-[#A5243D]/5"
+                  className="border-[#007DA5]/30 text-[#007DA5] bg-[#007DA5]/5"
                 >
                   {isMonthly ? t("retry.monthly") : t("retry.oneTime")}
                 </Badge>
@@ -480,7 +480,7 @@ export default function DonationFailedPage() {
               onClick={handleRetry}
               disabled={retrying}
               size="lg"
-              className="w-full sm:w-auto bg-[#A5243D] hover:bg-[#7D1830] text-white font-semibold gap-2 px-6"
+              className="w-full sm:w-auto bg-[#007DA5] hover:bg-[#7D1830] text-white font-semibold gap-2 px-6"
             >
               {retrying ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -496,12 +496,12 @@ export default function DonationFailedPage() {
 
         {/* Even without a donationId, give the user a path forward */}
         {!loading && !donation && (
-          <Card className="p-5 sm:p-7 text-center border-2 border-[#A5243D]/20 bg-[#A5243D]/5">
+          <Card className="p-5 sm:p-7 text-center border-2 border-[#007DA5]/20 bg-[#007DA5]/5">
             <h3 className="text-lg font-bold text-gray-900 mb-2">{t("noDonation.title")}</h3>
             <p className="text-sm text-gray-600 mb-5">{t("noDonation.description")}</p>
             <Link
               href={`/${slugFor("projects", locale)}`}
-              className="inline-flex items-center gap-2 bg-[#A5243D] hover:bg-[#7D1830] text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-colors"
+              className="inline-flex items-center gap-2 bg-[#007DA5] hover:bg-[#7D1830] text-white font-semibold text-sm px-5 py-2.5 rounded-full transition-colors"
             >
               {t("noDonation.cta")}
               <Arrow className="w-4 h-4" />

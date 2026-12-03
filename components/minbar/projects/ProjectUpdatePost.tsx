@@ -1,4 +1,5 @@
 "use client";
+import { SITE_CONFIG, siteName } from "@/lib/site-config";
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -17,7 +18,6 @@ const FOLD_AT = 320;
 
 export default function ProjectUpdatePost({ update, projectTitle }: { update: MinbarProjectUpdate; projectTitle: string }) {
   const locale = useLocale();
-  const tCommon = useTranslations("common");
   const tExtras = useTranslations("ProjectExtras");
   const [open, setOpen] = useState(false);
 
@@ -27,14 +27,14 @@ export default function ProjectUpdatePost({ update, projectTitle }: { update: Mi
   const date = new Intl.DateTimeFormat(withLatn(locale), { year: "numeric", month: "long", day: "numeric" }).format(posted);
 
   return (
-    <article style={{ display: "grid", gap: 14, padding: 18, background: "#fff", border: "1px solid var(--border)", borderRadius: 14, boxShadow: "0 1px 2px rgba(16,33,43,.04)" }}>
+    <article style={{ display: "grid", gap: 14, padding: 18, background: "#fff", border: "1px solid var(--border)", borderRadius: 14, boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}>
       <header style={{ display: "flex", alignItems: "center", gap: 11 }}>
         <span
           aria-hidden="true"
-          style={{ flex: "0 0 auto", width: 42, height: 42, borderRadius: "50%", border: "1px solid rgba(211,154,39,.45)", background: "#fff center/70% no-repeat url('/minbar/assets/logo-mark.png')" }}
+          style={{ flex: "0 0 auto", width: 42, height: 42, borderRadius: "50%", border: "1px solid rgba(201, 154, 46,.45)", background: `#fff center/70% no-repeat url('${SITE_CONFIG.logo.mark}')` }}
         />
         <span style={{ display: "grid", gap: 1, minWidth: 0 }}>
-          <b style={{ fontSize: 14.5, lineHeight: 1.4 }}>{tCommon("orgOfficialName")}</b>
+          <b style={{ fontSize: 14.5, lineHeight: 1.4 }}>{siteName(locale)}</b>
           <time dateTime={update.createdAt} style={{ fontSize: 12, fontWeight: 700, color: "var(--muted)" }}>
             {date} · {tExtras("updateBadge")}
           </time>

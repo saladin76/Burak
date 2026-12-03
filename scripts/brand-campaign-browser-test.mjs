@@ -23,7 +23,7 @@ const bundle = await build({ stdin: { contents: `import React,{useState} from "r
 const css = (await postcss([tailwindcss({ ...require("../tailwind.config.ts").default, content: [{ raw: await readFile("app/[locale]/auth/signin/page.tsx", "utf8"), extension: "tsx" }, "app/(dashboard)/dashboard/communication/campaigns/**/*.tsx", "components/dashboard/**/*.tsx", "components/ui/*.tsx"] })]).process("@tailwind base;@tailwind components;@tailwind utilities;", { from: undefined })).css;
 const theme = (await readFile("app/[locale]/globals.css", "utf8")).match(/:root\s*\{[\s\S]*?\}/)?.[0] || "";
 const files = {
-  "/brand/minber-logo-full.webp": { type: "image/webp", data: await readFile("public/brand/minber-logo-full.webp") },
+  "/brand/burak-logo.svg": { type: "image/svg+xml", data: await readFile("public/brand/burak-logo.svg") },
   "/icon.png": { type: "image/png", data: await readFile("app/icon.png") },
   "/favicon.ico": { type: "image/x-icon", data: await readFile("app/favicon.ico") },
   "/ar.woff2": { type: "font/woff2", data: await readFile("public/fonts/cairo/cairo-200-1000-arabic-714d40cf.woff2") },

@@ -1,3 +1,4 @@
+import { siteName } from "@/lib/site-config";
 import LegacyMessages from "@/components/minbar/LegacyMessages";
 import { buildManagedPageMetadata } from "@/lib/content-editor/page-seo";
 import type { Metadata } from "next";
@@ -10,38 +11,39 @@ import { LOCALE_SEO, type Locale } from "@/lib/seo";
  * worse for search than the English fallback.
  */
 type PageSeo = { title: string; description: string };
+const n = siteName;
 const BANK_TRANSFER_SEO: { en: PageSeo } & Partial<Record<Locale, PageSeo>> = {
   ar: {
-    title: "التبرع عبر التحويل البنكي | مؤسسة منبر الأقصى الدولية",
-    description: "اطّلع على حسابات مؤسسة منبر الأقصى الدولية البنكية وتبرع بأمان عبر التحويل البنكي لدعم المشاريع الإنسانية والطبية والتعليمية.",
+    title: `التبرع عبر التحويل البنكي | ${n("ar")}`,
+    description: `اطّلع على الحسابات البنكية لـ${n("ar")} وتبرع بأمان عبر التحويل البنكي لدعم مشاريع القدس وغزة.`,
   },
   en: {
-    title: "Donate by Bank Transfer | Minberiaksa",
-    description: "View Minberiaksa bank accounts and complete your donation safely by bank transfer to support humanitarian, medical, and educational projects.",
+    title: `Donate by Bank Transfer | ${n("en")}`,
+    description: `View the ${n("en")} bank accounts and complete your donation safely by bank transfer to support our projects for Al-Quds and Gaza.`,
   },
   fr: {
-    title: "Faire un don par virement bancaire | Minberiaksa",
-    description: "Consultez les comptes bancaires de Minberiaksa et effectuez votre don en toute sécurité par virement bancaire pour soutenir nos projets humanitaires.",
+    title: `Faire un don par virement bancaire | ${n("fr")}`,
+    description: `Consultez les comptes bancaires de la ${n("fr")} et effectuez votre don en toute sécurité par virement bancaire.`,
   },
   tr: {
-    title: "Banka Havalesi ile Bağış | Minberiaksa Derneği",
-    description: "Minberiaksa Derneği banka hesaplarını görüntüleyin ve insani, tıbbi ve eğitim projelerine güvenle havale yoluyla bağış yapın.",
+    title: `Banka Havalesi ile Bağış | ${n("tr")}`,
+    description: `${n("tr")} banka hesaplarını görüntüleyin ve projelerimize güvenle havale yoluyla bağış yapın.`,
   },
   id: {
-    title: "Donasi melalui Transfer Bank | Minberiaksa",
-    description: "Lihat rekening bank Minberiaksa dan selesaikan donasi Anda dengan aman melalui transfer bank untuk mendukung program kemanusiaan.",
+    title: `Donasi melalui Transfer Bank | ${n("id")}`,
+    description: `Lihat rekening bank ${n("id")} dan selesaikan donasi Anda dengan aman melalui transfer bank.`,
   },
   pt: {
-    title: "Doar por transferência bancária | Minberiaksa",
-    description: "Veja as contas bancárias da Minberiaksa e conclua a sua doação com segurança por transferência bancária para apoiar projetos humanitários.",
+    title: `Doar por transferência bancária | ${n("pt")}`,
+    description: `Veja as contas bancárias da ${n("pt")} e conclua a sua doação com segurança por transferência bancária.`,
   },
   es: {
-    title: "Donar por transferencia bancaria | Minberiaksa",
-    description: "Consulta las cuentas bancarias de Minberiaksa y completa tu donación de forma segura mediante transferencia bancaria para apoyar proyectos humanitarios.",
+    title: `Donar por transferencia bancaria | ${n("es")}`,
+    description: `Consulta las cuentas bancarias de la ${n("es")} y completa tu donación de forma segura mediante transferencia bancaria.`,
   },
   de: {
-    title: "Per Banküberweisung spenden | Minberiaksa",
-    description: "Sieh dir die Bankkonten von Minberiaksa an und schließe deine Spende sicher per Banküberweisung ab, um humanitäre Projekte zu unterstützen.",
+    title: `Per Banküberweisung spenden | ${n("de")}`,
+    description: `Sieh dir die Bankkonten der ${n("de")} an und schließe deine Spende sicher per Banküberweisung ab.`,
   },
 };
 

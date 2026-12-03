@@ -8,8 +8,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { miaPath } from "@/lib/minbar/routes";
 import type { MinbarProject, MinbarProjectComment, MinbarProjectUpdate } from "@/lib/minbar/projects";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 import { ArrowGlyph } from "@/components/minbar/home/TopSections";
 import DonationPanel from "./DonationPanel";
 import ProjectHeroMedia from "./ProjectHeroMedia";
@@ -136,7 +134,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
           <div className="pd-project-main" style={{ display: "grid", gap: 18, minWidth: 0 }}>
             <ProjectHeroMedia images={project.images.length ? project.images : project.image ? [project.image] : []} coverFallbacks={project.coverFallbacks} title={project.title} imageAlt={project.imageAlt}>
               {project.regionLabel ? (
-                <span style={{ position: "absolute", insetInlineStart: 16, top: 16, display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 13px", borderRadius: 999, background: "rgba(16,33,43,.78)", color: "#fff", fontSize: 12, fontWeight: 900 }}>
+                <span style={{ position: "absolute", insetInlineStart: 16, top: 16, display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 13px", borderRadius: 999, background: "rgba(0, 42, 59,.78)", color: "#fff", fontSize: 12, fontWeight: 900 }}>
                   <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                   {project.regionLabel}
                 </span>
@@ -150,7 +148,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
                 {summary !== project.text && !showFullSummary ? (
                   <>
                     {" "}
-                    <button type="button" onClick={() => setShowFullSummary(true)} style={{ border: 0, background: "transparent", padding: 0, font: "inherit", fontWeight: 800, color: "var(--red, #a5243d)", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                    <button type="button" onClick={() => setShowFullSummary(true)} style={{ border: 0, background: "transparent", padding: 0, font: "inherit", fontWeight: 800, color: "var(--red, #007DA5)", cursor: "pointer", textDecoration: "underline", textUnderlineOffset: 3 }}>
                       {tCommon("readMore")}
                     </button>
                   </>
@@ -163,7 +161,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
                       key={category.id}
                       /* By id: the category route resolves it to the canonical, localised page. */
                       href={`/${locale}/category/${category.id}`}
-                      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 999, border: "1px solid rgba(211,154,39,.5)", background: "var(--sand)", color: "#8a5d16", fontSize: 12.5, fontWeight: 900 }}
+                      style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 12px", borderRadius: 999, border: "1px solid rgba(201, 154, 46,.5)", background: "var(--sand)", color: "#8a5d16", fontSize: 12.5, fontWeight: 900 }}
                     >
                       <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                       {category.label}
@@ -271,19 +269,19 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
               ))}
             </div>
 
-            <Link href={miaPath("zakat", locale)} className="pd-cross pd-cross--zakat" style={{ display: "grid", gap: 7, padding: "20px 22px", borderRadius: 12, background: "linear-gradient(to left, #14603C, #1F7A4D)", color: "#fff" }}>
+            <Link href={miaPath("zakatCalculator", locale)} className="pd-cross pd-cross--zakat" style={{ display: "grid", gap: 7, padding: "20px 22px", borderRadius: 12, background: "linear-gradient(to left, #46572F, #56693A)", color: "#fff" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11.5, fontWeight: 900, letterSpacing: ".06em", color: "#C9EAD6" }}>
                 <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                 {tNav("zakat")}
               </span>
               <b style={{ color: "#fff", fontSize: 17, lineHeight: 1.5 }}>{tHome("zakatBannerTitle")}</b>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13.5, fontWeight: 800, color: "#F2D9A4" }}>
-                {tCommon("zakatToPalestine")}
+                {tCommon("zakatCalculator")}
                 <ArrowGlyph />
               </span>
             </Link>
 
-            <Link href={miaPath("waqf", locale)} style={{ display: "grid", gap: 7, padding: "20px 22px", borderRadius: 12, background: "var(--sand)", border: "1px solid rgba(211,154,39,.5)" }}>
+            <Link href={miaPath("waqf", locale)} style={{ display: "grid", gap: 7, padding: "20px 22px", borderRadius: 12, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.5)" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11.5, fontWeight: 900, letterSpacing: ".06em", color: "#8a5d16" }}>
                 <span aria-hidden="true" style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                 {tNav("waqf")}
@@ -322,7 +320,7 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
                     width={360}
                     style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
                   />
-                  <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(16,33,43,.95) 28%, rgba(16,33,43,.2) 74%)" }} />
+                  <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(0, 42, 59,.95) 28%, rgba(0, 42, 59,.2) 74%)" }} />
                   <span style={{ position: "relative", marginTop: "auto", display: "grid", gap: 7, padding: 18 }}>
                     {item.regionLabel ? <span style={{ fontSize: 11.5, fontWeight: 900, color: "#F2D9A4" }}>{item.regionLabel}</span> : null}
                     <b style={{ color: "#fff", fontSize: 17, lineHeight: 1.45 }}>{item.title}</b>
@@ -335,8 +333,6 @@ export default function ProjectDetail({ project, updates, gallery, related, dono
       ) : null}
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

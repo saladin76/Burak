@@ -30,7 +30,7 @@ for (const mode of ["production", "production-local", "inherited", "missing", "n
       const script = join(dir, "scripts/vps-cron-run.sh");
       // Keep infrastructure locks inside this fixture, including executors
       // where /tmp is unavailable; exercise the actual HTTP/env/lease logic.
-      await writeFile(script, (await readFile("scripts/vps-cron-run.sh", "utf8")).replace("/tmp/minberiaksa-cron", join(dir, "minberiaksa-cron")));
+      await writeFile(script, (await readFile("scripts/vps-cron-run.sh", "utf8")).replace("/tmp/burak-cron", join(dir, "burak-cron")));
       if (mode !== "missing") {
         await writeFile(join(dir, ".env"), 'CRON_SECRET="wrong-base-fixture"\n');
         await writeFile(join(dir, ".env.production"), 'CRON_SECRET="production-$CRON_TEST_SUFFIX"\n');

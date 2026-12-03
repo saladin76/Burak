@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/options";
@@ -30,7 +31,7 @@ export async function GET(request: NextRequest) {
       if (request.nextUrl.searchParams.get("report") === "1") {
         const connection = await prisma.marketingPlatformConnection.findFirst({ where: { id: plan.connectionId, platform: "GOOGLE_ADS", enabled: true } });
         if (!connection) return response({ error: "ACCOUNT_NOT_AVAILABLE" }, 409);
-        const report = await fetchGoogleAdsReport(searchCredentials(connection), { range: "28d" }, fetch, new Date(), (plan.resources as {campaigns?:string[]}|null)?.campaigns || `Minber ${plan.id} | `);
+        const report = await fetchGoogleAdsReport(searchCredentials(connection), { range: "28d" }, fetch, new Date(), (plan.resources as {campaigns?:string[]}|null)?.campaigns || `${SITE_CONFIG.shortName} ${plan.id} | `);
         const [ledger, growth] = await Promise.all([
           searchPlanRevenue(plan.id, searchReportWindow(report.period, report.timezone)),
           (async (): Promise<SearchGrowthResult> => {

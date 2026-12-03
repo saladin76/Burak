@@ -21,7 +21,7 @@ const BASE_CSS = `
   :root { --font-cairo: Cairo; --font-amiri: Amiri; --font-quran: Amiri; }
   * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   html, body { margin: 0; padding: 0; background: #fff; color-scheme: light; }
-  body { font-family: Cairo, system-ui, sans-serif; color: #10212B; line-height: 1.5; }
+  body { font-family: Cairo, system-ui, sans-serif; color: #002A3B; line-height: 1.5; }
 `;
 
 async function toMarkup(element: ReactElement): Promise<string> {

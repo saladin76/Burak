@@ -10,7 +10,7 @@ import { NOINDEX_ROUTES, SLUGS, type MinbarRoute } from "./routes";
 
 /** Only public, non-transactional routes may be migrated with this registry. */
 export type MigratableRoute = Extract<MinbarRoute,
-  "projects" | "projectDetail" | "blog" | "article" | "about" | "contact" | "recurring"
+  "projects" | "projectDetail" | "blog" | "article" | "contact" | "recurring"
 >;
 export type ContentFamily = "project" | "article" | "category";
 
@@ -34,10 +34,6 @@ export const INITIAL_ROUTE_PROPOSALS: readonly RouteProposal[] = [
   { locale: "tr", route: "blog", slug: "blog", status: "candidate" },
   { locale: "en", route: "blog", slug: "blog", status: "candidate" },
   { locale: "fr", route: "blog", slug: "blog", status: "candidate" },
-  { locale: "ar", route: "about", slug: "من-نحن", status: "candidate" },
-  { locale: "tr", route: "about", slug: "hakkimizda", status: "candidate" },
-  { locale: "en", route: "about", slug: "about-us", status: "candidate" },
-  { locale: "fr", route: "about", slug: "qui-sommes-nous", status: "candidate" },
   { locale: "ar", route: "contact", slug: "اتصل-بنا", status: "candidate" },
   { locale: "tr", route: "contact", slug: "iletisim", status: "candidate" },
   { locale: "en", route: "contact", slug: "contact-us", status: "candidate" },

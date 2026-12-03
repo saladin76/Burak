@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { SLUGS, type MinbarRoute } from "@/lib/minbar/routes";
 import { dashDir, dt } from "@/lib/dashboard/i18n";
 
-type PageKind = "home" | "campaigns" | "campaigns_legacy" | "bank_transfer" | "terms" | "privacy" | "donation_policy" | "cookies" | "accessibility" | "campaign" | "category" | "super_category" | "blog" | "blog_post" | "blog_post_category" | "about_us" | "contact_us" | "profile" | "success" | "success_donation" | "auth_signin" | "zakat" | "zakat_calculator" | "waqf" | "recurring" | "aqsa" | "jerusalem" | "reports" | "news" | "programs" | "achievement_videos" | "endorsement_videos" | "publications" | "courses" | "volunteer" | "partner" | "bank_accounts" | "cart";
+type PageKind = "home" | "campaigns" | "campaigns_legacy" | "bank_transfer" | "terms" | "privacy" | "donation_policy" | "cookies" | "accessibility" | "campaign" | "category" | "super_category" | "blog" | "blog_post" | "blog_post_category" | "contact_us" | "profile" | "success" | "success_donation" | "auth_signin" | "zakat_calculator" | "waqf" | "recurring" | "news" | "programs" | "publications" | "courses" | "volunteer" | "bank_accounts" | "cart";
 type LinkMode = "standard" | "marketing";
 type MarketingPlatform = "meta" | "google_ads" | "tiktok" | "x" | "snapchat" | "email" | "whatsapp" | "sms" | "organic";
 
@@ -61,27 +61,19 @@ const PAGE_OPTIONS: { id: PageKind; label: string; hint?: string }[] = [
   { id: "blog", get label() { return dt("المدونة"); } },
   { id: "blog_post", get label() { return dt("مقال محدد"); } },
   { id: "blog_post_category", get label() { return dt("تصنيف مقالات"); } },
-  { id: "about_us", get label() { return dt("من نحن"); } },
   { id: "contact_us", get label() { return dt("اتصل بنا"); } },
   { id: "profile", get label() { return dt("ملف المستخدم"); } },
   { id: "success", get label() { return dt("صفحة شكر عامة"); } },
   { id: "success_donation", get label() { return dt("صفحة شكر لتبرع محدد"); } },
   { id: "auth_signin", get label() { return dt("تسجيل الدخول"); } },
-  { id: "zakat", get label() { return dt("التبرع بالزكاة"); } },
   { id: "zakat_calculator", get label() { return dt("حاسبة الزكاة"); } },
   { id: "waqf", get label() { return dt("مشاريع الوقف"); } },
   { id: "recurring", get label() { return dt("التبرع الدوري"); } },
-  { id: "aqsa", get label() { return dt("المسجد الأقصى"); } },
-  { id: "jerusalem", get label() { return dt("القدس والبلدة القديمة"); } },
-  { id: "reports", get label() { return dt("الإنجازات والتقارير"); } },
   { id: "news", get label() { return dt("الأخبار"); } },
   { id: "programs", get label() { return dt("البرامج المصورة"); } },
-  { id: "achievement_videos", get label() { return dt("الإنجازات بالفيديو"); } },
-  { id: "endorsement_videos", get label() { return dt("التزكيات بالفيديو"); } },
   { id: "publications", get label() { return dt("إصدارات المؤسسة"); } },
   { id: "courses", get label() { return dt("الدورات"); } },
   { id: "volunteer", get label() { return dt("التطوع"); } },
-  { id: "partner", get label() { return dt("كن شريكًا"); } },
   { id: "bank_accounts", get label() { return dt("الحسابات البنكية"); } },
   { id: "cart", get label() { return dt("سلة التبرعات"); } },
 ];
@@ -127,12 +119,10 @@ function needsResourcePick(kind: PageKind) {
 const NON_AD_DESTINATIONS = new Set<PageKind>(["profile", "success", "success_donation", "auth_signin", "cart"]);
 
 const STATIC_DESTINATIONS: Partial<Record<PageKind, MinbarRoute>> = {
-  zakat: "zakat", zakat_calculator: "zakatCalculator", waqf: "waqf",
-  recurring: "recurring", aqsa: "aqsa", jerusalem: "jerusalem",
-  reports: "reports", news: "news", programs: "programs",
-  achievement_videos: "achievementVideos", endorsement_videos: "endorsementVideos",
+  zakat_calculator: "zakatCalculator", waqf: "waqf",
+  recurring: "recurring", news: "news", programs: "programs",
   publications: "publications", courses: "courses", volunteer: "volunteer",
-  partner: "partner", bank_accounts: "bankAccounts", cart: "cart",
+  bank_accounts: "bankAccounts", cart: "cart",
   terms: "terms", privacy: "privacy", donation_policy: "donationPolicy", cookies: "cookies", accessibility: "accessibility",
 };
 
@@ -150,7 +140,6 @@ function buildPath(kind: PageKind, opts: { resourceId: string; profileTab: strin
     case "blog": return "/blog";
     case "blog_post": return `/blog/${opts.resourceId}`;
     case "blog_post_category": return `/blog/category/${opts.resourceId}`;
-    case "about_us": return "/about-us";
     case "contact_us": return "/contact-us";
     case "profile": return "/profile";
     case "success": return "/success";

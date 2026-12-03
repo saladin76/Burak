@@ -18,10 +18,10 @@ import { Button } from "@/components/minbar/ds";
 export type StatusTone = "error" | "neutral" | "pending" | "success";
 
 const TONES: Record<StatusTone, { color: string; background: string }> = {
-  error: { color: "var(--red)", background: "rgba(169,52,40,.1)" },
+  error: { color: "var(--red)", background: "rgba(0, 125, 165,.1)" },
   neutral: { color: "var(--muted)", background: "var(--sand)" },
-  pending: { color: "var(--gold)", background: "rgba(211,154,39,.14)" },
-  success: { color: "var(--green)", background: "rgba(31,122,77,.1)" },
+  pending: { color: "var(--gold)", background: "rgba(201, 154, 46,.14)" },
+  success: { color: "var(--green)", background: "rgba(86, 105, 58,.1)" },
 };
 
 export interface StatusScreenProps {

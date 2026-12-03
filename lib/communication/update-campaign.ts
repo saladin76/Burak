@@ -176,7 +176,7 @@ function starterDocument(copy: { greeting: string; watch: string; thanks: string
       data: {
         backdropColor: "#F4F1EA",
         canvasColor: "#FFFFFF",
-        textColor: "#10212B",
+        textColor: "#002A3B",
         fontFamily: "MODERN_SANS",
         childrenIds: ["upd-campaign", "upd-greeting", "upd-title", "upd-cover", "upd-body", "upd-video", "upd-thanks", "upd-follow", "upd-donate"],
       },
@@ -188,13 +188,13 @@ function starterDocument(copy: { greeting: string; watch: string; thanks: string
     "upd-body": block("Text", { text: "{{update.description}}", markdown: true }, { textAlign: align, color: "#374151", fontSize: 15 }),
     "upd-video": block(
       "Button",
-      { text: copy.watch, url: "{{update.videoUrl}}", buttonStyle: "rounded", size: "medium", fullWidth: false, buttonBackgroundColor: "#10212B", buttonTextColor: "#FFFFFF" },
+      { text: copy.watch, url: "{{update.videoUrl}}", buttonStyle: "rounded", size: "medium", fullWidth: false, buttonBackgroundColor: "#002A3B", buttonTextColor: "#FFFFFF" },
       { textAlign: "center" }
     ),
-    "upd-thanks": block("Text", { text: copy.thanks }, { textAlign: align, color: "#10212B", fontSize: 15, fontWeight: "bold" }),
+    "upd-thanks": block("Text", { text: copy.thanks }, { textAlign: align, color: "#002A3B", fontSize: 15, fontWeight: "bold" }),
     "upd-follow": block(
       "Button",
-      { text: copy.follow, url: "{{update.url}}", buttonStyle: "rounded", size: "medium", fullWidth: true, buttonBackgroundColor: "#A93428", buttonTextColor: "#FFFFFF" },
+      { text: copy.follow, url: "{{update.url}}", buttonStyle: "rounded", size: "medium", fullWidth: true, buttonBackgroundColor: "#007DA5", buttonTextColor: "#FFFFFF" },
       { textAlign: "center" }
     ),
     "upd-donate": block("Text", { text: `[${copy.donate}]({{update.donateUrl}})`, markdown: true }, { textAlign: "center", fontSize: 13, color: "#6B7280", padding: { top: 0, bottom: 28, right: 24, left: 24 } }),

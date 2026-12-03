@@ -29,7 +29,7 @@ const loadedTailwind = require(compiledTailwindPath);
 const tailwindConfig = loadedTailwind.default ?? loadedTailwind;
 const css = (await postcss([tailwindcss({ ...tailwindConfig, content: ["app/(dashboard)/dashboard/templates/**/*.tsx", "app/(dashboard)/dashboard/platform-connections/tracking/**/*.tsx", "components/ui/**/*.tsx"] })]).process(baseCss, { from: undefined })).css + "@font-face{font-family:Cairo;src:url(/fixture.woff2)}:root{--font-cairo:Cairo;--font-montserrat:Arial}";
 const id = "a".repeat(24);
-const source = { id, name: "fixture_original", body: "Hello {{1}}", category: "MARKETING", header: { type: "NONE" }, buttons: [{ type: "URL", text: "Donate", url: "https://minberiaksa.org/ar/bagislar?utm_campaign=shared" }, { type: "QUICK_REPLY", text: "إيقاف" }], submittedLocales: ["ar", "en", "tr"], translations: Object.fromEntries(["en", "tr"].map(locale => [locale, { body: "Hello {{1}}", buttons: [{ type: "URL", text: "Donate", url: `https://minberiaksa.org/${locale}/bagislar?language={{1}}` }, { type: "QUICK_REPLY", text: "STOP" }] }])) };
+const source = { id, name: "fixture_original", body: "Hello {{1}}", category: "MARKETING", header: { type: "NONE" }, buttons: [{ type: "URL", text: "Donate", url: "https://burakdernegi.org/ar/bagislar?utm_campaign=shared" }, { type: "QUICK_REPLY", text: "إيقاف" }], submittedLocales: ["ar", "en", "tr"], translations: Object.fromEntries(["en", "tr"].map(locale => [locale, { body: "Hello {{1}}", buttons: [{ type: "URL", text: "Donate", url: `https://burakdernegi.org/${locale}/bagislar?language={{1}}` }, { type: "QUICK_REPLY", text: "STOP" }] }])) };
 let settings = {}, writes = [], templateWrites = [], configReads = 0;
 const errors = [], unexpected = [];
 const server = createServer(async (request, response) => {
@@ -98,7 +98,7 @@ try {
     const saved = templateWrites[0]; assert.match(saved.name, /^fixture_original_tracked_/);
     assert.ok(saved.buttons[0].url.endsWith("utm_id={{1}}"));
     for (const code of ["en", "tr"]) { assert.ok(saved.translations[code].buttons[0].url.includes(`/${code}/bagislar?language=${code}`)); assert.ok(saved.translations[code].buttons[0].url.endsWith("utm_id={{1}}")); }
-    assert.equal(source.buttons[0].url, "https://minberiaksa.org/ar/bagislar?utm_campaign=shared"); checks++;
+    assert.equal(source.buttons[0].url, "https://burakdernegi.org/ar/bagislar?utm_campaign=shared"); checks++;
     await expect(dialog).toHaveCSS("opacity", "1");
     await page.screenshot({ path: path.join(artifacts, `copy-${locale}-${width}.png`), fullPage: true, animations: "disabled" });
     const box = await dialog.boundingBox(); assert.ok(box.x >= 0 && box.width <= width); checks++;

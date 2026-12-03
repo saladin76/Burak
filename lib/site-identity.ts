@@ -2,6 +2,7 @@ import { institutionalTitle } from "./institutional-title";
 import type { Metadata } from "next";
 import { LOCALE_SEO, SITE_URL, type Locale } from "./seo";
 import { SUPPORTED_LOCALES } from "./locales";
+import { SITE_CONFIG, socialLinksFor } from "./site-config";
 
 /** Google has one site name per hostname, including its locale homepages. */
 export function siteIdentitySchemas(locale: string) {
@@ -11,9 +12,12 @@ export function siteIdentitySchemas(locale: string) {
     "@graph": [
       {
         "@type": ["Organization", "NGO"], "@id": `${SITE_URL}/#organization`,
-        url: `${SITE_URL}/`, name: seo.siteName, legalName: seo.siteName,
-        description: seo.description,
-        logo: { "@type": "ImageObject", "@id": `${SITE_URL}/#logo`, url: `${SITE_URL}/brand/minber-logo-full.webp`, width: 2603, height: 633, caption: seo.siteName },
+        url: `${SITE_URL}/`, name: seo.siteName, legalName: SITE_CONFIG.contact.legalName,
+        description: seo.description, foundingDate: String(SITE_CONFIG.foundedYear),
+        email: SITE_CONFIG.contact.email, telephone: SITE_CONFIG.contact.landline,
+        address: { "@type": "PostalAddress", streetAddress: SITE_CONFIG.contact.address, addressLocality: "İstanbul", addressCountry: "TR" },
+        sameAs: socialLinksFor(locale).map((s) => s.href),
+        logo: { "@type": "ImageObject", "@id": `${SITE_URL}/#logo`, url: `${SITE_URL}${SITE_CONFIG.logo.mark}`, caption: seo.siteName },
       },
       {
         "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`,

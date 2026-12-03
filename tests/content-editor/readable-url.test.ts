@@ -6,18 +6,18 @@ const enc = (s: string) => encodeURIComponent(s);
 
 test("decodes an Arabic slug from the bug report", () => {
   assert.equal(
-    toReadableUrl("https://minberiaksa.org/ar/bagislar/%D9%83%D9%86-%D8%AF%D9%81%D8%A7%D9%87%D9%85"),
-    "https://minberiaksa.org/ar/bagislar/كن-دفاهم",
+    toReadableUrl("https://burakdernegi.org/ar/bagislar/%D9%83%D9%86-%D8%AF%D9%81%D8%A7%D9%87%D9%85"),
+    "https://burakdernegi.org/ar/bagislar/كن-دفاهم",
   );
 });
 
 test("readable URL resolves to the same canonical URL", () => {
   const cases = [
-    `https://minberiaksa.org/ar/bagislar/${enc("كن-دفاهم")}`,
-    `https://minberiaksa.org/tr/bagislar/${enc("kış-kampanyası")}?currency=TRY`,
-    `https://minberiaksa.org/ar/bagislar/${enc("حملة الشتاء")}?utm_campaign=${enc("حملة الشتاء")}&utm_source=meta`,
-    `https://minberiaksa.org/ar/bagislar/${enc("a/b?c#d%e")}?x=${enc("ق&ر=س+ت")}#${enc("قسم")}`,
-    "https://minberiaksa.org/en/zakat?ref=abc&openCartPayment=1",
+    `https://burakdernegi.org/ar/bagislar/${enc("كن-دفاهم")}`,
+    `https://burakdernegi.org/tr/bagislar/${enc("kış-kampanyası")}?currency=TRY`,
+    `https://burakdernegi.org/ar/bagislar/${enc("حملة الشتاء")}?utm_campaign=${enc("حملة الشتاء")}&utm_source=meta`,
+    `https://burakdernegi.org/ar/bagislar/${enc("a/b?c#d%e")}?x=${enc("ق&ر=س+ت")}#${enc("قسم")}`,
+    "https://burakdernegi.org/en/zakat?ref=abc&openCartPayment=1",
   ];
   for (const canonical of cases) {
     assert.equal(new URL(toReadableUrl(canonical)).href, new URL(canonical).href, canonical);

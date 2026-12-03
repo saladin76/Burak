@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import "server-only";
 import { generateResearchedSeo } from "../content-editor/seo-research";
 import { seoSourceText } from "../content-editor/seo-source";
@@ -7,7 +8,7 @@ export async function translateResearchedItem(
 ) {
   signal?.throwIfAborted();
   const fields = { ...input.fields, ...input.richFields };
-  const title = fields.title || fields.name || fields.question || input.itemLabel || "Minbar Al-Aqsa";
+  const title = fields.title || fields.name || fields.question || input.itemLabel || SITE_CONFIG.name.en;
   const context = Object.values(fields).filter(Boolean).map(seoSourceText).join("\n\n");
   const researched = await generateResearchedSeo({ type: "page", locale, title, description: context, market }, signal);
   if (!researched.research.sources.length) throw new Error("لم تتوفر مصادر لبحث الترجمة");

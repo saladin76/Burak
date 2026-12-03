@@ -1,3 +1,4 @@
+import { siteName } from "@/lib/site-config";
 import { applyEditorialSeo,readPublicEditorialSeo } from '@/lib/content-editor/public-seo';
 import { EditorialFaq } from '@/components/content/EditorialFaq';
 import type { Metadata } from "next";
@@ -93,8 +94,8 @@ export default async function Article({ params, searchParams }: Props) {
     dateModified: article.updatedAt,
     mainEntityOfPage: `${SITE_URL}/${locale}/blog/${encodeURIComponent(article.slug)}`,
     ...(article.cover ? { image: [article.cover] } : {}),
-    author: { "@type": "Organization", name: "Minbar Al Aqsa" },
-    publisher: { "@type": "NGO", name: "Minbar Al Aqsa" },
+    author: { "@type": "Organization", name: siteName(locale) },
+    publisher: { "@type": "NGO", name: siteName(locale) },
   };
 
   return (

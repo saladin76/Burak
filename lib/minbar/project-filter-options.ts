@@ -50,9 +50,7 @@ const PUBLIC_FILTERS = [
   { role: "jerusalem", aliases: ["region-al-quds"] },
   { role: "zakat", aliases: ["type-zakat"] },
   { role: "waqf", aliases: ["type-waqf"] },
-  { role: "restoration", aliases: ["alquds-home-restoration", "al-quds-home-restoration"] },
   { role: "recurring", aliases: ["type-recurring"] },
-  { role: "ibadan", aliases: ["ibadan-lana"] },
 ] as const;
 
 /** Public presentation only: keep the registry and old hash destinations intact. */
@@ -62,7 +60,7 @@ export function publicProjectFilters(rows: readonly ProjectFilterOption[], label
   return rows.map((row, index) => {
     const entry = roleOf(row);
     return { row, index, entry, rank: entry ? PUBLIC_FILTERS.indexOf(entry) : PUBLIC_FILTERS.length };
-  }).filter(value => value.entry?.role !== "ibadan")
+  })
     .sort((a, b) => a.rank - b.rank || a.index - b.index)
     .map(({ row, entry }) => entry ? { ...row, name: labels[entry.role] || row.name } : row);
 }

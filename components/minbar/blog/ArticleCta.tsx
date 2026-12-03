@@ -45,7 +45,7 @@ export default function ArticleCta({ ctaKey }: { ctaKey: string }) {
           <Link
             href={miaPath(routes.primary, locale)}
             className="art-cta-primary"
-            style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 50, padding: "0 24px", borderRadius: 8, background: "var(--red)", color: "#fff", fontWeight: 900, fontSize: 14.5, whiteSpace: "nowrap", boxShadow: "0 10px 24px rgba(169,52,40,.35)", textDecoration: "none" }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 50, padding: "0 24px", borderRadius: 8, background: "var(--red)", color: "#fff", fontWeight: 900, fontSize: 14.5, whiteSpace: "nowrap", boxShadow: "0 10px 24px rgba(0, 125, 165,.35)", textDecoration: "none" }}
           >
             {t(`cta.${ctaKey}.primary`)}
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="art-cta-arrow">

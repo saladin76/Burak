@@ -72,28 +72,6 @@ export const MANAGED_SEO_PAGES = [
     "seoTitle": "t(\"coursesTitle\")"
   },
   {
-    "key": "achievementVideos",
-    "label": "فيديوهات الإنجازات",
-    "route": "achievementVideos",
-    "namespace": "homepage",
-    "titleKeys": [
-      "achVideosPageTitle"
-    ],
-    "descriptionKey": "achVideosPageLead",
-    "seoTitle": "t(\"achVideosPageTitle\")"
-  },
-  {
-    "key": "about",
-    "label": "عن المؤسسة",
-    "route": "about",
-    "namespace": "about",
-    "titleKeys": [
-      "heroTitle"
-    ],
-    "descriptionKey": "heroSubtitle",
-    "seoTitle": "t(\"heroTitle\")"
-  },
-  {
     "key": "programs",
     "label": "البرامج المصورة",
     "route": "programs",
@@ -103,17 +81,6 @@ export const MANAGED_SEO_PAGES = [
     ],
     "descriptionKey": "programsLead",
     "seoTitle": "t(\"programsTitle\")"
-  },
-  {
-    "key": "zakat",
-    "label": "الزكاة",
-    "route": "zakat",
-    "namespace": "zakat",
-    "titleKeys": [
-      "heroTitle"
-    ],
-    "descriptionKey": "whyText",
-    "seoTitle": "t(\"heroTitle\")"
   },
   {
     "key": "publications",
@@ -127,17 +94,6 @@ export const MANAGED_SEO_PAGES = [
     "seoTitle": "t(\"bookletsTitle\")"
   },
   {
-    "key": "partner",
-    "label": "الشراكة",
-    "route": "partner",
-    "namespace": "partner",
-    "titleKeys": [
-      "heroTitle"
-    ],
-    "descriptionKey": "metaDescription",
-    "seoTitle": "t(\"heroTitle\")"
-  },
-  {
     "key": "terms",
     "label": "الشروط",
     "route": "terms",
@@ -147,39 +103,6 @@ export const MANAGED_SEO_PAGES = [
     ],
     "descriptionKey": "termsUsageP",
     "seoTitle": "t(\"termsTitle\")"
-  },
-  {
-    "key": "endorsementVideos",
-    "label": "التزكيات",
-    "route": "endorsementVideos",
-    "namespace": "homepage",
-    "titleKeys": [
-      "endVideosPageTitle"
-    ],
-    "descriptionKey": "endVideosPageLead",
-    "seoTitle": "t(\"endVideosPageTitle\")"
-  },
-  {
-    "key": "aqsa",
-    "label": "المسجد الأقصى",
-    "route": "aqsa",
-    "namespace": "aqsa",
-    "titleKeys": [
-      "pageTitle"
-    ],
-    "descriptionKey": "seoDescription",
-    "seoTitle": "t(\"pageTitle\")"
-  },
-  {
-    "key": "jerusalem",
-    "label": "القدس",
-    "route": "jerusalem",
-    "namespace": "jerusalem",
-    "titleKeys": [
-      "pageTitle"
-    ],
-    "descriptionKey": "seoDescription",
-    "seoTitle": "t(\"pageTitle\")"
   },
   {
     "key": "accessibility",
@@ -287,39 +210,6 @@ export const MANAGED_SEO_PAGES = [
     ],
     "descriptionKey": "donTracksP",
     "seoTitle": "t(\"donationTitle\")"
-  },
-  {
-    "key": "reports",
-    "label": "الإنجازات والتقارير",
-    "route": "reports",
-    "namespace": "achievements",
-    "titleKeys": [
-      "reports.title"
-    ],
-    "descriptionKey": "hero.lead",
-    "seoTitle": "t(\"reports.title\")"
-  },
-  {
-    "key": "zenkiCourse",
-    "label": "دورة نور الدين زنكي",
-    "route": "zenkiCourse",
-    "namespace": "zenki",
-    "titleKeys": [
-      "heroTitle"
-    ],
-    "descriptionKey": "heroLead",
-    "seoTitle": "t(\"heroTitle\")"
-  },
-  {
-    "key": "restorationProject",
-    "label": "ترميم منازل القدس",
-    "route": "restorationProject",
-    "namespace": "projects",
-    "titleKeys": [
-      "restHeroTitle"
-    ],
-    "descriptionKey": "restHeroLead",
-    "seoTitle": "t(\"restHeroTitle\")"
   }
 ] as const;
 export function managedSeoPage(key: string) { return MANAGED_SEO_PAGES.find((page) => page.key === key); }

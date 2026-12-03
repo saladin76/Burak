@@ -41,12 +41,8 @@ export const BANNER_PAGES: readonly BannerPage[] = [
   },
   { key: "projects", label: "المشاريع", slots: [TOP, BOTTOM] },
   { key: "projectDetail", label: "صفحة المشروع", slots: [TOP, BOTTOM] },
-  { key: "zakat", label: "الزكاة", slots: [TOP, BOTTOM] },
   { key: "waqf", label: "الأوقاف", slots: [TOP, BOTTOM] },
   { key: "recurring", label: "التبرع الدوري", slots: [TOP, BOTTOM] },
-  { key: "aqsa", label: "المسجد الأقصى", slots: [TOP, BOTTOM] },
-  { key: "jerusalem", label: "القدس والبلدة القديمة", slots: [TOP, BOTTOM] },
-  { key: "reports", label: "الإنجازات والتقارير", slots: [TOP, BOTTOM] },
   { key: "blog", label: "المدونة", slots: [TOP, BOTTOM] },
   { key: "article", label: "صفحة المقال", slots: [TOP, BOTTOM] },
   { key: "news", label: "الأخبار", slots: [TOP, BOTTOM] },
@@ -58,7 +54,7 @@ export const BANNER_PAGES: readonly BannerPage[] = [
 ];
 
 export const BANNER_TONES = [
-  { key: "red", label: "أحمر المنبر" },
+  { key: "red", label: "أحمر" },
   { key: "navy", label: "كحلي" },
   { key: "gold", label: "ذهبي" },
   { key: "green", label: "أخضر الزكاة" },

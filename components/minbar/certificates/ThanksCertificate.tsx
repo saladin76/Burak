@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import type { CSSProperties } from "react";
 import { CERTIFICATE_GROUND } from "./sheet-style";
 import type { ThanksCopy } from "@/lib/certificates/copy-defaults";
@@ -40,7 +41,7 @@ export interface ThanksCertificateProps {
   serial?: string;
 }
 
-const GOLD = "#D39A27";
+const GOLD = "#C99A2E";
 const SERIF = "var(--font-amiri), Amiri, serif";
 const SANS = "var(--font-cairo), Cairo, system-ui, sans-serif";
 
@@ -73,10 +74,10 @@ export default function ThanksCertificate({ donorName, copy, verse, duaVerse, di
         aspectRatio: "1.414/1",
         containerType: "inline-size",
         background: "#FFFEFB",
-        boxShadow: "0 26px 70px rgba(16,33,43,.18)",
+        boxShadow: "0 26px 70px rgba(0, 42, 59,.18)",
         overflow: "hidden",
         fontFamily: SANS, lineHeight: 1.5, colorScheme: "light",
-        color: "#10212B",
+        color: "#002A3B",
       }}
     >
       <div aria-hidden="true" style={GROUND} />
@@ -85,8 +86,8 @@ export default function ThanksCertificate({ donorName, copy, verse, duaVerse, di
 
       {/* Three nested rules and four corner brackets  the plaque's frame. */}
       <div aria-hidden="true" style={{ position: "absolute", inset: "2.4%", border: `2.5px solid ${GOLD}` }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: "3.6%", border: "1px solid rgba(211,154,39,.55)" }} />
-      <div aria-hidden="true" style={{ position: "absolute", inset: "4.8%", border: "1px dashed rgba(211,154,39,.5)" }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: "3.6%", border: "1px solid rgba(201, 154, 46,.55)" }} />
+      <div aria-hidden="true" style={{ position: "absolute", inset: "4.8%", border: "1px dashed rgba(201, 154, 46,.5)" }} />
       <div aria-hidden="true" style={corner("top", "start")} />
       <div aria-hidden="true" style={corner("top", "end")} />
       <div aria-hidden="true" style={corner("bottom", "start")} />
@@ -95,52 +96,52 @@ export default function ThanksCertificate({ donorName, copy, verse, duaVerse, di
       <div className="cert-body" style={{ position: "relative", height: "100%", padding: "3.6% 8% 4%", display: "grid", gridTemplateRows: "auto auto minmax(0,1fr) auto", textAlign: "center", boxSizing: "border-box" }}>
         <div style={{ display: "grid", justifyItems: "center", gap: 6 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- sized as a share of the sheet, not in pixels */}
-          <img src={asset("logo-horizontal.png")} alt={copy.orgName} style={{ width: "20%", maxWidth: 190, height: "auto" }} />
-          <span dir="rtl" style={{ marginTop: 6, fontFamily: SERIF, fontSize: "clamp(11px,1.5cqw,20px)", color: "#10212B", letterSpacing: ".02em" }}>
+          <img src={`${assetBase}${SITE_CONFIG.logo.ar}`} alt={copy.orgName} style={{ width: "20%", maxWidth: 190, height: "auto" }} />
+          <span dir="rtl" style={{ marginTop: 6, fontFamily: SERIF, fontSize: "clamp(11px,1.5cqw,20px)", color: "#002A3B", letterSpacing: ".02em" }}>
             بسم الله الرحمن الرحيم
           </span>
-          <p dir="rtl" style={{ margin: 0, width: "100%", fontFamily: SERIF, fontSize: "clamp(12px,1.78cqw,25px)", fontWeight: 700, lineHeight: 1.9, color: "#7C2318", whiteSpace: "nowrap" }}>
+          <p dir="rtl" style={{ margin: 0, width: "100%", fontFamily: SERIF, fontSize: "clamp(12px,1.78cqw,25px)", fontWeight: 700, lineHeight: 1.9, color: "#006A8C", whiteSpace: "nowrap" }}>
             {verse.arabic}
           </p>
           {verse.translation ? (
-            <p style={{ margin: 0, width: "94%", fontSize: "clamp(9px,1.05cqw,14px)", lineHeight: 1.7, color: "#7C2318", opacity: 0.85 }}>{verse.translation}</p>
+            <p style={{ margin: 0, width: "94%", fontSize: "clamp(9px,1.05cqw,14px)", lineHeight: 1.7, color: "#006A8C", opacity: 0.85 }}>{verse.translation}</p>
           ) : null}
         </div>
 
         <div style={{ display: "grid", justifyItems: "center", gap: 6, padding: "1% 0" }}>
-          <h1 style={{ margin: 0, fontFamily: SERIF, fontSize: "clamp(30px,4.4cqw,60px)", fontWeight: 700, letterSpacing: ".04em", color: "#A93428", lineHeight: 1.2, whiteSpace: "nowrap" }}>
+          <h1 style={{ margin: 0, fontFamily: SERIF, fontSize: "clamp(30px,4.4cqw,60px)", fontWeight: 700, letterSpacing: ".04em", color: "#007DA5", lineHeight: 1.2, whiteSpace: "nowrap" }}>
             {copy.title}
           </h1>
         </div>
 
         <div className="cert-main" style={{ display: "grid", alignContent: "center", justifyItems: "center", gap: "0.8cqw" }}>
           <div style={{ display: "grid", justifyItems: "center", gap: 6, width: "100%" }}>
-            <span style={{ fontSize: "clamp(11px,1.5cqw,20px)", fontWeight: 700, color: "#52616B", whiteSpace: "nowrap" }}>{copy.nameLabel}</span>
+            <span style={{ fontSize: "clamp(11px,1.5cqw,20px)", fontWeight: 700, color: "#48626D", whiteSpace: "nowrap" }}>{copy.nameLabel}</span>
             {/* The name line keeps its height when empty, so a certificate
                 printed before the donor typed a name has a rule to write on. */}
-            <span style={{ display: "grid", placeItems: "center", width: "100%", minHeight: 44, padding: "4px 6px", fontSize: donorName.length > 45 ? "clamp(14px,1.8cqw,24px)" : "clamp(18px,2.95cqw,40px)", fontWeight: 800, color: "#10212B", overflowWrap: "anywhere" }}>
+            <span style={{ display: "grid", placeItems: "center", width: "100%", minHeight: 44, padding: "4px 6px", fontSize: donorName.length > 45 ? "clamp(14px,1.8cqw,24px)" : "clamp(18px,2.95cqw,40px)", fontWeight: 800, color: "#002A3B", overflowWrap: "anywhere" }}>
               {donorName}
             </span>
           </div>
 
-          <p style={{ margin: 0, width: "94%", fontSize: copy.body.length > 700 ? "clamp(11px,1.05cqw,14px)" : "clamp(11px,1.28cqw,17px)", lineHeight: copy.body.length > 700 ? 1.6 : 1.8, color: "#132C38", whiteSpace: "pre-line", overflowWrap: "anywhere" }}>{copy.body}</p>
+          <p style={{ margin: 0, width: "94%", fontSize: copy.body.length > 700 ? "clamp(11px,1.05cqw,14px)" : "clamp(11px,1.28cqw,17px)", lineHeight: copy.body.length > 700 ? 1.6 : 1.8, color: "#003D55", whiteSpace: "pre-line", overflowWrap: "anywhere" }}>{copy.body}</p>
 
-          <p dir="rtl" style={{ margin: "6px 0 0", width: "100%", fontFamily: SERIF, fontSize: "clamp(13px,2cqw,28px)", fontWeight: 700, lineHeight: 1.8, color: "#7C2318", whiteSpace: "nowrap" }}>
+          <p dir="rtl" style={{ margin: "6px 0 0", width: "100%", fontFamily: SERIF, fontSize: "clamp(13px,2cqw,28px)", fontWeight: 700, lineHeight: 1.8, color: "#006A8C", whiteSpace: "nowrap" }}>
             {duaVerse.arabic}
           </p>
           {duaVerse.translation ? (
-            <p style={{ margin: 0, width: "94%", fontSize: "clamp(9px,1.05cqw,14px)", lineHeight: 1.7, color: "#7C2318", opacity: 0.85 }}>{duaVerse.translation}</p>
+            <p style={{ margin: 0, width: "94%", fontSize: "clamp(9px,1.05cqw,14px)", lineHeight: 1.7, color: "#006A8C", opacity: 0.85 }}>{duaVerse.translation}</p>
           ) : null}
-          <p style={{ margin: 0, width: "94%", fontSize: "clamp(11px,1.35cqw,18px)", lineHeight: 1.8, color: "#132C38" }}>{copy.duaText}</p>
+          <p style={{ margin: 0, width: "94%", fontSize: "clamp(11px,1.35cqw,18px)", lineHeight: 1.8, color: "#003D55" }}>{copy.duaText}</p>
         </div>
 
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 16, paddingTop: "1.5%", alignSelf: "end" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- sized in container units */}
-          <img src={asset("cert-seal-alpha.png")} alt="" aria-hidden="true" style={{ width: "clamp(66px,7.4cqw,112px)", height: "auto" }} />
+          <img src={`${assetBase}${SITE_CONFIG.logo.mark}`} alt="" aria-hidden="true" style={{ width: "clamp(66px,7.4cqw,112px)", height: "auto" }} />
           <div style={{ display: "grid", justifyItems: "end", gap: 6, textAlign: "end" }}>
-            <span style={{ fontFamily: SERIF, fontSize: "clamp(13px,1.6cqw,23px)", fontWeight: 700, color: "#B8811C", whiteSpace: "nowrap" }}>{copy.motto}</span>
-            <span style={{ fontSize: "clamp(10px,1.2cqw,16px)", fontWeight: 700, color: "#132C38", whiteSpace: "nowrap" }}>{copy.orgName}</span>
-            {issuedDate && <span style={{ fontSize: "clamp(9px,1cqw,12px)", color: "#52616B" }}><bdi>{serial}</bdi> · {issuedDate}</span>}
+            <span style={{ fontFamily: SERIF, fontSize: "clamp(13px,1.6cqw,23px)", fontWeight: 700, color: "#AC7F22", whiteSpace: "nowrap" }}>{copy.motto}</span>
+            <span style={{ fontSize: "clamp(10px,1.2cqw,16px)", fontWeight: 700, color: "#003D55", whiteSpace: "nowrap" }}>{copy.orgName}</span>
+            {issuedDate && <span style={{ fontSize: "clamp(9px,1cqw,12px)", color: "#48626D" }}><bdi>{serial}</bdi> · {issuedDate}</span>}
           </div>
         </div>
       </div>

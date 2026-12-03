@@ -19,9 +19,9 @@ test("English email and code validation work independently of providers", () => 
 });
 test("only same-origin invitation links are rendered and query strings are escaped", () => {
   const previous = process.env.NEXTAUTH_URL;
-  process.env.NEXTAUTH_URL = "https://minberiaksa.org";
+  process.env.NEXTAUTH_URL = "https://burakdernegi.org";
   try {
-    const email = donorLoginEmail("123456", "ar", "https://minberiaksa.org/ar/login?ticket=abc&invite=1");
+    const email = donorLoginEmail("123456", "ar", "https://burakdernegi.org/ar/login?ticket=abc&invite=1");
     assert.ok(email.html.includes("ticket=abc&amp;invite=1"));
     for (const url of ["https://foreign.invalid/login", "javascript:alert(1)"]) {
       assert.ok(!donorLoginEmail("123456", "ar", url).html.includes("فتح صفحة الدخول وتفعيل الحساب"));

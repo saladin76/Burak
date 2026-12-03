@@ -466,7 +466,6 @@ function zakatFlow(ctx: Ctx, message?: string): ConciergeResponse {
   const actions: ConciergeAction[] = [
     { type: "navigate", label: ctx.s.a_calc ?? "", route: "zakatCalculator", track: "zakat_started" },
     { type: "configure", label: ctx.s.a_zakat_amount ?? "", campaignId: null, categoryId: zakatCategory?.id ?? null },
-    { type: "navigate", label: ctx.s.a_zakat_page ?? "", route: "zakat" },
   ];
   return respond(ctx, { message: message ?? ctx.s.s_intent_zakat ?? "", blocks, actions, mode: "deterministic", intent: "zakat", state: { intent: "zakat" } });
 }

@@ -225,7 +225,7 @@ function LegacyLocalizationAuditCard({ section }: { section: Section }) {
               <Button
                 size="sm"
                 onClick={() => setPreviewOpen(true)}
-                className="gap-2 bg-brand hover:bg-[#19323f]"
+                className="gap-2 bg-brand hover:bg-[#005F80]"
               >
                 <Sparkles className="h-4 w-4" />
                 {dt("فتح المعاينة الآمنة")}</Button>

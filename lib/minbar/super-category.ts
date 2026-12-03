@@ -88,7 +88,7 @@ export interface SuperCategoryContent {
   blocks: SuperCategoryBlockContent[];
 }
 
-const DEFAULT_ACCENT = "#7C2318";
+const DEFAULT_ACCENT = "#006A8C";
 
 const PAGE_SELECT = {
   id: true,

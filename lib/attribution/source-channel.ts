@@ -1,3 +1,4 @@
+import { SITE_DOMAIN_PATTERN } from "@/lib/site-config";
 /**
  * Where a donation came from, as one dashboard category (2026-11-19). Built from the attribution values
  * actually recorded on production donations: utm_source / platform (fb, ig, Meta, an, whatsapp, email,
@@ -8,7 +9,7 @@
 export const SOURCE_CHANNELS = ["facebook", "instagram", "whatsapp", "email", "google_ads", "google_search", "tiktok", "direct", "other", "unknown"] as const;
 export type SourceChannel = (typeof SOURCE_CHANNELS)[number];
 
-const OWN_HOSTS = /(^|\.)minberiaksa\.org$/i;
+const OWN_HOSTS = new RegExp(`(^|\\.)${SITE_DOMAIN_PATTERN}$`, "i");
 const PAYMENT_HOSTS = /(paypal\.com|stripe\.com|albaraka|payfor|qnb|3dsecure|acs\.|bkm\.com\.tr)/i;
 
 function str(v: unknown): string { return typeof v === "string" ? v.trim().toLowerCase() : ""; }

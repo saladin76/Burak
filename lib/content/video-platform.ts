@@ -13,11 +13,9 @@ export interface VideoPresentation {
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 const VIMEO_ID = /^\d{6,15}$/;
 const DIRECT_MEDIA = /\.(?:mp4|webm|ogg)(?:$|[?#])/i;
-// A historical Facebook share link resolves to this verified public institution
-// video. Keep persisted short links/iframes working without a runtime lookup.
-const FACEBOOK_VIDEO_ALIASES: Record<string, string> = {
-  "/share/v/1AsqfoELTb": "https://www.facebook.com/MinberAqsa/videos/1762295867563749/",
-};
+// Facebook share links (`/share/v/…`) that should resolve to a known public video
+// without a runtime lookup. Add entries here when a stored share link needs one.
+const FACEBOOK_VIDEO_ALIASES: Record<string, string> = {};
 
 function safeHttpUrl(value: string): URL | null {
   try {

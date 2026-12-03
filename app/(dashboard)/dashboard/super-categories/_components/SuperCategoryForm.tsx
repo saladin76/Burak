@@ -90,7 +90,7 @@ export function emptySuperCategory(): SuperCategoryFormValues {
     verseAttribution: '',
     heroImage: '',
     logoImage: '',
-    accentColor: '#7C2318',
+    accentColor: '#006A8C',
     heroVideoId: '',
     heroVideoLocales: [],
     ctaPrimaryLabel: '',
@@ -245,7 +245,7 @@ export function SuperCategoryForm({
             <div className="flex items-center gap-2">
               <input
                 type="color"
-                value={/^#[0-9a-fA-F]{6}$/.test(values.accentColor) ? values.accentColor : '#7C2318'}
+                value={/^#[0-9a-fA-F]{6}$/.test(values.accentColor) ? values.accentColor : '#006A8C'}
                 onChange={(e) => set('accentColor', e.target.value)}
                 className="h-9 w-12 cursor-pointer rounded border"
               />

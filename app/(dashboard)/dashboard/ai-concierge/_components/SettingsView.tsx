@@ -163,16 +163,16 @@ function LauncherPreview({ pulse, teaser, enabled }: { pulse: boolean; teaser: b
         <div className="flex flex-col items-start gap-2">
           {teaser && (
             <div className="relative max-w-[240px] rounded-2xl rounded-es-sm bg-white px-3.5 py-2.5 text-[12.5px] leading-5 text-slate-700 shadow-lg ring-1 ring-slate-200">
-              <b className="block text-[13px] text-[#10212B]">{dt("محتار أين تتبرع؟ ✨")}</b>
+              <b className="block text-[13px] text-[#002A3B]">{dt("محتار أين تتبرع؟ ✨")}</b>
               {dt("أخبرني بما في قلبك، وأختار لك المشروع الأنسب خلال دقيقة.")}</div>
           )}
           <span className="relative inline-flex">
-            {pulse && <span className="absolute inset-0 animate-ping rounded-full bg-[#D39A27]/40" />}
-            <span className="relative inline-flex h-[50px] items-center gap-2.5 rounded-full border border-[#D39A27]/70 bg-[linear-gradient(135deg,#1B3A4A,#10212B)] pe-5 ps-2 text-[14px] font-black text-white shadow-[0_14px_30px_rgba(16,33,43,.35)]">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(135deg,#E8B94A,#D39A27)] text-[#10212B]">
+            {pulse && <span className="absolute inset-0 animate-ping rounded-full bg-[#C99A2E]/40" />}
+            <span className="relative inline-flex h-[50px] items-center gap-2.5 rounded-full border border-[#C99A2E]/70 bg-[linear-gradient(135deg,#1B3A4A,#002A3B)] pe-5 ps-2 text-[14px] font-black text-white shadow-[0_14px_30px_rgba(0, 42, 59,.35)]">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[linear-gradient(135deg,#E8B94A,#C99A2E)] text-[#002A3B]">
                 <Sparkles className="h-[18px] w-[18px]" />
               </span>
-              {dt("مساعد العطاء")}<span className="rounded-full bg-[#D39A27] px-1.5 py-0.5 text-[9.5px] font-black text-[#10212B]">AI</span>
+              {dt("مساعد العطاء")}<span className="rounded-full bg-[#C99A2E] px-1.5 py-0.5 text-[9.5px] font-black text-[#002A3B]">AI</span>
             </span>
           </span>
         </div>

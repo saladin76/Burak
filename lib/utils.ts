@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
@@ -39,7 +40,7 @@ export const toDateString = (date: Date) => {
 
 export function getUrl() {
   if (process.env.NODE_ENV === "development") {
-    return process.env.NEXT_PUBLIC_APP_URL || "https://minberiaksa.org";
+    return process.env.NEXT_PUBLIC_APP_URL || SITE_CONFIG.url;
   } else {
     return process.env.NEXT_PUBLIC_WEB_URL || "https://ub.cafe";
   }

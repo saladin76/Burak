@@ -56,7 +56,7 @@ export default function CategoryLandingPage({ page }: { page: CategoryPageConten
           style={{
             position: "absolute",
             inset: 0,
-            background: `linear-gradient(to ${rtl ? "left" : "right"}, rgba(16,33,43,.35) 0%, rgba(16,33,43,.15) 38%, transparent 62%)`,
+            background: `linear-gradient(to ${rtl ? "left" : "right"}, rgba(0, 42, 59,.35) 0%, rgba(0, 42, 59,.15) 38%, transparent 62%)`,
             pointerEvents: "none",
           }}
         />
@@ -76,7 +76,7 @@ export default function CategoryLandingPage({ page }: { page: CategoryPageConten
             className="cat-hero-box"
             /* Without a film beside it the box would stretch the full width and the
                lead would run to 120 characters; it is sized to its content instead. */
-            style={{ display: "grid", gap: 18, justifyItems: "start", justifySelf: "start", maxWidth: page.heroVideoId ? "none" : "min(100%, 720px)", padding: "26px 28px", background: "rgba(16,33,43,.55)", borderRadius: 14, backdropFilter: "blur(2px)" }}
+            style={{ display: "grid", gap: 18, justifyItems: "start", justifySelf: "start", maxWidth: page.heroVideoId ? "none" : "min(100%, 720px)", padding: "26px 28px", background: "rgba(0, 42, 59,.55)", borderRadius: 14, backdropFilter: "blur(2px)" }}
           >
             <h1 style={{ margin: 0, fontSize: "clamp(30px,3.6vw,50px)", lineHeight: 1.3, fontWeight: 900, color: "#fff" }}>{page.name}</h1>
             {page.heroLead ? (

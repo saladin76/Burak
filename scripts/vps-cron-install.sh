@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the `vercel.json` crons into this user's crontab on the VPS.
 #
-#   bash scripts/vps-cron-install.sh            (from the app folder, e.g. /root/minberiaksa)
+#   bash scripts/vps-cron-install.sh            (from the app folder, e.g. /root/burak)
 #
 # Idempotent: the managed block between the BEGIN/END markers is replaced on
 # every run, the rest of the crontab is left alone. deploy-vps.sh runs this
@@ -12,8 +12,8 @@
 set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-BEGIN="# BEGIN minberiaksa crons (managed by scripts/vps-cron-install.sh)"
-END="# END minberiaksa crons"
+BEGIN="# BEGIN burak crons (managed by scripts/vps-cron-install.sh)"
+END="# END burak crons"
 
 # Bash updates LINES to the terminal height after commands in a TTY.
 # Keep schedule data in an application-specific variable instead.
@@ -34,7 +34,7 @@ if [ -z "$CRON_ENTRIES" ]; then
 fi
 
 {
-  crontab -l 2>/dev/null | sed "/^# BEGIN minberiaksa crons/,/^# END minberiaksa crons/d" || true
+  crontab -l 2>/dev/null | sed "/^# BEGIN burak crons/,/^# END burak crons/d" || true
   echo "$BEGIN"
   [ -n "${CRON_BASE_URL:-}" ] && echo "CRON_BASE_URL=$CRON_BASE_URL"
   echo "$CRON_ENTRIES"

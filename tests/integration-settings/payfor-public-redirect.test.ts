@@ -34,19 +34,19 @@ function origin(env: Env) {
 
 for (const appUrl of [undefined, "", "http://localhost:3000", "https://localhost:3000", "https://127.0.0.1:3000", "https://[::1]:3000", "broken"]) {
   test(`production payment origin cannot inherit loopback (${String(appUrl)})`, () => {
-    assert.equal(origin({ NODE_ENV: "production", APP_URL: appUrl })("https://localhost:3000/api/payfor/3dpay/ok"), "https://minberiaksa.org");
+    assert.equal(origin({ NODE_ENV: "production", APP_URL: appUrl })("https://localhost:3000/api/payfor/3dpay/ok"), "https://burakdernegi.org");
   });
 }
 
 test("configured public origin is normalized and wins over request or forwarded hosts", () => {
   assert.equal(origin({ NODE_ENV: "production", APP_URL: " https://payments.example.org/path/ " })("https://attacker.invalid"), "https://payments.example.org");
-  assert.equal(origin({ NODE_ENV: "production", APP_URL: "https://user:password@bad.invalid", NEXT_PUBLIC_SITE_URL: "https://www.minberiaksa.org/" })("https://localhost:3000"), "https://www.minberiaksa.org");
+  assert.equal(origin({ NODE_ENV: "production", APP_URL: "https://user:password@bad.invalid", NEXT_PUBLIC_SITE_URL: "https://www.burakdernegi.org/" })("https://localhost:3000"), "https://www.burakdernegi.org");
 });
 
 test("only explicit local development or tests can return to localhost", () => {
   assert.equal(origin({ NODE_ENV: "development" })("http://localhost:3001/api/callback"), "http://localhost:3001");
   assert.equal(origin({ NODE_ENV: "test", APP_URL: "http://127.0.0.1:3002" })("http://localhost:3000"), "http://127.0.0.1:3002");
-  assert.equal(origin({})("https://localhost:3000"), "https://minberiaksa.org");
+  assert.equal(origin({})("https://localhost:3000"), "https://burakdernegi.org");
 });
 
 function fixture(options: { env?: Env; paid?: boolean; verified?: boolean; throwRead?: boolean; currency?: string; totalAmount?: number; masterOff?: boolean; frozenGateway?: string; subscription?: boolean; ownedCard?: boolean } = {}) {
@@ -96,17 +96,17 @@ test("TRY initiation uses the same public success/failure origins included in th
   const response = await f.handler("initiate")(new Request("https://localhost:3000/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id, locale: "tr" }) }));
   assert.equal(response.status, 200);
   const { fields } = await response.json();
-  assert.equal(fields.OkUrl, `https://minberiaksa.org/api/payfor/3dpay/ok?donationId=${id}&locale=tr`);
-  assert.equal(fields.FailUrl, `https://minberiaksa.org/api/payfor/3dpay/fail?donationId=${id}&locale=tr`);
+  assert.equal(fields.OkUrl, `https://burakdernegi.org/api/payfor/3dpay/ok?donationId=${id}&locale=tr`);
+  assert.equal(fields.FailUrl, `https://burakdernegi.org/api/payfor/3dpay/fail?donationId=${id}&locale=tr`);
   assert.equal(fields.Currency, "949"); assert.equal(fields.PurchAmount, "100.00");
   assert.equal(fields.Hash, payfor.payForHash({ mbrId: fields.MbrId, orderId: fields.OrderId, purchAmount: fields.PurchAmount, okUrl: fields.OkUrl, failUrl: fields.FailUrl, txnType: fields.TxnType, installmentCount: fields.InstallmentCount, rnd: fields.Rnd, merchantPass: "fixture-only" }));
 });
 
 test("approved TRY callback behind the VPS returns a public GET success URL with the existing guest token", async () => {
-  const f = fixture({ env: { APP_URL: "https://minberiaksa.org/" } });
+  const f = fixture({ env: { APP_URL: "https://burakdernegi.org/" } });
   const response = await f.handler("ok")(f.request("ok"));
   assert.equal(response.status, 303);
-  assert.equal(response.headers.get("location"), `https://minberiaksa.org/tr/success/${id}?t=${token}`);
+  assert.equal(response.headers.get("location"), `https://burakdernegi.org/tr/success/${id}?t=${token}`);
   assert.equal(f.state.status, "PAID"); assert.equal(f.state.currency, "TRY"); assert.equal(f.state.totalAmount, 100);
   assert.equal(f.calls.increments, 1);
   await f.handler("ok")(f.request("ok")); assert.equal(f.calls.increments, 1);
@@ -116,17 +116,17 @@ for (const name of ["ok", "fail"] as const) {
   test(`${name} callback never redirects to localhost when public configuration is absent`, async () => {
     const f = fixture(); const response = await f.handler(name)(f.request(name, "05"));
     assert.equal(response.status, 303);
-    assert.equal(response.headers.get("location"), `https://minberiaksa.org/tr/donation-failed?donationId=${id}`);
+    assert.equal(response.headers.get("location"), `https://burakdernegi.org/tr/donation-failed?donationId=${id}`);
     assert.equal(f.calls.increments, 0); assert.equal(f.state.status, "FAILED");
   });
   test(`${name} callback without a donation still returns a public GET failure page`, async () => {
     const f = fixture(); const response = await f.handler(name)(f.request(name, "05", ""));
-    assert.equal(response.status, 303); assert.equal(response.headers.get("location"), "https://minberiaksa.org/tr/donation-failed");
+    assert.equal(response.status, 303); assert.equal(response.headers.get("location"), "https://burakdernegi.org/tr/donation-failed");
     assert.equal(f.calls.writes, 0);
   });
   test(`${name} callback error uses the public failure origin`, async () => {
     const f = fixture({ throwRead: true }); const response = await f.handler(name)(f.request(name));
-    assert.equal(response.status, 303); assert.equal(new URL(response.headers.get("location")!).origin, "https://minberiaksa.org");
+    assert.equal(response.status, 303); assert.equal(new URL(response.headers.get("location")!).origin, "https://burakdernegi.org");
     assert.equal(f.calls.writes, 0);
   });
 }
@@ -149,33 +149,33 @@ for (const name of ["ok", "fail"] as const) test(`${name} callback cannot use a 
   });
   const response = await f.handler(name)(request);
   const destination = new URL(response.headers.get("location")!);
-  assert.equal(response.status, 303); assert.equal(destination.origin, "https://minberiaksa.org");
+  assert.equal(response.status, 303); assert.equal(destination.origin, "https://burakdernegi.org");
   assert.ok(destination.pathname.startsWith("/en/"));
 });
 
 for (const [currency, amount, expected] of [["TRY", 1, "1.00"], ["USD", 1, "50.00"], ["EUR", 9, "500.00"], ["SAR", 3.75, "50.00"]] as const) test(`${currency}: PayFor signs the actual converted TRY amount and retains the donor amount`, async () => {
  const f = fixture({ currency, totalAmount: amount, frozenGateway: "PAYFOR" });
- const response = await f.handler("initiate")(new Request("https://minberiaksa.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id, locale: "tr" }) }));
+ const response = await f.handler("initiate")(new Request("https://burakdernegi.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id, locale: "tr" }) }));
  assert.equal(response.status, 200); const body = await response.json(); assert.equal(body.fields.PurchAmount, expected); assert.equal(body.fields.Currency, "949"); assert.equal(body.fields.SecureType, "3DPay");
  assert.equal(f.state.currency, currency); assert.equal(f.state.totalAmount, amount);
  const snapshot = f.state.providerRaw.payforRequest as unknown as Record<string, unknown>; assert.equal(snapshot.originalAmount, amount); assert.equal(snapshot.originalCurrency, currency);
 });
 test("concurrent PayFor initiation returns only one bank form; later retries keep the result URL even after the master switch is disabled", async () => {
  const options = { frozenGateway: "PAYFOR", masterOff: false }; const f = fixture(options);
- const request = () => new Request("https://minberiaksa.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id }) });
+ const request = () => new Request("https://burakdernegi.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id }) });
  const results = await Promise.all([f.handler("initiate")(request()), f.handler("initiate")(request())]); const bodies = await Promise.all(results.map(r => r.json()));
  assert.equal(bodies.filter(body => body.fields?.Hash).length, 1); assert.equal(bodies.filter(body => body.method === "GET").length, 1); assert.equal(f.calls.writes, 1);
  options.masterOff = true; const retry = await (await f.handler("initiate")(request())).json(); assert.equal(retry.method, "GET"); assert.equal(retry.fields.Hash, undefined); assert.match(retry.actionUrl, /\/tr\/success\//); assert.equal(f.calls.writes, 1);
 });
 test("PayFor refuses another frozen gateway, recurring attempts, and a disabled master before initiating a new charge", async () => {
  for (const options of [{ frozenGateway: "ALBARAKA" }, { subscription: true }, { masterOff: true }]) {
-  const f = fixture(options); const response = await f.handler("initiate")(new Request("https://minberiaksa.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id }) }));
+  const f = fixture(options); const response = await f.handler("initiate")(new Request("https://burakdernegi.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id }) }));
   assert.ok([403, 409].includes(response.status)); assert.equal(f.calls.writes, 0);
  }
 });
 
 test("saved-card diagnostics derive the last four digits from the owned card, and an unauthenticated saved-card request never claims a payment", async () => {
- const owned = fixture({ ownedCard: true }); const response = await owned.handler("initiate")(new Request("https://minberiaksa.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id, savedCardId: "fixture-card", cardLast4: "9999" }) }));
+ const owned = fixture({ ownedCard: true }); const response = await owned.handler("initiate")(new Request("https://burakdernegi.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id, savedCardId: "fixture-card", cardLast4: "9999" }) }));
  assert.equal(response.status, 200); assert.equal((owned.state.providerRaw as unknown as { cardSummary: { last4: string } }).cardSummary.last4, "1111"); assert.doesNotMatch(JSON.stringify(owned.state.providerRaw), /4111111111111111/);
- const guest = fixture(); const denied = await guest.handler("initiate")(new Request("https://minberiaksa.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id, savedCardId: "fixture-card" }) })); assert.equal(denied.status, 401); assert.equal(guest.calls.writes, 0);
+ const guest = fixture(); const denied = await guest.handler("initiate")(new Request("https://burakdernegi.org/api/payfor/3dpay/initiate", { method: "POST", body: JSON.stringify({ donationId: id, savedCardId: "fixture-card" }) })); assert.equal(denied.status, 401); assert.equal(guest.calls.writes, 0);
 });

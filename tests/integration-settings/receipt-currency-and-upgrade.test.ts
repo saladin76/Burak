@@ -60,9 +60,9 @@ test("email/SMS replace legacy USD money without touching links, tags or explici
 });
 
 const sourceTemplate = () => {
-  const body = "✅ *تبرعك تم بنجاح*\nالسلام عليكم ورحمة الله وبركاته، {{user.name}}\nالمشروع: {{donation.campaignTitle}}\nالمبلغ: {{donation.amount}} {{donation.currency}}\nتاريخ التبرع: {{donation.createdAt}}\nرقم التبرع: {{donation.id}}\nنسأل الله أن يبارك لك في مالك وأهلك، وأن يجعل ما قدّمته في ميزان حسناتك.\nhttps://minberiaksa.org/ar/account";
-  const buttons = [{ type: "URL", text: "تحميل شهادة التبرع", url: "https://minberiaksa.org/api/donations/{{donation.id}}/certificate" }, { type: "URL", text: "تحميل وصل التبرع", url: "https://minberiaksa.org/api/donations/{{donation.id}}/receipt" }];
-  const translations = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [locale, { body: locale === "ar" ? body : `✅ ${locale} greeting {{user.name}}\nProject: {{donation.campaignTitle}}\nAmount: {{donation.amount}} {{donation.currency}}\nDate: {{donation.createdAt}}\nReference: {{donation.id}}\n${locale} prayer\nhttps://minberiaksa.org/${locale}/account`, buttons: buttons.map((b, i) => ({ ...b, text: `${locale} document ${i}` })), footerText: "Minbar Al-Aqsa | منبر الأقصى" }]));
+  const body = "✅ *تبرعك تم بنجاح*\nالسلام عليكم ورحمة الله وبركاته، {{user.name}}\nالمشروع: {{donation.campaignTitle}}\nالمبلغ: {{donation.amount}} {{donation.currency}}\nتاريخ التبرع: {{donation.createdAt}}\nرقم التبرع: {{donation.id}}\nنسأل الله أن يبارك لك في مالك وأهلك، وأن يجعل ما قدّمته في ميزان حسناتك.\nhttps://burakdernegi.org/ar/account";
+  const buttons = [{ type: "URL", text: "تحميل شهادة التبرع", url: "https://burakdernegi.org/api/donations/{{donation.id}}/certificate" }, { type: "URL", text: "تحميل وصل التبرع", url: "https://burakdernegi.org/api/donations/{{donation.id}}/receipt" }];
+  const translations = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [locale, { body: locale === "ar" ? body : `✅ ${locale} greeting {{user.name}}\nProject: {{donation.campaignTitle}}\nAmount: {{donation.amount}} {{donation.currency}}\nDate: {{donation.createdAt}}\nReference: {{donation.id}}\n${locale} prayer\nhttps://burakdernegi.org/${locale}/account`, buttons: buttons.map((b, i) => ({ ...b, text: `${locale} document ${i}` })), footerText: "Minbar Al-Aqsa | منبر الأقصى" }]));
   return { id: "source", name: "mia_donation_success_v2", body, buttons, translations, header: { type: "NONE" }, footerText: "Minbar Al-Aqsa | منبر الأقصى", kind: "SYSTEM", category: "UTILITY", purpose: "UTILITY" };
 };
 function providerVariants(draft: ReturnType<typeof upgrades.notificationUpgradeDraft>) {
@@ -109,7 +109,7 @@ test("missing translations/buttons and unsupported monetary copy need review; fu
 
 test("activation compares the localized failure links actually submitted to Meta in all 19 languages", () => {
   const source = sourceTemplate();
-  const retry = "https://minberiaksa.org/ar/donation-failed";
+  const retry = "https://burakdernegi.org/ar/donation-failed";
   source.body += `\n${retry}`;
   for (const locale of SUPPORTED_LOCALES) {
     source.translations[locale].body += `\n${retry}`;
@@ -143,8 +143,8 @@ function serviceFixture(options: { recurring?: boolean; pending?: boolean; chang
   }
   if (options.failureLinks) {
     source.name = "mia_donation_failed_retry_v4";
-    source.body += "\nhttps://minberiaksa.org/ar/donation-failed";
-    source.buttons = [{ type: "URL", text: "Retry", url: "https://minberiaksa.org/ar/donation-failed" }];
+    source.body += "\nhttps://burakdernegi.org/ar/donation-failed";
+    source.buttons = [{ type: "URL", text: "Retry", url: "https://burakdernegi.org/ar/donation-failed" }];
     for (const locale of SUPPORTED_LOCALES) source.translations[locale] = { ...source.translations[locale], body: source.body, buttons: source.buttons };
   }
   const draft = upgrades.notificationUpgradeDraft(source, !options.welcome && !options.recurring, options.welcome, options.recurring);

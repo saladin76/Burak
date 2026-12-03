@@ -87,11 +87,11 @@ test("all locale homepages identify the same hostname with the full institution 
   for (const locale of SUPPORTED_LOCALES) {
     const schema = siteIdentitySchemas(locale), [org, website] = schema["@graph"];
     assert.equal(org.name, LOCALE_SEO[locale].siteName);
-    assert.equal(org.logo?.url, "https://minberiaksa.org/brand/minber-logo-full.webp");
+    assert.equal(org.logo?.url, "https://burakdernegi.org/brand/minber-logo-full.webp");
     assert.equal(website["@type"], "WebSite");
     assert.equal(website.name, "مؤسسة منبر الأقصى الدولية");
-    assert.equal(website.url, "https://minberiaksa.org/");
-    assert.equal(website["@id"], "https://minberiaksa.org/#website");
+    assert.equal(website.url, "https://burakdernegi.org/");
+    assert.equal(website["@id"], "https://burakdernegi.org/#website");
   }
   assert.equal(SITE_NAME, LOCALE_SEO.ar.siteName);
 });
@@ -100,7 +100,7 @@ test("published homepage overrides keep their intent, currency/query/canonical d
   assert.equal(institutionalHomeTitle("تبرع للقدس وغزة | مؤسسة منبر الأقصى", "ar"), "تبرع للقدس وغزة | مؤسسة منبر الأقصى الدولية");
   for (const locale of SUPPORTED_LOCALES) {
     const name = LOCALE_SEO[locale].siteName;
-    const input = { title: `Home | ${name}`, description: "Original description", alternates: { canonical: `https://minberiaksa.org/${locale}` }, openGraph: { title: "Authored share title" }, twitter: { title: "Authored social title" } };
+    const input = { title: `Home | ${name}`, description: "Original description", alternates: { canonical: `https://burakdernegi.org/${locale}` }, openGraph: { title: "Authored share title" }, twitter: { title: "Authored social title" } };
     const output = withInstitutionalHomeIdentity(input, locale);
     assert.deepEqual(output.title, { absolute: `Home | ${name}` });
     assert.equal(output.applicationName, name);
@@ -118,7 +118,7 @@ test("internal page titles retain their meaning and display the full localized i
       const meta = buildPageMetadata(locale, {title:authored, description:"Original description", path:"/about-us"});
       const expected = authored.includes(name) ? authored : `${authored} | ${name}`;
       assert.deepEqual(meta.title,{absolute:expected});assert.equal(meta.openGraph?.title,expected);assert.equal(meta.twitter?.title,expected);
-      assert.equal(meta.alternates?.canonical,`https://minberiaksa.org/${locale}/about-us`);
+      assert.equal(meta.alternates?.canonical,`https://burakdernegi.org/${locale}/about-us`);
     }
   }
 });

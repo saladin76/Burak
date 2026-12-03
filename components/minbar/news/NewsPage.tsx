@@ -6,8 +6,6 @@ import { localeDirection } from "@/lib/locales";
 import { miaPath } from "@/lib/minbar/routes";
 import type { MinbarArticle } from "@/lib/minbar/posts";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 import { NoResults } from "@/components/minbar/states/ContentStates";
 
 import { withLatn } from "@/lib/i18n/latn";
@@ -33,7 +31,7 @@ export default function NewsPage({ items }: NewsPageProps) {
   const locale = useLocale();
   const dir = localeDirection(locale);
   const tCommon = useTranslations("common");
-  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #7C2318, #A93428)`;
+  const heroGradient = `linear-gradient(to ${dir === "rtl" ? "left" : "right"}, #006A8C, #007DA5)`;
 
   /* Dates are formatted for the reader's language, so an Arabic page shows an
      Arabic month name and a Japanese page a Japanese one. */
@@ -97,8 +95,6 @@ export default function NewsPage({ items }: NewsPageProps) {
       </section>
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

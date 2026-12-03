@@ -31,7 +31,7 @@ test("campaign schedule uses the displayed zone independently of the workstation
 });
 test("auth recovery rejects external destinations and auth loops while retaining a same-origin checkout locale", () => {
  for (const input of [undefined, "undefined", "javascript:alert(1)", "//evil.test/checkout", "https://evil.test", "/ar/auth/error", "/api/auth/signin", "/%61uth/error", "/\\evil.test", "/%5cevil.test"]) assert.equal(safeAuthCallback(input, "en"), "/en/checkout");
- assert.equal(safeAuthCallback("https://minberiaksa.org/tr/checkout?currency=TRY", "ar"), "/tr/checkout?currency=TRY");
+ assert.equal(safeAuthCallback("https://burakdernegi.org/tr/checkout?currency=TRY", "ar"), "/tr/checkout?currency=TRY");
  assert.equal(safeAuthCallback("/dashboard", "en"), "/dashboard");
  for (const locale of SUPPORTED_LOCALES) { const messages = JSON.parse(readFileSync(`i18n/messages/${locale}.json`, "utf8")); for (const key of ["authErrorTitle", "authAccessDenied", "authAccountConflict", "authUnavailable", "authUnknown", "donateAsGuest", "signInWithGoogle"]) assert.ok(messages.SignInDialog[key]?.trim(), `${locale}:${key}`); for (const key of ["bankChargeEstimate", "bankChargeCurrency", "paymentRoutingChanged"]) assert.ok(messages.DonationDialog[key]?.trim(), `${locale}:${key}`); }
 });

@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 /**
  * Dashboard donation exporter.
  *
@@ -573,7 +574,7 @@ function configureReportSheet(sheet: ExcelJS.Worksheet, columns: number, detail 
     printTitlesRow: detail ? "1:6" : "1:4",
     margins: { left: 0.3, right: 0.3, top: 0.4, bottom: 0.4, header: 0.15, footer: 0.15 },
   };
-  sheet.headerFooter.oddFooter = "&LMinber Al-Aqsa&C&D&R&P / &N";
+  sheet.headerFooter.oddFooter = `&L${SITE_CONFIG.name.en}&C&D&R&P / &N`;
   for (let col = 1; col <= columns; col++) sheet.getColumn(col).width = col === 1 ? 36 : 20;
 }
 
@@ -896,8 +897,8 @@ function excelCol(n: number): string {
 
 async function buildXlsx(input: DonationExportInput): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Minber Al-Aqsa";
-  wb.company = "Minber Al-Aqsa International";
+  wb.creator = SITE_CONFIG.name.en;
+  wb.company = SITE_CONFIG.contact.legalName;
   wb.calcProperties.fullCalcOnLoad = true;
   wb.created = new Date();
   wb.title = input.title;

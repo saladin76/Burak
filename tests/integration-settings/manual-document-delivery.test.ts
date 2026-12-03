@@ -35,7 +35,7 @@ function deliveryFixture(options: { unknown?: boolean; beforeProviderFailure?: b
     "../communication/provider-router": { sendPreparedDelivery: async (value: Payload) => { providers++; sent.push(value); return options.unknown ? { ok: false, reason: "ELASTIC_REQUEST_FAILED" } : { ok: true, providerMessageId: "email-message" }; } },
     "../donations/gift-whatsapp": { sendGiftWhatsapp: async (value: Payload) => { providers++; sent.push(value); return options.unknown ? { ok: false, uncertain: true, reason: "MEDIA_SEND_UNCONFIRMED" } : { ok: true, providerMessageId: "wa-message" }; } },
     "../donations/gift-delivery-state": { readGiftDeliveryState }, "../locales": locales,
-    "../payment-public-origin": { paymentPublicOrigin: () => "https://minberiaksa.org" },
+    "../payment-public-origin": { paymentPublicOrigin: () => "https://burakdernegi.org" },
     "../templates/receipt-localization": { RECEIPT_BRANDS: { tr: "Minber-i Aksâ" } },
     "./manual-copy": copy, "../templates/email-assets": { INSTITUTION_EMAIL_LOGO_PATH: "/minbar/assets/logo-horizontal.png" },
     "./manual-render": { issuedDocumentToken: () => "scoped-token", manualDocumentTitle: () => "Bağış Belgesi", manualDocumentPdf: async () => { pdfs++; if (options.beforeProviderFailure) throw new Error("PDF_UNAVAILABLE"); return { filename: "document.pdf", pdf: Buffer.from("%PDF-fixture") }; } },
@@ -50,7 +50,7 @@ test("manual document delivery accepts each channel once, archives email with PD
   assert.equal((await f.run(f.row.id, "WHATSAPP")).alreadySent, true);
   assert.deepEqual(f.stats(), { providers: 2, archives: 1, pdfs: 2 });
   assert.equal(f.sent[0].attachments![0].contentType, "application/pdf");
-  assert.ok(f.sent[0].html!.includes("Cairo") && f.sent[0].html!.includes("https://minberiaksa.org/minbar/assets/logo-horizontal.png"));
+  assert.ok(f.sent[0].html!.includes("Cairo") && f.sent[0].html!.includes("https://burakdernegi.org/minbar/assets/logo-horizontal.png"));
   assert.ok(!/[\u0600-\u06ff]/.test(f.sent[0].html!));
   assert.equal(f.sent[1].templateName, "mia_document_delivery_v1");
   assert.equal(f.sent[1].sender!.id, "default");

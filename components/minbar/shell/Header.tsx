@@ -1,5 +1,5 @@
 "use client";
-import { ORG } from "@/lib/minbar/org";
+import { SITE_CONFIG, logoFor, siteName } from "@/lib/site-config";
 import { profileHref } from "@/lib/minbar/profile-navigation";
 /* eslint-disable @next/next/no-img-element -- dynamic CMS/category images and the existing brand asset intentionally use raw img tags. */
 
@@ -18,7 +18,6 @@ import { useMinbarLabel } from "@/hooks/useMinbarLabel";
 import type { NavCategory } from "@/lib/minbar/categories";
 import type { NavSuperCategory } from "@/lib/minbar/super-category";
 import HeaderSearch from "./HeaderSearch";
-import { imageSrcSet, imageUrl } from "@/lib/minbar/image-url";
 
 /**
  * Site header  ported from `Minbar/Header.dc.html`.
@@ -50,12 +49,12 @@ import { imageSrcSet, imageUrl } from "@/lib/minbar/image-url";
 /** Main navigation. `[route, i18n key in the navigation namespace]`. */
 const NAV: ReadonlyArray<readonly [MinbarRoute, string]> = [
   ["projects", "projects"],
-  ["aqsa", "aqsa"],
-  ["zakat", "zakat"],
+  ["zakatCalculator", "zakatCalculator"],
   ["waqf", "waqf"],
   ["recurring", "recurring"],
-  ["reports", "reports"],
+  ["news", "news"],
   ["blog", "blog"],
+  ["contact", "contact"],
 ];
 
 /** The "all pages" index, grouped exactly as `Component.MENU_GROUPS`. */
@@ -67,20 +66,10 @@ const MENU_GROUPS: ReadonlyArray<{
     titleKey: "groupDonate",
     items: [
       ["projects", "allProjects"],
-      ["zakat", "zakat"],
       ["zakatCalculator", "zakatCalculator"],
       ["waqf", "waqf"],
       ["recurring", "recurring"],
       ["bankAccounts", "bankAccounts"],
-    ],
-  },
-  {
-    titleKey: "groupJerusalemAqsa",
-    items: [
-      ["aqsa", "aqsa"],
-      ["jerusalem", "jerusalem"],
-      ["reports", "reports"],
-      ["ibadanProject", "ibadanProject"],
     ],
   },
   {
@@ -91,16 +80,13 @@ const MENU_GROUPS: ReadonlyArray<{
       ["publications", "publications"],
       ["programs", "programs"],
       ["courses", "courses"],
-      ["zenkiCourse", "zenkiCourse"],
     ],
   },
   {
     titleKey: "groupFoundation",
     items: [
-      ["about", "about"],
       ["contact", "contact"],
       ["volunteer", "volunteer"],
-      ["partner", "partner"],
     ],
   },
 ];
@@ -145,7 +131,6 @@ export default function Header({
   const dir = localeDirection(locale);
   const tNav = useTranslations("navigation");
   const tStrip = useTranslations("Navbar.topStrip");
-  const tCommon = useTranslations("common");
   const tCats = useTranslations("CategoryNav");
   const label = useMinbarLabel();
   const router = useRouter();
@@ -332,7 +317,7 @@ export default function Header({
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M5 12v9h14v-9M12 8c-1.5-3.5-5.5-3.5-5.5-1 0 1 1 1 5.5 1ZM12 8c1.5-3.5 5.5-3.5 5.5-1 0 1-1 1-5.5 1Z" /></svg>
               <span>{tStrip("gift")}</span>
             </Link>
-            <Link href={miaPath("zakat", locale)}>
+            <Link href={miaPath("zakatCalculator", locale)}>
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5" /><path d="M14.5 5.6A5 5 0 1 1 9.6 14.5" /><path d="M9 7v4M7 9h4" /></svg>
               <span>{tStrip("zakat")}</span>
             </Link>
@@ -365,10 +350,8 @@ export default function Header({
               }}
             >
               <img
-                src={imageUrl("/minbar/assets/logo-horizontal.png", 156)}
-                srcSet={imageSrcSet("/minbar/assets/logo-horizontal.png", [256, 384])}
-                sizes="(max-width: 480px) 104px, 156px"
-                alt={tCommon("orgOfficialName")}
+                src={logoFor(locale)}
+                alt={siteName(locale)}
                 width={156}
                 height={38}
                 style={{ height: 38, width: "auto", maxWidth: 150, objectFit: "contain", display: "block" }}
@@ -404,7 +387,7 @@ export default function Header({
                   padding: "5px 0",
                   color: "#fff",
                   textDecoration: "none",
-                  borderBottom: `2px solid ${active === route ? "#D39A27" : "transparent"}`,
+                  borderBottom: `2px solid ${active === route ? "#C99A2E" : "transparent"}`,
                 }}
               >
                 {label(key)}
@@ -427,7 +410,7 @@ export default function Header({
 
           {/* WhatsApp on phones (owner, 2026-11-22): in the header instead of a floating button over the content. */}
           <a
-            href={`https://wa.me/${ORG.whatsapp}`}
+            href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
             title="WhatsApp"
@@ -454,8 +437,8 @@ export default function Header({
               height: 42,
               borderRadius: "50%",
               background: "rgba(255,255,255,.1)",
-              border: `1px solid ${basket > 0 ? "#D39A27" : "rgba(255,255,255,.32)"}`,
-              boxShadow: basket > 0 ? "0 0 0 4px rgba(211,154,39,.28)" : "none",
+              border: `1px solid ${basket > 0 ? "#C99A2E" : "rgba(255,255,255,.32)"}`,
+              boxShadow: basket > 0 ? "0 0 0 4px rgba(201, 154, 46,.28)" : "none",
               transition: "all .18s ease",
             }}
           >
@@ -489,8 +472,8 @@ export default function Header({
                   height: 18,
                   padding: "0 4px",
                   borderRadius: 999,
-                  background: "#D39A27",
-                  color: "#10212B",
+                  background: "#C99A2E",
+                  color: "#002A3B",
                   fontSize: 11,
                   fontWeight: 900,
                   display: "grid",
@@ -517,9 +500,9 @@ export default function Header({
               width: 42,
               height: 42,
               borderRadius: "50%",
-              border: "1px solid #D39A27",
+              border: "1px solid #C99A2E",
               background: "rgba(255,255,255,.1)",
-              boxShadow: "0 0 0 3px rgba(211,154,39,.22)",
+              boxShadow: "0 0 0 3px rgba(201, 154, 46,.22)",
               transition: "box-shadow .25s ease, transform .18s cubic-bezier(.22,.61,.36,1)",
             }}
           >
@@ -633,7 +616,7 @@ export default function Header({
                   <div
                     style={{
                       padding: 16,
-                      borderInlineEnd: localePanel === "both" ? "1px solid rgba(16,33,43,.1)" : 0,
+                      borderInlineEnd: localePanel === "both" ? "1px solid rgba(0, 42, 59,.1)" : 0,
                       minWidth: 0,
                       display: "grid",
                       gap: 10,
@@ -641,7 +624,7 @@ export default function Header({
                     }}
                   >
                     <span style={popTitleStyle}>
-                      <GlobeIcon stroke="#D39A27" size={14} />
+                      <GlobeIcon stroke="#C99A2E" size={14} />
                       {tNav("language")}
                     </span>
                     <div style={popListStyle}>
@@ -661,13 +644,13 @@ export default function Header({
                                 Core Website Localization Pass. */}
                             <span
                               aria-hidden="true"
-                              style={{ width: 6, height: 6, borderRadius: "50%", flex: "0 0 auto", background: "#1F7A4D" }}
+                              style={{ width: 6, height: 6, borderRadius: "50%", flex: "0 0 auto", background: "#56693A" }}
                             />
                             <span dir={meta.direction} style={{ minWidth: 0, whiteSpace: "nowrap", flex: "1 1 auto" }}>
                               {meta.nativeLabel}
                             </span>
                             {on ? <CheckIcon /> : null}
-                            <span dir="ltr" style={{ color: "#D39A27", fontSize: 10, fontWeight: 900, unicodeBidi: "isolate" }}>
+                            <span dir="ltr" style={{ color: "#C99A2E", fontSize: 10, fontWeight: 900, unicodeBidi: "isolate" }}>
                               {code}
                             </span>
                           </button>
@@ -696,7 +679,7 @@ export default function Header({
                           >
                             <span
                               dir="ltr"
-                              style={{ unicodeBidi: "isolate", color: "#D39A27", fontWeight: 900, width: 24, flex: "0 0 24px", fontSize: 13 }}
+                              style={{ unicodeBidi: "isolate", color: "#C99A2E", fontWeight: 900, width: 24, flex: "0 0 24px", fontSize: 13 }}
                             >
                               {c.symbol}
                             </span>
@@ -776,15 +759,15 @@ export default function Header({
                       padding: "12px 14px",
                       borderRadius: 12,
                       background: dir === "rtl"
-                        ? "linear-gradient(to left, #B8422F, #7C2318)"
-                        : "linear-gradient(to right, #B8422F, #7C2318)",
+                        ? "linear-gradient(to left, #B8422F, #006A8C)"
+                        : "linear-gradient(to right, #B8422F, #006A8C)",
                       color: "#fff",
                       fontSize: 14.5,
                       fontWeight: 900,
                       textDecoration: "none",
                     }}
                   >
-                    <span style={{ width: 6, height: 6, background: "#D39A27", transform: "rotate(45deg)" }} />
+                    <span style={{ width: 6, height: 6, background: "#C99A2E", transform: "rotate(45deg)" }} />
                     {tNav("home")}
                   </Link>
 
@@ -801,15 +784,15 @@ export default function Header({
                         gap: 10,
                         padding: "11px 14px",
                         borderRadius: 12,
-                        background: "#10212B",
-                        border: "1px solid rgba(211,154,39,.45)",
+                        background: "#002A3B",
+                        border: "1px solid rgba(201, 154, 46,.45)",
                         color: "#fff",
                         fontSize: 14,
                         fontWeight: 900,
                         textDecoration: "none",
                       }}
                     >
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D39A27" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C99A2E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
                         <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
                         <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
@@ -829,7 +812,7 @@ export default function Header({
                           alignItems: "center",
                           gap: 8,
                           padding: "0 4px 6px",
-                          borderBottom: "1px solid rgba(16,33,43,.1)",
+                          borderBottom: "1px solid rgba(0, 42, 59,.1)",
                           fontSize: 11,
                           fontWeight: 900,
                           color: "#8a5d16",
@@ -863,7 +846,7 @@ export default function Header({
                           alignItems: "center",
                           gap: 8,
                           padding: "0 4px 6px",
-                          borderBottom: "1px solid rgba(16,33,43,.1)",
+                          borderBottom: "1px solid rgba(0, 42, 59,.1)",
                           fontSize: 11,
                           fontWeight: 900,
                           color: "#8a5d16",
@@ -886,14 +869,14 @@ export default function Header({
                             borderRadius: 9,
                             fontSize: 13.5,
                             fontWeight: 700,
-                            color: "#10212B",
+                            color: "#002A3B",
                             textDecoration: "none",
                             whiteSpace: "nowrap",
                             overflow: "hidden",
                             textOverflow: "ellipsis",
                           }}
                         >
-                          <span style={{ flex: "0 0 auto", width: 4, height: 4, background: "#D39A27", transform: "rotate(45deg)" }} />
+                          <span style={{ flex: "0 0 auto", width: 4, height: 4, background: "#C99A2E", transform: "rotate(45deg)" }} />
                           {label(key)}
                         </Link>
                       ))}
@@ -915,7 +898,7 @@ const popTitleStyle: React.CSSProperties = {
   gap: 7,
   fontSize: 11,
   fontWeight: 900,
-  color: "#52616B",
+  color: "#48626D",
   letterSpacing: ".06em",
 };
 
@@ -962,14 +945,14 @@ function CategoryThumb({ image, size, contain = false }: { image: string; size: 
         overflow: "hidden",
         display: "grid",
         placeItems: "center",
-        background: "linear-gradient(135deg, #10212B, #1d3a4a)",
-        boxShadow: "inset 0 0 0 1px rgba(211,154,39,.35)",
+        background: "linear-gradient(135deg, #002A3B, #1d3a4a)",
+        boxShadow: "inset 0 0 0 1px rgba(201, 154, 46,.35)",
       }}
     >
       {image ? (
         <img src={image} alt="" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: contain ? "contain" : "cover", display: "block" }} />
       ) : (
-        <span style={{ width: size / 4, height: size / 4, background: "#D39A27", transform: "rotate(45deg)" }} />
+        <span style={{ width: size / 4, height: size / 4, background: "#C99A2E", transform: "rotate(45deg)" }} />
       )}
     </span>
   );
@@ -977,7 +960,7 @@ function CategoryThumb({ image, size, contain = false }: { image: string; size: 
 
 function CurrencyIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#D39A27" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#C99A2E" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
       <circle cx="12" cy="12" r="8.5" />
       <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4M12 16.5h.01" />
     </svg>
@@ -994,7 +977,7 @@ function ChevronIcon() {
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#A93428" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#007DA5" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M20 6 9 17l-5-5" />
     </svg>
   );

@@ -95,7 +95,7 @@ export function CategoryValuesStrip({ values }: { values: CategoryPageContent["v
         <span
           key={value.id}
           className="cat-value"
-          style={{ position: "relative", display: "grid", alignContent: "center", justifyItems: "center", minHeight: 86, padding: "14px 12px", background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 8, boxShadow: "0 1px 2px rgba(16,33,43,.05)", fontSize: 12.5, fontWeight: 800, color: "var(--deep)", textAlign: "center", lineHeight: 1.65 }}
+          style={{ position: "relative", display: "grid", alignContent: "center", justifyItems: "center", minHeight: 86, padding: "14px 12px", background: "#fff", border: "1px solid var(--border)", borderTop: "3px solid var(--gold)", borderRadius: 8, boxShadow: "0 1px 2px rgba(0, 42, 59,.05)", fontSize: 12.5, fontWeight: 800, color: "var(--deep)", textAlign: "center", lineHeight: 1.65 }}
         >
           {value.label}
         </span>
@@ -184,7 +184,7 @@ export function CategoryDonateBox({ page, typeKey = "project" }: { page: Categor
     border: `1px solid ${active ? "var(--gold)" : "var(--border)"}`,
     background: active ? "var(--gold)" : "var(--ivory)",
     color: active ? "var(--deep)" : "var(--muted)",
-    boxShadow: active ? "0 0 0 3px rgba(211,154,39,.22)" : "none",
+    boxShadow: active ? "0 0 0 3px rgba(201, 154, 46,.22)" : "none",
     transition: "all .18s cubic-bezier(.22,.61,.36,1)",
   });
 
@@ -199,9 +199,9 @@ export function CategoryDonateBox({ page, typeKey = "project" }: { page: Categor
 
       <div
         id="cat-donate-box"
-        style={{ position: "relative", display: "grid", gap: 18, padding: "24px 26px", background: "#fff", border: "1px solid rgba(211,154,39,.5)", borderRadius: 14, boxShadow: "0 18px 50px rgba(16,33,43,.12)", overflow: "hidden" }}
+        style={{ position: "relative", display: "grid", gap: 18, padding: "24px 26px", background: "#fff", border: "1px solid rgba(201, 154, 46,.5)", borderRadius: 14, boxShadow: "0 18px 50px rgba(0, 42, 59,.12)", overflow: "hidden" }}
       >
-        <span aria-hidden="true" style={{ position: "absolute", insetBlock: 0, insetInlineStart: 0, width: 6, background: "linear-gradient(180deg, var(--gold), rgba(211,154,39,.25))", pointerEvents: "none" }} />
+        <span aria-hidden="true" style={{ position: "absolute", insetBlock: 0, insetInlineStart: 0, width: 6, background: "linear-gradient(180deg, var(--gold), rgba(201, 154, 46,.25))", pointerEvents: "none" }} />
 
         <div style={{ display: "grid", gap: 12 }}>
           <div id="cat-freqs" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: 3, background: "var(--sand)", borderRadius: 999, width: "fit-content" }}>
@@ -225,7 +225,7 @@ export function CategoryDonateBox({ page, typeKey = "project" }: { page: Categor
                     fontSize: 12.5,
                     fontWeight: 800,
                     whiteSpace: "nowrap",
-                    boxShadow: active ? "0 3px 8px rgba(211,154,39,.3)" : "none",
+                    boxShadow: active ? "0 3px 8px rgba(201, 154, 46,.3)" : "none",
                     transition: "all .2s cubic-bezier(.22,.61,.36,1)",
                   }}
                 >
@@ -284,7 +284,7 @@ export function CategoryDonateBox({ page, typeKey = "project" }: { page: Categor
                 fontWeight: 800,
                 whiteSpace: "nowrap",
                 border: `1px solid ${added ? "var(--green)" : "var(--border)"}`,
-                background: added ? "rgba(31,122,77,.08)" : "#fff",
+                background: added ? "rgba(86, 105, 58,.08)" : "#fff",
                 color: added ? "var(--green)" : "var(--deep)",
                 transition: "all .18s cubic-bezier(.22,.61,.36,1)",
               }}
@@ -372,9 +372,9 @@ export function CategoryAchievements({ page }: { page: CategoryPageContent }) {
               {image ? (
                 <span role="img" aria-label={clip.title} style={{ position: "absolute", inset: 0, display: "block", backgroundImage: `url('${image}')`, backgroundSize: "cover", backgroundPosition: "center" }} />
               ) : null}
-              <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(16,33,43,.94) 8%, rgba(16,33,43,.55) 44%, rgba(16,33,43,.05) 74%)" }} />
+              <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(0, 42, 59,.94) 8%, rgba(0, 42, 59,.55) 44%, rgba(0, 42, 59,.05) 74%)" }} />
               <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-                <span style={{ display: "grid", placeItems: "center", width: 52, height: 52, borderRadius: "50%", background: "rgba(255,253,248,.94)", color: "var(--red)", boxShadow: "0 8px 22px rgba(0,0,0,.28)" }}>
+                <span style={{ display: "grid", placeItems: "center", width: 52, height: 52, borderRadius: "50%", background: "rgba(245, 249, 251,.94)", color: "var(--red)", boxShadow: "0 8px 22px rgba(0,0,0,.28)" }}>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
                 </span>
               </span>
@@ -401,7 +401,7 @@ export function CategoryAchievements({ page }: { page: CategoryPageContent }) {
 export function CategoryHeroFilm({ page, style }: { page: CategoryPageContent; style?: CSSProperties }) {
   if (!page.heroVideoId) return null;
   return (
-    <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 14, overflow: "hidden", background: "#10212B", boxShadow: "0 24px 60px rgba(2,34,34,.45)", border: "1px solid rgba(255,255,255,.22)", ...style }}>
+    <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 14, overflow: "hidden", background: "#002A3B", boxShadow: "0 24px 60px rgba(2,34,34,.45)", border: "1px solid rgba(255,255,255,.22)", ...style }}>
       <iframe
         src={youtubeEmbed(page.heroVideoId)}
         title={page.name}
@@ -443,7 +443,7 @@ export function CategoryProgramme({
 }) {
   return (
     <div style={{ display: "grid", gap: 28 }}>
-      {film && page.heroVideoId ? <CategoryHeroFilm page={page} style={{ boxShadow: "0 18px 50px rgba(16,33,43,.14)", border: "1px solid var(--border)" }} /> : null}
+      {film && page.heroVideoId ? <CategoryHeroFilm page={page} style={{ boxShadow: "0 18px 50px rgba(0, 42, 59,.14)", border: "1px solid var(--border)" }} /> : null}
       {page.stats ? <CategoryStatsBand stats={page.stats} contained /> : null}
       <CategoryValuesStrip values={page.values} />
       {projects ? (children ?? <CategoryProjectsGrid page={page} columns={columns} />) : null}

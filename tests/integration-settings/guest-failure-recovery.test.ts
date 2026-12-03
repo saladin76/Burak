@@ -122,7 +122,7 @@ async function runRetry(session: unknown, body: unknown, overrides: Record<strin
       auditStreamForRole: () => "SITE",
     },
   });
-  const req = new Request("https://minberiaksa.org/api/donations/" + ID + "/retry", { method: "POST", body: JSON.stringify(body) });
+  const req = new Request("https://burakdernegi.org/api/donations/" + ID + "/retry", { method: "POST", body: JSON.stringify(body) });
   const response = await (handler.POST as (request: Request, context: unknown) => Promise<Response>)(req, { params: Promise.resolve({ id: ID }) });
   return { writes, status: response.status, body: await response.json() };
 }

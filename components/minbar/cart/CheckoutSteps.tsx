@@ -52,7 +52,7 @@ export function CheckoutSteps({ id, steps }: { id: string; steps: CheckoutStep[]
                 aspectRatio: "1",
                 borderRadius: "50%",
                 background: step.current ? "var(--gold)" : "var(--border)",
-                color: step.current ? "#10212B" : "var(--muted)",
+                color: step.current ? "#002A3B" : "var(--muted)",
                 fontSize: 12,
                 fontWeight: 900,
               }}

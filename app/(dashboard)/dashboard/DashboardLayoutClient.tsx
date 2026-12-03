@@ -414,7 +414,7 @@ export default function DashboardLayoutClient({
           <ConfettiProvider />
           <Toaster position="top-center" toastOptions={{
             style: { fontFamily: 'inherit', fontSize: '14px', whiteSpace: 'pre-line', maxWidth: 560 },
-            success: { iconTheme: { primary: '#1F3F4F', secondary: '#fff' } },
+            success: { iconTheme: { primary: '#004A66', secondary: '#fff' } },
             // Problems stay until closed (owner, 2026-11-20): they used to vanish before they could be read.
             error: { duration: Infinity },
           }}>

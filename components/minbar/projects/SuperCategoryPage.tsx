@@ -69,7 +69,7 @@ function Hero({ page, rtl, arrow }: { page: SuperCategoryContent; rtl: boolean; 
         style={{
           position: "absolute",
           inset: 0,
-          background: `linear-gradient(to ${rtl ? "left" : "right"}, rgba(16,33,43,.32) 0%, rgba(16,33,43,.1) 38%, transparent 62%)`,
+          background: `linear-gradient(to ${rtl ? "left" : "right"}, rgba(0, 42, 59,.32) 0%, rgba(0, 42, 59,.1) 38%, transparent 62%)`,
           pointerEvents: "none",
         }}
       />
@@ -78,7 +78,7 @@ function Hero({ page, rtl, arrow }: { page: SuperCategoryContent; rtl: boolean; 
         <a
           href={page.ctas[0]?.href || "#"}
           className="ib-logo"
-          style={{ position: "absolute", insetInlineEnd: 24, top: 22, zIndex: 2, display: "grid", placeItems: "center", width: "min(40vw, 216px)", padding: "5px 8px", background: "rgba(255,255,255,.95)", borderRadius: 12, boxShadow: "0 14px 34px rgba(16,33,43,.3)" }}
+          style={{ position: "absolute", insetInlineEnd: 24, top: 22, zIndex: 2, display: "grid", placeItems: "center", width: "min(40vw, 216px)", padding: "5px 8px", background: "rgba(255,255,255,.95)", borderRadius: 12, boxShadow: "0 14px 34px rgba(0, 42, 59,.3)" }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- fluid wordmark, sized by its container */}
           <img src={page.logoImage} alt={page.title} style={{ maxWidth: "100%", height: "auto", objectFit: "contain" }} />
@@ -89,7 +89,7 @@ function Hero({ page, rtl, arrow }: { page: SuperCategoryContent; rtl: boolean; 
         className="ib-hero"
         style={{ ...SECTION, position: "relative", padding: "140px 24px 110px", display: "grid", gridTemplateColumns: page.heroVideoId ? "minmax(0,1.1fr) minmax(0,1fr)" : "minmax(0,1fr)", gap: 44, alignItems: "center" }}
       >
-        <div style={{ display: "inline-grid", gap: 18, justifyItems: "start", justifySelf: "start", width: "fit-content", padding: "30px 34px", background: "rgba(16,33,43,.55)", borderRadius: 14, backdropFilter: "blur(2px)", boxSizing: "border-box" }}>
+        <div style={{ display: "inline-grid", gap: 18, justifyItems: "start", justifySelf: "start", width: "fit-content", padding: "30px 34px", background: "rgba(0, 42, 59,.55)", borderRadius: 14, backdropFilter: "blur(2px)", boxSizing: "border-box" }}>
           <h1 style={{ margin: 0, fontSize: "clamp(30px,3.6vw,50px)", lineHeight: 1.3, fontWeight: 900, color: "#fff" }}>{page.title}</h1>
 
           {page.subtitle ? (
@@ -145,7 +145,7 @@ function Hero({ page, rtl, arrow }: { page: SuperCategoryContent; rtl: boolean; 
         </div>
 
         {page.heroVideoId ? (
-          <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 14, overflow: "hidden", background: "#10212B", boxShadow: "0 24px 60px rgba(2,34,34,.45)", border: "1px solid rgba(255,255,255,.22)" }}>
+          <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 14, overflow: "hidden", background: "#002A3B", boxShadow: "0 24px 60px rgba(2,34,34,.45)", border: "1px solid rgba(255,255,255,.22)" }}>
             <iframe
               src={youtubeEmbed(page.heroVideoId)}
               title={page.title}
@@ -224,7 +224,7 @@ function Block({
                 href={block.linkUrl}
                 target={block.linkUrl.startsWith("http") ? "_blank" : undefined}
                 rel={block.linkUrl.startsWith("http") ? "noopener noreferrer" : undefined}
-                style={{ width: "fit-content", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 900, color: "#A93428" }}
+                style={{ width: "fit-content", minHeight: 44, display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 900, color: "#007DA5" }}
               >
                 {block.linkLabel} <span aria-hidden="true">{arrow}</span>
               </a>
@@ -242,7 +242,7 @@ function Block({
             {block.title ? (
               <h2 style={{ margin: "0 0 14px", fontSize: "clamp(20px,2.1vw,27px)", fontWeight: 900 }}>{block.title}</h2>
             ) : null}
-            <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", boxShadow: "0 18px 44px rgba(16,33,43,.16)" }}>
+            <div style={{ position: "relative", width: "100%", aspectRatio: "16/9", borderRadius: 12, overflow: "hidden", boxShadow: "0 18px 44px rgba(0, 42, 59,.16)" }}>
               <EmbeddedVideo source={block.youtubeId} title={block.title || page.title} />
             </div>
           </div>
@@ -288,7 +288,7 @@ function Block({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="prg-all"
-                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgba(211,154,39,.5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
+                  style={{ display: "inline-flex", alignItems: "center", gap: 8, height: 44, padding: "0 20px", borderRadius: 8, background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.5)", fontWeight: 800, fontSize: 14, whiteSpace: "nowrap", color: "var(--deep)" }}
                   onClick={(event) => {
                     if (!listId || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
                     event.preventDefault();
@@ -322,7 +322,7 @@ function Block({
                       style={{ position: "absolute", inset: 0, backgroundImage: `url('${episode.thumbnail || (episode.youtubeId ? youtubeThumb(episode.youtubeId) : "")}')`, backgroundSize: "cover", backgroundPosition: "center" }}
                     />
                     <span aria-hidden="true" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-                      <span className="prg-play" style={{ width: 48, height: 48, borderRadius: "50%", background: "rgba(16,33,43,.55)", display: "grid", placeItems: "center", border: "1.5px solid rgba(255,255,255,.6)" }}>
+                      <span className="prg-play" style={{ width: 48, height: 48, borderRadius: "50%", background: "rgba(0, 42, 59,.55)", display: "grid", placeItems: "center", border: "1.5px solid rgba(255,255,255,.6)" }}>
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true">
                           <path d="M8 5v14l11-7z" />
                         </svg>
@@ -353,7 +353,7 @@ function Block({
               <Link
                 key={post.id}
                 href={miaPath("article", locale, post.slug)}
-                style={{ display: "grid", gridTemplateRows: "auto 1fr", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", boxShadow: "0 10px 30px rgba(16,33,43,.06)" }}
+                style={{ display: "grid", gridTemplateRows: "auto 1fr", background: "#fff", border: "1px solid var(--border)", borderRadius: 12, overflow: "hidden", boxShadow: "0 10px 30px rgba(0, 42, 59,.06)" }}
               >
                 <span style={{ display: "block", aspectRatio: "16/9", background: `var(--sand) url('${post.cover ?? ""}') center/cover` }} />
                 <span style={{ display: "grid", gap: 6, padding: "14px 16px 16px" }}>
@@ -389,7 +389,7 @@ function Block({
                     style={{ position: "absolute", inset: 0, backgroundImage: `url('${v.thumbnail || youtubeThumb(v.youtubeId)}')`, backgroundSize: "cover", backgroundPosition: "center" }}
                   />
                   <span aria-hidden="true" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-                    <span className="prg-play" style={{ width: 44, height: 44, borderRadius: "50%", background: "rgba(16,33,43,.55)", display: "grid", placeItems: "center", border: "1.5px solid rgba(255,255,255,.6)" }}>
+                    <span className="prg-play" style={{ width: 44, height: 44, borderRadius: "50%", background: "rgba(0, 42, 59,.55)", display: "grid", placeItems: "center", border: "1.5px solid rgba(255,255,255,.6)" }}>
                       <svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                     </span>
                   </span>
@@ -451,7 +451,7 @@ function Block({
                 href={d.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ display: "grid", gap: 10, padding: 14, background: "#fff", border: "1px solid var(--border)", borderRadius: 12, boxShadow: "0 10px 30px rgba(16,33,43,.06)" }}
+                style={{ display: "grid", gap: 10, padding: 14, background: "#fff", border: "1px solid var(--border)", borderRadius: 12, boxShadow: "0 10px 30px rgba(0, 42, 59,.06)" }}
               >
                 <span style={{ display: "block", aspectRatio: "3/4", borderRadius: 8, background: `var(--sand) url('${d.coverImage}') center/cover` }} />
                 <b style={{ fontSize: 14, lineHeight: 1.5, fontWeight: 800 }}>{d.title}</b>

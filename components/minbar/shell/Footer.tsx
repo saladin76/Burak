@@ -1,11 +1,11 @@
 "use client";
+import { SITE_CONFIG, logoFor, siteName, socialLinksFor } from "@/lib/site-config";
 
 import { useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { localeDirection } from "@/lib/locales";
 import { miaPath, type MinbarRoute } from "@/lib/minbar/routes";
-import { ORG } from "@/lib/minbar/org";
 import { useMinbarLabel } from "@/hooks/useMinbarLabel";
 import SocialIcon, { type SocialIconName } from "./SocialIcon";
 import type { NavCategory } from "@/lib/minbar/categories";
@@ -36,7 +36,6 @@ const COLUMNS: readonly FooterColumn[] = [
     titleKey: "donate",
     links: [
       { route: "projects", key: "allProjects" },
-      { route: "zakat", key: "zakat" },
       { route: "zakatCalculator", key: "zakatCalculator" },
       { route: "waqf", key: "waqf" },
       { route: "recurring", key: "recurring" },
@@ -46,10 +45,6 @@ const COLUMNS: readonly FooterColumn[] = [
   {
     titleKey: "jerusalem",
     links: [
-      { route: "aqsa", key: "aqsa" },
-      { route: "jerusalem", key: "jerusalem" },
-      { route: "ibadanProject", key: "ibadanProject" },
-      { route: "reports", key: "reports" },
       { route: "blog", key: "blog" },
       { route: "news", key: "news" },
       { route: "courses", key: "courses" },
@@ -60,10 +55,8 @@ const COLUMNS: readonly FooterColumn[] = [
   {
     titleKey: "about",
     links: [
-      { route: "about", key: "about" },
       { route: "contact", key: "contact" },
       { route: "volunteer", key: "volunteer" },
-      { route: "partner", key: "partner" },
       { route: "account", key: "account" },
       { route: "home", key: "faq", hash: "faq" },
     ],
@@ -96,11 +89,11 @@ export interface FooterProps {
 export default function Footer({
   orgName,
   tagline,
-  address = ORG.address,
-  email = ORG.email,
-  phone = ORG.phone,
-  whatsappNumber = ORG.whatsapp,
-  closingImage = "/minbar/assets/footer-quds.jpg",
+  address = SITE_CONFIG.contact.address,
+  email = SITE_CONFIG.contact.email,
+  phone,
+  whatsappNumber = SITE_CONFIG.contact.whatsapp,
+  closingImage = SITE_CONFIG.logo.heroSmall,
   socialLinks,
 }: FooterProps) {
   const locale = useLocale();
@@ -111,7 +104,8 @@ export default function Footer({
   /* Mobile accordion. On desktop the CSS keeps every list open regardless. */
   const [openCol, setOpenCol] = useState(-1);
 
-  const name = orgName || tCommon("orgOfficialName");
+  const name = orgName || siteName(locale);
+  const phoneLine = phone ?? (locale === "tr" ? SITE_CONFIG.contact.phoneTr : SITE_CONFIG.contact.phone);
   const lead = tagline;
   const whatsappHref = `https://wa.me/${whatsappNumber}`;
 
@@ -120,11 +114,8 @@ export default function Footer({
     ([
       // Platform names are Latin brand names  unchanged in every language.
       { label: "WhatsApp", href: whatsappHref, icon: "whatsapp" },
-      { label: "Facebook", href: "https://www.facebook.com/minberiaksa", icon: "facebook" },
-      { label: "Instagram", href: "https://www.instagram.com/minberiaksa", icon: "instagram" },
-      { label: "YouTube", href: "https://www.youtube.com/@minberiaksa", icon: "youtube" },
-      { label: "X", href: "https://x.com/minberiaksa", icon: "x" },
-    ] as const);
+      ...socialLinksFor(locale).map((s) => ({ label: s.label, href: s.href, icon: s.network as SocialIconName })),
+    ] as ReadonlyArray<{ label: string; href: string; icon: SocialIconName }>);
 
   return (
     <>
@@ -145,9 +136,9 @@ export default function Footer({
           width: 54,
           height: 54,
           borderRadius: 999,
-          background: "#1F7A4D",
+          background: "#56693A",
           color: "#fff",
-          boxShadow: "0 12px 24px rgba(31,122,77,.3)",
+          boxShadow: "0 12px 24px rgba(86, 105, 58,.3)",
         }}
       >
         <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
@@ -168,7 +159,7 @@ export default function Footer({
         id="contact"
         className="mia-foot mia-foot--photo"
         dir={dir}
-        style={{ position: "relative", isolation: "isolate", overflow: "hidden", background: "#10212B", color: "#fff", fontFamily: "var(--font-ar)" }}
+        style={{ position: "relative", isolation: "isolate", overflow: "hidden", background: "#002A3B", color: "#fff", fontFamily: "var(--font-ar)" }}
       >
         <img
           src={imageUrl(closingImage, 960)}
@@ -188,7 +179,7 @@ export default function Footer({
             inset: 0,
             zIndex: -1,
             background:
-              "linear-gradient(180deg, rgba(16,33,43,.94) 0%, rgba(16,33,43,.90) 36%, rgba(16,33,43,.62) 58%, rgba(16,33,43,.18) 78%, rgba(16,33,43,0) 100%)",
+              "linear-gradient(180deg, rgba(0, 42, 59,.94) 0%, rgba(0, 42, 59,.90) 36%, rgba(0, 42, 59,.62) 58%, rgba(0, 42, 59,.18) 78%, rgba(0, 42, 59,0) 100%)",
           }}
         />
 
@@ -207,9 +198,9 @@ export default function Footer({
         >
           <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
             {/* The wordmark is dark on transparent; it sits on a small ivory plate. */}
-            <span style={{ display: "inline-block", justifySelf: "start", padding: "6px 12px", background: "rgba(255,253,248,.96)", borderRadius: 12, boxShadow: "0 10px 30px rgba(0,0,0,.25)" }}>
+            <span style={{ display: "inline-block", justifySelf: "start", padding: "6px 12px", background: "rgba(245, 249, 251,.96)", borderRadius: 12, boxShadow: "0 10px 30px rgba(0,0,0,.25)" }}>
               <img
-                src={imageUrl("/minbar/assets/logo-horizontal.png", 210)}
+                src={logoFor(locale)}
                 alt={name}
                 width={210}
                 height={56}
@@ -232,7 +223,7 @@ export default function Footer({
               <br />
               {/* Latin-script data stays isolated so bidi cannot reorder it. */}
               <span dir="ltr" style={{ unicodeBidi: "isolate", display: "inline-block" }}>
-                {phone}
+                {phoneLine}
               </span>
             </p>
             <div style={{ display: "flex", gap: 9, paddingTop: 2 }}>
@@ -303,10 +294,10 @@ export default function Footer({
             gap: 8,
             position: "relative",
             padding: "13px 24px",
-            background: "rgba(16,33,43,.72)",
+            background: "rgba(0, 42, 59,.72)",
             backdropFilter: "blur(6px)",
             WebkitBackdropFilter: "blur(6px)",
-            borderTop: "1px solid rgba(211,154,39,.35)",
+            borderTop: "1px solid rgba(201, 154, 46,.35)",
             fontSize: 12.5,
             fontWeight: 700,
             color: "rgba(255,255,255,.75)",

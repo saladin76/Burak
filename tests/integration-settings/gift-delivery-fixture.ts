@@ -44,7 +44,7 @@ export function giftFixture(options: { paid?: boolean; locale?: string; emailFai
     "@/i18n/locale-messages": { messagesFor: () => ({ Gift: { emailSubject: "Gift", emailTitle: "Gift", emailBody: "Project: {project}", emailAmount: "{amount}", whatsappBody: "Project: {project}", whatsappAmount: "{amount}" } }) },
     "@/lib/certificates/issue": { ensureDonationDocuments: async () => ({ locale: options.locale || "en", thanks: { donorName: "Donor" } }) },
     "@/lib/certificates/generate": { generateThanksPdf: async (docs: { thanks: { donorName: string } }) => { pdfNames.push(docs.thanks.donorName); return { filename: "gift.pdf", pdf: Buffer.from("fixture") }; } },
-    "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://minberiaksa.org" },
+    "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://burakdernegi.org" },
     "@/lib/events/dispatch": { resolveTriggerSendConfig: async () => ({}), resolveTriggerSender: () => options.deniedRouting ? ({ ok: false, reason: "NO_SENDER_AVAILABLE" }) : ({ ok: true, sender: { id: "sender", senderEmail: "sender@example.test", phoneNumberId: "phone", businessAccountId: "waba" } }) },
     "@/lib/communication/delivery-log-service": { createDeliveryRecord: async () => ({ ok: true, data: { id: "archive" } }), markDeliveryStatus: async () => ({ ok: true }) },
     "@/lib/communication/providers/email/client": { sendEmailMessage: async (input: { html: string; to: string }) => { emails.push(input); if (options.emailGate) await options.emailGate; return options.emailFails ? { ok: false, reason: "EMAIL_REJECTED" } : { ok: true, providerMessageId: "email-accepted" }; } },

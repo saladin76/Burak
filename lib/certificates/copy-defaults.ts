@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 /**
  * The wording on the three documents, and where each line comes from.
  *
@@ -89,10 +90,10 @@ export interface ReceiptOrgData {
 }
 
 export const RECEIPT_ORG_DEFAULTS: ReceiptOrgData = {
-  orgLegalName: "Uluslararası Minber-i Aksâ Derneği",
-  taxNo: "8900363807",
-  orgAddress: "Haseki Sultan Mah. Turgut Özal Millet Cad. No:55 Daire:4 Fatih/İstanbul",
-  orgContact: "info@minberiaksa.org",
+  orgLegalName: SITE_CONFIG.contact.legalName,
+  taxNo: SITE_CONFIG.contact.taxNumber,
+  orgAddress: SITE_CONFIG.contact.address,
+  orgContact: SITE_CONFIG.contact.email,
 };
 
 /** The shape stored in `GlobalSettings.certificateCopy`. */

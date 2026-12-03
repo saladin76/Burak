@@ -2,6 +2,7 @@
 
 # Claude Code local settings (may contain API tokens)
 .claude/settings.local.json
+.claude/scheduled_tasks.lock
 
 # dependencies
 /node_modules
@@ -48,7 +49,6 @@ next-env.d.ts
 # local scratch space (debug scripts, screenshots)
 /tmp/
 /gozbebekleri
-/Minbar
 
 # integration test build output
 /.integration-test-build/

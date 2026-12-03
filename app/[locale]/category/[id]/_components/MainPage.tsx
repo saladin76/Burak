@@ -115,7 +115,7 @@ const MainPage = ({ id, locale: localeProp }: { id: string; locale?: string }) =
           <p className="text-gray-400 text-sm mb-6">{error || t("noCampaigns")}</p>
           <Link
             href="/"
-            className="bg-[#A5243D] hover:bg-[#7D1830] text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition-colors inline-block"
+            className="bg-[#007DA5] hover:bg-[#7D1830] text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition-colors inline-block"
           >
             {t("home") || "Home"}
           </Link>
@@ -302,7 +302,7 @@ const CardSkeleton = () => (
 const LoadingSkeleton = () => (
   <div className="min-h-screen bg-gray-50">
     {/* Hero skeleton */}
-    <div className="relative h-64 bg-[#A5243D] overflow-hidden">
+    <div className="relative h-64 bg-[#007DA5] overflow-hidden">
       <div className="relative z-10 flex flex-col items-center justify-center h-full gap-3 px-4">
         <div className="h-3 w-28 bg-white/20 rounded-full animate-pulse" />
         <div className="h-8 w-64 bg-white/20 rounded-xl animate-pulse" />

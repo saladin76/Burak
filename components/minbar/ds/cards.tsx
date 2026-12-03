@@ -8,7 +8,7 @@ import { imageUrl } from "@/lib/minbar/image-url";
  * (`Minbar/_ds/<ds>/_ds_bundle.js` → `components/cards/*.jsx`).
  *
  * The bundle's copy was English placeholder text baked into the component
- * ("Give Now", "Raised", "Official Minber"). Everything user-facing is a prop
+ * ("Give Now", "Raised", "Official"). Everything user-facing is a prop
  * here instead, because the site renders in 19 languages and
  * `DEVELOPER_HANDOFF §9` forbids assembling sentences in code.
  */
@@ -38,8 +38,8 @@ export function CertificateCard({ label, holder, note, logo, style }: Certificat
         border: "1px solid var(--border)",
         boxShadow: "var(--shadow)",
         background:
-          "linear-gradient(135deg, rgba(255,253,248,.98), rgba(247,242,234,.94))," +
-          "repeating-linear-gradient(45deg, transparent 0 10px, rgba(211,154,39,.08) 10px 11px)",
+          "linear-gradient(135deg, rgba(245, 249, 251,.98), rgba(234, 243, 247,.94))," +
+          "repeating-linear-gradient(45deg, transparent 0 10px, rgba(201, 154, 46,.08) 10px 11px)",
         ...style,
       }}
     >
@@ -88,7 +88,7 @@ export function FundCard({ title, note, href = "#", tone = "light", style }: Fun
 }
 
 /* ── ProjectCard ─────────────────────────────────────────────────────────────
- * The core campaign card: real field image, category + "Official Minber" tag,
+ * The core campaign card: real field image, category + "Official" tag,
  * short title/description, a red→gold progress bar and a raised/goal/donors
  * metric row. Figures carry a "to be verified" note until confirmed  the brand
  * never invents impact numbers. */
@@ -105,7 +105,7 @@ export interface ProjectCardProps {
   donateHref?: string;
   featured?: boolean;
   official?: boolean;
-  /** Localised label for the "Official Minber" tag over the image. */
+  /** Localised label for the "Official" tag over the image. */
   officialLabel?: ReactNode;
   /** Localised metric captions  order is raised / goal / donors. */
   labels: { raised: ReactNode; goal: ReactNode; donors: ReactNode; donate: ReactNode; view: ReactNode };

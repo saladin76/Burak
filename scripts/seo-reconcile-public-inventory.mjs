@@ -4,8 +4,8 @@
  * ownership. Does not grant redirect approval or contact the production site.
  *
  * node scripts/seo-reconcile-public-inventory.mjs \
- *   /tmp/minber-public-urls-20261111.json \
- *   /tmp/minber-seo-historical-urls.json > /tmp/minber-seo-url-reconciliation.json
+ *   /tmp/burak-public-urls-20261111.json \
+ *   /tmp/burak-seo-historical-urls.json > /tmp/burak-seo-url-reconciliation.json
  */
 import { readFileSync } from "node:fs";
 import { SLUGS, NOINDEX_ROUTES } from "../lib/minbar/routes.ts";
@@ -33,8 +33,8 @@ function normalize(input) {
   const raw = typeof input === "string" ? input : input?.loc ?? input?.url ?? input?.href;
   if (typeof raw !== "string" || !raw) throw new Error("INVALID_SITEMAP_URL");
   // Accept only this project's public production URLs, not arbitrary redirects.
-  const url = new URL(raw, "https://minberiaksa.org");
-  if (!["minberiaksa.org", "www.minberiaksa.org"].includes(url.hostname) ||
+  const url = new URL(raw, "https://burakdernegi.org");
+  if (!["burakdernegi.org", "www.burakdernegi.org"].includes(url.hostname) ||
       url.protocol !== "https:" || url.username || url.password) throw new Error("FOREIGN_SITEMAP_URL");
   const segments = url.pathname.split("/").filter(Boolean);
   if (!segments.length || !/^[a-z]{2}$/.test(segments[0])) throw new Error("UNSCOPED_SITEMAP_URL");

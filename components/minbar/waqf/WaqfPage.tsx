@@ -9,8 +9,6 @@ import { addToCart } from "@/lib/minbar/cart";
 import { WAQF_MAX_COUNT, WAQF_UNIT_PRICE_USD } from "@/lib/minbar/waqf";
 import { useMinbarMoney } from "@/hooks/useMinbarMoney";
 import ZakatBanner from "@/components/minbar/banners/ZakatBanner";
-import TravelBanner from "@/components/minbar/banners/TravelBanner";
-import IbadanBanner from "@/components/minbar/banners/IbadanBanner";
 import WaqfCertificatePreview from "./WaqfCertificatePreview";
 import GiftFields, { type GiftState } from "@/components/minbar/gift/GiftFields";
 
@@ -97,7 +95,6 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
   const t = useTranslations("waqf");
   const tCommon = useTranslations("common");
   const tHome = useTranslations("homepage");
-  const tZakat = useTranslations("zakat");
   const tValidation = useTranslations("validation");
   const tCert = useTranslations("certificates");
   const { format, formatNumber } = useMinbarMoney();
@@ -270,7 +267,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
               </label>
 
               {nameInvalid || onBehalfInvalid ? (
-                <div id={errorId} role="alert" className="wq-error" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 8, background: "rgba(169,52,40,.08)", border: "1px solid rgba(169,52,40,.3)", color: "var(--red)", fontSize: 13, fontWeight: 800 }}>
+                <div id={errorId} role="alert" className="wq-error" style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", borderRadius: 8, background: "rgba(0, 125, 165,.08)", border: "1px solid rgba(0, 125, 165,.3)", color: "var(--red)", fontSize: 13, fontWeight: 800 }}>
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 8v5M12 16h.01" />
@@ -303,7 +300,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
                   padding: "12px 14px",
                   borderRadius: 10,
                   border: `1px solid ${monthly ? "var(--green)" : "var(--border)"}`,
-                  background: monthly ? "rgba(31,122,77,.06)" : "#fff",
+                  background: monthly ? "rgba(86, 105, 58,.06)" : "#fff",
                   color: monthly ? "var(--green)" : "var(--muted)",
                   fontFamily: "inherit",
                   fontWeight: 800,
@@ -318,7 +315,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
                   </svg>
                   {tCommon("monthly")}
                 </span>
-                <span aria-hidden="true" style={{ flex: "0 0 auto", display: "inline-flex", alignItems: "center", justifyContent: monthly ? "flex-end" : "flex-start", width: 40, height: 22, padding: 3, borderRadius: 999, background: monthly ? "var(--green)" : "rgba(16,33,43,.18)", transition: "background .2s ease" }}>
+                <span aria-hidden="true" style={{ flex: "0 0 auto", display: "inline-flex", alignItems: "center", justifyContent: monthly ? "flex-end" : "flex-start", width: 40, height: 22, padding: 3, borderRadius: 999, background: monthly ? "var(--green)" : "rgba(0, 42, 59,.18)", transition: "background .2s ease" }}>
                   <span style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", boxShadow: "0 1px 3px rgba(0,0,0,.25)" }} />
                 </span>
               </button>
@@ -336,7 +333,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
                     height: 50,
                     borderRadius: 8,
                     border: `1px solid ${added ? "var(--green)" : "var(--border)"}`,
-                    background: added ? "rgba(31,122,77,.08)" : "#fff",
+                    background: added ? "rgba(86, 105, 58,.08)" : "#fff",
                     color: added ? "var(--green)" : "var(--deep)",
                     fontFamily: "inherit",
                     fontWeight: 900,
@@ -391,7 +388,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
       {/* ── Introductory film ────────────────────────────────────────────── */}
       <section id="video" style={{ background: "transparent", padding: "46px 0" }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px" }}>
-          <div id="waqf-video-card" className="mia-waqf-video" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 0, background: "var(--deep)", border: "1px solid rgba(211,154,39,.5)", borderRadius: 12, overflow: "hidden" }}>
+          <div id="waqf-video-card" className="mia-waqf-video" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 0, background: "var(--deep)", border: "1px solid rgba(201, 154, 46,.5)", borderRadius: 12, overflow: "hidden" }}>
             <div className="wv-head" style={{ position: "relative", display: "grid", gap: 14, alignContent: "center", padding: 40, justifyItems: "start" }}>
               <div aria-hidden="true" data-aqsa-pattern="" style={{ ...pattern(520), opacity: 0.09 }} />
               <h2 style={{ position: "relative", margin: 0, fontSize: "clamp(22px,2.4vw,32px)", lineHeight: 1.35, fontWeight: 900, color: "#fff" }}>{t("videoTitle")}</h2>
@@ -447,7 +444,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
               <h3 style={{ margin: 0, fontSize: 17, fontWeight: 900, color: "var(--deep)" }}>{t("aboutCost")}</h3>
               <p style={{ margin: 0, fontSize: 15, lineHeight: 2, color: "var(--muted)" }}>{t("meterText2")}</p>
             </article>
-            <article style={{ ...detailCard("var(--sand)", "var(--gold)"), border: "1px solid rgba(211,154,39,.4)" }}>
+            <article style={{ ...detailCard("var(--sand)", "var(--gold)"), border: "1px solid rgba(201, 154, 46,.4)" }}>
               <span style={{ fontSize: 12, fontWeight: 900, color: "var(--gold)", letterSpacing: ".06em" }}>{t("unitShare")}</span>
               <p style={{ margin: 0, fontSize: 15, lineHeight: 2, color: "var(--deep)" }}>{t("meterText3")}</p>
             </article>
@@ -464,7 +461,7 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
           <div id="wq-aid" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 16 }}>
             {AID_TYPES.map((aid) => (
               <a key={aid.key} href="#meter-picker" className="wq-aid-card" style={{ textDecoration: "none", color: "inherit", cursor: "pointer", border: "1px solid rgba(255,255,255,.22)", borderRadius: 12, padding: "26px 18px", display: "grid", justifyItems: "center", gap: 12, textAlign: "center", background: "rgba(255,255,255,.05)", transition: "all .2s cubic-bezier(.22,.61,.36,1)" }}>
-                <span style={{ width: 46, height: 46, borderRadius: "50%", background: "rgba(211,154,39,.18)", display: "grid", placeItems: "center", color: "var(--gold)" }}>
+                <span style={{ width: 46, height: 46, borderRadius: "50%", background: "rgba(201, 154, 46,.18)", display: "grid", placeItems: "center", color: "var(--gold)" }}>
                   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {AID_ICONS[aid.icon]}
                   </svg>
@@ -482,8 +479,8 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
           <h2 style={{ margin: "0 0 26px", fontSize: "clamp(24px,2.6vw,34px)", lineHeight: 1.25, fontWeight: 900 }}>{t("projectGoals")}</h2>
           <div id="wq-goals" style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 20 }}>
             {GOALS.map((id, i) => (
-              <div key={id} className="mia-lift" style={{ background: "#fff", borderRadius: 12, padding: 24, display: "grid", gap: 12, alignContent: "start", boxShadow: "0 8px 20px rgba(16,33,43,.06)" }}>
-                <span style={{ width: 34, height: 34, borderRadius: "50%", background: "var(--gold)", color: "#10212B", display: "grid", placeItems: "center", fontWeight: 900, fontSize: 14 }}>
+              <div key={id} className="mia-lift" style={{ background: "#fff", borderRadius: 12, padding: 24, display: "grid", gap: 12, alignContent: "start", boxShadow: "0 8px 20px rgba(0, 42, 59,.06)" }}>
+                <span style={{ width: 34, height: 34, borderRadius: "50%", background: "var(--gold)", color: "#002A3B", display: "grid", placeItems: "center", fontWeight: 900, fontSize: 14 }}>
                   {formatNumber(i + 1)}
                 </span>
                 <p style={{ margin: 0, color: "var(--deep)", fontSize: 14.5, lineHeight: 1.95 }}>{t(id)}</p>
@@ -551,16 +548,14 @@ export default function WaqfPage({ donorName }: WaqfPageProps) {
             <Button variant="primary" size="lg" href="#meter-picker" style={{ whiteSpace: "nowrap" }}>
               {t("donateWaqf")}
             </Button>
-            <Button variant="outline" size="lg" href={miaPath("zakat", locale)} style={{ whiteSpace: "nowrap" }}>
-              {tZakat("zakatPage")}
+            <Button variant="outline" size="lg" href={miaPath("zakatCalculator", locale)} style={{ whiteSpace: "nowrap" }}>
+              {tCommon("zakatCalculator")}
             </Button>
           </div>
         </div>
       </section>
 
       <ZakatBanner />
-      <TravelBanner />
-      <IbadanBanner />
     </div>
   );
 }

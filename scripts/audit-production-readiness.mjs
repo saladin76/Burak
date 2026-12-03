@@ -126,7 +126,7 @@ async function main() {
       report.cronRunner = { defaultUsesLocalhost: runner.includes('CRON_BASE_URL:-http://localhost:'), defaultUsesIpv4: runner.includes('CRON_BASE_URL:-http://127.0.0.1:'), overridePresent: !!process.env.CRON_BASE_URL?.trim() };
     } catch { report.cronRunner = "unavailable"; }
     try { const raw = execFileSync("crontab", ["-l"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 5000 }); report.installedCronRoutes = [...new Set(raw.split("\n").filter(l => !l.trim().startsWith("#")).flatMap(l => l.match(/\/api\/cron\/[a-z0-9-]+/g) ?? []))]; } catch { report.installedCronRoutes = "unavailable"; }
-    try { report.cronLast24Hours = cronLogSummary(readFileSync(process.env.CRON_LOG || "/var/log/minberiaksa-cron.log", "utf8").slice(-5_300_000)); } catch { report.cronLast24Hours = "log_unavailable"; }
+    try { report.cronLast24Hours = cronLogSummary(readFileSync(process.env.CRON_LOG || "/var/log/burak-cron.log", "utf8").slice(-5_300_000)); } catch { report.cronLast24Hours = "log_unavailable"; }
     report.loopback = localProbeBases(process.env.CRON_BASE_URL, process.env.PORT).map(base => {
       try { const raw = execFileSync("curl", ["--silent", "--show-error", "--noproxy", "*", "--connect-timeout", "2", "--max-time", "4", `${base}/api/global-settings`], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 6000 }); const json = JSON.parse(raw); return { base, applicationResponds: typeof json.mainGateway === "string" }; } catch { return { base, applicationResponds: false }; }
     });
@@ -137,7 +137,7 @@ async function main() {
       try { const crypto = await load("lib/integration-settings/crypto.ts"); const json = tracking.gaServiceAccountEncrypted ? crypto.decryptIntegrationSecret(tracking.gaServiceAccountEncrypted, "tracking-settings:ga4-service-account") : process.env.GA4_SERVICE_ACCOUNT_JSON; account = json ? JSON.parse(json) : undefined; } catch { report.google = { status: "credentials_unreadable" }; }
       if (!report.google) {
         const { JWT } = require("google-auth-library");
-        report.google = await auditGooglePermissions({ account, propertyId: tracking.gaPropertyId || process.env.GA4_PROPERTY_ID, origin: process.env.NEXT_PUBLIC_SITE_URL || "https://minberiaksa.org", propertyOverride: process.env.SEARCH_CONSOLE_SITE_URL, getToken: async scope => (await new JWT({ email: account.client_email, key: account.private_key, scopes: [scope] }).getAccessToken()).token });
+        report.google = await auditGooglePermissions({ account, propertyId: tracking.gaPropertyId || process.env.GA4_PROPERTY_ID, origin: process.env.NEXT_PUBLIC_SITE_URL || "https://burakdernegi.org", propertyOverride: process.env.SEARCH_CONSOLE_SITE_URL, getToken: async scope => (await new JWT({ email: account.client_email, key: account.private_key, scopes: [scope] }).getAccessToken()).token });
       }
       const { AiConnectionConfig } = await load("lib/ai/core/connection-config.ts");
       const { createAiConnectionStore } = await load("lib/ai/core/connection-store-core.ts");

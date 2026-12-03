@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 function run(args: string[], mode = "normal") {
-  const root = mkdtempSync(join(tmpdir(), "minberi-sending-settings-"));
+  const root = mkdtempSync(join(tmpdir(), "burak-sending-settings-"));
   try {
     mkdirSync(join(root, "node_modules/@next/env"), { recursive: true });
     writeFileSync(join(root, "package.json"), '{"type":"module"}');

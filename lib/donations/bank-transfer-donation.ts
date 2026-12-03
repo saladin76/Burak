@@ -133,7 +133,7 @@ export async function createDonationFromBankTransfer(
   // The database primary key is the concurrency backstop even for two legacy
   // statement rows with the same hash. No new unique index over old data is needed.
   const donationId = createHash("sha256")
-    .update(`minberi:bank-statement-donation:v1:${input.transactionHash}`)
+    .update(`site:bank-statement-donation:v1:${input.transactionHash}`)
     .digest("hex")
     .slice(0, 24);
   const duplicate = (row: ExistingDonation): BankTransferDonationResult => {

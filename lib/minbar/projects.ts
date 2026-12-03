@@ -19,8 +19,6 @@ import { mergeProjectPriorityGroups } from "@/lib/minbar/project-order";
 import { parseCategoryPriorities } from "@/lib/campaign/categories";
 import { orderProjectsInCategory } from "@/lib/content-editor/project-order";
 import { RANKED_CAMPAIGNS, UNRANKED_CAMPAIGNS } from "@/lib/campaign/priority-filter";
-import { getRestorationProgrammeProjectIds } from "./restoration-programme";
-import { selectProgrammeRelatedProjects } from "./project-filter-options";
 import type { CartFreqKey } from "@/lib/minbar/cart";
 import type { Prisma } from "@prisma/client";
 
@@ -616,11 +614,7 @@ export async function listRelatedProjects(
   locale: string,
   count = 3
 ): Promise<MinbarProject[]> {
-  const [all, programmeIds] = await Promise.all([
-    listProjects(locale),
-    project.baseSlug === "al-quds-home-restoration" ? getRestorationProgrammeProjectIds() : Promise.resolve(undefined),
-  ]);
-  if (programmeIds !== undefined) return selectProgrammeRelatedProjects(all, programmeIds, project.id);
+  const all = await listProjects(locale);
   const others = all.filter((p) => p.slug !== project.slug);
   const sameRegion = others.filter((p) => p.region && p.region === project.region);
   const rest = others.filter((p) => !p.region || p.region !== project.region);

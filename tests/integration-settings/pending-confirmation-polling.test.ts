@@ -131,7 +131,7 @@ test("a browser failure cannot overwrite a pending bank inquiry or a concurrentl
     const mod = { exports: {} as { PATCH: (request: Request, ctx: { params: Promise<{ id: string }> }) => Promise<Response> } };
     const code = ts.transpileModule(readFileSync("app/api/donations/[id]/fail/route.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
     new vm.Script(code).runInNewContext({ module: mod, exports: mod.exports, console: { error() {} }, require: (id: string) => { assert.ok(id in deps, id); return deps[id]; } });
-    const response = await mod.exports.PATCH(new Request("https://minberiaksa.org/api/donations/fixture/fail", { method: "PATCH", body: JSON.stringify({ reason: "Browser error" }) }), { params: Promise.resolve({ id: "fixture" }) });
+    const response = await mod.exports.PATCH(new Request("https://burakdernegi.org/api/donations/fixture/fail", { method: "PATCH", body: JSON.stringify({ reason: "Browser error" }) }), { params: Promise.resolve({ id: "fixture" }) });
     assert.equal(response.status, 200); assert.equal(events, 0); assert.equal(writes, result === "concurrent-paid" ? 1 : 0);
   }
 });

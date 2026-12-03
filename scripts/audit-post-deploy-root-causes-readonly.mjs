@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Anonymous root-cause evidence for post-deployment incidents.
- * Run on the production VPS from /root/minberiaksa via "git show ... | node --input-type=module".
+ * Run on the production VPS from /root/burak via "git show ... | node --input-type=module".
  * 100% READ ONLY. Never sends email, WhatsApp, SMS, charges, provider probes,
  * cron requests, reconciliation, logs or writes. No secrets or personal data
  * appear in the output. No provider response bodies or raw error messages.

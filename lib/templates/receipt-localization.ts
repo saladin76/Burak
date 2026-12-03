@@ -1,13 +1,8 @@
-import type { SupportedLocale } from "../locales";
+import { SITE_CONFIG, siteName } from "@/lib/site-config";
+import { SUPPORTED_LOCALES, type SupportedLocale } from "../locales";
 
-export const RECEIPT_BRANDS: Record<SupportedLocale, string> = {
-  ar: "مؤسسة منبر الأقصى الدولية", tr: "Uluslararası Minberi Aksâ Derneği", en: "Minberi Aksa International Association",
-  fr: "Association internationale Minberi Aksa", de: "Internationaler Verein Minberi Aksa", es: "Asociación Internacional Minberi Aksa",
-  id: "Asosiasi Internasional Minberi Aksa", pt: "Associação Internacional Minberi Aksa", ur: "بین الاقوامی منبر اقصیٰ تنظیم",
-  sq: "Shoqata Ndërkombëtare Minberi Aksa", it: "Associazione Internazionale Minberi Aksa", nl: "Internationale Vereniging Minberi Aksa",
-  sv: "Internationella föreningen Minberi Aksa", no: "Den internasjonale foreningen Minberi Aksa", da: "Den internationale forening Minberi Aksa",
-  ms: "Persatuan Antarabangsa Minberi Aksa", ja: "ミンベリ・アクサ国際協会", zh: "敏贝里阿克萨国际协会", hi: "मिनबेरी अक्सा अंतरराष्ट्रीय संस्था",
-};
+/** The foundation's name per locale, from the central site config. */
+export const RECEIPT_BRANDS = Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, siteName(l)])) as Record<SupportedLocale, string>;
 
 export const RECEIPT_BANK_COPY: Record<SupportedLocale, readonly [string, string]> = {
   ar: ["المقابل البنكي لنفس التبرع", "عولجت هذه العملية بالليرة التركية عبر البنك التركي وفق سعر الصرف المثبت عند الدفع."],
@@ -36,9 +31,9 @@ export function receiptLocale(locale: string): SupportedLocale {
   return key in RECEIPT_BRANDS ? key as SupportedLocale : "en";
 }
 
-/** Only replace the known legacy bilingual closing, never names, links or user content. */
+/** Only replace the known bilingual closing ("English name | Arabic name"), never names, links or user content. */
 export function localizeReceiptFooter(text: string, locale: string): string {
-  return text.replace(/Minbar Al-Aqsa\s*\|\s*منبر الأقصى/g, RECEIPT_BRANDS[receiptLocale(locale)]);
+  return text.split(`${SITE_CONFIG.name.en} | ${SITE_CONFIG.name.ar}`).join(RECEIPT_BRANDS[receiptLocale(locale)]);
 }
 
 export type ReceiptPaymentEvidence = {

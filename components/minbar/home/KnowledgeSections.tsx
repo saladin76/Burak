@@ -1,5 +1,5 @@
 "use client";
-import { ORG } from "@/lib/minbar/org";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -30,7 +30,7 @@ export function ArticlesSection({ articles }: { articles: MinbarArticle[] }) {
   if (articles.length === 0) return null;
 
   return (
-    <section id="blog" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.52), rgba(247,242,234,.78))", padding: "48px 0" }}>
+    <section id="blog" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.52), rgba(234, 243, 247,.78))", padding: "48px 0" }}>
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px" }}>
         <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginBottom: 22 }}>
           <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>{t("blogTitle")}</h2>
@@ -42,15 +42,15 @@ export function ArticlesSection({ articles }: { articles: MinbarArticle[] }) {
               key={article.id}
               href={`${miaPath("blog", locale)}/${encodeURIComponent(article.slug)}`}
               className="mia-lift"
-              style={{ display: "flex", flexDirection: "column", color: "var(--deep)", textDecoration: "none", background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 1px 2px rgba(16,33,43,.04)" }}
+              style={{ display: "flex", flexDirection: "column", color: "var(--deep)", textDecoration: "none", background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}
             >
               <span style={{ position: "relative", display: "block", aspectRatio: "3 / 2", background: "var(--deep)", overflow: "hidden" }}>
                 {article.cover ? (
                   <span role="img" aria-label={article.title} style={{ position: "absolute", inset: 0, display: "block", backgroundImage: cssImage(article.cover, 400), backgroundSize: "cover", backgroundPosition: "center" }} />
                 ) : null}
-                <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(16,33,43,.42), transparent 55%)" }} />
+                <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(0, 42, 59,.42), transparent 55%)" }} />
                 {article.category ? (
-                  <span style={{ position: "absolute", insetInlineStart: 14, top: 14, display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 12px", borderRadius: 999, background: "rgba(255,253,248,.95)", color: "var(--deep)", fontSize: 11, fontWeight: 900 }}>
+                  <span style={{ position: "absolute", insetInlineStart: 14, top: 14, display: "inline-flex", alignItems: "center", gap: 7, padding: "6px 12px", borderRadius: 999, background: "rgba(245, 249, 251,.95)", color: "var(--deep)", fontSize: 11, fontWeight: 900 }}>
                     <span style={{ width: 5, height: 5, background: "var(--gold)", transform: "rotate(45deg)" }} />
                     {article.category.name}
                   </span>
@@ -99,7 +99,7 @@ export function NewsSection({ news }: { news: MinbarArticle[] }) {
   const articleHref = (a: MinbarArticle) => `${miaPath("blog", locale)}/${encodeURIComponent(a.slug)}`;
 
   return (
-    <section id="news" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.56), rgba(247,242,234,.80))", padding: "0 0 48px" }}>
+    <section id="news" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.56), rgba(234, 243, 247,.80))", padding: "0 0 48px" }}>
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px" }}>
         <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 16, flexWrap: "wrap", marginBottom: 22 }}>
           <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>{tNav("news")}</h2>
@@ -110,7 +110,7 @@ export function NewsSection({ news }: { news: MinbarArticle[] }) {
             {lead.cover ? (
               <span role="img" aria-label={lead.title} style={{ position: "absolute", inset: 0, display: "block", backgroundImage: cssImage(lead.cover, 620), backgroundSize: "cover", backgroundPosition: "center" }} />
             ) : null}
-            <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(16,33,43,.92) 6%, rgba(16,33,43,.35) 52%, transparent 82%)" }} />
+            <span style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(0, 42, 59,.92) 6%, rgba(0, 42, 59,.35) 52%, transparent 82%)" }} />
             <span style={{ position: "absolute", insetInline: 24, bottom: 24, display: "grid", gap: 10 }}>
               {lead.category ? (
                 <span style={{ justifySelf: "start", padding: "5px 11px", borderRadius: 999, background: "var(--red)", color: "#fff", fontSize: 11, fontWeight: 900 }}>
@@ -131,7 +131,7 @@ export function NewsSection({ news }: { news: MinbarArticle[] }) {
                   key={item.id}
                   href={articleHref(item)}
                   className="mia-lift"
-                  style={{ display: "grid", gridTemplateColumns: "116px minmax(0,1fr) 20px", gap: 16, alignItems: "center", padding: 14, background: "#fff", border: "1px solid var(--border)", borderRadius: 14, boxShadow: "0 1px 2px rgba(16,33,43,.04)" }}
+                  style={{ display: "grid", gridTemplateColumns: "116px minmax(0,1fr) 20px", gap: 16, alignItems: "center", padding: 14, background: "#fff", border: "1px solid var(--border)", borderRadius: 14, boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}
                 >
                   <span style={{ position: "relative", display: "block", aspectRatio: "4 / 3", borderRadius: 10, overflow: "hidden", background: "var(--deep)" }}>
                     {item.cover ? (
@@ -174,7 +174,7 @@ const CATEGORY_LABEL: Record<string, { ns: "navigation" | "common"; key: string 
   reports: { ns: "navigation", key: "reports" },
 };
 
-export function FaqSection({ faqs, whatsappNumber = ORG.whatsapp }: { faqs: CmsFaq[]; whatsappNumber?: string }) {
+export function FaqSection({ faqs, whatsappNumber = SITE_CONFIG.contact.whatsapp }: { faqs: CmsFaq[]; whatsappNumber?: string }) {
   const t = useTranslations("homepage");
   const tNav = useTranslations("navigation");
   const tCommon = useTranslations("common");
@@ -200,7 +200,7 @@ export function FaqSection({ faqs, whatsappNumber = ORG.whatsapp }: { faqs: CmsF
   if (faqs.length === 0) return null;
 
   return (
-    <section id="faq" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(247,242,234,.60), rgba(247,242,234,.84))", padding: "48px 0", borderTop: "1px solid var(--border)", overflow: "hidden" }}>
+    <section id="faq" style={{ position: "relative", zIndex: 1, background: "linear-gradient(to left, rgba(234, 243, 247,.60), rgba(234, 243, 247,.84))", padding: "48px 0", borderTop: "1px solid var(--border)", overflow: "hidden" }}>
       <div id="faq-grid" style={{ position: "relative", maxWidth: 1240, margin: "0 auto", padding: "0 24px", display: "grid", gridTemplateColumns: "minmax(0,.34fr) minmax(0,1fr)", gap: 44, alignItems: "start" }}>
         <div id="faq-aside" style={{ display: "grid", gap: 18, justifyItems: "start", position: "sticky", top: 90 }}>
           <h2 style={{ margin: 0, fontSize: "clamp(25px,2.5vw,34px)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.01em" }}>{t("faqTitle")}</h2>
@@ -233,7 +233,7 @@ export function FaqSection({ faqs, whatsappNumber = ORG.whatsapp }: { faqs: CmsF
               </button>
             ))}
           </div>
-          <div id="faq-help" style={{ display: "grid", gap: 10, width: "100%", padding: 20, background: "#fff", border: "1px solid rgba(211,154,39,.45)", borderRadius: 14, boxShadow: "0 1px 2px rgba(16,33,43,.04)" }}>
+          <div id="faq-help" style={{ display: "grid", gap: 10, width: "100%", padding: 20, background: "#fff", border: "1px solid rgba(201, 154, 46,.45)", borderRadius: 14, boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}>
             <b style={{ fontSize: 16 }}>{t("faqNotFound")}</b>
             <span style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.8 }}>{t("faqWhatsapp")}</span>
             <a
@@ -248,7 +248,7 @@ export function FaqSection({ faqs, whatsappNumber = ORG.whatsapp }: { faqs: CmsF
           </div>
         </div>
 
-        <div id="faq-list" style={{ display: "grid", background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 1px 2px rgba(16,33,43,.04)" }}>
+        <div id="faq-list" style={{ display: "grid", background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 1px 2px rgba(0, 42, 59,.04)" }}>
           {visible.map((faq, i) => {
             const isOpen = open === i;
             return (
@@ -256,7 +256,7 @@ export function FaqSection({ faqs, whatsappNumber = ORG.whatsapp }: { faqs: CmsF
                 key={faq.id}
                 style={{
                   borderBottom: i === visible.length - 1 ? "0" : "1px solid var(--border)",
-                  background: isOpen ? "rgba(247,242,234,.7)" : "transparent",
+                  background: isOpen ? "rgba(234, 243, 247,.7)" : "transparent",
                   transition: "background .18s ease",
                 }}
               >
@@ -268,7 +268,7 @@ export function FaqSection({ faqs, whatsappNumber = ORG.whatsapp }: { faqs: CmsF
                   style={{ width: "100%", display: "flex", alignItems: "center", gap: 14, padding: 20, background: "transparent", border: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 17, fontWeight: 800, color: "var(--deep)", textAlign: "start" }}
                 >
                   {faq.page ? (
-                    <span className="faq-tag" style={{ flex: "0 0 auto", padding: "3px 9px", borderRadius: 999, background: "rgba(211,154,39,.12)", color: "#8a6415", fontSize: 11, fontWeight: 900 }}>
+                    <span className="faq-tag" style={{ flex: "0 0 auto", padding: "3px 9px", borderRadius: 999, background: "rgba(201, 154, 46,.12)", color: "#8a6415", fontSize: 11, fontWeight: 900 }}>
                       {label(faq.page)}
                     </span>
                   ) : null}

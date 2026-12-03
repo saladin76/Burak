@@ -14,17 +14,17 @@ TARGET="${1:-}"
 VERIFY_REMOTE_REF="${SOURCE_BRANCH:+1}"
 SOURCE_BRANCH="${SOURCE_BRANCH:-$TARGET}"
 export GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never
-APP="${PM2_APP:-minberiaksa}"
+APP="${PM2_APP:-burak}"
 if [[ ! "$TARGET" =~ ^[a-f0-9]{40}$ ]]; then echo "Pass the reviewed full commit SHA." >&2; exit 1; fi
 # Manual invocations share the detached runner's lock. The runner already holds
 # it for deployment AND provider setup, so only its child skips reacquisition.
-if [[ "${MINBER_RELEASE_JOB_LOCK_HELD:-}" != "1" ]]; then
-  LOCK_ROOT="${RELEASE_JOBS_DIR:-$(dirname "$ROOT")/minberi-release-jobs}"
+if [[ "${APP_RELEASE_JOB_LOCK_HELD:-}" != "1" ]]; then
+  LOCK_ROOT="${RELEASE_JOBS_DIR:-$(dirname "$ROOT")/burak-release-jobs}"
   mkdir -p "$LOCK_ROOT"
   exec 9>"$LOCK_ROOT/release.lock"
   if ! flock --nonblock 9; then echo "Another reviewed release is running; nothing deployed." >&2; exit 75; fi
 fi
-unset MINBER_RELEASE_JOB_LOCK_HELD
+unset APP_RELEASE_JOB_LOCK_HELD
 if ! git diff --quiet || ! git diff --cached --quiet; then echo "Tracked local edits need to be preserved before deployment." >&2; exit 1; fi
 echo "▶ verifying reviewed source $TARGET from origin ($SOURCE_BRANCH)"
 # The immutable reviewed object may already have been fetched by the bootstrap
@@ -41,14 +41,14 @@ if [[ -n "$VERIFY_REMOTE_REF" ]] || ! git cat-file -e "$TARGET^{commit}" 2>/dev/
 fi
 if ! git merge-base --is-ancestor HEAD "$TARGET"; then echo "Current source is not an ancestor; no merge or reset performed." >&2; exit 1; fi
 PREVIOUS="$(git rev-parse HEAD)"
-BACKUP_ROOT="${RELEASE_BACKUPS_DIR:-$(dirname "$ROOT")/minberi-release-backups}"
+BACKUP_ROOT="${RELEASE_BACKUPS_DIR:-$(dirname "$ROOT")/burak-release-backups}"
 BACKUP="$BACKUP_ROOT/$(date -u +%Y%m%dT%H%M%SZ)-${TARGET:0:8}"
 mkdir -p "$BACKUP"
 printf '%s\n' "$PREVIOUS" > "$BACKUP/previous-source.txt"
 printf '%s\n' "$TARGET" > "$BACKUP/target-source.txt"
 git merge --ff-only "$TARGET"
 set +e
-MINBER_REVIEWED_SOURCE_SHA="$TARGET" BRANCH="$TARGET" PM2_APP="$APP" bash scripts/deploy-vps.sh 2>&1 | tee "$BACKUP/deploy.log"
+APP_REVIEWED_SOURCE_SHA="$TARGET" BRANCH="$TARGET" PM2_APP="$APP" bash scripts/deploy-vps.sh 2>&1 | tee "$BACKUP/deploy.log"
 DEPLOY_STATUS=${PIPESTATUS[0]}
 set -e
 if [[ "$DEPLOY_STATUS" != "0" ]]; then echo "Deployment stopped; inspect $BACKUP/deploy.log" >&2; exit "$DEPLOY_STATUS"; fi

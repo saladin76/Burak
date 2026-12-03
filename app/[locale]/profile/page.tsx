@@ -350,7 +350,7 @@ const ProfilePage = () => {
   const renderAccount = (u: UserProfile) => (
     <div className="space-y-6">
       {/* Profile header */}
-      <Card className="p-6 sm:p-8 bg-gradient-to-br from-[#A5243D]/5 via-white to-[#A5243D]/5 border-[#A5243D]/15">
+      <Card className="p-6 sm:p-8 bg-gradient-to-br from-[#007DA5]/5 via-white to-[#007DA5]/5 border-[#007DA5]/15">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
           {id && (
             <AvatarUploader
@@ -371,7 +371,7 @@ const ProfilePage = () => {
               </h2>
               <Badge
                 variant="secondary"
-                className="bg-[#A5243D]/10 text-[#A5243D] border-[#A5243D]/20 gap-1"
+                className="bg-[#007DA5]/10 text-[#007DA5] border-[#007DA5]/20 gap-1"
               >
                 <CheckCircle2 className="w-3 h-3" />
                 {t("account.verified")}
@@ -410,7 +410,7 @@ const ProfilePage = () => {
       {/* Personal info */}
       <section>
         <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-          <User className="w-5 h-5 text-[#A5243D]" />
+          <User className="w-5 h-5 text-[#007DA5]" />
           {t("account.personalInfo")}
         </h3>
         <Card className="divide-y divide-gray-100 overflow-hidden">
@@ -453,7 +453,7 @@ const ProfilePage = () => {
       {/* Address */}
       <section>
         <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-          <MapPin className="w-5 h-5 text-[#A5243D]" />
+          <MapPin className="w-5 h-5 text-[#007DA5]" />
           {t("account.addressTitle")}
         </h3>
         <Card className="divide-y divide-gray-100 overflow-hidden">
@@ -486,7 +486,7 @@ const ProfilePage = () => {
         {/* Security */}
         <section>
           <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            <Shield className="w-5 h-5 text-[#A5243D]" />
+            <Shield className="w-5 h-5 text-[#007DA5]" />
             {t("settings.securityTitle")}
           </h3>
           <Card className="p-5">
@@ -505,7 +505,7 @@ const ProfilePage = () => {
         {/* Notifications */}
         <section>
           <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            <Bell className="w-5 h-5 text-[#A5243D]" />
+            <Bell className="w-5 h-5 text-[#007DA5]" />
             {t("settings.notifications")}
           </h3>
           <Card className="divide-y divide-gray-100">
@@ -555,7 +555,7 @@ const ProfilePage = () => {
 
   const emptyTable = (message: string) => (
     <div className="flex flex-col items-center justify-center py-12 text-gray-500">
-      <Receipt className="w-12 h-12 mb-3 text-[#A5243D] opacity-60" />
+      <Receipt className="w-12 h-12 mb-3 text-[#007DA5] opacity-60" />
       <p className="text-sm font-medium text-center px-4">{message}</p>
     </div>
   );
@@ -622,8 +622,8 @@ const ProfilePage = () => {
       <div className="space-y-6">
         {/* mini stat row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card className="p-5 bg-gradient-to-br from-[#A5243D]/8 to-white border-[#A5243D]/20">
-            <p className="text-xs font-semibold text-[#A5243D] uppercase tracking-wider">
+          <Card className="p-5 bg-gradient-to-br from-[#007DA5]/8 to-white border-[#007DA5]/20">
+            <p className="text-xs font-semibold text-[#007DA5] uppercase tracking-wider">
               {t("donations.totalInPeriodTitle")}
             </p>
             <p className="text-2xl font-bold text-gray-900 mt-2">
@@ -634,7 +634,7 @@ const ProfilePage = () => {
               {t("donations.successfulPaymentsInPeriod", { count: successfulInPeriod.length })}
             </p>
           </Card>
-          <Card role="group" aria-labelledby="profile-recurring-months-title" className="p-5 bg-gradient-to-br from-[#A5243D]/8 to-white border-[#D8AA55]/20">
+          <Card role="group" aria-labelledby="profile-recurring-months-title" className="p-5 bg-gradient-to-br from-[#007DA5]/8 to-white border-[#D8AA55]/20">
             <p id="profile-recurring-months-title" className="text-xs font-semibold text-[#D8AA55] uppercase tracking-wider">
               {t("donations.recurringGivingMonths")}
             </p>
@@ -693,7 +693,7 @@ const ProfilePage = () => {
                 variant="outline"
                 onClick={() => handleDownloadAll(forReceiptDownload)}
                 disabled={isDownloading !== null || forReceiptDownload.length === 0}
-                className="gap-2 border-[#A5243D] text-[#A5243D] hover:bg-[#A5243D]/5"
+                className="gap-2 border-[#007DA5] text-[#007DA5] hover:bg-[#007DA5]/5"
               >
                 {isDownloading === "all" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -713,7 +713,7 @@ const ProfilePage = () => {
         <section>
           <div className="mb-3">
             <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
-              <HandHeart className="w-5 h-5 text-[#A5243D]" />
+              <HandHeart className="w-5 h-5 text-[#007DA5]" />
               {t("donations.historyTableTitle")}
             </h3>
             <p className="text-sm text-gray-600 mt-1 max-w-3xl">
@@ -823,7 +823,7 @@ const ProfilePage = () => {
                               <Button
                                 variant="ghost"
                                 size="sm"
-                                className="h-8 w-8 p-0 text-[#A5243D] hover:bg-[#A5243D]/10"
+                                className="h-8 w-8 p-0 text-[#007DA5] hover:bg-[#007DA5]/10"
                                 onClick={() => handleDownload(donation.id)}
                                 disabled={isDownloading === donation.id}
                               >
@@ -868,7 +868,7 @@ const ProfilePage = () => {
     return (
       <section>
         <h3 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-          <Repeat className="w-5 h-5 text-[#A5243D]" />
+          <Repeat className="w-5 h-5 text-[#007DA5]" />
           {t("subscriptions.settingsTableTitle")}
         </h3>
         <Card className="overflow-hidden">
@@ -881,7 +881,7 @@ const ProfilePage = () => {
                   key={donation.subscriptionId ?? donation.id}
                   id={`profile-subscription-${donation.subscriptionId}`}
                   tabIndex={-1}
-                  className={cn("scroll-mt-28 p-4 sm:p-5 hover:bg-gray-50/60 transition-colors", donation.subscriptionId === focusedSubscriptionId && "bg-[#A5243D]/5 ring-2 ring-inset ring-[#A5243D]/30")}
+                  className={cn("scroll-mt-28 p-4 sm:p-5 hover:bg-gray-50/60 transition-colors", donation.subscriptionId === focusedSubscriptionId && "bg-[#007DA5]/5 ring-2 ring-inset ring-[#007DA5]/30")}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div className="flex-1 min-w-0">
@@ -940,7 +940,7 @@ const ProfilePage = () => {
                         disabled={
                           isDownloading === donation.id || !donationReceiptAllowed(donation)
                         }
-                        className="gap-1 border-[#A5243D]/40 text-[#A5243D] hover:bg-[#A5243D]/10"
+                        className="gap-1 border-[#007DA5]/40 text-[#007DA5] hover:bg-[#007DA5]/10"
                       >
                         {isDownloading === donation.id ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
@@ -953,7 +953,7 @@ const ProfilePage = () => {
                         <Button
                           variant="default"
                           size="sm"
-                          className="bg-[#A5243D] hover:bg-[#7D1830]"
+                          className="bg-[#007DA5] hover:bg-[#7D1830]"
                           onClick={() => setSubscriptionSettingsDonation(donation)}
                         >
                           <Settings className="w-4 h-4 mr-1.5" />
@@ -985,7 +985,7 @@ const ProfilePage = () => {
             <DialogTitle>{subscriptionRequestCopy(locale)[0]}</DialogTitle>
           </DialogHeader>
           <div className="space-y-6 pt-2">
-            <div className="p-4 bg-[#A5243D]/5 border border-[#A5243D]/10 rounded-xl">
+            <div className="p-4 bg-[#007DA5]/5 border border-[#007DA5]/10 rounded-xl">
               <p className="text-lg font-semibold text-gray-900">
                 {formatDonationAmount(sub.planAmount ?? sub.totalAmount, sub.currency)}{" "}
                 {tCommon(sub.frequency === "DAILY" ? "freqDaily" : sub.frequency === "FRIDAY" ? "freqFriday" : "freqMonthly")}
@@ -1001,7 +1001,7 @@ const ProfilePage = () => {
             <div className="flex flex-wrap gap-2">
               <Button
                 variant="outline"
-                className="gap-2 border-[#A5243D]/40 text-[#A5243D] hover:bg-[#A5243D]/10"
+                className="gap-2 border-[#007DA5]/40 text-[#007DA5] hover:bg-[#007DA5]/10"
                 onClick={() => handleDownload(sub.id)}
                 disabled={isDownloading === sub.id || !donationReceiptAllowed(sub)}
               >
@@ -1058,7 +1058,7 @@ const ProfilePage = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen">
-        <Loader2 className="w-12 h-12 animate-spin text-[#A5243D]" />
+        <Loader2 className="w-12 h-12 animate-spin text-[#007DA5]" />
       </div>
     );
   }
@@ -1121,7 +1121,7 @@ const ProfilePage = () => {
               className={cn(
                 "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                 isActive
-                  ? "bg-[#A5243D] text-white shadow-md shadow-[#A5243D]/20"
+                  ? "bg-[#007DA5] text-white shadow-md shadow-[#007DA5]/20"
                   : "text-gray-700 hover:bg-gray-100"
               )}
             >
@@ -1161,14 +1161,14 @@ const ProfilePage = () => {
         {/* Mobile tabs  label-first; icon only shows alongside on sm+ where there's room. */}
         <div className="lg:hidden sticky top-0 z-50 bg-gray-50 py-2 px-3 sm:px-6 shadow-sm">
           <Tabs dir={isRtl ? "rtl" : "ltr"} value={activeTab} onValueChange={handleTabChange}>
-            <TabsList className="flex w-full flex-nowrap justify-start gap-1 overflow-x-auto h-auto p-1 bg-[#A5243D]/10 rounded-xl [scrollbar-width:none]">
+            <TabsList className="flex w-full flex-nowrap justify-start gap-1 overflow-x-auto h-auto p-1 bg-[#007DA5]/10 rounded-xl [scrollbar-width:none]">
               {navigationItems.map((item) => {
                 const Icon = item.icon;
                 return (
                   <TabsTrigger
                     key={item.id}
                     value={item.id}
-                    className="min-h-10 shrink-0 gap-1.5 whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-2 data-[state=active]:bg-[#A5243D] data-[state=active]:text-white data-[state=active]:shadow-sm rounded-lg"
+                    className="min-h-10 shrink-0 gap-1.5 whitespace-nowrap text-xs sm:text-sm font-medium px-3 py-2 data-[state=active]:bg-[#007DA5] data-[state=active]:text-white data-[state=active]:shadow-sm rounded-lg"
                   >
                     <Icon className="w-4 h-4 shrink-0 hidden sm:inline-block" />
                     <span className="whitespace-nowrap text-center leading-5">{item.label}</span>

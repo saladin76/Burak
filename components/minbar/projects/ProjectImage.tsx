@@ -1,4 +1,5 @@
 "use client";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useMemo, useState, type CSSProperties } from "react";
 import { projectImageAttempts } from "@/lib/minbar/project-image-fallback";
@@ -33,7 +34,7 @@ export default function ProjectImage({
         role="img"
         aria-label={alt}
         className={className}
-        style={{ ...style, background: "var(--sand) center/72px no-repeat url('/minbar/assets/logo-mark.png')" }}
+        style={{ ...style, background: `var(--sand) center/72px no-repeat url('${SITE_CONFIG.logo.mark}')` }}
       />
     );
   }

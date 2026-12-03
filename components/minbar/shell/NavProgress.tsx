@@ -38,7 +38,7 @@ export default function NavProgress() {
   if (state === "idle") return null;
   return (
     <div aria-hidden="true" style={{ position: "fixed", insetInline: 0, top: 0, height: 3, zIndex: 4000, pointerEvents: "none" }}>
-      <div style={{ height: "100%", background: "var(--gold, #D39A27)", boxShadow: "0 0 8px rgba(211,154,39,.6)", width: state === "done" ? "100%" : "82%", transition: state === "done" ? "width .2s ease" : "width 8s cubic-bezier(.1,.7,.2,1)", opacity: state === "done" ? 0 : 1 }} />
+      <div style={{ height: "100%", background: "var(--gold, #C99A2E)", boxShadow: "0 0 8px rgba(201, 154, 46,.6)", width: state === "done" ? "100%" : "82%", transition: state === "done" ? "width .2s ease" : "width 8s cubic-bezier(.1,.7,.2,1)", opacity: state === "done" ? 0 : 1 }} />
     </div>
   );
 }

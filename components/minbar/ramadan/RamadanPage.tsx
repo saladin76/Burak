@@ -11,7 +11,7 @@ type Project = { id: string; title: string; note: string };
 type PlanKey = "all" | "fridays" | "last10" | "witr";
 type Draft = { step: number; plans: PlanKey[]; picked: number[] | null; amount: number; customAmount: string; doubleLast10: boolean; overrides: Record<number, number>; projectIds: string[]; intent: "self" | "parents" | "other"; onBehalf: string; slot: "fajr" | "maghrib"; remind: boolean };
 
-const RED = "#7A2419", BRICK = "#AB422F", GOLD = "#CD8B2B", CREAM = "#FBF6EE", INK = "#1E2530", MUTED = "#5B6574", LINE = "#E8DFCF";
+const RED = "#005F80", BRICK = "#007DA5", GOLD = "#CD8B2B", CREAM = "#FBF6EE", INK = "#1E2530", MUTED = "#5B6574", LINE = "#E8DFCF";
 const DRAFT_KEY = "mia-ramadan-draft";
 
 function dayInfo(startDate: string, n: number, locale: string) {

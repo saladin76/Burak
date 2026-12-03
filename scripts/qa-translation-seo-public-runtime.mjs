@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.env.QA_MONGO_ROOT;
-assert.equal(root, "/tmp/minber-translation-seo-mongo-qa", "CI QA root only");
+assert.equal(root, "/tmp/burak-translation-seo-mongo-qa", "CI QA root only");
 assert.ok(process.cwd().startsWith(root + "/worktrees/"), "Must be an isolated QA checkout");
 assert.equal(process.version.split(".")[0], "v24");
 assert.equal(process.env.NODE_ENV, "test");
@@ -20,7 +20,7 @@ const { PrismaClient } = await import("@prisma/client");
 const LOCALES = ["ar", "tr", "en", "fr", "de", "es", "id", "pt", "ur", "sq", "it", "nl", "sv", "no", "da", "ms", "ja", "zh", "hi"];
 assert.equal(new Set(LOCALES).size, 19);
 const baseUrl = "http://127.0.0.1:3106";
-const canonicalSite = "https://minberiaksa.org";
+const canonicalSite = "https://burakdernegi.org";
 const summary = [];
 const slug = "qa-seo-" + randomUUID().slice(0, 12);
 const enSlug = slug + "-english";
@@ -62,7 +62,7 @@ function alternates(html) {
     lang: attr(tag, "hreflang"),
   })).filter(x => x.rel === "alternate" && x.lang).map(x => [x.lang, x.href]));
 }
-async function request(url, timeoutMs = 120000, redirect = "manual", userAgent = "Minber-QA-Preview/1") {
+async function request(url, timeoutMs = 120000, redirect = "manual", userAgent = "Burak-QA-Preview/1") {
   const parsed = new URL(url, baseUrl);
   assert.equal(parsed.origin, baseUrl, "Cannot request external hosts in CI QA");
   return fetch(parsed, {

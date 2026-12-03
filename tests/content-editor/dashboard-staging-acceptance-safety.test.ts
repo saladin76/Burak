@@ -32,9 +32,9 @@ test("acceptance script fails closed without isolated staging URL", () => {
 });
 
 test("acceptance script rejects production hostname before touching any endpoint", () => {
-  const r = check({ STAGING_URL: "https://minberiaksa.org", STAGING_ADMIN_COOKIE: "secret-for-test" });
+  const r = check({ STAGING_URL: "https://burakdernegi.org", STAGING_ADMIN_COOKIE: "secret-for-test" });
   assert.notEqual(r.status, 0);
-  assert.match(r.stderr, /Refusing production Minber hostname/);
+  assert.match(r.stderr, /Refusing production hostname/);
   assert.doesNotMatch(r.stdout + r.stderr, /secret-for-test/);
 });
 

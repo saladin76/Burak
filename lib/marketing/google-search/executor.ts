@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { SearchApiError, googleSearchClient, searchCredentials, type GoogleSearchClient } from "./client";
@@ -19,9 +20,9 @@ function scopedCampaigns(resources: unknown, customerId: string): string[] {
   return campaigns;
 }
 async function ownedCampaigns(client: GoogleSearchClient, planId: string, names?: string[], tolerateMissing = false) {
-  const condition = names ? `campaign.resource_name IN (${names.map(name => `'${name}'`).join(",")})` : `campaign.name LIKE 'Minber ${planId} | %'`;
+  const condition = names ? `campaign.resource_name IN (${names.map(name => `'${name}'`).join(",")})` : `campaign.name LIKE '${SITE_CONFIG.shortName} ${planId} | %'`;
   const rows = await client.query(`SELECT campaign.resource_name, campaign.name, campaign.status, campaign.campaign_budget, campaign_budget.amount_micros, campaign_budget.explicitly_shared FROM campaign WHERE ${condition} AND campaign.status != 'REMOVED'`);
-  if (rows.some(row => (names ? !names.includes(row.campaign.resourceName) : !String(row.campaign?.name || "").startsWith(`Minber ${planId} | `)) || row.campaignBudget?.explicitlyShared)) throw new Error("RESOURCE_OWNERSHIP_CHANGED");
+  if (rows.some(row => (names ? !names.includes(row.campaign.resourceName) : !String(row.campaign?.name || "").startsWith(`${SITE_CONFIG.shortName} ${planId} | `)) || row.campaignBudget?.explicitlyShared)) throw new Error("RESOURCE_OWNERSHIP_CHANGED");
   if (names && !tolerateMissing && rows.length !== names.length) throw new Error("RESOURCE_OWNERSHIP_CHANGED");
   return rows;
 }

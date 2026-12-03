@@ -18,7 +18,7 @@ export type GiftCatalog = {
 };
 type Item = { key: string; kind: "waqf" | "impact" | "open"; name: string; note: string; icon: string; badge: string; intentions: Occasion[]; unit?: "share" | "meter"; price?: number; slug?: string; project?: string };
 
-const RED = "#7A2419", BRICK = "#AB422F", GOLD = "#CD8B2B", CREAM = "#FBF6EE", INK = "#1E2530", MUTED = "#5B6574", LINE = "#E8DFCF";
+const RED = "#005F80", BRICK = "#007DA5", GOLD = "#CD8B2B", CREAM = "#FBF6EE", INK = "#1E2530", MUTED = "#5B6574", LINE = "#E8DFCF";
 const SERIF = "Amiri, 'Noto Naskh Arabic', 'Traditional Arabic', serif";
 const STEP_KEYS = ["intention", "gift", "card", "send"] as const;
 const money = (v: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: v % 1 ? 2 : 0 }).format(v);
@@ -188,7 +188,7 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
     const on = g.key === giftKey;
     const price = g.kind === "waqf" && g.price ? money(g.price) + " / " + (g.unit === "meter" ? t("perMeter") : t("perShare")) : money(value || 0);
     return (
-      <button key={g.key} type="button" aria-pressed={on} onClick={() => setGiftKey(g.key)} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, minHeight: 172, padding: 14, borderRadius: 20, font: "inherit", cursor: "pointer", textAlign: "start", boxSizing: "border-box", ...(on ? { background: "radial-gradient(130% 120% at 85% 0%, #AB422F 0%, #7A2419 70%)", color: "#FFF6EA", border: `2px solid ${GOLD}`, boxShadow: "0 18px 34px -20px rgba(122,36,25,.8)" } : { background: "#fff", color: INK, border: `2px ${g.kind === "open" ? "dashed #E0D3BC" : "solid #EEE6D8"}` }) }}>
+      <button key={g.key} type="button" aria-pressed={on} onClick={() => setGiftKey(g.key)} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6, minHeight: 172, padding: 14, borderRadius: 20, font: "inherit", cursor: "pointer", textAlign: "start", boxSizing: "border-box", ...(on ? { background: "radial-gradient(130% 120% at 85% 0%, #007DA5 0%, #005F80 70%)", color: "#FFF6EA", border: `2px solid ${GOLD}`, boxShadow: "0 18px 34px -20px rgba(0, 95, 128,.8)" } : { background: "#fff", color: INK, border: `2px ${g.kind === "open" ? "dashed #E0D3BC" : "solid #EEE6D8"}` }) }}>
         <span style={{ width: 44, height: 44, borderRadius: 14, display: "grid", placeItems: "center", ...(on ? { background: "rgba(246,208,139,.18)", color: "#F6D08B" } : { background: "#F5EFE3", color: "#8C5512" }) }}><Icon d={g.icon} /></span>
         <b style={{ fontSize: 15.5, lineHeight: 1.35 }}>{g.name}</b>
         {g.note ? <span style={{ fontSize: 12, lineHeight: 1.6, color: on ? "#F1D9C6" : MUTED }}>{g.note}</span> : null}
@@ -361,7 +361,7 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
   if (wide) {
     return (
       <main dir={dir} style={{ background: CREAM, color: INK, paddingBottom: 72 }}>
-        <header style={{ background: "radial-gradient(120% 140% at 12% 0%, #AB422F 0%, #7A2419 60%)", color: "#FFF6EA", padding: "44px 28px 80px" }}>
+        <header style={{ background: "radial-gradient(120% 140% at 12% 0%, #007DA5 0%, #005F80 60%)", color: "#FFF6EA", padding: "44px 28px 80px" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", display: "flex", flexDirection: "column", gap: 14 }}>
             <span style={{ alignSelf: "flex-start", padding: "6px 14px", borderRadius: 999, border: "1px solid rgba(246,208,139,.5)", color: "#F6D08B", fontSize: 13.5, fontWeight: 700 }}>{t("badge")}</span>
             <h1 style={{ margin: 0, fontSize: 44, lineHeight: 1.2, fontWeight: 900 }}>{t("heroTitle")}</h1>
@@ -388,7 +388,7 @@ export default function GiftPage({ locale, preview, catalog }: { locale: string;
 
   return (
     <main dir={dir} style={{ background: CREAM, color: INK, minHeight: "100vh" }}>
-      <header style={{ background: "radial-gradient(130% 120% at 90% 0%, #AB422F 0%, #7A2419 70%)", color: "#FFF6EA", padding: "16px 16px 14px", display: "flex", flexDirection: "column", gap: 12 }}>
+      <header style={{ background: "radial-gradient(130% 120% at 90% 0%, #007DA5 0%, #005F80 70%)", color: "#FFF6EA", padding: "16px 16px 14px", display: "flex", flexDirection: "column", gap: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {step > 1 ? <button type="button" onClick={back} aria-label={t("back")} style={{ width: 44, height: 44, borderRadius: 12, border: "1px solid rgba(255,246,234,.25)", background: "transparent", color: "inherit", fontSize: 20, cursor: "pointer" }}>{dir === "rtl" ? "›" : "‹"}</button> : null}
           <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.35 }}><b style={{ fontSize: 19, fontWeight: 900 }}>{t("title")}</b><span style={{ fontSize: 12.5, color: "#F1D9C6" }}>{t("stepOf", { n: step, name: stepNames[step - 1] })}</span></div>

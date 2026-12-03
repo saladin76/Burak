@@ -1,4 +1,5 @@
 'use client';
+import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -7,7 +8,7 @@ import { Heart } from 'lucide-react';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import DonorCodeLogin from '@/components/auth/DonorCodeLogin';
 
-const LOGO_URL = '/brand/minber-logo-full.webp';
+const LOGO_URL = SITE_CONFIG.logo.latin;
 const LOGO_SIZES = '(max-width: 640px) calc(100vw - 80px), (max-width: 1023px) 400px, (min-width: 1280px) 500px, 40vw';
 
 export default function SignIn() {
@@ -25,7 +26,7 @@ export default function SignIn() {
 
         <div className="relative z-10 w-full max-w-xl text-center text-white">
           <div className="mb-8 rounded-2xl bg-white px-5 py-6 shadow-sm">
-            <Image src={LOGO_URL} alt={t('logoAlt')} width={2603} height={633} sizes={LOGO_SIZES} priority className="mx-auto h-auto w-full object-contain" />
+            <Image src={LOGO_URL} alt={t('logoAlt')} width={300} height={110} sizes={LOGO_SIZES} priority className="mx-auto h-auto w-full object-contain" />
           </div>
           <div className="gold-mark mx-auto mb-6" />
           <h2 className="text-2xl font-extrabold mb-4 uppercase tracking-wide">{t('headline')}</h2>
@@ -45,7 +46,7 @@ export default function SignIn() {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden rounded-2xl bg-white px-4 py-5 text-center mb-6">
-            <Image src={LOGO_URL} alt={t('logoAlt')} width={2603} height={633} sizes={LOGO_SIZES} priority className="h-auto w-full object-contain mx-auto" />
+            <Image src={LOGO_URL} alt={t('logoAlt')} width={300} height={110} sizes={LOGO_SIZES} priority className="h-auto w-full object-contain mx-auto" />
           </div>
 
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
@@ -71,7 +72,7 @@ export default function SignIn() {
 
             {/* <p className="mt-6 text-center text-sm text-gray-500">
               {t('noAccount')}{" "}
-              <Link href="/campaigns" className="text-[#A5243D] font-semibold hover:text-[#D8AA55] transition-colors inline-flex items-center gap-1">
+              <Link href="/campaigns" className="text-[#007DA5] font-semibold hover:text-[#D8AA55] transition-colors inline-flex items-center gap-1">
                 {t('createOne')} <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
               </Link>
             </p> */}

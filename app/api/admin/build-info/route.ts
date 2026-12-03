@@ -9,5 +9,5 @@ export async function GET() {
   const session = await getServerSession(authOptions);
   const denied = requireAdminOrDashboardPermission(session, "siteContent");
   if (denied) return denied;
-  return NextResponse.json({ sourceSha: process.env.MINBER_BUILD_SHA || null, contentChecks: "arabic-grounding-v1", subscriptionChecks: "confirmed-first-payment-v1" }, { headers: { "Cache-Control": "private, no-store" } });
+  return NextResponse.json({ sourceSha: process.env.APP_BUILD_SHA || null, contentChecks: "arabic-grounding-v1", subscriptionChecks: "confirmed-first-payment-v1" }, { headers: { "Cache-Control": "private, no-store" } });
 }

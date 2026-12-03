@@ -13,7 +13,7 @@
 # same route that is still going is not overlapped (flock).
 #
 # Env: CRON_BASE_URL (default: http://localhost:${PORT:-3000}),
-#      CRON_LOG (default: /var/log/minberiaksa-cron.log)
+#      CRON_LOG (default: /var/log/burak-cron.log)
 set -uo pipefail
 
 ROUTE="${1:?usage: vps-cron-run.sh /api/cron/<name>}"
@@ -25,7 +25,7 @@ if [ -f "$APP_DIR/.cron-maintenance-hold" ]; then
   exit 0
 fi
 BASE="${CRON_BASE_URL:-http://localhost:${PORT:-3000}}"
-LOG="${CRON_LOG:-/var/log/minberiaksa-cron.log}"
+LOG="${CRON_LOG:-/var/log/burak-cron.log}"
 
 log() { printf '%s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$ROUTE" "$*" >> "$LOG"; }
 
@@ -66,7 +66,7 @@ if [ -z "$SECRET" ] || [[ "$SECRET" == *$'\r'* || "$SECRET" == *$'\n'* ]]; then
   exit 1
 fi
 
-exec 9> "/tmp/minberiaksa-cron$(printf '%s' "$ROUTE" | tr '/' '_').lock"
+exec 9> "/tmp/burak-cron$(printf '%s' "$ROUTE" | tr '/' '_').lock"
 if ! flock -n 9; then
   log "SKIPPED: previous run still in progress"
   exit 0

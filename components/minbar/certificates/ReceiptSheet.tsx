@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import type { CSSProperties } from "react";
 import type { ReceiptCopy, ReceiptOrgData } from "@/lib/certificates/copy-defaults";
 
@@ -44,12 +45,12 @@ export interface ReceiptSheetProps {
 }
 
 const C = {
-  deep: "#10212B",
-  gold: "#D39A27",
-  red: "#A93428",
-  green: "#1F7A4D",
-  sand: "#F7F2EA",
-  muted: "#52616B",
+  deep: "#002A3B",
+  gold: "#C99A2E",
+  red: "#007DA5",
+  green: "#56693A",
+  sand: "#EAF3F7",
+  muted: "#48626D",
   line: "#C9C0B0",
   line2: "#E3DBCC",
 };
@@ -66,7 +67,7 @@ export default function ReceiptSheet(props: ReceiptSheetProps) {
     <div
       className="rcp-sheet"
       dir={dir}
-      style={{ position: "relative", width: "100%", maxWidth: 810, margin: "0 auto", background: "#FFFEFB", border: `1px solid ${C.line}`, boxShadow: "0 22px 58px rgba(16,33,43,.16)", containerType: "inline-size", containerName: "rcp", overflow: "hidden", fontFamily: SANS, color: C.deep, boxSizing: "border-box" }}
+      style={{ position: "relative", width: "100%", maxWidth: 810, margin: "0 auto", background: "#FFFEFB", border: `1px solid ${C.line}`, boxShadow: "0 22px 58px rgba(0, 42, 59,.16)", containerType: "inline-size", containerName: "rcp", overflow: "hidden", fontFamily: SANS, color: C.deep, boxSizing: "border-box" }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- watermark */}
       <img src={asset("aqsa-dome-line.png")} alt="" aria-hidden="true" style={{ position: "absolute", insetInlineEnd: "-2%", bottom: "12%", width: "38%", height: "auto", opacity: 0.045, pointerEvents: "none" }} />
@@ -74,7 +75,7 @@ export default function ReceiptSheet(props: ReceiptSheetProps) {
       <div className="rcp-head" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "stretch", borderBottom: `2px solid ${C.deep}` }}>
         <div style={{ display: "grid", gap: 6, padding: "20px 22px 16px", minWidth: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- letterhead */}
-          <img src={asset("logo-horizontal.png")} alt={copy.orgName} style={{ width: 176, maxWidth: "44cqw", height: "auto" }} />
+          <img src={`${assetBase}${SITE_CONFIG.logo.ar}`} alt={copy.orgName} style={{ width: 176, maxWidth: "44cqw", height: "auto" }} />
           <span dir="ltr" style={{ unicodeBidi: "isolate", textAlign: "right", fontSize: 11.5, fontWeight: 800, color: C.deep }}>{org.orgLegalName}</span>
           <span dir="ltr" style={{ unicodeBidi: "isolate", textAlign: "right", fontSize: 10.5, lineHeight: 1.55, color: C.muted }}>{org.orgAddress}</span>
           <span style={{ fontSize: 10.5, color: C.muted }}>
@@ -84,7 +85,7 @@ export default function ReceiptSheet(props: ReceiptSheetProps) {
         <div className="rcp-idbox" style={{ display: "grid", alignContent: "center", gap: 5, minWidth: 210, padding: "18px 22px", textAlign: "end", background: C.deep, color: "#fff" }}>
           <span style={{ fontSize: 15.5, fontWeight: 900, letterSpacing: "-.01em" }}>{copy.docTitle}</span>
           <span dir="ltr" style={{ unicodeBidi: "isolate", textAlign: "left", fontSize: 10, fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase", color: "rgba(255,255,255,.66)" }}>{copy.docTitleLatin}</span>
-          <span style={{ height: 1, background: "rgba(211,154,39,.5)", margin: "5px 0" }} />
+          <span style={{ height: 1, background: "rgba(201, 154, 46,.5)", margin: "5px 0" }} />
           <span style={{ fontSize: 9.5, fontWeight: 700, color: "rgba(255,255,255,.7)" }}>{copy.receiptNoLabel}</span>
           <b dir="ltr" style={{ unicodeBidi: "isolate", textAlign: "left", fontSize: 19, fontWeight: 900, color: C.gold }}>{props.receiptNo}</b>
         </div>
@@ -128,7 +129,7 @@ export default function ReceiptSheet(props: ReceiptSheetProps) {
             <span className="rcp-cell" style={{ ...cell, padding: "8px 12px", textAlign: "end", fontSize: 9.5, fontWeight: 900, color: C.muted }}>{copy.colAmount}</span>
           </div>
           {lines.map((ln, i) => (
-            <div key={i} className="rcp-trow" style={{ display: "grid", gridTemplateColumns: "34px minmax(0,1fr) 116px 132px", borderBottom: `1px solid ${C.line2}`, background: i % 2 === 0 ? "rgba(247,242,234,.5)" : "transparent" }}>
+            <div key={i} className="rcp-trow" style={{ display: "grid", gridTemplateColumns: "34px minmax(0,1fr) 116px 132px", borderBottom: `1px solid ${C.line2}`, background: i % 2 === 0 ? "rgba(234, 243, 247,.5)" : "transparent" }}>
               <span className="rcp-cell" style={{ ...cell, borderInlineStart: 0, padding: "11px 6px", textAlign: "center", fontSize: 11.5, fontWeight: 800, color: C.muted }}>{i + 1}</span>
               <span className="rcp-cell" style={{ ...cell, padding: "11px 12px", fontSize: 13, fontWeight: 700, overflowWrap: "anywhere" }}>{ln.title}</span>
               <span className="rcp-cell rcp-kind" style={{ ...cell, padding: "11px 12px", fontSize: 11.5, fontWeight: 800, color: C.muted }}>{ln.kind}</span>
@@ -137,13 +138,13 @@ export default function ReceiptSheet(props: ReceiptSheetProps) {
           ))}
         </>
       ) : (
-        <div style={{ display: "grid", justifyItems: "center", gap: 6, padding: "30px 22px", borderBottom: `1px solid ${C.line}`, background: "rgba(247,242,234,.5)", textAlign: "center" }}>
+        <div style={{ display: "grid", justifyItems: "center", gap: 6, padding: "30px 22px", borderBottom: `1px solid ${C.line}`, background: "rgba(234, 243, 247,.5)", textAlign: "center" }}>
           <span style={{ fontSize: 12.5, fontWeight: 800, color: C.muted }}>{copy.emptyTitle}</span>
           <span style={{ maxWidth: "100%", fontSize: 11, color: C.muted, textWrap: "pretty" }}>{copy.emptyHint}</span>
         </div>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr auto", alignItems: "center", gap: 14, padding: "14px 22px", borderBottom: `1px solid ${C.line}`, background: "rgba(211,154,39,.07)" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr auto", alignItems: "center", gap: 14, padding: "14px 22px", borderBottom: `1px solid ${C.line}`, background: "rgba(201, 154, 46,.07)" }}>
         <div style={{ display: "grid", gap: 3 }}>
           <b style={{ fontSize: 14.5, fontWeight: 900 }}>{copy.totalLabel}</b>
           {props.amountInWords ? (
@@ -157,8 +158,8 @@ export default function ReceiptSheet(props: ReceiptSheetProps) {
 
       <div className="rcp-sign" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "end", gap: 20, padding: "22px 22px 22px" }}>
         <div style={{ display: "grid", gridTemplateRows: "auto auto auto", gap: 7, justifyItems: "center" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- the official stamp and signature */}
-          <img src={asset("waqf-director-stamp.png")} alt="" aria-hidden="true" style={{ display: "block", width: 168, maxWidth: "66%", height: "auto", marginBottom: -14, pointerEvents: "none" }} />
+          {/* Space for the official stamp and signature, applied by hand. */}
+          <span aria-hidden="true" style={{ display: "block", height: 72 }} />
           <span style={{ width: "86%", borderBottom: `1px solid ${C.line}` }} />
           <span style={{ fontSize: 11.5, fontWeight: 800 }}>{copy.signatureLabel}</span>
         </div>

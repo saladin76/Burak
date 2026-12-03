@@ -24,9 +24,9 @@ const root = new URL(urlInput);
 if (!["http:", "https:"].includes(root.protocol)) throw Error("HTTP(S) staging URL required");
 if (root.username || root.password) throw Error("Credentials must not be embedded in URL");
 const host = root.hostname.toLowerCase().replace(/\.$/, "");
-if (host === "minberiaksa.org" || host === "www.minberiaksa.org" ||
-    host.endsWith(".minberiaksa.org") && !host.startsWith("staging.") && !host.startsWith("test.")) {
-  throw Error("Refusing production Minber hostname");
+if (host === "burakdernegi.org" || host === "www.burakdernegi.org" ||
+    host.endsWith(".burakdernegi.org") && !host.startsWith("staging.") && !host.startsWith("test.")) {
+  throw Error("Refusing production hostname");
 }
 // Cookies are security credentials: never transmit them to an unintended host
 // because of a typo, redirected URL, or insecure network transport.

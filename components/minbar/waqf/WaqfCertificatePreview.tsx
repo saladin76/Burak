@@ -1,4 +1,5 @@
 "use client";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -75,7 +76,7 @@ export default function WaqfCertificatePreview({
           background:
             "repeating-linear-gradient(45deg, rgba(201,138,43,0) 0 8px, rgba(201,138,43,.5) 8px 9px), repeating-linear-gradient(-45deg, rgba(201,138,43,0) 0 8px, rgba(201,138,43,.5) 8px 9px), #fdf8ee",
           border: "7px solid #b9852a",
-          boxShadow: "0 18px 40px rgba(16,33,43,.12)",
+          boxShadow: "0 18px 40px rgba(0, 42, 59,.12)",
         }}
       >
         <div style={{ position: "absolute", inset: 18, border: "1.5px solid #b9852a", background: "#fff", padding: "20px 20px 16px", display: "grid", gridTemplateRows: "auto auto auto 1fr auto", textAlign: "center", gap: 8 }}>
@@ -129,7 +130,7 @@ export default function WaqfCertificatePreview({
 
           <div style={{ display: "grid", gridTemplateColumns: "auto 1fr 1fr", alignItems: "end", gap: 8, paddingTop: 6 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- the seal */}
-            <img src="/minbar/assets/cert-seal.png" alt="" style={{ height: 58, width: 58, objectFit: "contain", flex: "0 0 auto" }} />
+            <img src={SITE_CONFIG.logo.mark} alt="" style={{ height: 58, width: 58, objectFit: "contain", flex: "0 0 auto" }} />
             <span aria-hidden="true" />
             <div style={{ display: "grid", gap: 3, justifyItems: "center" }}>
               <span style={{ ...microLabel, fontSize: 9, height: 20, display: "flex", alignItems: "end" }}>{today || " "}</span>

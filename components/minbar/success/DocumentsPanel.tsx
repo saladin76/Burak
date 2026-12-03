@@ -38,8 +38,8 @@ const rowButton = (tone: "plain" | "gold" | "red"): React.CSSProperties => ({
   height: 46,
   padding: "0 20px",
   borderRadius: 8,
-  border: tone === "gold" ? "1px solid rgba(211,154,39,.55)" : tone === "red" ? "1px solid rgba(169,52,40,.5)" : "1px solid var(--border)",
-  background: tone === "gold" ? "rgba(211,154,39,.1)" : tone === "red" ? "rgba(169,52,40,.08)" : "#fff",
+  border: tone === "gold" ? "1px solid rgba(201, 154, 46,.55)" : tone === "red" ? "1px solid rgba(0, 125, 165,.5)" : "1px solid var(--border)",
+  background: tone === "gold" ? "rgba(201, 154, 46,.1)" : tone === "red" ? "rgba(0, 125, 165,.08)" : "#fff",
   fontFamily: "inherit",
   fontWeight: 800,
   fontSize: 14,
@@ -209,7 +209,7 @@ export default function DocumentsPanel({
               </div>
             </ScaledSheet>
           </div>
-          <a href={certificateHref} style={downloadLink("var(--gold)", "#10212B")}>
+          <a href={certificateHref} style={downloadLink("var(--gold)", "#002A3B")}>
             {DownloadIcon}
             {t("downloadThankYouCert")}
           </a>
@@ -246,7 +246,7 @@ export default function DocumentsPanel({
               </div>
             </ScaledSheet>
             {href ? (
-              <a href={href} style={downloadLink("#A93428", "#fff")}>
+              <a href={href} style={downloadLink("#007DA5", "#fff")}>
                 {DownloadIcon}
                 {doc.unit === "meter" ? tCart("downloadMeterCert") : tCart("downloadShareCert")}
               </a>

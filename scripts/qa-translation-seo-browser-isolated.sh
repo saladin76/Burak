@@ -2,8 +2,8 @@
 # Isolated, fixture-only browser QA for translation/SEO integration.
 # No production database or provider credentials, no deploy, no migrations.
 set -Eeuo pipefail
-ROOT=/root/minberiaksa
-QA_ROOT=/root/minber-media-recovery/translation-seo-browser-qa
+ROOT=/root/burak
+QA_ROOT=/root/burak-media-recovery/translation-seo-browser-qa
 BRANCH=${QA_BRANCH:-fix/translation-seo-release-gates-20261107}
 die(){ printf 'STOP: %s\n' "$*" >&2; exit 1; }
 test -d "$ROOT/.git" || die "Production checkout missing"
@@ -72,7 +72,7 @@ run() {
   if (cd "$work" && env -i \
     HOME=/root PATH="$PATH" \
     NODE_ENV=test NODE_OPTIONS=--max-old-space-size=8192 \
-    DATABASE_URL='mongodb://127.0.0.1:27018/minberi_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500' \
+    DATABASE_URL='mongodb://127.0.0.1:27018/burak_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500' \
     NEXTAUTH_SECRET=fixture-auth-test-secret NEXTAUTH_URL=http://127.0.0.1:3106 \
     GOOGLE_CLIENT_ID=fixture-client GOOGLE_CLIENT_SECRET=fixture-secret \
     STRIPE_SECRET_KEY=sk_test_fixture_no_network \

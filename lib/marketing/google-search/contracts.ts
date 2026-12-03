@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { z } from "zod";
 import { SUPPORTED_LOCALES } from "../../locales";
 
@@ -82,7 +83,7 @@ export function buildSearchOperations(input: { customerId: string; planId: strin
   const operations: Record<string, unknown>[] = []; let temporary = -1;
   for (const campaign of proposal.campaigns) {
     const budget = resources("campaignBudgets", temporary--), resource = resources("campaigns", temporary--);
-    const name = `Minber ${input.planId} | ${campaign.country ? campaign.locale+"-"+campaign.country : campaign.locale} | ${campaign.name}`.slice(0, 128);
+    const name = `${SITE_CONFIG.shortName} ${input.planId} | ${campaign.country ? campaign.locale+"-"+campaign.country : campaign.locale} | ${campaign.name}`.slice(0, 128);
     operations.push({ campaignBudgetOperation: { create: { resourceName: budget, name, amountMicros: String(campaign.dailyBudgetMicros), deliveryMethod: "STANDARD", explicitlyShared: false } } });
     operations.push({ campaignOperation: { create: { resourceName: resource, name, status: "PAUSED", advertisingChannelType: "SEARCH", campaignBudget: budget, ...(proposal.biddingStrategy === "MAXIMIZE_CLICKS" ? {targetSpend:{cpcBidCeilingMicros:String(proposal.cpcBidCeilingMicros)}} : {maximizeConversions:{}}), containsEuPoliticalAdvertising: input.request.containsEuPoliticalAdvertising ? "CONTAINS_EU_POLITICAL_ADVERTISING" : "DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING", networkSettings: { targetGoogleSearch: true, targetSearchNetwork: false, targetContentNetwork: false, targetPartnerSearchNetwork: false }, geoTargetTypeSetting: { positiveGeoTargetType: "PRESENCE" } } } });
     const language = input.languages[campaign.locale];
@@ -97,7 +98,7 @@ export function buildSearchOperations(input: { customerId: string; planId: strin
       const adGroup = resources("adGroups", temporary--);
       const destination = input.destinations.find(d => d.projectId === group.projectId && d.locale === campaign.locale)!;
       const url = new URL(destination.url);
-      if (url.protocol !== "https:" || url.hostname !== "minberiaksa.org") throw new Error("INVALID_SITE_DESTINATION");
+      if (url.protocol !== "https:" || url.hostname !== SITE_CONFIG.domain) throw new Error("INVALID_SITE_DESTINATION");
       url.searchParams.set("utm_source", "google"); url.searchParams.set("utm_medium", "cpc"); url.searchParams.set("utm_campaign", `gs-${input.planId}`); url.searchParams.set("utm_content", campaign.country ? campaign.locale+"-"+campaign.country : campaign.locale);
       operations.push({ adGroupOperation: { create: { resourceName: adGroup, campaign: resource, name: group.name, status: "ENABLED", type: "SEARCH_STANDARD" } } });
       operations.push({ adGroupAdOperation: { create: { adGroup, status: "ENABLED", ad: { finalUrls: [url.toString()], responsiveSearchAd: { headlines: group.headlines.map(text => ({ text })), descriptions: group.descriptions.map(text => ({ text })) } } } } });

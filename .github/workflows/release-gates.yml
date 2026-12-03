@@ -72,7 +72,7 @@ jobs:
     env:
       # Prisma validate only needs a syntactically valid datasource URL; source-contract
       # tests must not depend on a live production/staging database.
-      DATABASE_URL: mongodb://127.0.0.1:27017/minberiaksa_ci
+      DATABASE_URL: mongodb://127.0.0.1:27017/burak_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -199,7 +199,7 @@ jobs:
     env:
       CONTENT_EDITOR_ARTIFACTS: .artifacts/${{ matrix.artifact }}
       CAMPAIGNS_ONLY: "1"
-      DATABASE_URL: mongodb://127.0.0.1:27017/minberiaksa_ci
+      DATABASE_URL: mongodb://127.0.0.1:27017/burak_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -237,7 +237,7 @@ jobs:
     timeout-minutes: 30
     env:
       NODE_OPTIONS: --max-old-space-size=4096
-      DATABASE_URL: mongodb://127.0.0.1:27018/minberi_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500
+      DATABASE_URL: mongodb://127.0.0.1:27018/burak_fixture?serverSelectionTimeoutMS=500&connectTimeoutMS=500
       GOOGLE_CLIENT_ID: fixture-client
       GOOGLE_CLIENT_SECRET: fixture-secret
       NEXTAUTH_SECRET: fixture-auth-build-secret

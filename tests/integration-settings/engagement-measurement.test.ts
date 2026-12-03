@@ -12,13 +12,13 @@ import {
 } from "../../lib/tracking/engagement-policy";
 
 test("measurement is limited to exact production hosts, independently of a preview project ID", () => {
-  assert.equal(isMeasurementHost("minberiaksa.org", "production"), true);
-  assert.equal(isMeasurementHost("www.minberiaksa.org", "production"), true);
-  for (const host of ["toplamvakfii.vercel.app", "localhost", "minberiaksa.org.attacker.test", "preview.minberiaksa.org"]) {
+  assert.equal(isMeasurementHost("burakdernegi.org", "production"), true);
+  assert.equal(isMeasurementHost("www.burakdernegi.org", "production"), true);
+  for (const host of ["toplamvakfii.vercel.app", "localhost", "burakdernegi.org.attacker.test", "preview.burakdernegi.org"]) {
     assert.equal(isMeasurementHost(host, "production"), false, host);
   }
-  assert.equal(isMeasurementHost("minberiaksa.org", "development"), false);
-  assert.equal(isMeasurementHost("minberiaksa.org", "test"), false);
+  assert.equal(isMeasurementHost("burakdernegi.org", "development"), false);
+  assert.equal(isMeasurementHost("burakdernegi.org", "test"), false);
   assert.equal(isMeasurementHost("analytics.example.org", "production", "analytics.example.org"), true);
   assert.equal(isMeasurementHost("preview.example.org", "production", "*.example.org"), false);
 });
@@ -55,7 +55,7 @@ test("private document, pending and profile paths are redacted from custom measu
     const path = `/en/${suffix}/${secret}`;
     assert.equal(isPublicAnalyticsPath(path), false, path);
     assert.doesNotMatch(measurementPath(path), new RegExp(secret));
-    assert.doesNotMatch(JSON.stringify(sanitizeEngagementData({ path, href: `https://minberiaksa.org${path}?t=secret` })), /secret|600000/);
+    assert.doesNotMatch(JSON.stringify(sanitizeEngagementData({ path, href: `https://burakdernegi.org${path}?t=secret` })), /secret|600000/);
   }
   for (const route of ["checkout", "cart", "recurring-donation", "subscription", "subscriptions", "login", "register"]) {
     assert.equal(isPublicAnalyticsPath(`/ar/${route}`), false, route);
@@ -118,10 +118,10 @@ test("currency cleanup and query ordering do not create a new page; real filters
 });
 
 test("measurement URLs remove access tokens, donor data, fragments and credentials without mutating inputs", () => {
-  const raw = "https://user:password@minberiaksa.org/ar/success/synthetic-order?t=secret&email=donor%40example.org&currency=USD&utm_source=test#secret";
-  assert.equal(measurementUrl(raw), "https://minberiaksa.org/ar/success?utm_source=test");
+  const raw = "https://user:password@burakdernegi.org/ar/success/synthetic-order?t=secret&email=donor%40example.org&currency=USD&utm_source=test#secret";
+  assert.equal(measurementUrl(raw), "https://burakdernegi.org/ar/success?utm_source=test");
   assert.equal(raw.includes("synthetic-order"), true);
-  assert.equal(measurementUrl("/tr/bagislar?page=2&sort=new&t=secret", "https://minberiaksa.org"), "https://minberiaksa.org/tr/bagislar?page=2&sort=new");
+  assert.equal(measurementUrl("/tr/bagislar?page=2&sort=new&t=secret", "https://burakdernegi.org"), "https://burakdernegi.org/tr/bagislar?page=2&sort=new");
   assert.equal(measurementUrl("javascript:alert(1)"), undefined);
   assert.equal(measurementUrl("mailto:donor@example.org"), undefined);
   assert.equal(measurementUrl("not a url"), undefined);
@@ -223,7 +223,7 @@ function clientModule(path: string, imports: Record<string, unknown>, globals: R
   return loaded.exports;
 }
 
-function browser(raw = "https://minberiaksa.org/ar/zakat?currency=USD&utm_medium=email") {
+function browser(raw = "https://burakdernegi.org/ar/zakat?currency=USD&utm_medium=email") {
   const win = Object.assign(new FakeTarget(), { location: new URL(raw), dataLayer: [] as unknown[] });
   const doc = Object.assign(new FakeTarget(), { visibilityState: "visible", referrer: "https://search.example.org/?private=secret", title: "Test" });
   return {
@@ -249,7 +249,7 @@ test("actual dispatcher sanitizes every destination and retains conversion-page 
   assert.equal(b.win.dataLayer.length, 1);
   assert.doesNotMatch(JSON.stringify([clarity, ga, b.win.dataLayer]), /secret|purchase/);
   for (const path of ["/ar/success/order", "/en/donation-failed"]) {
-    b.win.location = new URL("https://minberiaksa.org" + path);
+    b.win.location = new URL("https://burakdernegi.org" + path);
     send("page_visible_again", data);
   }
   assert.equal(ga.length, 1, "private conversion pages never emit engagement diagnostics");
@@ -267,7 +267,7 @@ test("private donor routes block Clarity identity, custom events, GA4 and GTM di
   const api = clientModule("lib/analytics.ts", { "./tracking/engagement-policy": policy, "./tracking/private-path": { isPublicAnalyticsPath } }, b.globals);
   for (const locale of ["ar", "tr", "en", "fr"]) {
     for (const path of ["account/private", "cart", "checkout", "success/private-token", "profile", "recurring-donation"]) {
-      b.win.location = new URL(`https://minberiaksa.org/${locale}/${path}`);
+      b.win.location = new URL(`https://burakdernegi.org/${locale}/${path}`);
       (api.trackEngagement as (name: string, data: Record<string, unknown>) => void)("synthetic_test", { email: "private@example.invalid" });
       (api.clarityIdentify as (id: string) => void)("synthetic-private-user");
     }
@@ -333,7 +333,7 @@ async function mockClarityRuntime(options: {
   navigationPaths?: string[];
   changesAfterInit?: { enabled?: boolean; project?: string; failure?: boolean };
 } = {}) {
-  const b = browser(options.url ?? "https://minberiaksa.org/ar");
+  const b = browser(options.url ?? "https://burakdernegi.org/ar");
   const h = hooks(), ids: string[] = [], requests: string[] = [], clarityCommands: string[] = [];
   (b.win as unknown as { clarity: (...args: string[]) => void }).clarity = (...args: string[]) => clarityCommands.push(args[0]);
   let allow = options.enabled !== false;
@@ -380,7 +380,7 @@ async function mockClarityRuntime(options: {
     ? ["/ar/profile/private-record", "/ar/projects"] : []);
   const snapshots: { path: string; commands: string[]; initializations: number }[] = [];
   for (const path of navigationPaths) {
-    b.win.location = new URL("https://minberiaksa.org" + path);
+    b.win.location = new URL("https://burakdernegi.org" + path);
     h.render(client.default as () => unknown);
     // A valid public route deliberately waits for a fresh runtime read before resuming.
     await new Promise<void>(resolve => setImmediate(resolve));
@@ -409,14 +409,14 @@ test("public analytics paths deny donor credentials and tokenized query keys", (
 });
 
 test("Clarity refuses a public route with a tokenized query and stops after query-only navigation", async () => {
-  const first = await mockClarityRuntime({ url: "https://minberiaksa.org/ar/projects?donationId=fixture-donor" });
+  const first = await mockClarityRuntime({ url: "https://burakdernegi.org/ar/projects?donationId=fixture-donor" });
   assert.deepEqual(first.ids, [], "tokenized entry must never initialize Clarity");
   const second = await mockClarityRuntime({ navigationPaths: ["/ar/projects?access_token=fixture-secret", "/ar/projects?utm_source=google"] });
   assert.deepEqual(second.clarityCommands, ["stop", "start"], "query-only changes must stop and resume only after runtime verification");
 });
 
 test("Clarity refuses private URL fragments on entry and stops on hash-only changes", async () => {
-  const blocked = await mockClarityRuntime({ url: "https://minberiaksa.org/ar/projects#guest-token" });
+  const blocked = await mockClarityRuntime({ url: "https://burakdernegi.org/ar/projects#guest-token" });
   assert.deepEqual(blocked.ids, [], "private fragment prevents initialization");
   const changed = await mockClarityRuntime({ hashAfterInit: "#access-token=private-fixture" });
   assert.deepEqual(changed.ids, ["dynamic1234"]);
@@ -458,17 +458,17 @@ test("Clarity refuses to restart after a saved disable, project switch or failed
 });
 
 test("Clarity denies stale router and live-URL disagreement during a private transition", async () => {
-  const staleRouter = await mockClarityRuntime({ url: "https://minberiaksa.org/ar/checkout", routerPath: "/ar/projects" });
+  const staleRouter = await mockClarityRuntime({ url: "https://burakdernegi.org/ar/checkout", routerPath: "/ar/projects" });
   assert.deepEqual(staleRouter.ids, [], "live private URL vetoes the stale public router state");
-  const staleBrowser = await mockClarityRuntime({ url: "https://minberiaksa.org/ar/projects", routerPath: "/ar/checkout" });
+  const staleBrowser = await mockClarityRuntime({ url: "https://burakdernegi.org/ar/projects", routerPath: "/ar/checkout" });
   assert.deepEqual(staleBrowser.ids, [], "private router state vetoes a still-public URL");
 });
 
 test("Clarity never loads on dashboard, donor private routes, preview or explicit privacy opt-out", async () => {
   for (const options of [
-    { url: "https://minberiaksa.org/dashboard/platform-connections/tracking" },
-    { url: "https://minberiaksa.org/tr/profile" },
-    { url: "https://minberiaksa.org/ar/success/private-receipt" },
+    { url: "https://burakdernegi.org/dashboard/platform-connections/tracking" },
+    { url: "https://burakdernegi.org/tr/profile" },
+    { url: "https://burakdernegi.org/ar/success/private-receipt" },
     { url: "https://toplamvakfii.vercel.app/ar" },
     { optOut: true },
     { enabled: false },
@@ -494,10 +494,10 @@ test("actual route tracker ignores currency cleanup but tracks filters/navigatio
   b.win.location.searchParams.delete("currency");
   render();
   assert.equal(views.length, 0);
-  b.win.location = new URL("https://minberiaksa.org/tr/bagislar?page=2&token=synthetic-secret");
+  b.win.location = new URL("https://burakdernegi.org/tr/bagislar?page=2&token=synthetic-secret");
   render(); render();
   assert.equal(views.length, 1);
-  assert.equal(views[0][0], "https://minberiaksa.org/tr/bagislar?page=2");
+  assert.equal(views[0][0], "https://burakdernegi.org/tr/bagislar?page=2");
   b.win.location.searchParams.set("page", "3");
   render();
   assert.equal(views.length, 2);
@@ -539,7 +539,7 @@ test("actual engagement listeners survive replay, ignore cosmetic updates, clean
   b.doc.emit("click", { target: new FakeAnchor("https://pay.example.org/checkout?token=secret") });
   assert.equal(count("outbound_link_click"), 1);
   assert.doesNotMatch(JSON.stringify(events), /secret/);
-  b.win.location = new URL("https://minberiaksa.org/en/bagislar");
+  b.win.location = new URL("https://burakdernegi.org/en/bagislar");
   render();
   assert.equal(count("page_view_change"), 1);
   b.win.emit("scroll");
@@ -581,7 +581,7 @@ test("donation stage diagnostics distinguish cart/checkout and never prove payme
 });
 
 test("actual stage recorder ignores query cleanup/replay and records return visits without GA/GTM events", () => {
-  const b = browser("https://minberiaksa.org/tr/cart?currency=TRY"), h = hooks();
+  const b = browser("https://burakdernegi.org/tr/cart?currency=TRY"), h = hooks();
   const stages: string[] = [], events: string[] = [];
   const loaded = clientModule("components/EngagementInstrumentation.tsx", {
     react: h.react,
@@ -593,8 +593,8 @@ test("actual stage recorder ignores query cleanup/replay and records return visi
   render(); h.replayEffects();
   b.win.location.searchParams.delete("currency"); render();
   assert.deepEqual(stages, ["donation_cart_view"]);
-  b.win.location = new URL("https://minberiaksa.org/tr/checkout"); render(); render();
-  b.win.location = new URL("https://minberiaksa.org/tr/cart"); render();
+  b.win.location = new URL("https://burakdernegi.org/tr/checkout"); render(); render();
+  b.win.location = new URL("https://burakdernegi.org/tr/cart"); render();
   assert.deepEqual(stages, ["donation_cart_view", "donation_checkout_view", "donation_cart_view"]);
   assert.ok(events.every(name => !name.startsWith("donation_")));
   h.unmount();

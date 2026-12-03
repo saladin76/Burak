@@ -21,28 +21,28 @@ async function loadAudit() {
 
 test("sitemap index / shard inventory extracts all loc entries without altering URLs", async () => {
   const audit = await loadAudit();
-  assert.deepEqual(audit.locs("<sitemapindex><sitemap><loc>https://minberiaksa.org/sitemap/static.xml</loc></sitemap><sitemap><loc>https://minberiaksa.org/sitemap/posts-0.xml</loc></sitemap></sitemapindex>"), [
-    "https://minberiaksa.org/sitemap/static.xml", "https://minberiaksa.org/sitemap/posts-0.xml",
+  assert.deepEqual(audit.locs("<sitemapindex><sitemap><loc>https://burakdernegi.org/sitemap/static.xml</loc></sitemap><sitemap><loc>https://burakdernegi.org/sitemap/posts-0.xml</loc></sitemap></sitemapindex>"), [
+    "https://burakdernegi.org/sitemap/static.xml", "https://burakdernegi.org/sitemap/posts-0.xml",
   ]);
 });
 test("read-only public audit must never contact private, checkout or other hosts", async () => {
   const audit = await loadAudit();
   for (const path of ["/ar/checkout", "/tr/cart", "/en/account", "/ar/success/fixture", "/api/donations", "/dashboard", "/ar/receipt/fixture", "/ar/payment-failed"]) {
-    assert.equal(audit.safePublicUrl("https://minberiaksa.org" + path), null, path);
+    assert.equal(audit.safePublicUrl("https://burakdernegi.org" + path), null, path);
   }
-  assert.equal(audit.safePublicUrl("http://minberiaksa.org/ar/bagislar"), null);
+  assert.equal(audit.safePublicUrl("http://burakdernegi.org/ar/bagislar"), null);
   assert.equal(audit.safePublicUrl("https://other.example/ar/bagislar"), null);
-  assert.ok(audit.safePublicUrl("https://minberiaksa.org/tr/bagislar/example"));
+  assert.ok(audit.safePublicUrl("https://burakdernegi.org/tr/bagislar/example"));
 });
 test("redirect audit refuses loss of repeated UTM values and click IDs", async () => {
   const audit = await loadAudit();
-  const source = "https://minberiaksa.org/ar/ghr?utm_source=ads&utm_campaign=test&gclid=x&fbclid=y&ref=a&ref=b";
-  assert.equal(audit.queryRetained(source, "https://minberiaksa.org/ar/bagislar?utm_source=ads&utm_campaign=test&gclid=x&fbclid=y&ref=a&ref=b"), true);
-  assert.equal(audit.queryRetained(source, "https://minberiaksa.org/ar/bagislar?utm_source=ads&utm_campaign=test&gclid=x&fbclid=y&ref=a"), false);
+  const source = "https://burakdernegi.org/ar/ghr?utm_source=ads&utm_campaign=test&gclid=x&fbclid=y&ref=a&ref=b";
+  assert.equal(audit.queryRetained(source, "https://burakdernegi.org/ar/bagislar?utm_source=ads&utm_campaign=test&gclid=x&fbclid=y&ref=a&ref=b"), true);
+  assert.equal(audit.queryRetained(source, "https://burakdernegi.org/ar/bagislar?utm_source=ads&utm_campaign=test&gclid=x&fbclid=y&ref=a"), false);
 });
 test("redirect audit reports canonical redirection and catches dropped ad attribution", async () => {
   const audit = await loadAudit();
-  const from = "https://minberiaksa.org/ar/ghr?utm_source=facebook&gclid=TEST";
+  const from = "https://burakdernegi.org/ar/ghr?utm_source=facebook&gclid=TEST";
   const success = await audit.resolveRedirect(from, async (url: string) => ({
     status: url.includes("/ghr") ? 308 : 200,
     headers: new Headers(url.includes("/ghr") ? { location: "/ar/bagislar?utm_source=facebook&gclid=TEST" } : {}),
@@ -58,10 +58,10 @@ test("redirect audit reports canonical redirection and catches dropped ad attrib
 });
 test("SEO inspection reads canonical and language alternates from server HTML", async () => {
   const audit = await loadAudit();
-  const parsed = audit.extractSeoLinks('<html><head><link rel="canonical" href="https://minberiaksa.org/ar/bagislar"><link rel="alternate" hreflang="ar" href="https://minberiaksa.org/ar/bagislar"><link rel="alternate" hreflang="tr" href="https://minberiaksa.org/tr/bagislar"><meta name="robots" content="index,follow"></head></html>');
-  assert.equal(parsed.canonical, "https://minberiaksa.org/ar/bagislar");
-  assert.equal(parsed.alternates.ar, "https://minberiaksa.org/ar/bagislar");
-  assert.equal(parsed.alternates.tr, "https://minberiaksa.org/tr/bagislar");
+  const parsed = audit.extractSeoLinks('<html><head><link rel="canonical" href="https://burakdernegi.org/ar/bagislar"><link rel="alternate" hreflang="ar" href="https://burakdernegi.org/ar/bagislar"><link rel="alternate" hreflang="tr" href="https://burakdernegi.org/tr/bagislar"><meta name="robots" content="index,follow"></head></html>');
+  assert.equal(parsed.canonical, "https://burakdernegi.org/ar/bagislar");
+  assert.equal(parsed.alternates.ar, "https://burakdernegi.org/ar/bagislar");
+  assert.equal(parsed.alternates.tr, "https://burakdernegi.org/tr/bagislar");
   assert.equal(parsed.robots, "index,follow");
 });
 

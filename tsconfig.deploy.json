@@ -17,7 +17,6 @@
     "node_modules",
     // Git-ignored local copies of other projects; absent on the server.
     "gozbebekleri",
-    "Minbar",
     "tmp",
     "e2e",
     "components/ui/toast.tsx",

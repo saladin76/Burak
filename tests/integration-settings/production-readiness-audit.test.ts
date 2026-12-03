@@ -25,17 +25,17 @@ test("loopback preflight ignores external/credentialed overrides and never const
 `));
 test("Search Console preflight verifies the actual matching property even when GA4 permission is denied", () => run(`
   const calls=[];const scopes=[];
-  const result=await audit.auditGooglePermissions({account:{client_email:"fixture@example.iam.gserviceaccount.com",private_key:"never-print-key"},propertyId:"123456",origin:"https://minberiaksa.org",getToken:async scope=>{scopes.push(scope);return "never-print-token";},request:async(url,init)=>{
+  const result=await audit.auditGooglePermissions({account:{client_email:"fixture@example.iam.gserviceaccount.com",private_key:"never-print-key"},propertyId:"123456",origin:"https://burakdernegi.org",getToken:async scope=>{scopes.push(scope);return "never-print-token";},request:async(url,init)=>{
     calls.push([url,init]);if(url.includes("analyticsdata"))return{ok:false,status:403};
-    if(url.endsWith("/sites"))return{ok:true,json:async()=>({siteEntry:[{siteUrl:"sc-domain:unrelated.org",permissionLevel:"siteOwner"},{siteUrl:"sc-domain:minberiaksa.org",permissionLevel:"siteRestrictedUser"}]})};
+    if(url.endsWith("/sites"))return{ok:true,json:async()=>({siteEntry:[{siteUrl:"sc-domain:unrelated.org",permissionLevel:"siteOwner"},{siteUrl:"sc-domain:burakdernegi.org",permissionLevel:"siteRestrictedUser"}]})};
     return{ok:true,status:200};
   }});
-  assert.equal(result.ga4.status,"access_denied");assert.equal(result.searchConsole.status,"ready");assert.equal(result.searchConsole.property,"sc-domain:minberiaksa.org");assert.equal(calls.length,3);
+  assert.equal(result.ga4.status,"access_denied");assert.equal(result.searchConsole.status,"ready");assert.equal(result.searchConsole.property,"sc-domain:burakdernegi.org");assert.equal(calls.length,3);
   assert.ok(scopes.every(s=>s.endsWith(".readonly"))); assert.ok(!JSON.stringify(result).includes("never-print"));
 `));
 test("Search Console preflight cannot accept a property of a different site or an unverified property", () => run(`
   for(const scenario of [{override:"sc-domain:other.org",permission:"siteOwner",expected:"property_host_mismatch"},{override:undefined,permission:"siteUnverifiedUser",expected:"property_access_missing"}]) {
-    let queries=0;const result=await audit.auditGooglePermissions({account:{client_email:"fixture@example.invalid",private_key:"key"},origin:"https://minberiaksa.org",propertyOverride:scenario.override,getToken:async()=>"token",request:async(url)=>{if(url.endsWith("/sites"))return{ok:true,json:async()=>({siteEntry:[{siteUrl:"sc-domain:minberiaksa.org",permissionLevel:scenario.permission}]})};queries++;throw Error("Must not query an unavailable property");}});
+    let queries=0;const result=await audit.auditGooglePermissions({account:{client_email:"fixture@example.invalid",private_key:"key"},origin:"https://burakdernegi.org",propertyOverride:scenario.override,getToken:async()=>"token",request:async(url)=>{if(url.endsWith("/sites"))return{ok:true,json:async()=>({siteEntry:[{siteUrl:"sc-domain:burakdernegi.org",permissionLevel:scenario.permission}]})};queries++;throw Error("Must not query an unavailable property");}});
     assert.equal(result.searchConsole.status,scenario.expected);assert.equal(queries,0);
   }
 `));

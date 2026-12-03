@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from "@/lib/site-config";
 import { NextRequest, NextResponse } from "next/server";
 import { isCronAuthorizationValid } from "@/lib/communication/cron-auth";
 import { chargeDueAlbarakaSubscriptions } from "@/lib/donations/albaraka-recurring";
@@ -56,7 +57,7 @@ export async function GET(request: NextRequest) {
       const railEn = rail === "PayPal" ? "PayPal" : "Albaraka";
       if (run.failed.length) runAfterResponse(async () => {
         await tgNotify(`تنبيه دفعات دورية: فشل أو تعلّق ${run.failed.length} تجديد عبر ${railEn}. راجع حالة الاشتراكات قبل إعادة الخصم.
-https://minberiaksa.org/dashboard/monthly`);
+${SITE_CONFIG.url}/dashboard/monthly`);
       });
       await writeAuditLog({
         actorRole: "SYSTEM",

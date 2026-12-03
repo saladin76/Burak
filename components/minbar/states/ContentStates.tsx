@@ -168,7 +168,7 @@ export function ContentError({ onRetry }: { onRetry: () => void }) {
   const t = useTranslations("system");
   return (
     <div style={{ display: "grid", justifyItems: "center", gap: 12, textAlign: "center", padding: "44px 24px", background: "var(--sand)", borderRadius: 12 }}>
-      <Glyph tone="red" background="rgba(169,52,40,.1)" size={50}>
+      <Glyph tone="red" background="rgba(0, 125, 165,.1)" size={50}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 9v4M12 17h.01" />
           <path d="M10.3 3.9 2.5 18a1.6 1.6 0 0 0 1.4 2.4h16.2a1.6 1.6 0 0 0 1.4-2.4L13.7 3.9a1.6 1.6 0 0 0-2.8 0Z" />
@@ -179,7 +179,7 @@ export function ContentError({ onRetry }: { onRetry: () => void }) {
         type="button"
         onClick={onRetry}
         className="st-in st-in-2 st-reset"
-        style={{ height: 40, padding: "0 18px", borderRadius: 8, border: "1px solid rgba(16,33,43,.12)", background: "#fff", fontFamily: "inherit", fontSize: 13, fontWeight: 800, color: "var(--deep)", cursor: "pointer" }}
+        style={{ height: 40, padding: "0 18px", borderRadius: 8, border: "1px solid rgba(0, 42, 59,.12)", background: "#fff", fontFamily: "inherit", fontSize: 13, fontWeight: 800, color: "var(--deep)", cursor: "pointer" }}
       >
         {t("retryCta")}
       </button>

@@ -72,7 +72,7 @@ export default function BankAccountsPage({ banks }: { banks: readonly MinbarBank
         height: 34,
         borderRadius: 8,
         border: `1px solid ${copied === key ? "var(--green)" : "var(--border)"}`,
-        background: copied === key ? "rgba(31,122,77,.08)" : "#fff",
+        background: copied === key ? "rgba(86, 105, 58,.08)" : "#fff",
         color: copied === key ? "var(--green)" : "var(--muted)",
         cursor: "pointer",
         transition: "all .18s ease",
@@ -104,7 +104,7 @@ export default function BankAccountsPage({ banks }: { banks: readonly MinbarBank
       {/* Record the intended transfer */}
       <section style={{ padding: "0 0 30px" }}>
         <div style={{ maxWidth: 980, margin: "0 auto", padding: "0 24px" }}>
-          <div id="bk-direct" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", padding: "20px 22px", background: "#fff", border: "1px solid rgba(211,154,39,.4)", borderRadius: 14, boxShadow: "0 14px 34px rgba(16,33,43,.06)" }}>
+          <div id="bk-direct" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", padding: "20px 22px", background: "#fff", border: "1px solid rgba(201, 154, 46,.4)", borderRadius: 14, boxShadow: "0 14px 34px rgba(0, 42, 59,.06)" }}>
             <span aria-hidden="true" style={{ flex: "0 0 auto", display: "grid", placeItems: "center", width: 42, height: 42, borderRadius: 10, background: "var(--sand)", color: "var(--gold)" }}>
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m4 8 2 11h12l2-11H4Z" />
@@ -144,7 +144,7 @@ export default function BankAccountsPage({ banks }: { banks: readonly MinbarBank
         <div style={{ maxWidth: 980, margin: "0 auto", padding: "0 24px", display: "grid", gap: 20 }}>
           {banks.length ? (
             banks.map((bank) => (
-              <div key={bank.id} style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 14px 34px rgba(16,33,43,.06)" }}>
+              <div key={bank.id} style={{ background: "#fff", border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", boxShadow: "0 14px 34px rgba(0, 42, 59,.06)" }}>
                 <div className="bk-head" style={{ display: "flex", alignItems: "center", gap: 14, padding: "20px 22px", borderBottom: "1px solid var(--border)", background: "var(--sand)", flexWrap: "wrap" }}>
                   {bank.logo ? (
                     <img src={bank.logo} alt="" style={{ width: 54, height: 54, flex: "0 0 auto", objectFit: "contain", background: "#fff", border: "1px solid var(--border)", borderRadius: 10 }} />
@@ -183,7 +183,7 @@ export default function BankAccountsPage({ banks }: { banks: readonly MinbarBank
                     <div key={account.code} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: "10px 12px", background: "var(--ivory)", border: "1px solid var(--border)", borderRadius: 8 }}>
                       <span style={{ display: "grid", gap: 2, minWidth: 0 }}>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 11, fontWeight: 800, color: "var(--muted)" }}>
-                          <span style={{ padding: "2px 8px", borderRadius: 999, background: "rgba(211,154,39,.14)", color: "#8a5d16", fontWeight: 900 }}>{account.code}</span>
+                          <span style={{ padding: "2px 8px", borderRadius: 999, background: "rgba(201, 154, 46,.14)", color: "#8a5d16", fontWeight: 900 }}>{account.code}</span>
                           IBAN
                         </span>
                         {/* An identifier: the one permitted use of break-all. */}
@@ -211,7 +211,7 @@ export default function BankAccountsPage({ banks }: { banks: readonly MinbarBank
             </p>
           )}
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 20px", background: "var(--sand)", border: "1px solid rgba(211,154,39,.4)", borderRadius: 12, fontSize: 13.5, color: "var(--muted)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "16px 20px", background: "var(--sand)", border: "1px solid rgba(201, 154, 46,.4)", borderRadius: 12, fontSize: 13.5, color: "var(--muted)" }}>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 auto", color: "var(--gold)" }}>
               <path d="M12 21s-7.5-4.7-7.5-10A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7.5 3c0 5.3-7.5 10-7.5 10Z" />
             </svg>
