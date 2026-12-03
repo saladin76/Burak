@@ -89,13 +89,51 @@ Every one of these is a Minber route; the design has nothing for it. Each needs 
 | `/privacy`, `/terms`, `/cookie-policy`, `/donation-policy`, `/accessibility` | Legal pages | Keep (required). The design has no legal pages, so use its `PageHero` + text layout. QUESTION: Burak's legal text |
 | `/maintenance`, `/error` | System pages | Keep. Restyle |
 
-## QUESTIONS (summary)
-1. **URL scheme:** this plan uses the design's slugs (`/projects`, `/about`, `/contact`, `/monthly`, `/zakat`). Are 301s needed from the Minber slugs, or from Burak's current live URLs on burakdernegi.org?
-2. **Design data:** projects, news, landmarks and stats are hardcoded in `lib/data.ts`. Seed them into the campaigns/posts CMS, or keep some (landmarks, Quds library) as static message content?
-3. **Region and kind:** how the design's `region` (quds/gaza/palestine) and `kind` (aqsa, winter, food…) map to Minber categories and super-categories.
-4. **Lamps:** where the lamp count and dedication are stored, and where the "lamps lit" counter comes from.
-5. **Teachers day:** whether the teacher dedication lives in the gift system or as a new field.
-6. **Thank-you and documents:** whether to move gateway returns to `/thank-you/[id]` and the receipt/certificate links to `/documents`, with redirects from the old URLs.
-7. **Reports page:** whether its figures come from donation data or from the dashboard.
-8. Which of the unmapped Minber routes stay: waqf, ramadan, gift, courses, publications, video programmes, blog, search.
-9. **Broken project slugs:** fix the 3 design slugs that are copies of old URLs (`https…`) when seeding.
+## DECISIONS (resolved 2026-12-03)
+
+The owner asked to apply the recommended option for every QUESTION. These answers are final; the inline QUESTION markers above are kept only for history.
+
+1. **URL scheme:** use the design's slugs. Add permanent (308) redirects from every replaced Minber route: `/bagislar[/slug]` → `/projects[/slug]`, `/campaigns`, `/campaign/[id]`, `/category/[id]` → `/projects…`, `/contact-us` → `/contact`, `/zakat-calculator` → `/zakat`, `/recurring-donation` → `/monthly`, `/about-us` → `/about`, `/success/[id]` → `/thank-you/[id]`, `/receipt/*` and `/certificates/*` → `/documents`. Before launch, crawl the live burakdernegi.org and add redirects for its URLs too.
+2. **Design data** (CLAUDE.md: no static data files):
+   - Projects become campaigns, seeded by a script.
+   - News becomes posts in the `news` category.
+   - The 8 landmarks become posts in a new `quds-landmarks` post category; the post slug is the landmark id.
+   - The Quds library uses the existing booklets (books) and videos systems.
+   - Homepage stats and pillars go in homepage settings so the dashboard can edit them.
+   - Fixed brand copy (headings, about story, page intros) goes in next-intl messages in all 8 locales.
+3. **Region and kind:**
+   - Design `region` (quds/gaza/palestine) maps to super-categories.
+   - Design `kind` (aqsa, winter, food, water, zakat…) maps to categories.
+   - Both are created by the seed script.
+4. **Lamps:**
+   - The `qanadeel-al-aqsa` campaign has a $10 unit price, and one lamp is one unit (item quantity).
+   - The dedication (name and message) is stored with the existing gift fields on the donation item.
+   - The "lamps lit" counter is the campaign's confirmed total ÷ unit price, computed on the server and cached.
+   - The certificate uses the gift/thanks certificate pipeline with a lamp variant.
+5. **Teachers day:** use the gift system with a `teacher` dedication type. The optional teacher name, subject and student name are added to the gift record, one small Prisma change.
+6. **Thank-you and documents:**
+   - Gateways return to `/thank-you/[id]`.
+   - Receipt and certificate links (emails included) point to `/documents?donation=…&t=…`.
+   - Old URLs redirect (see 1).
+   - The payment-state pages (processing, pending, failed, cancelled, donation-failed) stay as functional pages, restyled with the design's `PageHero` + `CheckoutSteps`.
+7. **Reports page:**
+   - Money totals by region and kind are computed from confirmed donations.
+   - Figures that are not in donation data (beneficiaries, items delivered) and the report PDFs are entered in the dashboard reports CMS.
+8. **Unmapped Minber routes:**
+   - **Keep:**
+     - `/gift` and `/gift/open/*`: they back lamps and teachers-day.
+     - `/bank-transfer`: receipt upload, linked from the checkout `BankTransferBox`.
+     - `/profile` and `/auth/*`.
+     - Legal pages, `/maintenance` and `/error`: restyled. Legal text is generic, uses `SITE_CONFIG` and must be reviewed by Burak.
+   - **Redirect:**
+     - `/bank-accounts` → `/contact#bank-accounts`.
+     - `/blog/*` → `/news/*`; all posts use `/news/[slug]`.
+     - `/video-programmes` → `/media`.
+   - **Remove the public pages** (they are not in the design), with redirects:
+     - `/msharya-alqds-alwqfy`, `/ramadan`, `/courses`, `/publications` → `/projects`;
+     - `/search` → `/projects`.
+   - The backend and dashboard parts of removed pages go in a later cleanup step, and only where nothing else uses them.
+9. **Broken project slugs:** fix them when seeding:
+   - `httpsexamplecomgaza-wells-project` → `gaza-wells-project`;
+   - `httpsburakdernegiorggazze-cadir` → `gazze-cadir`;
+   - `httpsburakdernegiorgev-onarim` → `ev-onarim`.

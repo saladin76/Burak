@@ -2,7 +2,7 @@
 
 This repo is a copy of the Minber al-Aqsa app (public site + dashboard). It becomes the full web app of **Burak Foundation** (مؤسسة البراق, burakdernegi.org). The design source of truth is `../Burak-design` (read-only).
 
-This document is an **inventory only**. No code has been changed. Items marked **QUESTION** need an owner decision before work starts.
+This document is an **inventory only**. No code has been changed. Items marked **QUESTION** were all resolved on 2026-12-03; see [DECISIONS on all QUESTIONs](#decisions-on-all-questions-resolved-2026-12-03) at the end.
 
 > Note: Burak is also a Jerusalem/Al-Aqsa foundation, so "Aqsa" or "Quds" content isn't automatically something to delete. Likewise `minbar` in a path (`components/minbar/`, `lib/minbar/`, `styles/minbar/`, `app/api/minbar/`) usually means the **shared public-site design system**, which gets renamed, not deleted.
 
@@ -389,15 +389,75 @@ Each removal also needs its `app/api/admin/*` routes, nav entry, permissions (`l
 
 ---
 
-## Open QUESTIONS (summary)
-1. Bank transfer / IBAN donations and bank-statement import: keep? (§4a)
-2. Saudi PayFor routing and report: Minber-only? (§4a)
-3. URL scheme: keep Minber slugs (`bagislar`, `about-us`, `contact-us`) or use the design's (`projects`, `about`, `contact`)? (§1d)
-4. Waqf, Ramadan, gift, courses, publications, video programmes, partner page: in Burak's scope? (§1)
-5. New design pages `/lamps`, `/teachers-day`, `/quds`, `/media`: build as new features? (§1d)
-6. Which integrations Burak uses: Elastic, Brevo, NetGSM, WhatsApp, GA4, Google Ads, Clarity, OpenAI, Telegram. (§4b, §5)
-7. Rename the internal `minbar` folders and identifiers: when? (§2k)
-8. Deploy target: Vercel or VPS? (§3 scripts)
-9. Keep the Albaraka `.docx` as a reference? Keep the generic architecture docs? (§3)
-10. Reuse any Minber Aqsa photography (licensing)? (§2h)
-11. Latin font: Rubik or IBM Plex? (§2g)
+## DECISIONS on all QUESTIONs (resolved 2026-12-03)
+
+The owner asked to apply the recommended option for every QUESTION, now and in the future. These answers are final; the inline QUESTION markers above are kept only for history. Page-level decisions are in [PORT_PLAN.md § DECISIONS](PORT_PLAN.md).
+
+**Payments (§4a)**
+1. **Bank transfer / IBAN donations:** keep. The design has `BankTransferBox` and `BankAccounts`.
+2. **Bank-statement import, transfer-receipt review:** keep. They are admin tools needed to match transfers.
+3. **Saudi PayFor routing and report:** Minber-specific.
+   - Keep the code, but `payforSaudiRoutingEnabled` defaults to off.
+   - Delete `scripts/configure-saudi-payfor-trial.mjs`.
+4. **`card-crypto` label:** no Minber saved cards are migrated (fresh DB), so rename `minber:saved-card:v2` to `burak:saved-card:v1`.
+5. **Ziraat images:** keep. PayFor is Ziraat Katılım's 3D Pay, so Burak's PayFor is Ziraat.
+6. **Albaraka `.docx`:** remove it from git (add it to `.gitignore`) and keep it only locally as a reference until Burak's own merchant spec arrives.
+7. **`.env`:** Burak needs its own keys for every integration. This is an owner action, not a code decision.
+
+**URLs and pages (§1)**
+8. **URL scheme:** use the design's slugs, with redirects from the Minber slugs (see PORT_PLAN decision 1).
+   - `about-us` → `/about`.
+   - The Aqsa and Old City pages → `/quds` + `/quds/[id]`.
+   - Reports → `/reports` from the reports CMS.
+9. **New design pages** (`/lamps`, `/teachers-day`, `/quds`, `/media` and the rest): build them all as new pages from the design.
+10. **Gift:** keep; it backs lamps and teachers-day.
+11. **Not in the design, remove the public pages with redirects:** waqf, Ramadan, courses, publications, video programmes, partner, search.
+12. **Homepage `achievements` and waqf figures:** replace them with the design's data. The figures become dashboard-editable homepage settings.
+13. **Licence and tax numbers:** stay hidden until Burak provides them (current behaviour).
+14. **Intro video:** keep the Al-Aqsa photo fallback until Burak provides a video id.
+
+**Integrations (§4b, §5).** Keep every integration's code; each stays off until its keys are set.
+15. **Turn on at launch:**
+    - Email: Elastic Email, for receipts and login.
+    - SMS/OTP: Brevo.
+    - Analytics: GA4 and Meta Pixel.
+    - AI: OpenAI, for the design's `GivingAssistant`.
+16. **Off and removable later:** NetGSM, Google Ads search management, Clarity, Telegram.
+17. **WhatsApp:** keep the code; turn it on when Burak registers its own Meta templates.
+
+**Dashboard (§5 checkboxes)**
+18. **Keep:**
+    - transfers: `bank-transfers`, `transfer-receipts`, `bank-accounts`;
+    - gift: `gift/settings`;
+    - content: `videos` (for `/media`), `booklets` (for the Quds library), `gallery` (for `PhotoSlider`);
+    - communication: `communication/*` and the inbox, `badges`;
+    - marketing and AI: `google-analytics`, `marketing/attribution`, `marketing/tracking`, `platform-connections/tracking`, `ai-concierge/*`, `editorial-planner`.
+19. **Remove** (in the later cleanup step, only where unused):
+    - giving and content: `ramadan/settings`, `playlists`, `courses`, `slides` (the design uses `ImmersiveHero`), `ticker` (not in the design);
+    - marketing and admin: `marketing/google-search`, `referrals`, `telegram`, `renewals` (Minber's vendors).
+
+**Brand, assets, code (§2, §3)**
+20. **Rename the internal names:**
+    - What: `minbar` folders and identifiers, `.mia-scope`, `mia_` storage keys and WhatsApp template names.
+    - When: in one dedicated step after the design port is finished, to avoid churn while porting.
+    - The WhatsApp template names must be renamed before Burak registers its Meta templates.
+21. **Deploy target:** Vercel (`vercel.json` crons).
+    - Delete the VPS, PM2 and staging scripts, and their tests, in the cleanup step.
+    - The VPS-only test failures go away with them.
+22. **Docs:**
+    - Keep the generic architecture and integration docs, and scrub them when touched.
+    - Delete the Minber release, QA, SEO and performance docs in the cleanup step.
+23. **Minber Aqsa photography:** do not reuse it (licensing unknown). Use only the design's images. `public/minbar/assets` is replaced as each page or certificate is ported.
+24. **Fonts:** follow the design's `globals.css`:
+    - **AwanZaman** for headings (`--font-kufi`);
+    - **Rubik** for body and Latin text (`--font-sans`);
+    - **Amiri** for verses (`--font-naskh`).
+    - This corrects §2g, which named Reem Kufi and IBM Plex.
+25. **Unused fonts:** delete `fonts/Amiri-Regular.ttf` and `fonts/arabic.ts`.
+26. **Asset rewrites:** remove the `next.config.ts` jsdelivr `saladin76/minberiaksa` rewrites and serve the assets from `/public`.
+27. **OG image:** add a Burak OG image built from the design's logo.
+28. **Seeding:**
+    - Keep the prisma seed mechanism and replace its data with the design's data (projects, news, landmarks, categories).
+    - Delete the Minber one-off scripts: `seed-ticker`, `fix-campaign-ar-slugs-from-title`, `backfill-slugs`, `cleanup`.
+
+**Standing rule:** for any future QUESTION, apply the recommended option, record it here or in PORT_PLAN, and continue without waiting.
