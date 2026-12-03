@@ -398,7 +398,6 @@
   "(غير محدود)": "(sınırsız)",
   "(غير منشور)": "(Yayımlanmamış)",
   "(غير نشط)": "(etkin değil)",
-  "(قديم) صفحة تحليل الإعلانات /dashboard/ads  ليست في القائمة؛ للإسناد والتتبع استخدم الصلاحيتين التاليتين": "(Eski) Reklam analizi sayfası /dashboard/ads  menüde yok; atıf ve izleme için sonraki iki yetkiyi kullanın",
   "(لا اختيار = كل اللغات)": "(seçim yok = tüm diller)",
   "(لا توجد متغيرات)": "(değişken yok)",
   "(محذوف)": "(Silinmiş)",
@@ -10174,5 +10173,6 @@
   "معرض لقطات من الميدان": "Sahadan Kareler galerisi",
   "نسخ الرابط الأصلي": "Orijinal bağlantıyı kopyala",
   "نسخ رابط للبريد": "E-posta bağlantısını kopyala",
-  "نسخ كود HTML": "HTML kodunu kopyala"
+  "نسخ كود HTML": "HTML kodunu kopyala",
+  "التسويق: الإسناد وتحليلات التسويق": "Pazarlama: atıf ve pazarlama analizleri"
 }

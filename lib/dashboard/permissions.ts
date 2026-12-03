@@ -98,7 +98,6 @@ const PATH_RULES: { prefix: string; key: DashboardPermissionKey }[] = [
   { prefix: "/dashboard/marketing", key: "ads" },
   { prefix: "/dashboard/marketing-intelligence", key: "ads" },
   { prefix: "/dashboard/conversion-events", key: "pixels" },
-  { prefix: "/dashboard/ads", key: "ads" },
   { prefix: "/dashboard/archive", key: "archive" },
   { prefix: "/dashboard/monthly", key: "monthly" },
   { prefix: "/dashboard/subscription-requests", key: "monthly" },

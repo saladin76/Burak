@@ -1,4 +1,4 @@
-export type DashboardDbContractContext = "operations" | "archive" | "brand" | "ai";
+export type DashboardDbContractContext = "operations" | "archive" | "ai";
 export type DashboardDbContractStatus = "FOUNDATION" | "PRISMA_READY" | "DB_BACKED";
 export type DashboardDbMigrationRisk = "LOW" | "MEDIUM" | "HIGH";
 
@@ -31,13 +31,6 @@ const archiveSafety = [
   "No automatic approval",
   "Sensitive assets require human review",
   "No separate archive task system",
-];
-
-const brandSafety = [
-  "Brand assets stay separate from ArchiveAsset",
-  "No frontend secrets",
-  "Downloads expose only approved public asset URLs",
-  "AI output remains draft-only",
 ];
 
 const aiSafety = [
@@ -245,90 +238,6 @@ export const dashboardDbContracts: DashboardDbContract[] = [
     repositoryOwner: "lib/archive",
   },
   {
-    name: "BrandProfile",
-    context: "brand",
-    status: "PRISMA_READY",
-    purpose: "Stores the official brand identity.",
-    currentPersistence: "foundation repository",
-    nextModel: "BrandProfile",
-    readyForPrisma: true,
-    migrationRisk: "LOW",
-    fields: ["name", "description", "mission", "vision", "contentVoice", "messagePhilosophy", "isActive"],
-    indexes: ["name", "isActive"],
-    safety: brandSafety,
-    repositoryOwner: "lib/brand",
-  },
-  {
-    name: "BrandAsset",
-    context: "brand",
-    status: "PRISMA_READY",
-    purpose: "Stores official logos, icons, certificates, templates, watermarks, and intro/outro files separate from ArchiveAsset.",
-    currentPersistence: "foundation repository",
-    nextModel: "BrandAsset",
-    readyForPrisma: true,
-    migrationRisk: "LOW",
-    fields: ["profileId", "title", "type", "format", "fileUrl", "previewUrl", "usage", "locale", "notes", "downloadable"],
-    indexes: ["profileId", "type", "downloadable"],
-    safety: brandSafety,
-    repositoryOwner: "lib/brand",
-  },
-  {
-    name: "BrandColor",
-    context: "brand",
-    status: "PRISMA_READY",
-    purpose: "Stores approved brand colors with usage rules for UI, CTA, certificates, and content design.",
-    currentPersistence: "foundation repository",
-    nextModel: "BrandColor",
-    readyForPrisma: true,
-    migrationRisk: "LOW",
-    fields: ["profileId", "name", "hex", "rgb", "usage", "description", "order"],
-    indexes: ["profileId", "hex", "order"],
-    safety: brandSafety,
-    repositoryOwner: "lib/brand",
-  },
-  {
-    name: "BrandFont",
-    context: "brand",
-    status: "PRISMA_READY",
-    purpose: "Stores typography guidance, fallback stacks, source notes, and usage contexts.",
-    currentPersistence: "foundation repository",
-    nextModel: "BrandFont",
-    readyForPrisma: true,
-    migrationRisk: "LOW",
-    fields: ["profileId", "name", "usage", "fallback", "source", "notes"],
-    indexes: ["profileId", "usage"],
-    safety: brandSafety,
-    repositoryOwner: "lib/brand",
-  },
-  {
-    name: "BrandGuideline",
-    context: "brand",
-    status: "PRISMA_READY",
-    purpose: "Stores voice, copy, dignity, proof, CTA, and localization rules for writers and AI draft checks.",
-    currentPersistence: "foundation repository",
-    nextModel: "BrandGuideline",
-    readyForPrisma: true,
-    migrationRisk: "LOW",
-    fields: ["profileId", "section", "title", "body", "examples", "order"],
-    indexes: ["profileId", "section", "order"],
-    safety: brandSafety,
-    repositoryOwner: "lib/brand",
-  },
-  {
-    name: "BrandMessageFramework",
-    context: "brand",
-    status: "PRISMA_READY",
-    purpose: "Stores reusable message structures for Friday, Zakat, Waqf, emergency, thank-you, Ramadan, and donor reactivation copy.",
-    currentPersistence: "foundation repository",
-    nextModel: "BrandMessageFramework",
-    readyForPrisma: true,
-    migrationRisk: "LOW",
-    fields: ["profileId", "name", "type", "locale", "structure", "sampleText", "doList", "dontList"],
-    indexes: ["profileId", "type", "locale"],
-    safety: brandSafety,
-    repositoryOwner: "lib/brand",
-  },
-  {
     name: "AiOperationRun",
     context: "ai",
     status: "PRISMA_READY",
@@ -344,7 +253,7 @@ export const dashboardDbContracts: DashboardDbContract[] = [
   },
 ];
 
-const contextOrder: DashboardDbContractContext[] = ["operations", "archive", "brand", "ai"];
+const contextOrder: DashboardDbContractContext[] = ["operations", "archive", "ai"];
 
 export function getDashboardDbContractsSnapshot() {
   const byContext = contextOrder.map((context) => {
@@ -380,7 +289,7 @@ export function getDashboardDbContractsSnapshot() {
     nextRecommendedPackage: {
       title: "Prisma Model Migration and Repository Cutover",
       scope: "Add the stable Prisma models, run prisma generate/build, then move one repository at a time from foundation data to DB-backed data.",
-      firstSlice: ["BrandProfile", "BrandColor", "BrandGuideline", "ArchiveCollection", "ArchiveProject", "OperationTask"],
+      firstSlice: ["ArchiveCollection", "ArchiveProject", "OperationTask"],
     },
   };
 }

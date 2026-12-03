@@ -2295,66 +2295,6 @@ model MarketingCampaignSnapshot {
  * ===================== DASHBOARD FOUNDATION FIRST SLICE =====================
  */
 
-model BrandProfile {
-  id                String   @id @default(auto()) @map("_id") @db.ObjectId
-  key               String   @unique
-  name              String
-  description       String?
-  mission           String?
-  vision            String?
-  contentVoice      String?
-  messagePhilosophy String?
-  primaryLocale     String   @default("tr")
-  supportedLocales  String[] @default([])
-  website           String?
-  isActive          Boolean  @default(false)
-  status            String   @default("FOUNDATION")
-  verificationNote  String?
-  createdBy         String?  @db.ObjectId
-  createdAt         DateTime @default(now())
-  updatedAt         DateTime @updatedAt
-
-  @@index([name])
-  @@index([isActive])
-  @@index([status])
-}
-
-model BrandColor {
-  id          String   @id @default(auto()) @map("_id") @db.ObjectId
-  profileId   String   @db.ObjectId
-  name        String
-  hex         String
-  rgb         String?
-  usage       String
-  description String?
-  order       Int      @default(0)
-  createdBy   String?  @db.ObjectId
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@index([profileId])
-  @@index([hex])
-  @@index([usage])
-  @@index([order])
-}
-
-model BrandGuideline {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  profileId String   @db.ObjectId
-  section   String
-  title     String
-  body      String
-  examples  String[] @default([])
-  order     Int      @default(0)
-  createdBy String?  @db.ObjectId
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([profileId])
-  @@index([section])
-  @@index([order])
-}
-
 model ArchiveCollection {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
   name        String

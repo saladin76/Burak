@@ -97,18 +97,6 @@ export const aiToolContracts: AiToolContract[] = [
     riskLevel: "low",
     requiresHumanApproval: false,
   },
-  {
-    name: "getBrandRules",
-    title: "Brand rules",
-    description: "Reads organization tone, colors, usage rules, and contact lines for brand-safe drafts.",
-    contexts: ["brand", "marketing", "content", "archive"],
-    allowedRole: "dashboard-admin",
-    allowedPermission: "ads",
-    accessMode: "read-only",
-    dataSource: "lib/brand/brand-service.getBrandCenterOverview",
-    riskLevel: "low",
-    requiresHumanApproval: false,
-  },
 ];
 
 export const aiHumanApprovalRules: AiHumanApprovalRule[] = [

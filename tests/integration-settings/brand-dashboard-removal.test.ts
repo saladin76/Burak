@@ -1,14 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import {
   DASHBOARD_NAV_GROUPS,
   DASHBOARD_NAV_HREFS_ORDERED,
   resolveActiveDashboardHref,
 } from "../../lib/dashboard/nav-config";
 import { DASHBOARD_PERMISSION_KEYS } from "../../lib/dashboard/permissions";
-
-const read = (path: string) => readFileSync(path, "utf8");
 
 test("brand is absent from dashboard navigation and visible permissions", () => {
   assert.equal(DASHBOARD_NAV_GROUPS.some((group) => group.group === "الهوية"), false);
@@ -33,41 +31,13 @@ test("active navigation resolves one longest matching route", () => {
   assert.equal(resolveActiveDashboardHref("/dashboard-other", hrefs), null);
 });
 
-test("legacy brand asset and framework routes redirect directly", () => {
-  const directRedirects: Record<string, string> = {
-    "app/(dashboard)/dashboard/brand/assets/page.tsx": "/dashboard",
-    "app/(dashboard)/dashboard/brand/downloads/page.tsx": "/dashboard",
-    // Both used to land on the operations communication templates page. That page went with
-    // التشغيل, so they now redirect to the surviving template editor.
-    "app/(dashboard)/dashboard/brand/frameworks/page.tsx": "/dashboard/templates",
-    "app/(dashboard)/dashboard/brand/message-templates/page.tsx": "/dashboard/templates",
-  };
-
-  for (const [path, destination] of Object.entries(directRedirects)) {
-    const source = read(path);
-    assert.ok(source.includes(`redirect("${destination}")`), `${path} must redirect directly to ${destination}`);
-  }
-});
-
-test("legacy brand overview routes use a permission-aware fallback", () => {
+test("retired brand, archive, ads and executive dashboard routes and their exclusive APIs are removed", () => {
   for (const path of [
-    "app/(dashboard)/dashboard/brand/page.tsx",
-    "app/(dashboard)/dashboard/brand/center/page.tsx",
-    "app/(dashboard)/dashboard/brand/colors/page.tsx",
-    "app/(dashboard)/dashboard/brand/typography/page.tsx",
-    "app/(dashboard)/dashboard/brand/fonts/page.tsx",
-    "app/(dashboard)/dashboard/brand/voice/page.tsx",
-    "app/(dashboard)/dashboard/brand/tone/page.tsx",
-    "app/(dashboard)/dashboard/brand/organizations/page.tsx",
-  ]) {
-    const source = read(path);
-    assert.match(source, /resolveDashboardFallbackHref/);
-    assert.match(source, /getServerSession/);
-  }
-});
-
-test("brand management interfaces and exclusive APIs are removed", () => {
-  for (const path of [
+    "app/(dashboard)/dashboard/brand",
+    "app/(dashboard)/dashboard/archive",
+    "app/(dashboard)/dashboard/ads",
+    "app/(dashboard)/dashboard/executive",
+    "lib/brand",
     "app/(dashboard)/dashboard/brand/_components/BrandCenterView.tsx",
     "app/(dashboard)/dashboard/brand/_components/BrandAssetCreatePanel.tsx",
     "app/(dashboard)/dashboard/brand/_components/BrandColorCreatePanel.tsx",
@@ -87,6 +57,3 @@ test("brand management interfaces and exclusive APIs are removed", () => {
   }
 });
 
-test("retired archive routes cannot receive legacy brand links", () => {
-  assert.match(read("app/(dashboard)/dashboard/archive/[[...archivePath]]/page.tsx"), /redirect\("\/dashboard"\)/);
-});

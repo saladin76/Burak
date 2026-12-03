@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { SITE_CONFIG } from "@/lib/site-config";
 import { PostCard } from "../../../_components/MainPostCard";
 import { useLocale } from "next-intl"; // or use your i18n library
 
@@ -64,7 +65,7 @@ const MainPage: React.FC<{ id: string }> = ({ id }) => {
         className="relative bg-cover bg-center text-white py-24 overflow-hidden shadow-md"
         style={{
           backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${
-            category.image || "/colorfulbg.webp"
+            category.image || SITE_CONFIG.logo.heroSmall
           })`,
           backgroundBlendMode: "multiply",
         }}

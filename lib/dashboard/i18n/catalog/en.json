@@ -391,7 +391,6 @@
   "(غير محدود)": "(unlimited)",
   "(غير منشور)": "(Unpublished)",
   "(غير نشط)": "(inactive)",
-  "(قديم) صفحة تحليل الإعلانات /dashboard/ads  ليست في القائمة؛ للإسناد والتتبع استخدم الصلاحيتين التاليتين": "(Legacy) Ads analytics page /dashboard/ads  not in the menu; for attribution and tracking use the next two permissions",
   "(لا اختيار = كل اللغات)": "(no selection = all languages)",
   "(لا توجد متغيرات)": "(no variables)",
   "(محذوف)": "(Deleted)",
@@ -10246,5 +10245,6 @@
   "معرض لقطات من الميدان": "Moments from the field gallery",
   "نسخ الرابط الأصلي": "Copy original link",
   "نسخ رابط للبريد": "Copy e-mail link",
-  "نسخ كود HTML": "Copy HTML code"
+  "نسخ كود HTML": "Copy HTML code",
+  "التسويق: الإسناد وتحليلات التسويق": "Marketing: attribution and marketing analytics"
 }

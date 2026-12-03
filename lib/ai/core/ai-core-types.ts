@@ -27,8 +27,7 @@ export type AiToolName =
   | "getTrackingTruth"
   | "getContentSchedule"
   | "getProductionBoard"
-  | "getArchiveSummary"
-  | "getBrandRules";
+  | "getArchiveSummary";
 
 export type AiToolAccessMode = "read-only" | "write-proposed";
 export type AiToolRiskLevel = "low" | "medium" | "high";

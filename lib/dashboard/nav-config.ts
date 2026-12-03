@@ -160,14 +160,12 @@ export const DASHBOARD_NAV_GROUPS: DashboardNavGroup[] = [
 ];
 
 /**
- * Pages that exist and are permission-guarded but are deliberately not in the
- * sidebar. They are only used as a last-resort landing page, so a staffer
- * whose sole grant is one of these keys lands somewhere real instead of being
- * bounced out of the dashboard. `ads` → the legacy ads analytics page.
+ * Permission-guarded pages that are deliberately not in the sidebar, used only
+ * as a last-resort landing page for a staffer whose sole grant is their key.
+ * Empty since the legacy ads page was removed: the `ads` grant now only opens
+ * marketing data inside other pages.
  */
-export const DASHBOARD_UNLISTED_LANDINGS: { href: string; key: DashboardPermissionKey }[] = [
-  { href: "/dashboard/ads", key: "ads" },
-];
+export const DASHBOARD_UNLISTED_LANDINGS: { href: string; key: DashboardPermissionKey }[] = [];
 
 export const DASHBOARD_NAV_HREFS_ORDERED: string[] = [
   ...DASHBOARD_NAV_GROUPS.flatMap((g) => g.items.map((i) => i.href)),
@@ -224,7 +222,7 @@ export const DASHBOARD_PERMISSION_ROWS: {
   // recommendations pages were removed. The key stays grantable because the route guard still
   // maps the /dashboard/marketing prefix to it, so revoking it here would silently strand any
   // staffer whose only grant is `ads`.
-  { key: "ads", get group() { return dt("التسويق"); }, get title() { return dt("(قديم) صفحة تحليل الإعلانات /dashboard/ads  ليست في القائمة؛ للإسناد والتتبع استخدم الصلاحيتين التاليتين"); } },
+  { key: "ads", get group() { return dt("التسويق"); }, get title() { return dt("التسويق: الإسناد وتحليلات التسويق"); } },
   { key: "referrals", get group() { return dt("التسويق"); }, get title() { return dt("إدارة الروابط والإسناد"); } },
   { key: "pixels", get group() { return dt("التسويق"); }, get title() { return dt("عرض التتبع والتحويلات"); } },
   { key: "aiConcierge", get group() { return dt("مساعد العطاء (AI)"); }, get title() { return dt("مساعد العطاء: الأداء والمحادثات والاستنتاجات والإعدادات"); } },

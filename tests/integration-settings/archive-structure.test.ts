@@ -2,10 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
-test("archive dashboard pages are retired and old paths redirect safely", () => {
-  const route = "app/(dashboard)/dashboard/archive/[[...archivePath]]/page.tsx";
-  assert.ok(existsSync(route));
-  assert.match(readFileSync(route, "utf8"), /redirect\("\/dashboard"\)/);
+test("the retired archive dashboard has no pages left", () => {
+  assert.equal(existsSync("app/(dashboard)/dashboard/archive"), false);
   for (const page of [
     "app/(dashboard)/dashboard/archive/page.tsx",
     "app/(dashboard)/dashboard/archive/layout.tsx",

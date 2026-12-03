@@ -48,6 +48,23 @@ This document is an **inventory only**. No code has been changed. Items marked *
 - Playwright (`e2e/`, 62 tests) lists and compiles but was not run: it needs a running app with a real, seeded Burak database, and there is none yet (no local MongoDB, and Minber's database must not be used).
 - Leftover sweep for minber / aqsa / منبر / الأقصى: no Minber name remains in code, messages, scripts or tests, except tests that assert its absence and these plan docs. Al-Aqsa / الأقصى stay on purpose: they are Burak's own subject per the design. Removed: the orphaned `aqsa`, `jerusalem`, `zenki` and `about` message namespaces, Minber-programme keys (Ibadan Lana, Zengi course, conferences, restoration programme, Friday travel), the Al-Aqsa category-page binding, Minber workstream docs and Minber ad-URL probes.
 - QUESTION: the homepage `achievements` block and the `waqf` page copy still show Minber's figures and programme claims (e.g. 2,500 food parcels, 600 students, the $1,500 waqf metre). They need Burak's real numbers or the design's data.
+### Step 5: features marked for removal (done)
+- Dashboard (§5 "suggest remove"):
+  - Removed the legacy `ads/` page and its exclusive APIs (`app/api/admin/ads/{acquisition,breakdown,diagnostics,donations-list,overview,donation-detail/[id]}`). Kept `ads/donation-detail/[id]/retry-meta`, which the donation details dialog uses.
+  - Kept the `ads` permission: it still guards the marketing, AI and conversion APIs. It is now labelled "Marketing: attribution and marketing analytics", and it no longer has its own landing page.
+  - Removed the duplicate `executive/system-overview` page; `/dashboard/system-overview` stays.
+  - Removed the `archive/` and `brand/*` redirect pages and `lib/brand`. The `archive` permission and archive APIs stay.
+- Prisma: removed the unused `BrandProfile`, `BrandColor` and `BrandGuideline` models from `schema.prisma`, and every Brand model from `dashboard-foundation.schema.prisma`. No code queried them. The brand entries in `lib/dashboard/db-contracts.ts` and the dead `getBrandRules` AI tool contract went with them.
+- Files:
+  - `public/colorfulbg.webp`: the blog category fallback now uses the Burak hero image.
+  - Removed the Minber media-recovery script `diff-archived-public-images.py` and the Minber SEO redirect-inventory scripts (`seo-*`), with their tests.
+  - Removed the Minber branch entry in `vercel.json`.
+- Tests asserting the old redirect pages now assert the routes are gone.
+- Not removed, because BASE_PLAN still marks them QUESTION:
+  - `public/minbar/assets` (certificate and waqf art, still in use);
+  - `scripts/configure-saudi-payfor-trial.mjs` (Saudi PayFor routing);
+  - the VPS scripts, prisma seed scripts and the generic docs.
+- `lib/institutional-title.ts` was already made generic in step 1.
 - QUESTION: internal `mia_` storage keys and WhatsApp template names (e.g. `mia_greeting_7be4a780e508`, `mia_donor_login_v1`) are Minber's. Rename them with the planned `minbar` rename, before registering Burak's own Meta templates.
 
 ### New QUESTIONs from step 1

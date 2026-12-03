@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import type { Session } from "next-auth";
 import { resolveDashboardPageAccess } from "../../lib/dashboard/page-access";
 import { DASHBOARD_NAV_GROUPS } from "../../lib/dashboard/nav-config";
@@ -101,7 +101,7 @@ test("dashboard navigation permissions stay aligned with protected routes", () =
 
   const admin = DASHBOARD_NAV_GROUPS.find((group) => group.group === "الإدارة");
   assert.equal(admin?.items.some((item) => item.key === "archive"), false);
-  assert.match(readFileSync("app/(dashboard)/dashboard/archive/[[...archivePath]]/page.tsx", "utf8"), /redirect\(\"\/dashboard\"\)/);
+  assert.equal(existsSync("app/(dashboard)/dashboard/archive"), false);
   assert.equal(DASHBOARD_NAV_GROUPS.flatMap((group) => group.items).some((item) => item.href.startsWith("/dashboard/archive")), false);
 });
 
