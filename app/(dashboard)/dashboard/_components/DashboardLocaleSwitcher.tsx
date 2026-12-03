@@ -9,7 +9,7 @@ import { dt } from "@/lib/dashboard/i18n";
 
 /**
  * "Show this list in …"  the language a dashboard listing displays its
- * titles in. A select rather than a tab strip: nineteen tabs do not fit a
+ * titles in. A select rather than a tab strip: many tabs do not fit a
  * card header, and the choice is made once, not toggled while scanning.
  */
 export function DashboardLocaleSwitcher({

@@ -1,5 +1,5 @@
 export const META_TEMPLATE_LANGUAGES: Record<string,string> = {
-  ar:"ar",tr:"tr",en:"en_US",fr:"fr",de:"de",es:"es",id:"id",pt:"pt_BR",ur:"ur",sq:"sq",it:"it",nl:"nl",sv:"sv",no:"nb",da:"da",ms:"ms",ja:"ja",zh:"zh_CN",hi:"hi",
+  ar:"ar",tr:"tr",en:"en_US",fr:"fr",de:"de",es:"es",id:"id",pt:"pt_BR",
 };
 export function templateLocaleFromLanguage(value: string): string {
   const base = String(value).trim().toLowerCase().replace(/[_-].*$/, "");

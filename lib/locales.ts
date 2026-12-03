@@ -19,39 +19,15 @@
  */
 
 /**
- * Enabled / public locales. Order is significant (drives dropdowns + routing)
- * and is the order the locked Minbar design ships in `Header.dc.html`
- * → `Component.LANGS`, so the language picker reads as designed.
+ * Enabled / public locales (BASE_PLAN D3): exactly these eight. Order is significant
+ * (drives the language picker, dropdowns and routing). Arabic is the default and the
+ * only right-to-left locale.
  */
-export const SUPPORTED_LOCALES = [
-  "ar",
-  "tr",
-  "en",
-  "fr",
-  "de",
-  "es",
-  "id",
-  "pt",
-  "ur",
-  "sq",
-  "it",
-  "nl",
-  "sv",
-  "no",
-  "da",
-  "ms",
-  "ja",
-  "zh",
-  "hi",
-] as const;
+export const SUPPORTED_LOCALES = ["ar", "en", "fr", "tr", "id", "pt", "es", "de"] as const;
 
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 
-/**
- * Registered but not yet publicly routed. Empty since the Minbar handoff landed
- * complete `i18n/<lang>/` bundles for all 19 languages (Core Website
- * Localization Pass) and every one of them is now routed.
- */
+/** Registered but not yet publicly routed. None. */
 export const FUTURE_LOCALES = [] as const;
 
 /** Every locale the platform knows about (enabled + future). */
@@ -76,8 +52,7 @@ export interface LocaleMeta {
 }
 
 /**
- * The catalog. `label` values for the 8 enabled locales are unchanged from the
- * previous `LOCALE_LABELS` so no existing UI copy shifts.
+ * The catalog: dashboard label, endonym, direction and fallback for each locale.
  */
 export const LOCALES: Record<AnyLocale, LocaleMeta> = {
   ar: { code: "ar", label: "العربية", nativeLabel: "العربية", direction: "rtl", fallbackLocale: "ar", enabled: true },
@@ -88,19 +63,6 @@ export const LOCALES: Record<AnyLocale, LocaleMeta> = {
   pt: { code: "pt", label: "Português", nativeLabel: "Português", direction: "ltr", fallbackLocale: "en", enabled: true },
   es: { code: "es", label: "Español", nativeLabel: "Español", direction: "ltr", fallbackLocale: "en", enabled: true },
   de: { code: "de", label: "Deutsch", nativeLabel: "Deutsch", direction: "ltr", fallbackLocale: "en", enabled: true },
-  // Promoted with the Minbar handoff  `Component.BODY_TRANSLATED` lists all 19
-  // as body-translated, and `Minbar/i18n/<lang>/` ships complete bundles.
-  ur: { code: "ur", label: "Urdu", nativeLabel: "اردو", direction: "rtl", fallbackLocale: "en", enabled: true },
-  sq: { code: "sq", label: "Albanian", nativeLabel: "Shqip", direction: "ltr", fallbackLocale: "en", enabled: true },
-  it: { code: "it", label: "Italian", nativeLabel: "Italiano", direction: "ltr", fallbackLocale: "en", enabled: true },
-  nl: { code: "nl", label: "Dutch", nativeLabel: "Nederlands", direction: "ltr", fallbackLocale: "en", enabled: true },
-  sv: { code: "sv", label: "Swedish", nativeLabel: "Svenska", direction: "ltr", fallbackLocale: "en", enabled: true },
-  no: { code: "no", label: "Norwegian", nativeLabel: "Norsk", direction: "ltr", fallbackLocale: "en", enabled: true },
-  da: { code: "da", label: "Danish", nativeLabel: "Dansk", direction: "ltr", fallbackLocale: "en", enabled: true },
-  ms: { code: "ms", label: "Malay", nativeLabel: "Bahasa Melayu", direction: "ltr", fallbackLocale: "en", enabled: true },
-  ja: { code: "ja", label: "Japanese", nativeLabel: "日本語", direction: "ltr", fallbackLocale: "en", enabled: true },
-  zh: { code: "zh", label: "Chinese", nativeLabel: "中文", direction: "ltr", fallbackLocale: "en", enabled: true },
-  hi: { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", direction: "ltr", fallbackLocale: "en", enabled: true },
 };
 
 /** Historical export  label map for the enabled locales. Unchanged values. */

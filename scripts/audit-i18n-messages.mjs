@@ -30,7 +30,7 @@ function isPublicBlockingKey(key) {
 }
 
 const preferredOrder = [
-  "ar","tr","en","fr","de","es","id","pt","ur","sq","it","nl","sv","no","da","ms","ja","zh","hi",
+  "ar","tr","en","fr","de","es","id","pt",
 ];
 
 const locales = fs.readdirSync(messagesDir)

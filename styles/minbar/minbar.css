@@ -160,23 +160,21 @@
     radial-gradient(circle at 10% 0, rgba(201, 154, 46, .09), transparent 30%);
 }
 
-/* ── Multilingual typography QA (19 languages) ────────────────────────────────
+/* ── Multilingual typography QA ────────────────────────────────
  * Global rules that stop ugly word-breaking and balance headings. The one
  * permitted `break-all` exception is identifiers (IBAN / account number),
  * applied locally on those elements. */
 .mia-scope h1, .mia-scope h2, .mia-scope h3 { overflow-wrap: normal; word-break: normal; }
-/* No word-internal breaking in Arabic/Urdu  letter joining is inviolable. */
+/* No word-internal breaking in Arabic  letter joining is inviolable. */
 .mia-scope[dir="rtl"] h1,
 .mia-scope[dir="rtl"] h2,
 .mia-scope[dir="rtl"] h3,
 .mia-scope[dir="rtl"] p,
 .mia-scope[dir="rtl"] a,
 .mia-scope[dir="rtl"] button { word-break: normal; overflow-wrap: normal; }
-/* CJK: kinsoku behaviour  no punctuation at line start, no arbitrary break. */
-:root[lang="ja"] .mia-scope, :root[lang="zh"] .mia-scope { line-break: strict; word-break: normal; }
-/* German/Dutch: compounds wrap at the word, never mid-letter; `hyphens: auto` is
+/* German: compounds wrap at the word, never mid-letter; `hyphens: auto` is
  * the linguistically correct fallback (not `break-all`). */
-:root[lang="de"] .mia-scope, :root[lang="nl"] .mia-scope { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+:root[lang="de"] .mia-scope { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
 .mia-scope a[href], .mia-scope button { min-width: 0; }
 
 /* ── Project cards  unified mobile sizing (all pages, all languages) ─────────

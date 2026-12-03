@@ -5,8 +5,7 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 const TARGET_LOCALES = [
-  "tr", "en", "fr", "de", "es", "id", "pt", "ur", "sq",
-  "it", "nl", "sv", "no", "da", "ms", "ja", "zh", "hi",
+  "tr", "en", "fr", "de", "es", "id", "pt",
 ];
 const CRITICAL_LOCALES = new Set(TARGET_LOCALES);
 const strict = process.argv.includes("--strict");

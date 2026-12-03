@@ -181,17 +181,6 @@ export const RECEIPT_PAIR_NOTES: Record<SupportedLocale, string> = {
   es: "Este recibo es válido junto con la copia adjunta en turco.",
   id: "Kuitansi ini berlaku bersama salinan berbahasa Turki yang terlampir.",
   pt: "Este recibo é válido juntamente com a cópia em turco em anexo.",
-  ur: "یہ رسید منسلک ترکی نقل کے ساتھ معتبر ہے۔",
-  sq: "Kjo faturë është e vlefshme së bashku me kopjen e bashkëngjitur në turqisht.",
-  it: "Questa ricevuta è valida insieme alla copia in turco allegata.",
-  nl: "Dit ontvangstbewijs is geldig samen met de bijgevoegde Turkse kopie.",
-  sv: "Detta kvitto är giltigt tillsammans med den bifogade turkiska kopian.",
-  no: "Denne kvitteringen er gyldig sammen med den vedlagte tyrkiske kopien.",
-  da: "Denne kvittering er gyldig sammen med den vedlagte tyrkiske kopi.",
-  ms: "Resit ini sah bersama salinan bahasa Turki yang dilampirkan.",
-  ja: "この領収書は、添付のトルコ語の写しと併せて有効です。",
-  zh: "本收据须与随附的土耳其语副本一并使用。",
-  hi: "यह रसीद संलग्न तुर्की प्रति के साथ मान्य है।",
 };
 
 /**

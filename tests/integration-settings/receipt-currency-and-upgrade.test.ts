@@ -66,7 +66,7 @@ const sourceTemplate = () => {
   return { id: "source", name: "mia_donation_success_v2", body, buttons, translations, header: { type: "NONE" }, footerText: "Minbar Al-Aqsa | منبر الأقصى", kind: "SYSTEM", category: "UTILITY", purpose: "UTILITY" };
 };
 function providerVariants(draft: ReturnType<typeof upgrades.notificationUpgradeDraft>) {
-  return SUPPORTED_LOCALES.map(locale => ({ languageCode: locale === "no" ? "nb" : locale, locale, approvalStatus: "APPROVED", category: draft.category ?? "UTILITY", providerTemplateName: draft.name, componentsSchema: buildStandardMetaComponents(draft.translations[locale]).components, rejectionReason: null, lastSyncedAt: new Date() }));
+  return SUPPORTED_LOCALES.map(locale => ({ languageCode: locale, locale, approvalStatus: "APPROVED", category: draft.category ?? "UTILITY", providerTemplateName: draft.name, componentsSchema: buildStandardMetaComponents(draft.translations[locale]).components, rejectionReason: null, lastSyncedAt: new Date() }));
 }
 
 test("upgrade keeps every existing greeting, prayer, reference and document URL; actual Meta send schema accepts all 19", () => {

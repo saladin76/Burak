@@ -17,6 +17,6 @@ export async function suggestSearchCreative(destination: SearchDestination, appr
   const text = [...result.headlines, ...result.descriptions].join(" ");
   const numbers = (value: string): string[] => value.replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632)).replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776)).match(/\d+(?:[.,]\d+)*/g) || [];
   if (numbers(text).some(value => !numbers(source).includes(value)) || /https?:|www\.|@|\{\{|\}\}/i.test(text)) throw new Error("AD_COPY_FACTS_REQUIRE_REVIEW");
-  if (!["ar", "ur"].includes(destination.locale) && /\p{Script=Arabic}/u.test(text)) throw new Error("AD_COPY_LANGUAGE_REQUIRES_REVIEW");
+  if (destination.locale !== "ar" && /\p{Script=Arabic}/u.test(text)) throw new Error("AD_COPY_LANGUAGE_REQUIRES_REVIEW");
   return result;
 }

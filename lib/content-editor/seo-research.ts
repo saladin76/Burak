@@ -50,12 +50,14 @@ function asRecord(value: unknown): Record<string, unknown> {
   return isRecord(value) ? value : {};
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function seoTitleMax(locale: string) {
-  return locale === "ja" || locale === "zh" ? 42 : 70;
+  return 70;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function metaDescriptionMax(locale: string) {
-  return locale === "ja" || locale === "zh" ? 90 : 160;
+  return 160;
 }
 
 const SCHEMA_BY_TYPE: Record<SeoContentType, string> = {
@@ -269,7 +271,7 @@ export async function generateResearchedSeo(input: {
     if (!cleanString(parsed.seoTitle) || !cleanString(parsed.metaDescription))
       throw new SeoResearchError("لم تكتمل ترجمة بيانات SEO للغة المطلوبة. لم يتغير المحتوى.", 422, "SEO_FIELDS_MISSING");
     const suggestion = sanitizeSuggestion(parsed, title, type, locale);
-    if (!["ar", "ur"].includes(locale) && hasUnexpectedArabicProse(title + "\n" + description,
+    if (locale !== "ar" && hasUnexpectedArabicProse(title + "\n" + description,
       [suggestion.seoTitle, suggestion.metaDescription, suggestion.primaryKeyword, ...suggestion.keywords,
         ...suggestion.longTailKeywords, suggestion.altText, ...suggestion.faq.flatMap(item => [item.question, item.answer])].join("\n")))
       throw new SeoResearchError("بقيت كلمات عربية غير مترجمة في اقتراح SEO. راجع الاقتراح أو أعد المحاولة.", 422, "SEO_LANGUAGE_MISMATCH");

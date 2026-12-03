@@ -150,7 +150,7 @@ function escapeHtml(value: string): string {
 }
 
 function layout(lang: string, title: string, paragraphs: string[], button: { label: string; href: string } | null, extraLink: { label: string; href: string } | null, footer: string): string {
-  const dir = lang === "ar" || lang === "ur" ? "rtl" : "ltr";
+  const dir = lang === "ar" ? "rtl" : "ltr";
   const align = dir === "rtl" ? "right" : "left";
   return automaticEmailHtml(`<!doctype html><html lang="${lang}" dir="${dir}"><body style="margin:0;background:#f4efe6;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#002A3B">
 <main style="max-width:560px;margin:auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e7dfd0">

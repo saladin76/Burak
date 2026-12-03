@@ -45,7 +45,7 @@ test("neutral Meta successor has one cadence slot in every language and retains 
       const values = {"subscription.frequencyLabel":cadence.recurringFrequencyLabel(frequency,locale),"user.name":"Fixture","donation.id":"fixture"};
       assert.equal(buildMetaComponents({ componentsSchema:schema.components,values,positionalNames:schema.bindings.map(row=>row.key),scopedNames:Object.fromEntries(schema.bindings.map(row=>[`${row.scope}.${row.position}`,row.key])) }).ok,true);
     }
-    return {locale,languageCode:locale==="no"?"nb":locale,approvalStatus:"APPROVED",category:"UTILITY",providerTemplateName:draft.name,componentsSchema:schema.components,rejectionReason:null,lastSyncedAt:new Date()};
+    return {locale,languageCode:locale,approvalStatus:"APPROVED",category:"UTILITY",providerTemplateName:draft.name,componentsSchema:schema.components,rejectionReason:null,lastSyncedAt:new Date()};
   });
   assert.equal(approvedNotificationLocales(draft,variants).length,19);
   variants[0].approvalStatus="PENDING";assert.equal(approvedNotificationLocales(draft,variants).length,18);

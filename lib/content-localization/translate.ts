@@ -44,17 +44,6 @@ export const LOCALE_ENGLISH_NAMES: Record<string, string> = {
   pt: "Portuguese",
   es: "Spanish",
   de: "German",
-  ur: "Urdu",
-  sq: "Albanian",
-  it: "Italian",
-  nl: "Dutch",
-  sv: "Swedish",
-  no: "Norwegian (Bokmål)",
-  da: "Danish",
-  ms: "Malay",
-  ja: "Japanese",
-  zh: "Chinese (Simplified)",
-  hi: "Hindi",
 };
 
 export type TranslationPolicy = "STANDARD" | "LEGAL_REVIEW_REQUIRED" | "RELIGIOUS_LOCKED" | "SEO";
@@ -273,7 +262,7 @@ export async function translateItem(input: TranslateInput, targetLocale: string)
   const gotRich = (parsed.richTexts && typeof parsed.richTexts === "object" ? parsed.richTexts : {}) as Record<string, unknown>;
   for (const [key, value] of Object.entries(gotFields)) if (typeof value === "string") gotFields[key] = currencies.restore(value);
   for (const [key, value] of Object.entries(gotRich)) if (Array.isArray(value)) gotRich[key] = value.map(text => typeof text === "string" ? currencies.restore(text) : text);
-  const checkLanguage = input.mode !== "proofread" && (input.sourceLocale || "ar") === "ar" && !["ar", "ur"].includes(targetLocale) && policy !== "LEGAL_REVIEW_REQUIRED";
+  const checkLanguage = input.mode !== "proofread" && (input.sourceLocale || "ar") === "ar" && targetLocale !== "ar" && policy !== "LEGAL_REVIEW_REQUIRED";
   const fieldSources = { ...plain, ...richAsPlain };
   const mixedFields = Object.keys(fieldSources).filter(key => checkLanguage && typeof gotFields[key] === "string" && hasUnexpectedArabicProse(fieldSources[key], gotFields[key] as string));
   const mixedRich = Object.keys(rich).filter(key => {

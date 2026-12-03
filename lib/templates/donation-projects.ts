@@ -35,17 +35,6 @@ const PROJECT_LABELS: Record<SupportedLocale, { project: string; category: strin
   es: { project: "Proyecto de donación", category: "Categoría de donación" },
   id: { project: "Proyek donasi", category: "Kategori donasi" },
   pt: { project: "Projeto de doação", category: "Categoria de doação" },
-  ur: { project: "عطیے کا منصوبہ", category: "عطیے کا زمرہ" },
-  sq: { project: "Projekt dhurimi", category: "Kategori dhurimi" },
-  it: { project: "Progetto di donazione", category: "Categoria di donazione" },
-  nl: { project: "Donatieproject", category: "Donatiecategorie" },
-  sv: { project: "Donationsprojekt", category: "Donationskategori" },
-  no: { project: "Donasjonsprosjekt", category: "Donasjonskategori" },
-  da: { project: "Donationsprojekt", category: "Donationskategori" },
-  ms: { project: "Projek sumbangan", category: "Kategori sumbangan" },
-  ja: { project: "寄付プロジェクト", category: "寄付カテゴリー" },
-  zh: { project: "捐赠项目", category: "捐赠类别" },
-  hi: { project: "दान परियोजना", category: "दान श्रेणी" },
 };
 
 export function donationCampaignTitle(campaign: CampaignName, requestedLocale?: string | null): string {
@@ -69,17 +58,6 @@ const LABELS: Record<string, { general: string; share: string; meter: string }> 
   es: { general: "Donación general", share: "Participación de waqf", meter: "Metro de waqf" },
   id: { general: "Donasi umum", share: "Saham wakaf", meter: "Meter wakaf" },
   pt: { general: "Doação geral", share: "Quota de waqf", meter: "Metro de waqf" },
-  ur: { general: "عمومی عطیہ", share: "وقف کا حصہ", meter: "وقف کا میٹر" },
-  sq: { general: "Dhurim i përgjithshëm", share: "Pjesë vakëfi", meter: "Metër vakëfi" },
-  it: { general: "Donazione generale", share: "Quota waqf", meter: "Metro waqf" },
-  nl: { general: "Algemene donatie", share: "Waqf-aandeel", meter: "Waqf-meter" },
-  sv: { general: "Allmän donation", share: "Waqf-andel", meter: "Waqf-meter" },
-  no: { general: "Generell donasjon", share: "Waqf-andel", meter: "Waqf-meter" },
-  da: { general: "Generel donation", share: "Waqf-andel", meter: "Waqf-meter" },
-  ms: { general: "Sumbangan umum", share: "Saham wakaf", meter: "Meter wakaf" },
-  ja: { general: "一般寄付", share: "ワクフ持分", meter: "ワクフ区画（メートル）" },
-  zh: { general: "一般捐赠", share: "瓦克夫份额", meter: "瓦克夫米份额" },
-  hi: { general: "सामान्य दान", share: "वक्फ़ हिस्सा", meter: "वक्फ़ मीटर" },
 };
 
 export function donationProjectSummary(donation: DonationProjectSource): {
@@ -104,12 +82,12 @@ export function donationProjectSummary(donation: DonationProjectSource): {
   ];
   return {
     // Keep every monetary line while avoiding repeated display titles in a short notification.
-    campaignTitle: [...new Set(lines.map((line) => line.campaignTitle))].join(locale === "ar" || locale === "ur" ? "، " : ", ") || labels.general,
+    campaignTitle: [...new Set(lines.map((line) => line.campaignTitle))].join(locale === "ar" ? "، " : ", ") || labels.general,
     lines,
   };
 }
 
-const DONOR_LABELS:Record<string,string>={ar:"الداعم الكريم",tr:"Bağışçımız",en:"Supporter",fr:"cher donateur",de:"liebe Unterstützerin, lieber Unterstützer",es:"donante",id:"Donatur",pt:"doador",ur:"معزز عطیہ دہندہ",sq:"donator",it:"donatore",nl:"donateur",sv:"givare",no:"giver",da:"donor",ms:"Penderma",ja:"ご支援者様",zh:"爱心捐赠者",hi:"प्रिय दानदाता"};
+const DONOR_LABELS:Record<string,string>={ar:"الداعم الكريم",tr:"Bağışçımız",en:"Supporter",fr:"cher donateur",de:"liebe Unterstützerin, lieber Unterstützer",es:"donante",id:"Donatur",pt:"doador"};
 /** A neutral salutation is not a fabricated personal name. Never persist it on the user. */
 export function templateDonorName(name:string|null|undefined,locale?:string|null):string{
  const key=String(locale || "ar").toLowerCase().split(/[-_]/)[0];return name?.trim() || DONOR_LABELS[key==="nb"?"no":key] || DONOR_LABELS.ar;

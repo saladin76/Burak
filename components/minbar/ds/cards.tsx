@@ -9,7 +9,7 @@ import { imageUrl } from "@/lib/minbar/image-url";
  *
  * The bundle's copy was English placeholder text baked into the component
  * ("Give Now", "Raised", "Official"). Everything user-facing is a prop
- * here instead, because the site renders in 19 languages and
+ * here instead, because the site renders in 8 languages and
  * `DEVELOPER_HANDOFF §9` forbids assembling sentences in code.
  */
 

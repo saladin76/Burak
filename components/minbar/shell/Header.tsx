@@ -22,7 +22,7 @@ import HeaderSearch from "./HeaderSearch";
 /**
  * Site header  ported from `Minbar/Header.dc.html`.
  *
- * Carries the main navigation, the language picker (19 languages; ar and ur are
+ * Carries the main navigation, the language picker (8 languages; ar is
  * RTL), the currency picker (14 currencies), the cart icon and the account icon.
  *
  * Notes carried over from the handoff:

@@ -11,7 +11,7 @@ import { CTA_ROUTES } from "@/lib/minbar/blog-cta";
  *
  * The handoff picks one of eleven calls from the article's category, so a piece
  * about Zakat ends on the Zakat rail and a piece about Gaza ends on Gaza relief.
- * All eleven are reviewed in `blog.cta.*` in 19 languages.
+ * All eleven are reviewed in `blog.cta.*` in every supported language.
  *
  * Which of the eleven this article gets is decided by `ctaKeyFor` in
  * `lib/minbar/blog-cta.ts`  a server-safe module, because the article route

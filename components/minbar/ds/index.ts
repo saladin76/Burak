@@ -8,7 +8,7 @@
  *
  * Two deliberate differences from the bundle:
  *  - every user-facing string is a prop rather than baked-in English, because
- *    the site renders in 19 languages;
+ *    the site renders in 8 languages;
  *  - colours resolve via CSS variables, so the locked palette in
  *    `styles/minbar/minbar.css` overrides the design-system defaults exactly as
  *    the static pages did by linking `design-tokens.css` last.

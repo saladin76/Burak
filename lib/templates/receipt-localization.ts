@@ -13,17 +13,6 @@ export const RECEIPT_BANK_COPY: Record<SupportedLocale, readonly [string, string
   es: ["Importe bancario correspondiente a esta misma donación", "Este pago se procesó en liras turcas a través de nuestro banco en Turquía, al tipo de cambio fijado al pagar."],
   id: ["Nilai yang ditagihkan bank untuk donasi yang sama", "Pembayaran ini diproses dalam lira Turki melalui bank kami di Turki dengan kurs yang ditetapkan saat pembayaran."],
   pt: ["Valor bancário correspondente ao mesmo donativo", "Este pagamento foi processado em liras turcas pelo nosso banco na Turquia, à taxa de câmbio fixada no momento do pagamento."],
-  ur: ["اسی عطیے کے لیے بینک میں وصول کی گئی رقم", "یہ ادائیگی ترکی میں ہمارے بینک کے ذریعے ترک لیرا میں، ادائیگی کے وقت طے شدہ شرح تبادلہ پر عمل میں آئی۔"],
-  sq: ["Shuma e arkëtuar nga banka për të njëjtin dhurim", "Kjo pagesë u përpunua në lira turke përmes bankës sonë në Turqi, me kursin e këmbimit të përcaktuar në momentin e pagesës."],
-  it: ["Importo bancario corrispondente alla stessa donazione", "Questo pagamento è stato elaborato in lire turche tramite la nostra banca in Turchia, al tasso di cambio fissato al momento del pagamento."],
-  nl: ["Bankbedrag voor dezelfde donatie", "Deze betaling is via onze bank in Turkije in Turkse lira verwerkt, tegen de wisselkoers die bij het betalen is vastgelegd."],
-  sv: ["Bankens debitering för samma donation", "Betalningen behandlades i turkiska lira via vår bank i Turkiet, till den växelkurs som fastställdes vid betalningen."],
-  no: ["Bankbeløpet for den samme donasjonen", "Denne betalingen ble behandlet i tyrkiske lire gjennom banken vår i Tyrkia, til valutakursen som ble fastsatt ved betaling."],
-  da: ["Bankbeløbet for den samme donation", "Denne betaling blev behandlet i tyrkiske lira gennem vores bank i Tyrkiet til den valutakurs, der blev fastsat ved betalingen."],
-  ms: ["Amaun bank bagi sumbangan yang sama", "Pembayaran ini diproses dalam lira Turki melalui bank kami di Turki pada kadar pertukaran yang ditetapkan semasa pembayaran."],
-  ja: ["同じ寄付に対する銀行決済額", "このお支払いは、決済時に確定した為替レートに基づき、トルコの取引銀行を通じてトルコリラで処理されました。"],
-  zh: ["同一笔捐款的银行扣款金额", "此笔款项通过我们在土耳其的银行，以付款时确定的汇率换算为土耳其里拉处理。"],
-  hi: ["इसी दान के लिए बैंक में वसूल की गई राशि", "यह भुगतान तुर्की में हमारे बैंक के माध्यम से भुगतान के समय तय विनिमय दर पर तुर्की लीरा में संसाधित किया गया।"],
 };
 
 export function receiptLocale(locale: string): SupportedLocale {

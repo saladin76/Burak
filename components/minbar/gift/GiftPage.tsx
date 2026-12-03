@@ -43,7 +43,7 @@ function localDateInput(d: Date) {
 export default function GiftPage({ locale, preview, catalog }: { locale: string; preview: boolean; catalog: GiftCatalog }) {
   const t = useTranslations("giftPage");
   const router = useRouter();
-  const dir = locale === "ar" || locale === "ur" ? "rtl" : "ltr";
+  const dir = locale === "ar" ? "rtl" : "ltr";
   const [wide, setWide] = useState(false);
   const [step, setStep] = useState(1);
   const [occasion, setOccasion] = useState<Occasion>("none");

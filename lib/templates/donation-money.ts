@@ -16,17 +16,6 @@ export const DONATION_MONEY_LABELS = {
   es: ["Proyectos", "Apoyo al equipo", "Comisiones", "Total", "Total del intento — cobro no confirmado"],
   id: ["Proyek", "Dukungan tim", "Biaya", "Total", "Total percobaan — penerimaan belum dikonfirmasi"],
   pt: ["Projetos", "Apoio à equipa", "Taxas", "Total", "Total da tentativa — recebimento não confirmado"],
-  ur: ["منصوبے", "ٹیم کی معاونت", "فیس", "کل رقم", "کوشش کی کل رقم — وصولی کی تصدیق نہیں ہوئی"],
-  sq: ["Projektet", "Mbështetje për ekipin", "Tarifat", "Gjithsej", "Shuma e tentativës — arkëtimi nuk është konfirmuar"],
-  it: ["Progetti", "Sostegno al team", "Commissioni", "Totale", "Totale del tentativo — incasso non confermato"],
-  nl: ["Projecten", "Teamondersteuning", "Kosten", "Totaal", "Totaal van de poging — ontvangst niet bevestigd"],
-  sv: ["Projekt", "Stöd till teamet", "Avgifter", "Totalt", "Försökt totalbelopp — mottagen betalning inte bekräftad"],
-  no: ["Prosjekter", "Støtte til teamet", "Gebyrer", "Totalt", "Forsøkt totalbeløp — mottatt betaling ikke bekreftet"],
-  da: ["Projekter", "Støtte til teamet", "Gebyrer", "I alt", "Forsøgt totalbeløb — modtagelse ikke bekræftet"],
-  ms: ["Projek", "Sokongan pasukan", "Yuran", "Jumlah", "Jumlah percubaan — penerimaan belum disahkan"],
-  ja: ["プロジェクト", "チーム支援", "手数料", "合計", "決済試行の合計 — 入金未確認"],
-  zh: ["项目", "团队支持", "手续费", "总额", "尝试支付总额 — 尚未确认收款"],
-  hi: ["परियोजनाएँ", "टीम सहायता", "शुल्क", "कुल", "भुगतान प्रयास का कुल — प्राप्ति की पुष्टि नहीं हुई"],
 } as const;
 
 type MoneySource = ReceiptPaymentEvidence & {

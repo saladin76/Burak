@@ -3,7 +3,7 @@
  * result truncates by rendered width, so the same character budget that suits
  * Arabic or Latin overruns in Japanese and Chinese.
  */
-const DENSE_SCRIPTS = new Set(["ja", "zh"]);
+const DENSE_SCRIPTS = new Set<string>();
 /** Sentence and clause enders worth cutting at, in the scripts that use them. */
 const CJK_BREAKS = /[。、，．！？；：」』）]/;
 

@@ -97,7 +97,7 @@ export function WorkspacePreview({
       ) : null}
       <article
         className={`${mobile ? "mx-auto max-w-[390px]" : ""} overflow-hidden rounded-2xl border bg-white shadow-sm`}
-        dir={["ar", "ur"].includes(locale) ? "rtl" : "ltr"}
+        dir={locale === "ar" ? "rtl" : "ltr"}
       >
         {image ? (
           <Image

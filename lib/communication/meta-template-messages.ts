@@ -4,8 +4,7 @@
  */
 const LANGUAGE_NAMES: Record<string, string> = {
   ar: "العربية", tr: "التركية", en: "الإنجليزية", fr: "الفرنسية", de: "الألمانية", es: "الإسبانية", id: "الإندونيسية",
-  pt: "البرتغالية", ur: "الأردية", sq: "الألبانية", it: "الإيطالية", nl: "الهولندية", sv: "السويدية", no: "النرويجية",
-  da: "الدنماركية", ms: "الملايوية", ja: "اليابانية", zh: "الصينية", hi: "الهندية",
+  pt: "البرتغالية",
 };
 export const arabicLanguageName = (locale: string) => LANGUAGE_NAMES[locale] ?? locale;
 

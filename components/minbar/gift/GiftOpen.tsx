@@ -13,7 +13,7 @@ export default function GiftOpen({ locale, waiting, card, recipient, giver, mess
   locale: string; waiting: boolean; card: GiftCard; recipient: string; giver: string; message: string; giftName: string; amount: string | null; waqf: boolean; certificateUrl: string; projectUrl: string; giftUrl: string;
 }) {
   const t = useTranslations("giftPage");
-  const dir = locale === "ar" || locale === "ur" ? "rtl" : "ltr";
+  const dir = locale === "ar" ? "rtl" : "ltr";
   const [open, setOpen] = useState(false), [side, setSide] = useState<"front" | "back">("front");
   const head = card.headline || t(`occasions.${card.occasion}.head`);
   const button = { display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 52, padding: "0 20px", borderRadius: 16, font: "inherit", fontSize: 15.5, fontWeight: 800, textDecoration: "none", cursor: "pointer" } as const;

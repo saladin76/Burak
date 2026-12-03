@@ -31,17 +31,6 @@ const QURAN_ATTRIBUTION: Record<string, string> = {
   es: "Traducción de los significados del Corán  Complejo del Rey Fahd para la impresión del Sagrado Corán",
   id: "Terjemahan makna Al-Qur'an  Kompleks Raja Fahd untuk Pencetakan Mushaf Al-Qur'an",
   pt: "Tradução dos significados do Alcorão  Complexo do Rei Fahd para a Impressão do Alcorão Sagrado",
-  ur: "قرآن کریم کے معانی کا ترجمہ  شاہ فہد قرآن کریم پرنٹنگ کمپلیکس",
-  sq: "Përkthimi i kuptimeve të Kuranit  Kompleksi i Mbretit Fahd për Shtypjen e Kuranit Fisnik",
-  it: "Traduzione dei significati del Corano  Complesso di Re Fahd per la stampa del Nobile Corano",
-  nl: "Vertaling van de betekenissen van de Koran  Koning Fahd-complex voor het drukken van de Edele Koran",
-  sv: "Översättning av Koranens innebörd  Kung Fahd-komplexet för tryckning av den ädla Koranen",
-  no: "Oversettelse av Koranens betydninger  Kong Fahd-komplekset for trykking av den edle Koranen",
-  da: "Oversættelse af Koranens betydninger  Kong Fahd-komplekset for trykning af den ædle Koran",
-  ms: "Terjemahan makna Al-Qur'an  Kompleks Raja Fahd untuk Percetakan Mushaf Al-Qur'an",
-  ja: "クルアーンの意味の翻訳  聖クルアーン印刷のためのキング・ファハド・コンプレックス",
-  zh: "古兰经含义译文  法赫德国王古兰经印刷厂",
-  hi: "क़ुरआन के अर्थों का अनुवाद  किंग फ़हद पवित्र क़ुरआन मुद्रण परिसर",
 };
 
 export interface VerseBlock {

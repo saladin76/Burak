@@ -32,8 +32,10 @@ const numeric = (value: string) => value.normalize("NFKC")
   .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
   .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
 const plain = (value: string) => numeric(value).toLocaleLowerCase().replace(/\s+/g, " ").trim();
-const titleMax = (locale: string) => locale === "ja" || locale === "zh" ? 42 : 70;
-const descriptionMax = (locale: string) => locale === "ja" || locale === "zh" ? 90 : 160;
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const titleMax = (locale: string) => 70;
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const descriptionMax = (locale: string) => 160;
 const numbers = (value: string) => numeric(value).match(/\d+(?:[.,]\d+)?/g) || [];
 const absoluteClaims = /(?:\bguaranteed\b|\b100\s*%|\b#1\b|\bbest\s+in\s+the\s+world\b|مضمون(?:ة|ون)?|مئة\s*بالمئة|١٠٠\s*٪|100\s*%|الأفضل\s+في\s+العالم)/i;
 

@@ -247,7 +247,7 @@ function parseGift(value: unknown): CartGiftDetails | undefined {
  * stays a legacy fallback  "لا تخمين صامت أبدًا"  and that an unresolved item
  * is never silently deleted from someone's cart.
  *
- * @param resolveTitle Maps a display title in any of the 19 locales back to a
+ * @param resolveTitle Maps a display title in any supported locale back to a
  *                     project id. Supplied by the caller so this module has no
  *                     dependency on the projects data.
  */

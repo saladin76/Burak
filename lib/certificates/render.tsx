@@ -32,9 +32,9 @@ async function toMarkup(element: ReactElement): Promise<string> {
 }
 
 function page(lang: string, dir: "rtl" | "ltr", css: string, body: string, assetBase: string): string {
-  // Cairo/Amiri do not contain CJK or Devanagari glyphs. Request a script
-  // font only for those editions; the URL contains no donor/document data.
-  const scriptFonts: Record<string, { family: string; sample: string }> = { ja: { family: "Noto Sans JP", sample: "日本語" }, zh: { family: "Noto Sans SC", sample: "中文" }, hi: { family: "Noto Sans Devanagari", sample: "हिन्दी" } };
+  // Every supported locale is covered by Cairo/Amiri; `scriptFonts` stays as the
+  // hook for a future script that needs its own document font.
+  const scriptFonts: Record<string, { family: string; sample: string }> = {};
   const scriptFont = scriptFonts[lang];
   const scriptCss = scriptFont ? `:root{--font-cairo:Cairo,'${scriptFont.family}';--font-amiri:Amiri,'${scriptFont.family}'}body{font-family:var(--font-cairo),sans-serif}` : "";
   return `<!DOCTYPE html>

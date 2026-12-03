@@ -287,7 +287,6 @@ const DE_CORRECTIONS: CorrectionMap = {
   "QuickDonate.stat2": "Hilfsprojekt",
   "QuickDonate.stat3": "Jahre des Gebens",
   "QuickDonate.stat4": "Transparenzrate",
-  "Footer.aboutUsDesc1": "Ein gemeinnützig tätiger Solidaritätsverein, im Dienst seit 1961.",
   "Footer.description": SITE_CONFIG.description.de,
   "Footer.messageTitle": "Sende uns eine Nachricht",
   "Footer.messageDesc": "Hast du eine Frage oder einen Vorschlag? Kontaktiere uns, wir melden uns bald bei dir.",

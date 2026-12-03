@@ -14,28 +14,14 @@ const GREETINGS: Record<SupportedLocale, string> = {
   es: "Hola {{user.name}}:\n\nNos alegra poder atenderte y responder a tus preguntas sobre nuestros proyectos solidarios y nuestro trabajo al servicio de Jerusalén y sus habitantes.\n\n¿Cómo podemos ayudarte hoy? Responde a este mensaje y nuestro equipo te atenderá.",
   id: "Halo {{user.name}},\n\nKami senang dapat menjawab pertanyaan Anda tentang program amal kami serta upaya kami melayani Yerusalem dan masyarakatnya.\n\nApa yang dapat kami bantu hari ini? Balas pesan ini dan tim kami akan membantu Anda.",
   pt: "Olá {{user.name}},\n\nTemos todo o gosto em responder às suas perguntas sobre os nossos projetos solidários e o nosso trabalho ao serviço de Jerusalém e da sua população.\n\nComo podemos ajudar hoje? Responda a esta mensagem e a nossa equipa irá prestar-lhe apoio.",
-  ur: "السلام علیکم {{user.name}}،\n\nہمیں آپ سے رابطہ کرکے خوشی ہوئی۔ ہم اپنے فلاحی منصوبوں اور القدس اور اس کے باشندوں کی خدمت سے متعلق آپ کے سوالات کے جواب دینے کے لیے حاضر ہیں۔\n\nآج ہم آپ کی کیا مدد کر سکتے ہیں؟ اس پیغام کا جواب دیں، ہماری ٹیم آپ کی رہنمائی کرے گی۔",
-  sq: "Përshëndetje {{user.name}},\n\nMe kënaqësi u përgjigjemi pyetjeve tuaja për projektet tona bamirëse dhe punën tonë në shërbim të Jerusalemit dhe banorëve të tij.\n\nSi mund t’ju ndihmojmë sot? Përgjigjuni këtij mesazhi dhe ekipi ynë do t’ju ndihmojë.",
-  it: "Buongiorno {{user.name}},\n\nSiamo lieti di rispondere alle sue domande sui nostri progetti solidali e sul nostro impegno al servizio di Gerusalemme e dei suoi abitanti.\n\nCome possiamo aiutarla oggi? Risponda a questo messaggio e il nostro team la assisterà.",
-  nl: "Hallo {{user.name}},\n\nWe beantwoorden graag uw vragen over onze liefdadigheidsprojecten en ons werk voor Jeruzalem en zijn inwoners.\n\nHoe kunnen we u vandaag helpen? Beantwoord dit bericht en ons team helpt u verder.",
-  sv: "Hej {{user.name}},\n\nVi svarar gärna på dina frågor om våra välgörenhetsprojekt och vårt arbete för Jerusalem och dess invånare.\n\nHur kan vi hjälpa dig idag? Svara på det här meddelandet så hjälper vårt team dig vidare.",
-  no: "Hei {{user.name}},\n\nVi svarer gjerne på spørsmålene dine om veldedighetsprosjektene våre og arbeidet vårt for Jerusalem og innbyggerne der.\n\nHvordan kan vi hjelpe deg i dag? Svar på denne meldingen, så hjelper teamet vårt deg videre.",
-  da: "Hej {{user.name}},\n\nVi besvarer gerne dine spørgsmål om vores velgørenhedsprojekter og vores arbejde for Jerusalem og byens indbyggere.\n\nHvordan kan vi hjælpe dig i dag? Svar på denne besked, så hjælper vores team dig videre.",
-  ms: "Salam {{user.name}},\n\nKami berbesar hati untuk menjawab pertanyaan anda tentang projek kebajikan kami serta usaha kami berkhidmat untuk Baitulmaqdis dan penduduknya.\n\nBagaimanakah kami boleh membantu anda hari ini? Balas mesej ini dan pasukan kami akan membantu anda.",
-  ja: "{{user.name}}様、こんにちは。\n\n私たちの慈善事業や、エルサレムとその住民を支援する活動について、ご質問にお答えいたします。\n\n本日はどのようなご用件でしょうか。このメッセージにご返信いただければ、担当チームがご案内いたします。",
-  zh: "{{user.name}}，您好！\n\n我们很高兴为您解答有关慈善项目以及服务耶路撒冷及其居民的工作的问题。\n\n今天有什么可以帮助您的吗？请回复此消息，我们的团队会为您提供协助。",
-  hi: "नमस्ते {{user.name}},\n\nहम अपनी परोपकारी परियोजनाओं और यरूशलेम तथा वहाँ के लोगों की सेवा से जुड़े आपके सवालों के जवाब देने के लिए उपलब्ध हैं।\n\nआज हम आपकी क्या मदद कर सकते हैं? इस संदेश का जवाब दें, हमारी टीम आपका मार्गदर्शन करेगी।",
 };
 
 export function greetingTemplateDraft(legacy = false) {
   const translations = Object.fromEntries(SUPPORTED_LOCALES.map(locale => {
     const copy = whatsappUnsubscribeCopy(locale);
-    const body = !legacy && locale === "ja" ? GREETINGS.ja.replace("{{user.name}}様、こんにちは。", "こんにちは、{{user.name}}様。")
-      : !legacy && locale === "zh" ? GREETINGS.zh.replace("{{user.name}}，您好！", "您好，{{user.name}}！") : GREETINGS[locale];
+    const body = GREETINGS[locale];
     return [locale, { body: `${body}\n\n${RECEIPT_BRANDS[locale]}`, footerText: copy.footer, buttons: [{ type: "QUICK_REPLY", text: copy.button }] }];
   })) as Record<SupportedLocale, { body: string; footerText: string; buttons: { type: string; text: string }[] }>;
-  // Keep the existing provider family: its other 17 languages are already approved.
-  // Setup may correct these two locales only while neither has entered Meta's lifecycle.
   const hash = legacy ? createHash("sha256").update(JSON.stringify(translations)).digest("hex").slice(0, 12) : "7be4a780e508";
   return { name: `mia_greeting_${hash}`, ...translations.ar, translations };
 }

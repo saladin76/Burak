@@ -30,11 +30,15 @@ This document is an **inventory only**. No code has been changed. Items marked *
 - Minber content removed: Minber's director stamp and seals (certificates now use the Burak mark; the receipt keeps a blank space for a hand stamp), Minber's Google-Drive photos (now Burak photos from the design), Minber conference videos, intro film, Zad partner logo, sheikh portraits, Minber seed data (`prisma/seed/`), Minber blog covers, legacy redirects, Minber docs and scripts, `handoff-certificates/`, the Albaraka `.docx`, and `DEPLOYED_VS_DESIGN_AUDIT.md`.
 - Translation JSON (19 locales) rebranded to the Burak name and description.
 
+### Step 2: languages (done)
+- Exactly 8 locales (D3): `lib/locales.ts` → `["ar", "en", "fr", "tr", "id", "pt", "es", "de"]`. Arabic is the default and the only RTL locale. Routing, the proxy, hreflang, the sitemap and country-to-locale all derive from it.
+- Removed ur, sq, it, nl, sv, no, da, ms, ja, zh, hi everywhere: message and profile-card files, per-locale maps (receipts, certificates, emails, WhatsApp templates, cadence, concierge, content-localization), dashboard language pickers, CJK/Devanagari fonts (`public/fonts/locales`, `lib/locale-fonts.ts`, `styles/minbar/locale-fonts.css`), and Urdu RTL checks.
+- Shell text (navigation, buttons, footer) taken from the design for ar/en/fr/tr/id/de. es/pt for the same strings, plus about 560 untranslated strings each in es/pt/id, were translated. All of it is listed in [TRANSLATIONS_TO_REVIEW.md](TRANSLATIONS_TO_REVIEW.md).
+
 ### New QUESTIONs from step 1
 - Licence/registry number and tax number for receipts: not in the design (`SITE_CONTACT.licenseNumber`/`taxNumber` are empty, so they are hidden).
 - Homepage intro film: no Burak video id (`SITE_CONFIG.introVideo` is empty, so the hero shows the Al-Aqsa photo).
 - The dashboard "Reports" section remains, but its public page was deleted (the design's `/reports` will replace it).
-- Locale reduction (19 → 8, D3) is not done yet. Non-brand locales fall back to English brand copy.
 
 ---
 

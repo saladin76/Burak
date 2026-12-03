@@ -34,7 +34,7 @@ const DISPLAY_MAX_MS = 5000;
 export default function LiveDonationsGlass() {
   const t = useTranslations("LiveDonationsTicker");
   const locale = useLocale();
-  const isRTL = locale === "ar" || locale === "ur";
+  const isRTL = locale === "ar";
   const { convertToCurrency } = useCurrency();
   const [config, setConfig] = useState<TickerConfig | null>(null);
   const [categories, setCategories] = useState<string[]>([]);

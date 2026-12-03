@@ -195,17 +195,6 @@ const LANGUAGE_WORDS: Array<[RegExp, string]> = [
   [/إسباني|اسباني|الإسبانية|spanish|español|espanol|ispanyolca|espagnol|spanisch/i, "es"],
   [/إندونيسي|اندونيسي|الإندونيسية|indonesian|bahasa\s*indonesia|endonezce|indonésien/i, "id"],
   [/برتغالي|البرتغالية|portuguese|português|portugues|portekizce|portugais/i, "pt"],
-  [/أردو|اردو|الأردية|urdu|urduca/i, "ur"],
-  [/ألباني|الباني|الألبانية|albanian|shqip|arnavutça|albanais/i, "sq"],
-  [/إيطالي|ايطالي|الإيطالية|italian|italiano|italyanca|italien/i, "it"],
-  [/هولندي|الهولندية|dutch|nederlands|hollandaca|néerlandais/i, "nl"],
-  [/سويدي|السويدية|swedish|svenska|isveççe|suédois/i, "sv"],
-  [/نرويجي|النرويجية|norwegian|norsk|norveççe|norvégien/i, "no"],
-  [/دنماركي|الدنماركية|danish|dansk|danca|danois/i, "da"],
-  [/ماليزي|الماليزية|malay\b|bahasa\s*melayu|malayca|malais/i, "ms"],
-  [/ياباني|اليابانية|japanese|日本語|japonca|japonais/i, "ja"],
-  [/صيني|الصينية|chinese|中文|çince|chinois/i, "zh"],
-  [/هندي|الهندية|hindi|हिन्दी|hintçe/i, "hi"],
 ];
 
 const CURRENCY_NAMES: Array<[RegExp, string]> = [

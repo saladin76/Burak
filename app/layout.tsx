@@ -78,7 +78,7 @@ export const metadata: Metadata = {
      browser's automatic `/favicon.ico` request from falling through to the
      `[locale]` segment. `icons` is left unset so Next uses it. */
 
-  /* All 19 locales, from the same helper every page uses  this list was eight. */
+  /* Every supported locale, from the same helper every page uses. */
   alternates: buildHreflang("/", "ar"),
 
   openGraph: {

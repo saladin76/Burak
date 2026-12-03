@@ -52,7 +52,7 @@ export function SeoWorkspace({
       values.seoTitle || values.metaTitle || values.title || values.name || "",
     description = values.seoDescription || values.metaDescription || "";
   const publishedDescription = clipSeoDescription(description, locale);
-  const descriptionLimit = locale === "ja" || locale === "zh" ? 90 : 160;
+  const descriptionLimit = 160;
   const writeFaq = (next: Faq[]) =>
     onChange("faqContent", JSON.stringify(next));
   const issues = reviewSeoDraft({ locale, contentTitle: values.title || values.name, seoTitle: title, metaDescription: description, seoKeyword: values.seoKeyword, ogTitle: values.ogTitle, ogDescription: values.ogDescription, ogImage: values.ogImage, imageAlt: values.imageAlt, seoNoIndex: values.seoNoIndex, faqContent: values.faqContent });

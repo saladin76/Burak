@@ -65,7 +65,7 @@ export function localizationQualityIssues(
   if (missing.length)
     issues.push({ field, code: "PROTECTED_VALUE_CHANGED", message: `قيم محمية مفقودة أو متغيرة: ${missing.slice(0, 3).join(", ")}` });
 
-  if (locale !== "ar" && locale !== "ur" && hasUnexpectedArabicProse(sourceText, targetText))
+  if (locale !== "ar" && hasUnexpectedArabicProse(sourceText, targetText))
     issues.push({ field, code: "SOURCE_LEAK", message: "بقي نص عربي غير مترجم في هذه اللغة." });
 
   return issues;

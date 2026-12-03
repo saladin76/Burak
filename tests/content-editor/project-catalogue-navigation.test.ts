@@ -37,7 +37,7 @@ test("all 19 languages have their own labels and page links retain that locale a
     for (const entry of result) {
       assert.ok(entry.name?.trim(), `${locale}: ${entry.key}`);
       if (entry.href) assert.ok(entry.href.startsWith(`/${locale}/`), `${locale}: ${entry.href}`);
-      if (locale !== "ar" && locale !== "ur") assert.doesNotMatch(entry.name, /[\u0600-\u06ff]/);
+      if (locale !== "ar") assert.doesNotMatch(entry.name, /[\u0600-\u06ff]/);
     }
     if (locale === "tr") assert.equal(result.find(row => row.key === "page:restoration")!.href, "/tr/bagislar/kudus-eski-sehrinde-restorasyon-projeleri");
     if (locale === "en") assert.equal(result.find(row => row.key === "page:restoration")!.href, "/en/bagislar/restoration-projects-in-the-old-city-of-jerusalem");

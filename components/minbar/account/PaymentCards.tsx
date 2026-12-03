@@ -34,7 +34,7 @@ export default function PaymentCards({ locale }: { locale: string }) {
   }
   const orderedCards = [...cards].sort((a, b) => Number(b.isDefault) - Number(a.isDefault));
   const field = "min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base disabled:opacity-60";
-  return <section dir={["ar", "ur"].includes(locale) ? "rtl" : "ltr"} className="min-w-0 space-y-5" data-private="" data-clarity-mask="True" data-hj-suppress="">
+  return <section dir={locale === "ar" ? "rtl" : "ltr"} className="min-w-0 space-y-5" data-private="" data-clarity-mask="True" data-hj-suppress="">
     <header className="flex flex-wrap items-center justify-between gap-3">
       <div className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700"><CreditCard size={18} />{cp("cardsTitle")}<span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs tabular-nums">{loading ? "…" : cards.length}</span></div>
       <button type="button" disabled={busy || loading} onClick={() => void load()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"><RefreshCw size={15} className={loading ? "animate-spin" : ""} />{cp("refresh")}</button>
