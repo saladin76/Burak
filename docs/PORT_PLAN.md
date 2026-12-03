@@ -1,0 +1,101 @@
+# PORT PLAN: Burak design → Burak app
+
+Source of truth: `../Burak-design` (read-only). Decisions and history: [BASE_PLAN.md](BASE_PLAN.md).
+
+## Rule
+- **Every page in the design must exist in this app**, with the design's exact layout, sections, text and images.
+- **Minber code supplies only the function and data behind a page:** campaigns, cart, payments, news, receipts, certificates, accounts and so on. Never ship a rebranded Minber page in place of a design page.
+- **Brand pages are built only from the design:** home, about, quds, lamps, teachers-day, volunteer, monthly.
+- **Conversion rules** (see CLAUDE.md):
+  - Tailwind 4 becomes Tailwind 3.
+  - The design's `lib/dict` text moves to next-intl messages in all 8 locales.
+  - The design's hardcoded `lib/data.ts` content moves to DB, CMS or dashboard data through the existing systems.
+  - The design's `localStorage` orders (`lib/orders.ts`) are replaced by real donations.
+
+## Page count check
+- `find ../Burak-design/app -name page.tsx` → **21 files**. The table below has **21 rows**, one per file, so all of them are covered.
+- Your list also had 21 entries and matches the design exactly. **No design page was missing from it.**
+- The design has four more route-level files that are not `page.tsx`. They are listed in the second table:
+  - `[lang]/not-found.tsx`
+  - `[lang]/layout.tsx` (the site shell)
+  - `robots.ts`
+  - `sitemap.ts`
+- Detail pages in the design are generated from `lib/data.ts`:
+  - `projects/[slug]`: 28 projects. Kind `zakat` redirects to `/zakat?region=…`, and `qanadeel-al-aqsa` links to `/lamps`. Some design slugs are broken copies of old URLs (`httpsexamplecomgaza-wells-project`, `httpsburakdernegiorggazze-cadir`, `httpsburakdernegiorgev-onarim`).
+  - `news/[slug]`: 4 news items.
+  - `quds/[id]`: 8 landmarks (dome-of-the-rock, dome-of-the-chain, qibli-mosque, marwani, bab-al-rahma, buraq-wall, bab-al-asbat, learning-benches).
+
+Status values:
+- **TODO-NEW**: no Minber page or feature; build from the design.
+- **TODO-PORT**: build the page from the design and wire it to the listed Minber feature. The existing Minber page is replaced, not restyled.
+
+All routes are under `app/[locale]/`. "Current Minber route" is what exists today and will be replaced or redirected.
+
+## Design pages (21)
+
+| # | Design page | New route in this app | Current Minber route | Minber feature behind it (or NEW) | Status |
+|---|---|---|---|---|---|
+| 1 | `[lang]/page.tsx` (home) | `/` | `/` (`components/minbar/home/*`) | Campaigns/projects (`ProjectsExplorer`, `ProjectCover`), quick donate + cart (`QuickDonate`), stories (`StoriesBar` ← dashboard `stories`), lamps teaser, impact stats, Jerusalem clock, Know-Quds block, homepage layout settings. Stats/pillars currently hardcoded in the design → QUESTION: dashboard-editable? | TODO-PORT |
+| 2 | `[lang]/projects/page.tsx` | `/projects` | `/bagislar` | Campaigns + categories + super-categories (`lib/minbar/projects.ts`, filters by region/kind) | TODO-PORT |
+| 3 | `[lang]/projects/[slug]/page.tsx` | `/projects/[slug]` | `/bagislar/[slug]` | Campaign detail: progress/goal, quick donate, monthly toggle, gift, bank transfer, related projects. Design redirects `zakat` kind and `qanadeel-al-aqsa` → keep that rule. QUESTION: map design `Region`/`Kind` to Minber categories | TODO-PORT |
+| 4 | `[lang]/zakat/page.tsx` | `/zakat` (+ `?region=quds\|gaza`) | `/zakat-calculator` | Zakat calculator + zakat campaigns/categories (`pageTemplate: "zakat"`), region giving (`RegionGive`) → cart, FAQ (dashboard `faqs`) | TODO-PORT |
+| 5 | `[lang]/monthly/page.tsx` | `/monthly` | `/recurring-donation` | Recurring donations (Albaraka scheduler / Stripe), `RegionGive` monthly, FAQ | TODO-PORT |
+| 6 | `[lang]/lamps/page.tsx` | `/lamps` | — | **NEW** brand campaign page on top of: campaign `qanadeel-al-aqsa` (price $10/lamp, goal 1,000,000 lamps, lamps-lit counter), cart line with a lamp dedication, certificate. QUESTION: dedication storage (gift/certificate system?) and the live "lamps lit" counter source | TODO-NEW |
+| 7 | `[lang]/quds/page.tsx` | `/quds` | — (Minber `al-aqsa-mosque` / `al-quds-and-the-old-city` were deleted) | **NEW** brand page: interactive Aqsa map, Dome of the Rock, landmarks, Quds library (books/videos/map links), related projects from campaigns. QUESTION: static design content (messages) or CMS? | TODO-NEW |
+| 8 | `[lang]/quds/[id]/page.tsx` | `/quds/[id]` (8 landmarks) | — | **NEW**: landmark detail + map + related projects. QUESTION: where the 8 landmarks live (messages vs a new CMS model) | TODO-NEW |
+| 9 | `[lang]/teachers-day/page.tsx` | `/teachers-day` | `/gift` (gift-a-donation) | **NEW** brand page; function from the gift system (gift orders, gift card, gift certificate, recipient email/WhatsApp delivery) with a `teacher` dedication (teacher, subject, student, message). QUESTION: model the dedication in `gift`, or add a field to donation items | TODO-NEW |
+| 10 | `[lang]/volunteer/page.tsx` | `/volunteer` | `/volunteer` | Messages API (`POST /api/messages`, subject `VOLUNTEERING`) → dashboard inbox. Design form (`VolunteerForm`, 258 lines, multi-step) replaces the Minber form; check its fields fit the message payload | TODO-PORT |
+| 11 | `[lang]/news/page.tsx` | `/news` | `/news` (+ `/blog`) | Posts/blog CMS (`lib/minbar/posts.ts`, category `news`) | TODO-PORT |
+| 12 | `[lang]/news/[slug]/page.tsx` | `/news/[slug]` | `/blog/[postId]` | Post detail + related projects. QUESTION: one `/news/[slug]` for all posts, or keep `/blog` for articles (see unmapped table) | TODO-PORT |
+| 13 | `[lang]/media/page.tsx` | `/media` | `/video-programmes` (partial) | Videos (dashboard `videos`, YouTube) + photo slider (site gallery, dashboard `gallery`) + YouTube channel link | TODO-PORT |
+| 14 | `[lang]/reports/page.tsx` | `/reports` | — (Minber `achievements-and-reports` was deleted) | Reports CMS (`app/api/reports`, dashboard `reports`) + impact figures by region/kind. QUESTION: figures from donations data or entered in the dashboard | TODO-PORT |
+| 15 | `[lang]/documents/page.tsx` | `/documents` (`?donation=…&t=…`, noindex) | `/receipt/[donationId]`, `/certificates/thanks/[donationId]`, `/certificates/waqf/[certificateId]` | Receipts + certificates (thanks, gift, lamp, teacher) rendered from a real donation with its access token instead of the design's `localStorage` order. Tabs: receipt / certificate | TODO-PORT |
+| 16 | `[lang]/about/page.tsx` | `/about` | `/about-us` was deleted | **NEW** brand page from the design (story, vision, goals, intro video). Org text from `SITE_CONFIG` + messages | TODO-NEW |
+| 17 | `[lang]/contact/page.tsx` | `/contact` | `/contact-us` | Contact form → `POST /api/messages` → dashboard inbox; bank accounts (`BankAccounts` ← dashboard `bank-accounts`); phones/WhatsApp/email from `SITE_CONFIG.contact` | TODO-PORT |
+| 18 | `[lang]/cart/page.tsx` | `/cart` | `/cart` | Cart (`lib/minbar/cart.ts`), team support, upsells (cart settings), "repeat last donation" (from the donor's last real donation, not `localStorage`) | TODO-PORT |
+| 19 | `[lang]/checkout/page.tsx` | `/checkout` | `/checkout` | Checkout + payments (Albaraka, PayFor, Stripe; bank transfer), monthly, gift option, donor details, sign-in | TODO-PORT |
+| 20 | `[lang]/thank-you/page.tsx` | `/thank-you/[donationId]` | `/success/[id]` (+ payment-state pages) | Verified success page (only after confirmed payment), receipt/certificate links, share/WhatsApp. Gateways redirect to `/success/{id}` today → QUESTION: move gateway return URLs to `/thank-you/{id}` or keep `/success` as an alias | TODO-PORT |
+| 21 | `[lang]/account/page.tsx` | `/account` | `/account` (+ `/profile`) | Donor account: donation history, recurring plans, saved cards, documents (auth, `components/minbar/account/*`) | TODO-PORT |
+
+## Other route-level files in the design
+
+| Design file | New file in this app | Minber feature behind it (or NEW) | Status |
+|---|---|---|---|
+| `[lang]/not-found.tsx` | `app/[locale]/not-found.tsx` | Next.js not-found | TODO-PORT |
+| `[lang]/layout.tsx` (Header, Footer, `MobileDonateBar`, `GivingAssistant`, `CurrencySwitcher`, `LangSwitcher`, WhatsApp) | `app/[locale]/layout.tsx`, `components/minbar/shell/*` | Shell already partly rebranded in step 1 → must match the design exactly. `GivingAssistant` ← AI concierge, currency ← exchange rates | TODO-PORT |
+| `robots.ts` | `app/robots.ts` | Existing SEO (`lib/seo.ts`, `SITE_INDEXING`) | TODO-PORT |
+| `sitemap.ts` | `app/sitemap.ts` / `lib/sitemap.ts` | Existing multi-locale sitemap; must list the 21 design routes | TODO-PORT |
+
+## App routes with no design page
+
+Every one of these is a Minber route; the design has nothing for it. Each needs a decision.
+
+| Current route | What it is | Proposal |
+|---|---|---|
+| `/success/[id]`, `/payment-processing`, `/payment-pending`, `/payment-pending/[id]`, `/payment-failed`, `/payment-cancelled`, `/donation-failed` | Gateway return and payment-state pages | Keep the function. Restyle them with the design's `PageHero` + `CheckoutSteps` language. QUESTION: fold them into `/thank-you` |
+| `/bank-transfer`, `/bank-accounts` | Bank-transfer donation + receipt upload, IBAN list | Keep. The design shows them as `BankTransferBox` in checkout and `BankAccounts` in contact. QUESTION: keep a standalone page |
+| `/receipt/[donationId]`, `/certificates/*` | Printable documents | Replaced by `/documents`. Keep the old URLs as redirects (emails already link to them) |
+| `/blog`, `/blog/[postId]`, `/blog/category/[categoryId]` | Articles | QUESTION: merge into `/news` or keep |
+| `/campaigns`, `/campaign/[id]`, `/category/[id]` | Legacy project routes | Redirect to `/projects` / `/projects/[slug]` |
+| `/gift`, `/gift/open/[kind]/[id]` | Gift a donation + recipient view | QUESTION: keep as a generic gift flow besides `/teachers-day` |
+| `/msharya-alqds-alwqfy` | Waqf (Minber copy and figures) | QUESTION (BASE_PLAN): not in the design |
+| `/ramadan` | Ramadan scheduled giving | QUESTION: not in the design |
+| `/courses`, `/publications`, `/video-programmes` | Minber content sections | QUESTION. `/media` covers videos; drop or keep the rest |
+| `/zakat-calculator` | Zakat calculator | Replaced by `/zakat`, with a redirect |
+| `/recurring-donation` | Recurring page | Replaced by `/monthly`, with a redirect |
+| `/contact-us`, `/bagislar`, `/bagislar/[slug]` | Minber slugs | Replaced by `/contact`, `/projects`, `/projects/[slug]`. QUESTION: are 301 redirects needed (no Burak traffic on these yet)? |
+| `/search` | Site search | QUESTION: not in the design |
+| `/profile`, `/auth/*` | Profile and sign-in | Keep (needed by `/account` and checkout). Restyle to the design |
+| `/privacy`, `/terms`, `/cookie-policy`, `/donation-policy`, `/accessibility` | Legal pages | Keep (required). The design has no legal pages, so use its `PageHero` + text layout. QUESTION: Burak's legal text |
+| `/maintenance`, `/error` | System pages | Keep. Restyle |
+
+## QUESTIONS (summary)
+1. **URL scheme:** this plan uses the design's slugs (`/projects`, `/about`, `/contact`, `/monthly`, `/zakat`). Are 301s needed from the Minber slugs, or from Burak's current live URLs on burakdernegi.org?
+2. **Design data:** projects, news, landmarks and stats are hardcoded in `lib/data.ts`. Seed them into the campaigns/posts CMS, or keep some (landmarks, Quds library) as static message content?
+3. **Region and kind:** how the design's `region` (quds/gaza/palestine) and `kind` (aqsa, winter, food…) map to Minber categories and super-categories.
+4. **Lamps:** where the lamp count and dedication are stored, and where the "lamps lit" counter comes from.
+5. **Teachers day:** whether the teacher dedication lives in the gift system or as a new field.
+6. **Thank-you and documents:** whether to move gateway returns to `/thank-you/[id]` and the receipt/certificate links to `/documents`, with redirects from the old URLs.
+7. **Reports page:** whether its figures come from donation data or from the dashboard.
+8. Which of the unmapped Minber routes stay: waqf, ramadan, gift, courses, publications, video programmes, blog, search.
+9. **Broken project slugs:** fix the 3 design slugs that are copies of old URLs (`https…`) when seeding.
