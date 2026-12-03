@@ -32,7 +32,7 @@ export default function SignIn() {
           <h2 className="text-2xl font-extrabold mb-4 uppercase tracking-wide">{t('headline')}</h2>
           <p className="text-white/75 text-sm leading-relaxed mb-8">{t('sub')}</p>
           <Link
-            href="/bagislar"
+            href="/projects"
             className="shape-button inline-flex items-center gap-2 bg-burgundy hover:bg-burgundyDark text-white font-bold px-6 py-3 transition-colors"
           >
             <Heart className="w-4 h-4" />
@@ -68,7 +68,7 @@ export default function SignIn() {
               </button> */}
             </div>
 
-            <Link href="/bagislar" className="mt-6 flex items-center justify-center gap-2 text-sm font-semibold text-burgundy hover:underline lg:hidden"><Heart className="h-4 w-4" />{t('donateNow')}</Link>
+            <Link href="/projects" className="mt-6 flex items-center justify-center gap-2 text-sm font-semibold text-burgundy hover:underline lg:hidden"><Heart className="h-4 w-4" />{t('donateNow')}</Link>
 
             {/* <p className="mt-6 text-center text-sm text-gray-500">
               {t('noAccount')}{" "}

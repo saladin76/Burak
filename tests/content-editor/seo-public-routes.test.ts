@@ -64,7 +64,7 @@ test("OpenGraph alternateLocale is limited to actual translated editions", () =>
 test("duplicate locale path redirects once and preserves locale selection", () => {
   for (const locale of SUPPORTED_LOCALES) {
     const nested = `/${locale}/en/fr/المشاريع/x`;
-    assert.equal(redirectLegacyPath(nested), `/${locale}/bagislar/x`);
+    assert.equal(redirectLegacyPath(nested), `/${locale}/projects/x`);
     const url = `/${locale}/en/blog/article`;
     const destination = redirectLegacyPath(url);
     assert.equal(destination, `/${locale}/blog/article`);
@@ -75,13 +75,13 @@ test("duplicate locale path redirects once and preserves locale selection", () =
 test("legacy public 301 destinations do not loop and ad tracking survives", () => {
   const old = "/ar/المشاريع/القدس";
   const redirected = redirectLegacyPath(old);
-  assert.equal(redirected, "/ar/bagislar/القدس");
+  assert.equal(redirected, "/ar/projects/القدس");
   assert.equal(redirectLegacyPath(redirected!), null);
   const url = withIncomingQuery(redirected!, {
     utm_campaign: "aid", gclid: ["one", "two"], ignored: undefined,
   });
   const parsed = new URL(url, SITE_URL);
-  assert.equal(parsed.pathname, "/ar/bagislar/%D8%A7%D9%84%D9%82%D8%AF%D8%B3");
+  assert.equal(parsed.pathname, "/ar/projects/%D8%A7%D9%84%D9%82%D8%AF%D8%B3");
   assert.equal(parsed.searchParams.get("utm_campaign"), "aid");
   assert.deepEqual(parsed.searchParams.getAll("gclid"), ["one", "two"]);
 });

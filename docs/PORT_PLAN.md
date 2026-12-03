@@ -26,6 +26,7 @@ Source of truth: `../Burak-design` (read-only). Decisions and history: [BASE_PLA
   - `quds/[id]`: 8 landmarks (dome-of-the-rock, dome-of-the-chain, qibli-mosque, marwani, bab-al-rahma, buraq-wall, bab-al-asbat, learning-benches).
 
 Status values:
+- **DONE**: built from the design on live data.
 - **TODO-NEW**: no Minber page or feature; build from the design.
 - **TODO-PORT**: build the page from the design and wire it to the listed Minber feature. The existing Minber page is replaced, not restyled.
 
@@ -36,10 +37,10 @@ All routes are under `app/[locale]/`. "Current Minber route" is what exists toda
 | # | Design page | New route in this app | Current Minber route | Minber feature behind it (or NEW) | Status |
 |---|---|---|---|---|---|
 | 1 | `[lang]/page.tsx` (home) | `/` | `/` (`components/minbar/home/*`) | Campaigns/projects (`ProjectsExplorer`, `ProjectCover`), quick donate + cart (`QuickDonate`), stories (`StoriesBar` ← dashboard `stories`), lamps teaser, impact stats, Jerusalem clock, Know-Quds block, homepage layout settings. Stats/pillars currently hardcoded in the design → QUESTION: dashboard-editable? | TODO-PORT |
-| 2 | `[lang]/projects/page.tsx` | `/projects` | `/bagislar` | Campaigns + categories + super-categories (`lib/minbar/projects.ts`, filters by region/kind) | TODO-PORT |
-| 3 | `[lang]/projects/[slug]/page.tsx` | `/projects/[slug]` | `/bagislar/[slug]` | Campaign detail: progress/goal, quick donate, monthly toggle, gift, bank transfer, related projects. Design redirects `zakat` kind and `qanadeel-al-aqsa` → keep that rule. QUESTION: map design `Region`/`Kind` to Minber categories | TODO-PORT |
-| 4 | `[lang]/zakat/page.tsx` | `/zakat` (+ `?region=quds\|gaza`) | `/zakat-calculator` | Zakat calculator + zakat campaigns/categories (`pageTemplate: "zakat"`), region giving (`RegionGive`) → cart, FAQ (dashboard `faqs`) | TODO-PORT |
-| 5 | `[lang]/monthly/page.tsx` | `/monthly` | `/recurring-donation` | Recurring donations (Albaraka scheduler / Stripe), `RegionGive` monthly, FAQ | TODO-PORT |
+| 2 | `[lang]/projects/page.tsx` | `/projects` | `/bagislar` | Campaigns + categories + super-categories (`lib/minbar/projects.ts`, filters by region/kind) | DONE |
+| 3 | `[lang]/projects/[slug]/page.tsx` | `/projects/[slug]` | `/bagislar/[slug]` | Campaign detail: progress/goal, quick donate, monthly toggle, gift, bank transfer, related projects. Design redirects `zakat` kind and `qanadeel-al-aqsa` → keep that rule. QUESTION: map design `Region`/`Kind` to Minber categories | DONE |
+| 4 | `[lang]/zakat/page.tsx` | `/zakat` (+ `?region=quds\|gaza`) | `/zakat-calculator` | Zakat calculator + zakat campaigns/categories (`pageTemplate: "zakat"`), region giving (`RegionGive`) → cart, FAQ (dashboard `faqs`) | DONE |
+| 5 | `[lang]/monthly/page.tsx` | `/monthly` | `/recurring-donation` | Recurring donations (Albaraka scheduler / Stripe), `RegionGive` monthly, FAQ | DONE |
 | 6 | `[lang]/lamps/page.tsx` | `/lamps` | — | **NEW** brand campaign page on top of: campaign `qanadeel-al-aqsa` (price $10/lamp, goal 1,000,000 lamps, lamps-lit counter), cart line with a lamp dedication, certificate. QUESTION: dedication storage (gift/certificate system?) and the live "lamps lit" counter source | TODO-NEW |
 | 7 | `[lang]/quds/page.tsx` | `/quds` | — (Minber `al-aqsa-mosque` / `al-quds-and-the-old-city` were deleted) | **NEW** brand page: interactive Aqsa map, Dome of the Rock, landmarks, Quds library (books/videos/map links), related projects from campaigns. QUESTION: static design content (messages) or CMS? | TODO-NEW |
 | 8 | `[lang]/quds/[id]/page.tsx` | `/quds/[id]` (8 landmarks) | — | **NEW**: landmark detail + map + related projects. QUESTION: where the 8 landmarks live (messages vs a new CMS model) | TODO-NEW |
@@ -101,10 +102,11 @@ The owner asked to apply the recommended option for every QUESTION. These answer
    - The Quds library uses the existing booklets (books) and videos systems.
    - Homepage stats and pillars go in homepage settings so the dashboard can edit them.
    - Fixed brand copy (headings, about story, page intros) goes in next-intl messages in all 8 locales.
-3. **Region and kind:**
-   - Design `region` (quds/gaza/palestine) maps to super-categories.
-   - Design `kind` (aqsa, winter, food, water, zakat…) maps to categories.
-   - Both are created by the seed script.
+3. **Region and kind** (revised while porting the projects pages): the CMS already names these through categories, the identities its catalogue navigation matches, so no super-categories are needed.
+   - Design `region` comes from the campaign's region category: `region-al-quds`/`region-al-aqsa` → quds; `region-gaza`/`region-palestine` → gaza.
+   - Design `kind` comes from a cause category whose slug names it (`type-food`, `food`…); its label is the category's name.
+   - Zakat campaigns are the ones in the category bound to the zakat page template.
+   - Logic: `lib/minbar/brand-projects.ts`. The seed script must create these categories.
 4. **Lamps:**
    - The `qanadeel-al-aqsa` campaign has a $10 unit price, and one lamp is one unit (item quantity).
    - The dedication (name and message) is stored with the existing gift fields on the donation item.
@@ -137,3 +139,20 @@ The owner asked to apply the recommended option for every QUESTION. These answer
    - `httpsexamplecomgaza-wells-project` → `gaza-wells-project`;
    - `httpsburakdernegiorggazze-cadir` → `gazze-cadir`;
    - `httpsburakdernegiorgev-onarim` → `ev-onarim`.
+
+## Port log
+
+### 2026-12-03: projects, project detail, zakat, monthly (rows 2–5)
+- **Routes:** `/projects`, `/projects/[slug]`, `/zakat` and `/monthly` replace `/bagislar`, `/zakat-calculator` and `/recurring-donation`. The old slugs 301 through `LEGACY_SLUGS`.
+- **Data:** cards, explorer, quick donate and region giving read live campaigns through `lib/minbar/brand-projects.ts`.
+  - Donors: paid donation items.
+  - "Urgent": an active urgent banner points at the campaign.
+  - "Featured": the campaign has a dashboard priority.
+  - "Regular giving": the campaign recommends monthly.
+  - Amounts, share campaigns, the minimum gift and the basket row use the existing hooks.
+- **FAQs:** zakat and monthly FAQs are dashboard FAQs with page `zakat` / `monthly`. The section hides when there are none.
+- **Monthly duration:** recurring plans have no fixed length in this app, so the design's 3–12 month picker is not offered. The donor picks the charge day; the summary shows a year of giving. The strings that promised a duration were reworded in all 8 locales.
+- **Kept beyond the design:** the project page keeps campaign updates (`#updates`), because update emails link to them. Programme (super-category) pages still render at `/projects/[slug]` with the Minber layout.
+- **Follow-ups:**
+  - The dashboard's public-page preview (`PublicPagePreview.tsx`) still renders the old Minber components for these pages.
+  - The project page no longer shows donor comments or the photo gallery, which the design does not have.

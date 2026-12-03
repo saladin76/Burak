@@ -3404,5 +3404,218 @@
     },
     "language": "Dil",
     "currency": "Para birimi"
+  },
+  "Brand": {
+    "common": {
+      "home": "Anasayfa",
+      "of": "/",
+      "donors": "bağışçı",
+      "reached": "Hedefin %{p}'i tamamlandı",
+      "progress": "Tamamlanma oranı",
+      "regular": "Düzenli bağış",
+      "urgent": "Acil",
+      "once": "Tek seferlik",
+      "monthly": "Aylık",
+      "donateNow": "Bağış Yap"
+    },
+    "projectsPage": {
+      "title": "Projelerimiz",
+      "kicker": "Gönlünüze dokunana bağış yapın",
+      "text": "Kudüs, Aksa ve Gazze'de projeler: gıda, su, eğitim, Kur'an halkaları, onarım ve zekât. Projeyi seçin, bağışınızın etkisini takip edin.",
+      "tabs": {
+        "all": "Tüm projeler",
+        "quds": "Kudüs",
+        "gaza": "Gazze",
+        "zakat": "Zekât",
+        "monthly": "Aylık bağış"
+      },
+      "filter": "Projeleri filtrele",
+      "allKinds": "Tüm alanlar",
+      "kind": "Alan",
+      "searchPh": "Proje ara",
+      "empty": "Aramanızla eşleşen proje bulunamadı.",
+      "about": "Proje hakkında",
+      "f1t": "Güvenli bağış",
+      "f1d": "Onaylı altyapıyla şifreli ödeme",
+      "f2t": "Aylık bağış mümkün",
+      "f2tOnce": "Tek seferlik bağış",
+      "f2d": "Size uygun olanı seçin",
+      "f3t": "Hediye edin",
+      "f3d": "Sevdiğiniz kişi adına hediye kartı",
+      "bankQ": "Havale mi tercih edersiniz? Hesap numaralarımız",
+      "related": "İlginizi çekebilecek projeler"
+    },
+    "cards": {
+      "spotlight": "Öne çıkan projeler",
+      "sort": "Sırala",
+      "sortOpts": {
+        "featured": "Önerilen",
+        "urgent": "En acil",
+        "goal": "Hedefe en yakın",
+        "low": "En düşük tutar"
+      },
+      "grid": "Izgara",
+      "list": "Liste",
+      "results": "{n} proje",
+      "quickAdd": "Sepete ekle",
+      "added": "Eklendi ✓",
+      "share": "Paylaş",
+      "copied": "Bağlantı kopyalandı",
+      "gift": "Hediye et",
+      "clear": "Filtreleri temizle",
+      "filterBy": "Alan",
+      "showing": "Gösterilen",
+      "region": "Bölge"
+    },
+    "donate": {
+      "title": "Hızlı Bağış",
+      "secure": "Güvenli ve şifreli ödeme",
+      "chooseProject": "Proje seçin",
+      "groupQuds": "Kudüs",
+      "groupGaza": "Gazze ve Filistin",
+      "type": "Bağış türü",
+      "noMonthly": "Bu proje için aylık bağış mevcut değil.",
+      "amount": "Tutar ({c})",
+      "popular": "En çok tercih edilen",
+      "other": "Diğer tutar",
+      "donateWith": "Bağışla:",
+      "addToCart": "Sepete ekle",
+      "added": "Sepete eklendi ✓",
+      "gift": "Bağışınızı hediye edin",
+      "bankTransfer": "Banka havalesi",
+      "formLabel": "Hızlı bağış formu"
+    },
+    "prog": {
+      "regionT": "Bağışınızın yönünü seçin",
+      "quds": {
+        "t": "Kudüs",
+        "d": "Eski Şehir'de ve Mescid-i Aksa çevresindeki Kudüslü aileler."
+      },
+      "gaza": {
+        "t": "Gazze",
+        "d": "Gazze Şeridi'ndeki mağdur ve yerinden edilmiş aileler."
+      },
+      "programT": "Programı seçin",
+      "amountT": "Tutar",
+      "other": "Başka tutar",
+      "perMonth": "aylık",
+      "day": "Ayın çekim günü",
+      "dayShort": "her ayın {d}. günü",
+      "total": "Bir yıllık toplam",
+      "summary": "Bağış özeti",
+      "to": "Alıcı",
+      "giveOnce": "Zekâtımı öde",
+      "giveMonthly": "Aylık bağışımı başlat",
+      "addCart": "Sepete ekle",
+      "secure": "Güvenli ödeme · Anında resmi makbuz",
+      "m": {
+        "kicker": "Düzenli bağış",
+        "orbitL": "Her ay iyilik",
+        "orbitS": "Siz durdurana kadar",
+        "start": "Hemen başla",
+        "yearT": "Bir yıllık etkiniz",
+        "title": "Hiç kesilmeyen iyilik",
+        "text": "Kudüs veya Gazze'deki kardeşlerimiz için sabit bir aylık tutarla abone olun; desteğiniz her ay düzenli olarak ulaşsın.",
+        "hadith": "«Allah katında amellerin en sevimlisi, az da olsa devamlı olanıdır.»",
+        "hadithSrc": "Buhârî ve Müslim",
+        "whyT": "Neden aylık bağış?",
+        "why": [
+          {
+            "t": "Süreklilik fark yaratır",
+            "d": "Aileler, öğrenciler ve Kur'an halkaları kampanya bitince durmayan düzenli desteğe ihtiyaç duyar."
+          },
+          {
+            "t": "Daha iyi planlama",
+            "d": "Sabit destek, ekiplerimizin önümüzdeki ayları güvenle planlamasını sağlar."
+          },
+          {
+            "t": "Size uygun tutar",
+            "d": "Her ay küçük bir tutar zamanla büyük bir etkiye dönüşür."
+          }
+        ],
+        "howT": "Nasıl çalışır?",
+        "how": [
+          {
+            "t": "Yönü ve programı seçin",
+            "d": "Kudüs veya Gazze, ardından desteklemek istediğiniz program."
+          },
+          {
+            "t": "Tutar ve gün",
+            "d": "Tutarı ve her ay çekileceği günü seçin."
+          },
+          {
+            "t": "İstediğiniz zaman değiştirin",
+            "d": "Tutarı değiştirmek veya aboneliği durdurmak için bize her zaman ulaşın."
+          }
+        ]
+      },
+      "z": {
+        "kicker": "Zekât",
+        "gaugeL": "Kırkta bir",
+        "gaugeS": "Malınızın kırkta biri",
+        "calcCta": "Zekâtını hesapla",
+        "asnafCenter": "Sadakalar ancak fakirler ve miskinler içindir…",
+        "title": "Zekâtınız emanettir, hak sahibine ulaştırırız",
+        "text": "Mal zekâtınızı şer'i ölçülere uygun olarak Kudüs veya Gazze'deki hak sahibi ailelere ulaştırın.",
+        "ayah": "«Onların mallarından, kendilerini temizleyeceğin ve arındıracağın bir sadaka al.»",
+        "ayahSrc": "Tevbe: 103",
+        "fromCalc": "Tutar zekât hesaplayıcıdan dolduruldu",
+        "calcT": "Zekâtınızı henüz hesaplamadınız mı?",
+        "calcD": "Bir dakikada hesaplayın; tutar yukarıdaki ödeme formuna otomatik aktarılır.",
+        "useAmount": "Bu tutarı öde",
+        "asnafT": "Zekâtın sekiz harcama yeri",
+        "asnafSrc": "Tevbe Suresi 60. ayette belirtildiği üzere",
+        "asnaf": [
+          "Fakirler",
+          "Miskinler",
+          "Zekât memurları",
+          "Kalpleri İslam'a ısındırılacaklar",
+          "Köleler",
+          "Borçlular",
+          "Allah yolunda olanlar",
+          "Yolda kalmışlar"
+        ]
+      }
+    },
+    "zakat": {
+      "title": "Zekât Hesaplama",
+      "kicker": "﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾",
+      "text": "Zekâtınızı bir dakikada hesaplayın ve Kudüslü ailelere ve Gazze halkına ulaştırın.",
+      "s1": "1. Günün fiyatları",
+      "s1d": "Bugünkü piyasaya göre gram altın (24 ayar) ve gümüş fiyatını seçili para biriminde girin.",
+      "goldPrice": "Gram altın fiyatı",
+      "silverPrice": "Gram gümüş fiyatı",
+      "basis": "Nisap hesabı",
+      "gold": "Altın (85 g)",
+      "silver": "Gümüş (595 g)",
+      "s2": "2. Üzerinden bir yıl geçen malınız",
+      "cash": "Nakit ve banka hesapları",
+      "goldG": "Birikim altın (gram)",
+      "silverG": "Birikim gümüş (gram)",
+      "trade": "Ticaret malları ve satış amaçlı hisseler",
+      "receivable": "Tahsili umulan alacaklar",
+      "debts": "Vadesi gelmiş borçlar (düşülür)",
+      "g": "g",
+      "due": "Ödenmesi gereken zekât",
+      "assets": "Toplam varlık",
+      "net": "Borçlar düşüldükten sonra",
+      "nisab": "Nisap",
+      "needPrice": "Nisabı görmek için gram fiyatını girin.",
+      "reached": "Malınız nisaba ulaştı; zekât net malın kırkta biridir (%2,5).",
+      "notReached": "Malınız nisaba ulaşmadı; bu maldan zekât gerekmez.",
+      "payQuds": "Zekâtınızı Kudüs'e verin",
+      "payGaza": "veya Gazze'ye verin",
+      "note": "Hesaplayıcı bilgilendirme amaçlıdır. Özel durumlar için (kullanılan ziynet altını, ortak mallar, vadeli borçlar) ehline danışınız."
+    },
+    "faqT": "Sıkça sorulanlar",
+    "ui": {
+      "howT": "Bağışınız nasıl ulaşır?",
+      "how1": "Bağış yaparsınız, referanslı makbuz anında gelir",
+      "how2": "Kudüs ve Gazze'deki saha ekibimiz uygular",
+      "how3": "Uygulamada fotoğraflı rapor gelir",
+      "oneOf40T": "Kırkta bir",
+      "oneOf40A": "sizde kalır, Allah bereket versin",
+      "oneOf40B": "başkasının hakkı · %2,5"
+    }
   }
 }

@@ -1,7 +1,7 @@
 import { messagesFor } from "@/i18n/locale-messages";
 import type { Metadata } from "next";
 import { cache } from "react";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { SITE_URL, buildPageMetadata, buildLocalizedAlternates, clipSeoDescription } from "@/lib/seo";
 import {
   getProject,
@@ -10,7 +10,8 @@ import {
 import { getProjectPageContent } from "@/lib/minbar/project-page-content";
 import { miaPath, slugFor } from "@/lib/minbar/routes";
 import MinbarMessages from "@/components/minbar/MinbarMessages";
-import ProjectDetail from "@/components/minbar/projects/ProjectDetail";
+import ProjectDetail from "@/components/brand/ProjectDetail";
+import { toBrandProjects } from "@/lib/minbar/brand-projects";
 import SuperCategoryPage from "@/components/minbar/projects/SuperCategoryPage";
 import { getSuperCategory } from "@/lib/minbar/super-category";
 import PageBanners from "@/components/minbar/banners/PageBanners";
@@ -24,7 +25,7 @@ interface Props {
 }
 
 /** The page's own namespaces, on top of the shell bundle. */
-const NAMESPACES = ["projects", "cart", "homepage", "quran", "ProjectExtras", "Gift"] as const;
+const NAMESPACES = ["Brand", "projects", "cart", "homepage", "quran", "ProjectExtras", "Gift"] as const;
 
 // Metadata and page rendering share these public lookups within one render
 // request only. Do not retain project visibility/translation data across requests.
@@ -126,7 +127,11 @@ export default async function ProjectPage({ params, searchParams }: Props) {
     ));
   }
 
-  const { updates, related, donorCount, comments, gallery } = await getProjectPageContent(project, locale);
+  const { updates, related } = await getProjectPageContent(project, locale);
+  const [brand, ...brandRelated] = await toBrandProjects([project, ...related], locale);
+  /* Design rule: a zakat campaign is given through the zakat page, which
+     preselects its region. */
+  if (brand.zakat) redirect(`${miaPath("zakatCalculator", locale)}${brand.regionKey ? `?region=${brand.regionKey}` : ""}#give`);
 
   const navigation = messagesFor(locale).navigation as Record<string, string>;
   const breadcrumb = {
@@ -144,7 +149,7 @@ export default async function ProjectPage({ params, searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <MinbarMessages locale={locale} namespaces={NAMESPACES}>
         <PageBanners locale={locale} page="projectDetail" slot="top" />
-        <ProjectDetail project={project} updates={updates} gallery={gallery} related={related} donorCount={donorCount} comments={comments} />
+        <ProjectDetail project={{ ...brand, body: project.body, richBody: project.richBody }} related={brandRelated} updates={updates} locale={locale} />
         <EditorialFaq kind="campaigns" contentKey={project.id} locale={locale}/>
         <PageBanners locale={locale} page="projectDetail" slot="bottom" />
       </MinbarMessages>

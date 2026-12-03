@@ -244,7 +244,7 @@ test("missing saved basket returns each donor to the canonical project list in t
     for (const provider of ["ALBARAKA", "PAYFOR", "STRIPE"]) {
       const result = await failurePage(locale, { id: ID, amount: 25, totalAmount: 25, currency: "USD", paidAt: null, provider }, false, false);
       await (result.buttons[0].props!.onClick as () => Promise<void>)();
-      assert.deepEqual(result.pushed, [`/${locale}/bagislar`]);
+      assert.deepEqual(result.pushed, [`/${locale}/projects`]);
       assert.equal(result.posts.length, 0);
     }
   }

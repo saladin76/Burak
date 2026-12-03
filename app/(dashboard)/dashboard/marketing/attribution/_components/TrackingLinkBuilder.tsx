@@ -131,11 +131,11 @@ function buildPath(kind: PageKind, opts: { resourceId: string; profileTab: strin
   if (mapped) return `/${SLUGS[mapped]}`;
   switch (kind) {
     case "home": return "/";
-    case "campaigns": return "/bagislar";
+    case "campaigns": return "/projects";
     case "campaigns_legacy": return "/campaigns";
     case "bank_transfer": return "/bank-transfer";
-    case "campaign": return `/bagislar/${encodeURIComponent(opts.resourceId)}`;
-    case "super_category": return `/bagislar/${encodeURIComponent(opts.resourceId)}`;
+    case "campaign": return `/projects/${encodeURIComponent(opts.resourceId)}`;
+    case "super_category": return `/projects/${encodeURIComponent(opts.resourceId)}`;
     case "category": return `/category/${opts.resourceId}`;
     case "blog": return "/blog";
     case "blog_post": return `/blog/${opts.resourceId}`;

@@ -3404,5 +3404,218 @@
     },
     "language": "Bahasa",
     "currency": "Mata uang"
+  },
+  "Brand": {
+    "common": {
+      "home": "Beranda",
+      "of": "dari",
+      "donors": "donatur",
+      "reached": "{p}% target tercapai",
+      "progress": "Progres",
+      "regular": "Donasi rutin",
+      "urgent": "Mendesak",
+      "once": "Sekali",
+      "monthly": "Bulanan",
+      "donateNow": "Donasi Sekarang"
+    },
+    "projectsPage": {
+      "title": "Program Kami",
+      "kicker": "Berdonasi untuk yang menyentuh hati",
+      "text": "Program di Al-Quds, Al-Aqsa, dan Gaza: pangan, air, pendidikan, halaqah Qur'an, renovasi, dan zakat. Pilih program dan ikuti dampaknya.",
+      "tabs": {
+        "all": "Semua program",
+        "quds": "Al-Quds",
+        "gaza": "Gaza",
+        "zakat": "Zakat",
+        "monthly": "Donasi bulanan"
+      },
+      "filter": "Saring program",
+      "allKinds": "Semua bidang",
+      "kind": "Bidang",
+      "searchPh": "Cari program",
+      "empty": "Tidak ada program yang sesuai.",
+      "about": "Tentang program",
+      "f1t": "Donasi aman",
+      "f1d": "Pembayaran terenkripsi melalui gateway bersertifikat",
+      "f2t": "Bisa donasi bulanan",
+      "f2tOnce": "Donasi sekali",
+      "f2d": "Pilih yang sesuai untuk Anda",
+      "f3t": "Jadikan hadiah",
+      "f3d": "Kartu hadiah atas nama orang tercinta",
+      "bankQ": "Ingin transfer bank? Lihat rekening kami",
+      "related": "Program lainnya"
+    },
+    "cards": {
+      "spotlight": "Sorotan",
+      "sort": "Urutkan",
+      "sortOpts": {
+        "featured": "Rekomendasi",
+        "urgent": "Paling mendesak",
+        "goal": "Hampir tercapai",
+        "low": "Nominal terendah"
+      },
+      "grid": "Grid",
+      "list": "Daftar",
+      "results": "{n} program",
+      "quickAdd": "Tambah ke keranjang",
+      "added": "Ditambahkan ✓",
+      "share": "Bagikan",
+      "copied": "Tautan disalin",
+      "gift": "Hadiahkan",
+      "clear": "Hapus filter",
+      "filterBy": "Bidang",
+      "showing": "Menampilkan",
+      "region": "Wilayah"
+    },
+    "donate": {
+      "title": "Donasi Cepat",
+      "secure": "Pembayaran aman dan terenkripsi",
+      "chooseProject": "Pilih program",
+      "groupQuds": "Al-Quds",
+      "groupGaza": "Gaza & Palestina",
+      "type": "Jenis donasi",
+      "noMonthly": "Donasi bulanan tidak tersedia untuk program ini.",
+      "amount": "Nominal ({c})",
+      "popular": "Paling dipilih",
+      "other": "Nominal lain",
+      "donateWith": "Donasi",
+      "addToCart": "Tambah ke keranjang",
+      "added": "Ditambahkan ✓",
+      "gift": "Jadikan hadiah",
+      "bankTransfer": "Transfer bank",
+      "formLabel": "Formulir donasi cepat"
+    },
+    "prog": {
+      "regionT": "Pilih tujuan donasi Anda",
+      "quds": {
+        "t": "Al-Quds",
+        "d": "Keluarga Al-Quds di Kota Tua dan sekitar Masjid Al-Aqsa."
+      },
+      "gaza": {
+        "t": "Gaza",
+        "d": "Keluarga terdampak dan pengungsi di Jalur Gaza."
+      },
+      "programT": "Pilih program",
+      "amountT": "Nominal",
+      "other": "Nominal lain",
+      "perMonth": "per bulan",
+      "day": "Tanggal penarikan",
+      "dayShort": "tanggal {d} tiap bulan",
+      "total": "Total setahun",
+      "summary": "Donasi Anda",
+      "to": "Untuk",
+      "giveOnce": "Bayar zakat saya",
+      "giveMonthly": "Mulai donasi bulanan",
+      "addCart": "Tambah ke keranjang",
+      "secure": "Pembayaran aman · Kuitansi resmi langsung",
+      "m": {
+        "kicker": "Donasi bulanan",
+        "orbitL": "Berbagi setiap bulan",
+        "orbitS": "Sampai Anda menghentikannya",
+        "start": "Mulai sekarang",
+        "yearT": "Dampak Anda dalam setahun",
+        "title": "Kebaikan yang tak terputus",
+        "text": "Berlangganan donasi bulanan tetap untuk saudara kita di Al-Quds atau Gaza, agar bantuan Anda sampai rutin setiap bulan.",
+        "hadith": "“Amalan yang paling dicintai Allah adalah yang paling kontinu meskipun sedikit.”",
+        "hadithSrc": "HR. Bukhari dan Muslim",
+        "whyT": "Mengapa donasi bulanan?",
+        "why": [
+          {
+            "t": "Kontinuitas membawa perubahan",
+            "d": "Keluarga, pelajar, dan halaqah Qur'an butuh dukungan rutin yang tidak berhenti saat kampanye usai."
+          },
+          {
+            "t": "Perencanaan lebih baik",
+            "d": "Dukungan tetap membuat tim kami bisa merencanakan bulan-bulan ke depan."
+          },
+          {
+            "t": "Nominal sesuai kemampuan",
+            "d": "Jumlah kecil setiap bulan menjadi dampak besar seiring waktu."
+          }
+        ],
+        "howT": "Cara kerjanya",
+        "how": [
+          {
+            "t": "Pilih tujuan & program",
+            "d": "Al-Quds atau Gaza, lalu program yang ingin didukung."
+          },
+          {
+            "t": "Nominal & tanggal",
+            "d": "Pilih nominal dan tanggal penarikan setiap bulan."
+          },
+          {
+            "t": "Ubah atau hentikan kapan saja",
+            "d": "Hubungi kami kapan pun untuk mengubah atau berhenti."
+          }
+        ]
+      },
+      "z": {
+        "kicker": "Zakat",
+        "gaugeL": "Seperempat puluh",
+        "gaugeS": "2,5% dari harta Anda",
+        "calcCta": "Hitung zakat Anda",
+        "asnafCenter": "Sesungguhnya zakat itu hanyalah untuk orang fakir, miskin…",
+        "title": "Zakat Anda amanah yang kami sampaikan",
+        "text": "Salurkan zakat Anda kepada keluarga yang berhak di Al-Quds atau Gaza, sesuai ketentuan syariat.",
+        "ayah": "“Ambillah zakat dari harta mereka guna membersihkan dan menyucikan mereka.”",
+        "ayahSrc": "At-Taubah: 103",
+        "fromCalc": "Nominal diisi dari kalkulator zakat",
+        "calcT": "Belum menghitung zakat?",
+        "calcD": "Hitung dalam satu menit; nominal otomatis masuk ke formulir di atas.",
+        "useAmount": "Bayar nominal ini",
+        "asnafT": "Delapan golongan penerima zakat",
+        "asnafSrc": "Sebagaimana dalam Surat At-Taubah (ayat 60)",
+        "asnaf": [
+          "Fakir",
+          "Miskin",
+          "Amil zakat",
+          "Mualaf",
+          "Memerdekakan budak",
+          "Orang berutang",
+          "Fi sabilillah",
+          "Ibnu sabil"
+        ]
+      }
+    },
+    "zakat": {
+      "title": "Kalkulator Zakat",
+      "kicker": "﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾",
+      "text": "Hitung zakat Anda dalam satu menit, lalu salurkan kepada keluarga di Al-Quds dan Gaza.",
+      "s1": "1. Harga hari ini",
+      "s1d": "Masukkan harga per gram emas (24 karat) dan perak hari ini dalam mata uang pilihan Anda.",
+      "goldPrice": "Harga emas per gram",
+      "silverPrice": "Harga perak per gram",
+      "basis": "Hitung nisab berdasarkan",
+      "gold": "Emas (85 g)",
+      "silver": "Perak (595 g)",
+      "s2": "2. Harta yang telah mencapai haul",
+      "cash": "Uang tunai dan tabungan bank",
+      "goldG": "Emas simpanan (gram)",
+      "silverG": "Perak simpanan (gram)",
+      "trade": "Barang dagangan dan saham untuk dijual",
+      "receivable": "Piutang (yang diharapkan)",
+      "debts": "Utang jatuh tempo (dikurangkan)",
+      "g": "g",
+      "due": "Zakat yang wajib Anda bayar",
+      "assets": "Total harta",
+      "net": "Bersih setelah utang",
+      "nisab": "Nisab",
+      "needPrice": "Masukkan harga per gram untuk melihat nisab.",
+      "reached": "Harta Anda mencapai nisab; zakatnya 2,5% dari harta bersih.",
+      "notReached": "Harta Anda di bawah nisab, sehingga tidak wajib zakat.",
+      "payQuds": "Salurkan zakat ke Al-Quds",
+      "payGaza": "atau ke Gaza",
+      "note": "Kalkulator ini hanya panduan. Untuk kasus khusus (perhiasan yang dipakai, harta bersama, utang tertunda), silakan berkonsultasi dengan ulama."
+    },
+    "faqT": "Pertanyaan",
+    "ui": {
+      "howT": "Bagaimana donasi Anda sampai",
+      "how1": "Anda berdonasi dan langsung dapat kuitansi",
+      "how2": "Tim lapangan kami melaksanakannya",
+      "how3": "Anda menerima laporan foto",
+      "oneOf40T": "Satu dari empat puluh",
+      "oneOf40A": "tetap milik Anda, berkah",
+      "oneOf40B": "hak orang lain · 2,5%"
+    }
   }
 }

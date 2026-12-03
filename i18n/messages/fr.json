@@ -3404,5 +3404,218 @@
     },
     "language": "Langue",
     "currency": "Devise"
+  },
+  "Brand": {
+    "common": {
+      "home": "Accueil",
+      "of": "sur",
+      "donors": "donateurs",
+      "reached": "{p} % de l'objectif atteint",
+      "progress": "Progression",
+      "regular": "Don régulier",
+      "urgent": "Urgent",
+      "once": "Ponctuel",
+      "monthly": "Mensuel",
+      "donateNow": "Faire un don"
+    },
+    "projectsPage": {
+      "title": "Nos projets",
+      "kicker": "Donnez à ce qui vous touche",
+      "text": "Projets à Al-Qods, Al-Aqsa et Gaza : nourriture, eau, éducation, cercles de Coran, restauration et Zakat. Choisissez un projet et suivez votre impact.",
+      "tabs": {
+        "all": "Tous les projets",
+        "quds": "Al-Qods",
+        "gaza": "Gaza",
+        "zakat": "Zakat",
+        "monthly": "Don mensuel"
+      },
+      "filter": "Filtrer les projets",
+      "allKinds": "Toutes les causes",
+      "kind": "Cause",
+      "searchPh": "Rechercher un projet",
+      "empty": "Aucun projet ne correspond à votre recherche.",
+      "about": "À propos du projet",
+      "f1t": "Don sécurisé",
+      "f1d": "Paiement chiffré via des passerelles certifiées",
+      "f2t": "Don mensuel possible",
+      "f2tOnce": "Don ponctuel",
+      "f2d": "Choisissez ce qui vous convient",
+      "f3t": "Offrir en cadeau",
+      "f3d": "Une carte cadeau au nom d'un proche",
+      "bankQ": "Vous préférez un virement ? Voir nos comptes",
+      "related": "Vous aimerez aussi"
+    },
+    "cards": {
+      "spotlight": "À la une",
+      "sort": "Trier",
+      "sortOpts": {
+        "featured": "Recommandés",
+        "urgent": "Les plus urgents",
+        "goal": "Proches de l'objectif",
+        "low": "Montant le plus bas"
+      },
+      "grid": "Grille",
+      "list": "Liste",
+      "results": "{n} projets",
+      "quickAdd": "Ajouter au panier",
+      "added": "Ajouté ✓",
+      "share": "Partager",
+      "copied": "Lien copié",
+      "gift": "Offrir",
+      "clear": "Effacer les filtres",
+      "filterBy": "Domaine",
+      "showing": "Affichage",
+      "region": "Région"
+    },
+    "donate": {
+      "title": "Don rapide",
+      "secure": "Paiement sécurisé et chiffré",
+      "chooseProject": "Choisir un projet",
+      "groupQuds": "Al-Qods",
+      "groupGaza": "Gaza et Palestine",
+      "type": "Type de don",
+      "noMonthly": "Le don mensuel n'est pas disponible pour ce projet.",
+      "amount": "Montant ({c})",
+      "popular": "Le plus choisi",
+      "other": "Autre montant",
+      "donateWith": "Donner",
+      "addToCart": "Ajouter au panier",
+      "added": "Ajouté au panier ✓",
+      "gift": "Offrir ce don",
+      "bankTransfer": "Virement bancaire",
+      "formLabel": "Formulaire de don rapide"
+    },
+    "prog": {
+      "regionT": "Choisissez la destination de votre don",
+      "quds": {
+        "t": "Al-Qods",
+        "d": "Familles de Jérusalem dans la vieille ville et autour d'Al-Aqsa."
+      },
+      "gaza": {
+        "t": "Gaza",
+        "d": "Familles sinistrées et déplacées de la bande de Gaza."
+      },
+      "programT": "Choisissez un programme",
+      "amountT": "Montant",
+      "other": "Autre montant",
+      "perMonth": "par mois",
+      "day": "Jour de prélèvement",
+      "dayShort": "le {d} de chaque mois",
+      "total": "Total sur un an",
+      "summary": "Votre don",
+      "to": "Pour",
+      "giveOnce": "Payer ma Zakat",
+      "giveMonthly": "Commencer mon don mensuel",
+      "addCart": "Ajouter au panier",
+      "secure": "Paiement sécurisé · Reçu officiel immédiat",
+      "m": {
+        "kicker": "Don mensuel",
+        "orbitL": "Donner chaque mois",
+        "orbitS": "Jusqu'à ce que vous l'arrêtiez",
+        "start": "Commencer",
+        "yearT": "Votre impact sur un an",
+        "title": "Un don qui ne s'arrête pas",
+        "text": "Engagez-vous pour un montant mensuel fixe en faveur d'Al-Qods ou de Gaza : votre soutien arrive régulièrement, mois après mois.",
+        "hadith": "« Les œuvres les plus aimées d'Allah sont les plus constantes, même si elles sont modestes. »",
+        "hadithSrc": "Boukhari et Mouslim",
+        "whyT": "Pourquoi donner chaque mois ?",
+        "why": [
+          {
+            "t": "La continuité fait la différence",
+            "d": "Familles, élèves et cercles de Coran ont besoin d'un soutien régulier qui ne s'arrête pas avec la campagne."
+          },
+          {
+            "t": "Une meilleure planification",
+            "d": "Un soutien stable permet à nos équipes de planifier les mois à venir."
+          },
+          {
+            "t": "Un montant qui vous convient",
+            "d": "Un petit montant chaque mois devient un grand impact."
+          }
+        ],
+        "howT": "Comment ça marche",
+        "how": [
+          {
+            "t": "Destination et programme",
+            "d": "Al-Qods ou Gaza, puis le programme à soutenir."
+          },
+          {
+            "t": "Montant et jour",
+            "d": "Choisissez le montant et le jour du prélèvement chaque mois."
+          },
+          {
+            "t": "Modifiable à tout moment",
+            "d": "Contactez-nous pour changer le montant ou arrêter."
+          }
+        ]
+      },
+      "z": {
+        "kicker": "Zakat",
+        "gaugeL": "Un quarantième",
+        "gaugeS": "Un quarantième de vos biens",
+        "calcCta": "Calculer ma Zakat",
+        "asnafCenter": "Les aumônes sont pour les pauvres et les nécessiteux…",
+        "title": "Votre Zakat, un dépôt que nous remettons",
+        "text": "Remettez votre Zakat aux familles éligibles d'Al-Qods ou de Gaza, conformément aux règles islamiques.",
+        "ayah": "« Prélève de leurs biens une aumône par laquelle tu les purifies et les bénis. »",
+        "ayahSrc": "At-Tawba : 103",
+        "fromCalc": "Montant repris du calculateur",
+        "calcT": "Pas encore calculé votre Zakat ?",
+        "calcD": "Calculez-la en une minute ; le montant est reporté automatiquement dans le formulaire.",
+        "useAmount": "Payer ce montant",
+        "asnafT": "Les huit bénéficiaires de la Zakat",
+        "asnafSrc": "Selon la sourate At-Tawba (verset 60)",
+        "asnaf": [
+          "Les pauvres",
+          "Les nécessiteux",
+          "Les collecteurs",
+          "Ceux dont les cœurs sont à rallier",
+          "L'affranchissement",
+          "Les endettés",
+          "Dans le sentier d'Allah",
+          "Le voyageur"
+        ]
+      }
+    },
+    "zakat": {
+      "title": "Calcul de la Zakat",
+      "kicker": "﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾",
+      "text": "Calculez votre Zakat en une minute, puis remettez-la aux familles de Jérusalem et de Gaza.",
+      "s1": "1. Les prix du jour",
+      "s1d": "Saisissez le prix du gramme d'or (24 carats) et d'argent dans la devise choisie.",
+      "goldPrice": "Prix du gramme d'or",
+      "silverPrice": "Prix du gramme d'argent",
+      "basis": "Calculer le nisab selon",
+      "gold": "L'or (85 g)",
+      "silver": "L'argent (595 g)",
+      "s2": "2. Biens détenus depuis une année lunaire",
+      "cash": "Liquidités et comptes bancaires",
+      "goldG": "Or épargné (grammes)",
+      "silverG": "Argent épargné (grammes)",
+      "trade": "Marchandises et actions destinées à la vente",
+      "receivable": "Créances (attendues)",
+      "debts": "Dettes exigibles (déduites)",
+      "g": "g",
+      "due": "Votre Zakat due",
+      "assets": "Total des biens",
+      "net": "Net après dettes",
+      "nisab": "Nisab",
+      "needPrice": "Saisissez le prix du gramme pour voir le nisab.",
+      "reached": "Vos biens atteignent le nisab ; la Zakat est de 2,5 % du net.",
+      "notReached": "Vos biens sont sous le nisab ; aucune Zakat n'est due.",
+      "payQuds": "Donnez votre Zakat à Al-Qods",
+      "payGaza": "ou à Gaza",
+      "note": "Ce calculateur est indicatif. Pour les cas particuliers (bijoux portés, biens partagés, dettes différées), consultez un savant."
+    },
+    "faqT": "Questions",
+    "ui": {
+      "howT": "Comment votre don arrive",
+      "how1": "Vous donnez et recevez un reçu immédiat",
+      "how2": "Nos équipes de terrain l'exécutent",
+      "how3": "Vous recevez un rapport photo",
+      "oneOf40T": "Un sur quarante",
+      "oneOf40A": "restent à vous, bénis",
+      "oneOf40B": "revient à autrui · 2,5 %"
+    }
   }
 }

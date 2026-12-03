@@ -8,3 +8,8 @@ Bugs fixed in shared (non-design) code inherited from the Minber app. Newest fir
 - **`lib/communication/campaign-public-url.ts`:** the donation-page set listed the removed `zakat` route and the Turkish slug of Minber's deleted pay-zakat page; it now lists `zakatCalculator`.
 - **`scripts/prepare-greeting-whatsapp.mjs`:** `mutableLocales` named the removed ja/zh locales; now empty.
 - **`lib/utils.ts`** (`getUrl`): the production fallback for OG image links was `https://ub.cafe`, a leftover from an older template. It now falls back to `SITE_CONFIG.url`, so `/api/og` links point at the site when `NEXT_PUBLIC_WEB_URL` is unset.
+
+## 2026-12-03: legacy page slugs still identify their page
+- **Files:** `lib/minbar/routes.ts` (`routeForPathname`)
+- **What changed:** the route lookup also matches each page's legacy slugs from `LEGACY_SLUGS`.
+- **Why:** the design's slugs (`/projects`, `/zakat`, `/monthly`) replaced `/bagislar`, `/zakat-calculator` and `/recurring-donation`. Links already sent in emails and WhatsApp messages carry the old slugs. Campaign link tracking and attribution (`lib/communication/campaign-public-url.ts`) must still recognise them as donation pages. The old URLs themselves 301 to the new ones.

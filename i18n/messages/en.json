@@ -3404,5 +3404,218 @@
     },
     "language": "Language",
     "currency": "Currency"
+  },
+  "Brand": {
+    "common": {
+      "home": "Home",
+      "of": "of",
+      "donors": "donors",
+      "reached": "{p}% of goal reached",
+      "progress": "Progress",
+      "regular": "Regular giving",
+      "urgent": "Urgent",
+      "once": "One-off",
+      "monthly": "Monthly",
+      "donateNow": "Donate Now"
+    },
+    "projectsPage": {
+      "title": "Our Projects",
+      "kicker": "Give to what moves you",
+      "text": "Projects in Al-Quds, Al-Aqsa and Gaza: food, water, education, Quran circles, restoration and Zakat. Choose a project and follow your impact.",
+      "tabs": {
+        "all": "All projects",
+        "quds": "Al-Quds",
+        "gaza": "Gaza",
+        "zakat": "Zakat",
+        "monthly": "Monthly giving"
+      },
+      "filter": "Filter projects",
+      "allKinds": "All causes",
+      "kind": "Cause",
+      "searchPh": "Search projects",
+      "empty": "No projects match your search.",
+      "about": "About the project",
+      "f1t": "Secure giving",
+      "f1d": "Encrypted payment via certified gateways",
+      "f2t": "Monthly giving available",
+      "f2tOnce": "One-off giving",
+      "f2d": "Choose what suits you",
+      "f3t": "Give as a gift",
+      "f3d": "A gift card in a loved one's name",
+      "bankQ": "Prefer a bank transfer? See our accounts",
+      "related": "You may also like"
+    },
+    "cards": {
+      "spotlight": "In the spotlight",
+      "sort": "Sort",
+      "sortOpts": {
+        "featured": "Recommended",
+        "urgent": "Most urgent",
+        "goal": "Closest to goal",
+        "low": "Lowest amount"
+      },
+      "grid": "Grid",
+      "list": "List",
+      "results": "{n} projects",
+      "quickAdd": "Add to basket",
+      "added": "Added ✓",
+      "share": "Share",
+      "copied": "Link copied",
+      "gift": "Gift",
+      "clear": "Clear filters",
+      "filterBy": "Area",
+      "showing": "Showing",
+      "region": "Region"
+    },
+    "donate": {
+      "title": "Quick Donation",
+      "secure": "Secure, encrypted payment",
+      "chooseProject": "Choose a project",
+      "groupQuds": "Al-Quds",
+      "groupGaza": "Gaza & Palestine",
+      "type": "Donation type",
+      "noMonthly": "Monthly giving isn't available for this project.",
+      "amount": "Amount ({c})",
+      "popular": "Most chosen",
+      "other": "Other amount",
+      "donateWith": "Donate",
+      "addToCart": "Add to basket",
+      "added": "Added to basket ✓",
+      "gift": "Give it as a gift",
+      "bankTransfer": "Bank transfer",
+      "formLabel": "Quick donation form"
+    },
+    "prog": {
+      "regionT": "Choose where your gift goes",
+      "quds": {
+        "t": "Al-Quds",
+        "d": "Jerusalemite families in the Old City and around Al-Aqsa Mosque."
+      },
+      "gaza": {
+        "t": "Gaza",
+        "d": "Affected and displaced families in the Gaza Strip."
+      },
+      "programT": "Choose a programme",
+      "amountT": "Amount",
+      "other": "Other amount",
+      "perMonth": "monthly",
+      "day": "Charge day of month",
+      "dayShort": "day {d} monthly",
+      "total": "Total over a year",
+      "summary": "Your gift",
+      "to": "To",
+      "giveOnce": "Pay my Zakat",
+      "giveMonthly": "Start my monthly giving",
+      "addCart": "Add to basket",
+      "secure": "Secure payment · Official receipt instantly",
+      "m": {
+        "kicker": "Monthly giving",
+        "orbitL": "Giving every month",
+        "orbitS": "Until you choose to stop",
+        "start": "Start now",
+        "yearT": "Your impact over a year",
+        "title": "Giving that never stops",
+        "text": "Subscribe with a fixed monthly amount for our people in Al-Quds or Gaza, and your support reaches them regularly, month after month.",
+        "hadith": "“The most beloved deeds to Allah are the most consistent, even if small.”",
+        "hadithSrc": "Bukhari & Muslim",
+        "whyT": "Why give monthly?",
+        "why": [
+          {
+            "t": "Continuity makes the difference",
+            "d": "Families, students and Quran circles need steady support that doesn't end with a campaign."
+          },
+          {
+            "t": "Better project planning",
+            "d": "Regular support lets our teams plan the coming months with confidence."
+          },
+          {
+            "t": "An amount that suits you",
+            "d": "A small amount each month grows into a big impact over time."
+          }
+        ],
+        "howT": "How it works",
+        "how": [
+          {
+            "t": "Choose destination & programme",
+            "d": "Al-Quds or Gaza, then the programme you want to support."
+          },
+          {
+            "t": "Set amount & day",
+            "d": "Choose the amount and the day it is charged each month."
+          },
+          {
+            "t": "Change or stop anytime",
+            "d": "Contact us at any time to change the amount or cancel."
+          }
+        ]
+      },
+      "z": {
+        "kicker": "Zakat",
+        "gaugeL": "One fortieth",
+        "gaugeS": "A fortieth of your wealth",
+        "calcCta": "Calculate your Zakat",
+        "asnafCenter": "Alms are only for the poor and the needy…",
+        "title": "Your Zakat is a trust we deliver",
+        "text": "Give your Zakat to eligible families in Al-Quds or Gaza, in accordance with Islamic rulings.",
+        "ayah": "“Take from their wealth a charity by which you purify them and cause them increase.”",
+        "ayahSrc": "At-Tawbah: 103",
+        "fromCalc": "Amount filled from the Zakat calculator",
+        "calcT": "Haven't calculated your Zakat yet?",
+        "calcD": "Calculate it in a minute; the amount is passed to the payment form above automatically.",
+        "useAmount": "Pay this amount",
+        "asnafT": "The eight categories of Zakat",
+        "asnafSrc": "As stated in Surat At-Tawbah (verse 60)",
+        "asnaf": [
+          "The poor",
+          "The needy",
+          "Zakat administrators",
+          "Those whose hearts are to be reconciled",
+          "Freeing captives",
+          "Those in debt",
+          "In the cause of Allah",
+          "The wayfarer"
+        ]
+      }
+    },
+    "zakat": {
+      "title": "Zakat Calculator",
+      "kicker": "﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾",
+      "text": "Calculate your Zakat in a minute, then deliver it to Jerusalemite families and the people of Gaza.",
+      "s1": "1. Today's prices",
+      "s1d": "Enter today's price per gram of gold (24k) and silver in your selected currency.",
+      "goldPrice": "Gold price per gram",
+      "silverPrice": "Silver price per gram",
+      "basis": "Calculate Nisab using",
+      "gold": "Gold (85 g)",
+      "silver": "Silver (595 g)",
+      "s2": "2. Wealth held for a full lunar year",
+      "cash": "Cash in hand and bank accounts",
+      "goldG": "Saved gold (grams)",
+      "silverG": "Saved silver (grams)",
+      "trade": "Trade goods and shares held for sale",
+      "receivable": "Money owed to you (expected)",
+      "debts": "Debts currently due (deducted)",
+      "g": "g",
+      "due": "Your Zakat due",
+      "assets": "Total assets",
+      "net": "Net after debts",
+      "nisab": "Nisab",
+      "needPrice": "Enter the gram price to see the Nisab.",
+      "reached": "Your wealth has reached the Nisab; Zakat is 2.5% of net wealth.",
+      "notReached": "Your wealth is below the Nisab, so no Zakat is due on it.",
+      "payQuds": "Give your Zakat to Al-Quds",
+      "payGaza": "or give it to Gaza",
+      "note": "This calculator is a guide only. For special cases (jewellery in use, shared wealth, deferred debts) please consult a scholar."
+    },
+    "faqT": "Questions",
+    "ui": {
+      "howT": "How your gift arrives",
+      "how1": "You give and get an instant receipt with a reference",
+      "how2": "Our field teams in Al-Quds and Gaza deliver it",
+      "how3": "You receive a photo report on delivery",
+      "oneOf40T": "One in forty",
+      "oneOf40A": "stay with you, blessed",
+      "oneOf40B": "belongs to others · 2.5%"
+    }
   }
 }

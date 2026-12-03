@@ -41,8 +41,8 @@ const HEAD_REDIRECTS: Record<string, string> = { iletisim: "contact-us" };
 /** Exact public URLs copied by older Gaza ads; their obsolete nested paths
  * should land on the live project catalogue rather than a missing route. */
 const ARABIC_EXACT_REDIRECTS: Record<string, string> = {
-  "relief-in-gaza": "bagislar",
-  "bagis/ar/project": "bagislar",
+  "relief-in-gaza": "projects",
+  "bagis/ar/project": "projects",
 };
 
 for (const overrides of Object.values(LEGACY_SLUGS)) {
@@ -105,7 +105,7 @@ export function redirectLegacyPath(pathname: string): string | null {
   if (locale === "ar") {
     const exactPath = decoded.filter(Boolean).join("/");
     // Old numeric ids have no verified current recipient mapping: preserve entry to the live catalogue.
-    if (/^bagis\/ar\/project\/\d+$/.test(exactPath)) return `/${locale}/bagislar`;
+    if (/^bagis\/ar\/project\/\d+$/.test(exactPath)) return `/${locale}/projects`;
     const exactTarget = ARABIC_EXACT_REDIRECTS[exactPath];
     if (exactTarget) return `/${locale}/${exactTarget}`;
   }

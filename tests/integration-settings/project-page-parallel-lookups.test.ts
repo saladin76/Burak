@@ -47,6 +47,10 @@ function load(file: string, world: World): PageModule {
     "next/navigation": {
       notFound: () => { throw new Error("NOT_FOUND"); },
       permanentRedirect: (url: string) => { throw new Error("REDIRECT " + url); },
+      redirect: (url: string) => { throw new Error("REDIRECT " + url); },
+    },
+    "@/lib/minbar/brand-projects": {
+      toBrandProjects: async (list: Array<Record<string, unknown>>) => list.map((p) => ({ ...p, zakat: false, regionKey: null })),
     },
     "@/lib/seo": {
       SITE_URL: "https://x",
@@ -70,7 +74,7 @@ function load(file: string, world: World): PageModule {
     },
     "@/lib/minbar/redirect-query": { withIncomingQuery: (url: string) => url },
     "@/components/minbar/MinbarMessages": { __esModule: true, default: component("MinbarMessages") },
-    "@/components/minbar/projects/ProjectDetail": { __esModule: true, default: component("ProjectDetail") },
+    "@/components/brand/ProjectDetail": { __esModule: true, default: component("ProjectDetail") },
     "@/components/minbar/projects/SuperCategoryPage": { __esModule: true, default: component("SuperCategoryPage") },
     "@/components/minbar/banners/PageBanners": { __esModule: true, default: component("PageBanners") },
     "@/components/content/EditorialFaq": { EditorialFaq: component("EditorialFaq") },
@@ -102,7 +106,7 @@ async function run(file: string, world: World): Promise<{ ms: number; out: strin
   return { ms, out: JSON.stringify({ meta, body }), unhandled };
 }
 
-const PAGE = "app/[locale]/bagislar/[slug]/page.tsx";
+const PAGE = "app/[locale]/projects/[slug]/page.tsx";
 const project: Project = { id: "p1", slug: "gaza-bread", title: "Bread", text: "t", image: "i", imageAlt: "a" };
 const programme: Programme = { slug: "gaza-bread", title: "Prog", localizations: [], availableLocales: ["ar"] };
 

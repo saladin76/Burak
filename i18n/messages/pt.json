@@ -3404,5 +3404,218 @@
     },
     "language": "Idioma",
     "currency": "Moeda"
+  },
+  "Brand": {
+    "common": {
+      "home": "Início",
+      "of": "de",
+      "donors": "doadores",
+      "reached": "{p}% do objetivo alcançado",
+      "progress": "Progresso",
+      "regular": "Donativo regular",
+      "urgent": "Urgente",
+      "once": "Pontual",
+      "monthly": "Mensal",
+      "donateNow": "Doar agora"
+    },
+    "projectsPage": {
+      "title": "Os nossos projetos",
+      "kicker": "Apoie o que o toca",
+      "text": "Projetos em Al-Quds, Al-Aqsa e Gaza: alimentação, água, educação, círculos de Alcorão, restauro e Zakat. Escolha um projeto e acompanhe o seu impacto.",
+      "tabs": {
+        "all": "Todos os projetos",
+        "quds": "Al-Quds",
+        "gaza": "Gaza",
+        "zakat": "Zakat",
+        "monthly": "Donativo mensal"
+      },
+      "filter": "Filtrar projetos",
+      "allKinds": "Todas as causas",
+      "kind": "Causa",
+      "searchPh": "Pesquisar projetos",
+      "empty": "Nenhum projeto corresponde à sua pesquisa.",
+      "about": "Sobre o projeto",
+      "f1t": "Donativo seguro",
+      "f1d": "Pagamento encriptado através de plataformas certificadas",
+      "f2t": "Donativo mensal disponível",
+      "f2tOnce": "Donativo pontual",
+      "f2d": "Escolha o que lhe convém",
+      "f3t": "Ofereça como presente",
+      "f3d": "Um cartão-presente em nome de alguém querido",
+      "bankQ": "Prefere uma transferência bancária? Veja as nossas contas",
+      "related": "Também poderá gostar"
+    },
+    "cards": {
+      "spotlight": "Em destaque",
+      "sort": "Ordenar",
+      "sortOpts": {
+        "featured": "Recomendados",
+        "urgent": "Mais urgentes",
+        "goal": "Mais perto do objetivo",
+        "low": "Menor montante"
+      },
+      "grid": "Grelha",
+      "list": "Lista",
+      "results": "{n} projetos",
+      "quickAdd": "Adicionar ao cesto",
+      "added": "Adicionado ✓",
+      "share": "Partilhar",
+      "copied": "Ligação copiada",
+      "gift": "Oferecer",
+      "clear": "Limpar filtros",
+      "filterBy": "Área",
+      "showing": "A mostrar",
+      "region": "Região"
+    },
+    "donate": {
+      "title": "Donativo rápido",
+      "secure": "Pagamento seguro e encriptado",
+      "chooseProject": "Escolha um projeto",
+      "groupQuds": "Al-Quds",
+      "groupGaza": "Gaza e Palestina",
+      "type": "Tipo de donativo",
+      "noMonthly": "O donativo mensal não está disponível para este projeto.",
+      "amount": "Montante ({c})",
+      "popular": "O mais escolhido",
+      "other": "Outro montante",
+      "donateWith": "Doar",
+      "addToCart": "Adicionar ao cesto",
+      "added": "Adicionado ao cesto ✓",
+      "gift": "Oferecer como presente",
+      "bankTransfer": "Transferência bancária",
+      "formLabel": "Formulário de donativo rápido"
+    },
+    "prog": {
+      "regionT": "Escolha o destino do seu donativo",
+      "quds": {
+        "t": "Al-Quds",
+        "d": "Famílias de Jerusalém na Cidade Velha e em redor da Mesquita de Al-Aqsa."
+      },
+      "gaza": {
+        "t": "Gaza",
+        "d": "Famílias afetadas e deslocadas na Faixa de Gaza."
+      },
+      "programT": "Escolha um programa",
+      "amountT": "Montante",
+      "other": "Outro montante",
+      "perMonth": "por mês",
+      "day": "Dia de débito do mês",
+      "dayShort": "dia {d} de cada mês",
+      "total": "Total num ano",
+      "summary": "O seu donativo",
+      "to": "Para",
+      "giveOnce": "Pagar a minha Zakat",
+      "giveMonthly": "Iniciar o meu donativo mensal",
+      "addCart": "Adicionar ao cesto",
+      "secure": "Pagamento seguro · Recibo oficial imediato",
+      "m": {
+        "kicker": "Donativo mensal",
+        "orbitL": "Doar todos os meses",
+        "orbitS": "Até decidir parar",
+        "start": "Começar agora",
+        "yearT": "O seu impacto num ano",
+        "title": "Uma ajuda que nunca para",
+        "text": "Subscreva um montante mensal fixo para o nosso povo em Al-Quds ou Gaza, e o seu apoio chega-lhes regularmente, mês após mês.",
+        "hadith": "«As obras mais amadas por Allah são as mais constantes, ainda que pequenas.»",
+        "hadithSrc": "Bukhari e Muslim",
+        "whyT": "Porquê doar todos os meses?",
+        "why": [
+          {
+            "t": "A continuidade faz a diferença",
+            "d": "Famílias, estudantes e círculos de Alcorão precisam de um apoio estável que não termine com uma campanha."
+          },
+          {
+            "t": "Melhor planeamento",
+            "d": "Um apoio regular permite às nossas equipas planear os próximos meses com confiança."
+          },
+          {
+            "t": "Um montante à sua medida",
+            "d": "Um pequeno montante por mês transforma-se num grande impacto ao longo do tempo."
+          }
+        ],
+        "howT": "Como funciona",
+        "how": [
+          {
+            "t": "Escolha destino e programa",
+            "d": "Al-Quds ou Gaza e, depois, o programa que quer apoiar."
+          },
+          {
+            "t": "Defina montante e dia",
+            "d": "Escolha o montante e o dia em que é debitado todos os meses."
+          },
+          {
+            "t": "Altere ou pare quando quiser",
+            "d": "Contacte-nos a qualquer momento para alterar o montante ou cancelar."
+          }
+        ]
+      },
+      "z": {
+        "kicker": "Zakat",
+        "gaugeL": "Um quadragésimo",
+        "gaugeS": "Um quadragésimo dos seus bens",
+        "calcCta": "Calcule a sua Zakat",
+        "asnafCenter": "As esmolas são apenas para os pobres e os necessitados…",
+        "title": "A sua Zakat é um depósito que entregamos",
+        "text": "Entregue a sua Zakat a famílias elegíveis em Al-Quds ou Gaza, de acordo com as normas islâmicas.",
+        "ayah": "«Toma dos seus bens uma sadaqa, com a qual os purifiques e os faças prosperar.»",
+        "ayahSrc": "At-Tawbah: 103",
+        "fromCalc": "Montante preenchido pela calculadora de Zakat",
+        "calcT": "Ainda não calculou a sua Zakat?",
+        "calcD": "Calcule-a num minuto; o montante passa automaticamente para o formulário de pagamento.",
+        "useAmount": "Pagar este montante",
+        "asnafT": "As oito categorias da Zakat",
+        "asnafSrc": "Conforme a Surata At-Tawbah (versículo 60)",
+        "asnaf": [
+          "Os pobres",
+          "Os necessitados",
+          "Os encarregados da Zakat",
+          "Aqueles cujos corações devem ser conquistados",
+          "A libertação de cativos",
+          "Os endividados",
+          "Na causa de Allah",
+          "O viajante"
+        ]
+      }
+    },
+    "zakat": {
+      "title": "Calculadora de Zakat",
+      "kicker": "﴿وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ﴾",
+      "text": "Calcule a sua Zakat num minuto e entregue-a às famílias de Jerusalém e ao povo de Gaza.",
+      "s1": "1. Preços de hoje",
+      "s1d": "Introduza o preço atual por grama de ouro (24 k) e de prata na moeda selecionada.",
+      "goldPrice": "Preço do grama de ouro",
+      "silverPrice": "Preço do grama de prata",
+      "basis": "Calcular o nisab com base em",
+      "gold": "Ouro (85 g)",
+      "silver": "Prata (595 g)",
+      "s2": "2. Bens detidos durante um ano lunar completo",
+      "cash": "Dinheiro em mão e contas bancárias",
+      "goldG": "Ouro poupado (gramas)",
+      "silverG": "Prata poupada (gramas)",
+      "trade": "Mercadorias e ações destinadas à venda",
+      "receivable": "Dinheiro que lhe devem (previsto)",
+      "debts": "Dívidas vencidas (deduzidas)",
+      "g": "g",
+      "due": "A sua Zakat devida",
+      "assets": "Total dos bens",
+      "net": "Líquido após dívidas",
+      "nisab": "Nisab",
+      "needPrice": "Introduza o preço por grama para ver o nisab.",
+      "reached": "Os seus bens atingiram o nisab; a Zakat é 2,5% do património líquido.",
+      "notReached": "Os seus bens estão abaixo do nisab, pelo que não é devida Zakat.",
+      "payQuds": "Entregue a sua Zakat a Al-Quds",
+      "payGaza": "ou entregue-a a Gaza",
+      "note": "Esta calculadora é apenas indicativa. Em casos especiais (joias de uso pessoal, bens partilhados, dívidas diferidas), consulte um sábio."
+    },
+    "faqT": "Perguntas",
+    "ui": {
+      "howT": "Como chega o seu donativo",
+      "how1": "Doa e recebe de imediato um recibo com referência",
+      "how2": "As nossas equipas no terreno em Al-Quds e Gaza fazem a entrega",
+      "how3": "Recebe um relatório fotográfico da entrega",
+      "oneOf40T": "Um em cada quarenta",
+      "oneOf40A": "ficam consigo, abençoados",
+      "oneOf40B": "pertence aos outros · 2,5%"
+    }
   }
 }

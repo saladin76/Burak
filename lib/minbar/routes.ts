@@ -58,11 +58,11 @@ export type MinbarRoute =
 /** Canonical slug per page, relative to `/{locale}`. */
 export const SLUGS: Record<MinbarRoute, string> = {
   home: "",
-  projects: "bagislar",
-  projectDetail: "bagislar",
-  zakatCalculator: "zakat-calculator",
+  projects: "projects",
+  projectDetail: "projects",
+  zakatCalculator: "zakat",
   waqf: "msharya-alqds-alwqfy",
-  recurring: "recurring-donation",
+  recurring: "monthly",
   blog: "blog",
   article: "blog",
   news: "news",
@@ -121,12 +121,14 @@ export const LEGACY_SLUGS: Partial<Record<SupportedLocale, Partial<Record<Minbar
     checkout: "بيانات-الدفع",
     account: "حساب-المتبرع",
   },
-  /* Until October 2026 every locale used these English slugs. The redirect
-     is locale-independent, so listing them once covers /ar/projects,
-     /fr/zakat and the rest. */
+  /* The inherited Minber slugs, replaced by the design's (docs/PORT_PLAN.md,
+     decision 1). The redirect is locale-independent, so listing them once
+     covers /ar/bagislar, /fr/zakat-calculator and the rest. */
   en: {
-    projects: "projects",
-    projectDetail: "projects",
+    projects: "bagislar",
+    projectDetail: "bagislar",
+    zakatCalculator: "zakat-calculator",
+    recurring: "recurring-donation",
   },
 };
 
@@ -191,7 +193,11 @@ export function routeForPathname(pathname: string): MinbarRoute | null {
   let best: { route: MinbarRoute; length: number } | null = null;
   for (const route of Object.keys(SLUGS) as MinbarRoute[]) {
     if (DETAIL_ROUTES.has(route)) continue;
-    for (const slug of new Set([SLUGS[route], slugFor(route, locale)])) {
+    /* Legacy slugs (`bagislar`, `zakat-calculator`, …) still name their page:
+       links already sent in emails and messages carry them, and they 301 to
+       the canonical slug. */
+    const legacy = Object.values(LEGACY_SLUGS).map((overrides) => overrides?.[route]);
+    for (const slug of new Set([SLUGS[route], slugFor(route, locale), ...legacy])) {
       if (!slug) continue;
       const exact = rest === slug;
       const child = rest.startsWith(`${slug}/`);
