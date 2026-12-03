@@ -880,14 +880,7 @@ model Donation {
   reconciliationLeaseToken String?
   reconciliationLeaseUntil DateTime?
 
-  /// PayPal Orders v2: the order created for this donation. Set when the order
-  /// is created, before the donor leaves for PayPal; the return route refuses
-  /// any other order id. See lib/paypal.ts.
-  paypalOrderId    String?
-  /// The PayPal capture id  PayPal's transaction id for the money received.
-  paypalCaptureId  String?
-  /// What the gateway actually settled, as it reported it (PayPal charges the
-  /// donation currency, or USD when PayPal does not support that currency).
+  /// What the gateway actually settled, as it reported it.
   paidAmount       Float?
   paidCurrency     String?
   donorId          String    @db.ObjectId
@@ -912,7 +905,7 @@ model Donation {
   /// MongoDB without the field set (Prisma+MongoDB doesn't error on read for
   /// unset enums on optional fields  but it DOES error if a required enum
   /// is missing). Every NEW write goes through paths that always set CARD or
-  /// PAYPAL, so this should only ever be null for historical donations.
+  /// BANK_TRANSFER, so this should only ever be null for historical donations.
   paymentMethod PaymentMethod?
   cardDetails   CardDetails?
 
@@ -990,8 +983,7 @@ model Subscription {
   /// Which rail bills this plan. `STRIPE` = a Stripe Subscription (monthly
   /// only  Stripe keeps its one-time + monthly scope); `ALBARAKA` = the
   /// site's own scheduler charging the stored card through Albaraka's direct
-  /// /Sale as a recurring (merchant-initiated) transaction, at any cadence;
-  /// `PAYPAL` = the same scheduler charging the donor's vaulted PayPal wallet.
+  /// /Sale as a recurring (merchant-initiated) transaction, at any cadence.
   /// Null on rows from before rails existed: they are Stripe monthly.
   provider              String?
   /// The card the Albaraka scheduler charges  the `CreditCard` row stored at
@@ -1009,11 +1001,6 @@ model Subscription {
   billingLeaseUntil     DateTime?
   amountChangeLock      String?
   amountChangeStartedAt DateTime?
-  /// `PAYPAL` plans: the PayPal wallet saved (vaulted) at the first
-  /// instalment's capture. The scheduler charges later cycles against it
-  /// (lib/donations/paypal-recurring.ts). Null on every other rail.
-  paypalVaultId         String?
-  paypalCustomerId      String?
 
   donorId    String    @db.ObjectId
   originalDonorId String? @db.ObjectId
@@ -1356,7 +1343,6 @@ enum DonationStatus {
 
 enum PaymentMethod {
   CARD
-  PAYPAL
   /// The donor transfers outside the site and uploads a receipt; a finance
   /// officer confirms it from the dashboard. Such a donation is created as
   /// `PAID` with `paidAt` unset (the site's "قيد التأكيد" convention) and is
@@ -2032,7 +2018,6 @@ model RecurringPageSettings {
 }
 
 model GlobalSettings {
-  paypalWebhookId String?
   id                   String   @id @default(auto()) @map("_id") @db.ObjectId
   /// { "amounts": number[], "byCurrency"?: Record<string, number[]> }  the
   /// team-support quick-pick amounts shown in the basket. Team support belongs

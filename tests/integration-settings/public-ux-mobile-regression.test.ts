@@ -103,10 +103,11 @@ test("checkout keeps the summary in the cart and preserves the payment submit co
   assert.match(page, /<form ref=\{formRef\} className="pay-form"[\s\S]*onSubmit=\{onSubmit\}/);
   assert.match(page, /const onSubmit = async \(event: FormEvent\)/);
   assert.match(page, /const donation = await createDonation\(\{/);
-  for (const rail of ["startPayPalPayment", "chargeWithStripe", "initiateBankPayment"]) {
+  for (const rail of ["chargeWithStripe", "initiateBankPayment"]) {
     assert.match(page, new RegExp(rail));
   }
-  assert.equal((page.match(/type="submit"/g) ?? []).length, 2);
+  assert.equal((page.match(/type="submit"/g) ?? []).length, 1);
+  assert.doesNotMatch(page, /paypal/i);
   assert.doesNotMatch(page, /totalLabel/);
   assert.match(page, /t\("ctaComplete"\)/);
   assert.match(page, /t\("ctaBankContinue"\)/);

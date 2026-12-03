@@ -28,7 +28,7 @@ test('card authorization requires the owner, explicit future-payment authorizati
  const f=fixture();f.state.session=null;assert.equal((await f.post()).status,401);assert.equal(f.state.reads,0);
  const foreign=fixture();foreign.state.session.user.id='f'.repeat(24);assert.equal((await foreign.post()).status,404);
  for(const patch of [{consent:false},{cvc:'12'},{cardId:'invalid'}]){const x=fixture();assert.equal((await x.post(patch)).status,400);assert.equal(x.state.reads,0);}
- for(const patch of [{provider:'PAYPAL'},{status:'CANCELLED'},{billingLeaseUntil:new Date(Date.now()+60000)},{amountChangeLock:'locked'}]){const x=fixture();Object.assign(x.state.plan,patch);assert.equal((await x.post()).status,409);assert.equal(x.state.stored.length,0);}
+ for(const patch of [{provider:'STRIPE'},{status:'CANCELLED'},{billingLeaseUntil:new Date(Date.now()+60000)},{amountChangeLock:'locked'}]){const x=fixture();Object.assign(x.state.plan,patch);assert.equal((await x.post()).status,409);assert.equal(x.state.stored.length,0);}
  const unpaid=fixture();unpaid.state.paid=0;assert.equal((await unpaid.post()).status,409);
 });
 test('foreign cards, cross-origin requests, unsafe bank URLs and rate limits cannot create authentication forms',async()=>{

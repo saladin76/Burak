@@ -656,7 +656,7 @@ const CartPaymentDialog = ({
         return;
       }
 
-      // ── PayPal or other ────────────────────────────────────────────────
+      // ── Any other method ───────────────────────────────────────────────
       const res = await axios.post("/api/cart/payment", basePayload);
       if (res.data?.success) {
         isRedirecting = true; setRedirecting(true);
@@ -890,7 +890,7 @@ const CartPaymentDialog = ({
           </div>
         ) : (
           <div className="text-center">
-            <p className="text-gray-600">{t("paypalRedirect")}</p>
+            <p className="text-gray-600">{t("secure3DCardPrompt")}</p>
           </div>
         )} */}
 

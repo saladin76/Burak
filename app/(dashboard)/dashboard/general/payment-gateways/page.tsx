@@ -408,7 +408,7 @@ export default function PaymentGatewaysPage() {
             </Card>
           </section>
 
-          <section className="space-y-3 rounded-2xl border bg-white p-5"><div className="flex items-start justify-between gap-4"><div><h2 className="font-semibold">{dt("توجيه المتبرعين من السعودية إلى PayFor")}</h2><p className="mt-2 text-sm leading-7 text-slate-600">{dt("للمحاولات الجديدة لمرة واحدة بالبطاقة: يكفي بلد IP سعودي أو رقم هاتف سعودي صحيح. تبقى الاشتراكات وPayPal والتحويل البنكي على مساراتها الحالية. تعطيل PayFor العام يمنع بدء عمليات جديدة عليه.")}</p></div><Switch aria-label={dt("توجيه المتبرعين من السعودية إلى PayFor")} checked={saudiEnabled} disabled={savingSaudi || !payforEnabled} onCheckedChange={handleToggleSaudi} /></div><SaudiPayforReport /></section>
+          <section className="space-y-3 rounded-2xl border bg-white p-5"><div className="flex items-start justify-between gap-4"><div><h2 className="font-semibold">{dt("توجيه المتبرعين من السعودية إلى PayFor")}</h2><p className="mt-2 text-sm leading-7 text-slate-600">{dt("للمحاولات الجديدة لمرة واحدة بالبطاقة: يكفي بلد IP سعودي أو رقم هاتف سعودي صحيح. تبقى الاشتراكات والتحويل البنكي على مساراتها الحالية. تعطيل PayFor العام يمنع بدء عمليات جديدة عليه.")}</p></div><Switch aria-label={dt("توجيه المتبرعين من السعودية إلى PayFor")} checked={saudiEnabled} disabled={savingSaudi || !payforEnabled} onCheckedChange={handleToggleSaudi} /></div><SaudiPayforReport /></section>
 
           <Card className="p-5 sm:p-6 space-y-3">
             <h2 className="text-sm font-semibold">{dt("التكرار")}</h2>

@@ -57,7 +57,7 @@ test("do not hide unmatched donors, projects, currencies, amounts, or card gatew
     paid({ teamSupport: 5 }),
     paid({ coverFees: true }),
     paid({ subscriptionId: "s".repeat(24) }),
-    paid({ paymentMethod: "PAYPAL" }),
+    paid({ paymentMethod: "BANK_TRANSFER" }),
     paid({ status: "FAILED" }),
     paid({ paidAt: null }),
     paid({ createdAt: new Date(at.getTime() - 1000) }),

@@ -5,20 +5,16 @@ import Link from "next/link";
 import { HandCoins, Landmark } from "lucide-react";
 import { dt } from "@/lib/dashboard/i18n";
 
-/** The logo each card / wallet gateway is shown with, from /public. */
+/** The logo each card gateway is shown with, from /public. */
 export const GATEWAY_LOGOS: Record<string, { src: string; alt: string }> = {
   ALBARAKA: { src: "/banks/albaraka.png", alt: "Albaraka Türk" },
   PAYFOR: { src: "/banks/ziraat-katilim.png", alt: "Ziraat Katılım" },
-  PAYPAL: { src: "/paypal.webp", alt: "PayPal" },
-  CHARITY_GIVING: { src: "/charity-giving.png", alt: "Charity Giving" },
 };
 
 export const GATEWAY_NAMES: Record<string, string> = {
   BANK: "Bank account",
   ALBARAKA: "Albaraka Türk",
   PAYFOR: "Ziraat Katılım (PayFor)",
-  PAYPAL: "PayPal",
-  CHARITY_GIVING: "Charity Giving",
   STRIPE: "Stripe",
   BANK_TRANSFER: "Bank transfer",
   MANUAL: "Manual",

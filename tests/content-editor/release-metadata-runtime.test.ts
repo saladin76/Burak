@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 
-const steps = ["setup-paypal-webhook.mjs", "prepare-gift-whatsapp.mjs", "upgrade-notification-templates.mjs", "prepare-document-whatsapp.mjs", "cleanup-retired-templates.mjs", "prepare-greeting-whatsapp.mjs", "prepare-donor-login-whatsapp.mjs"];
+const steps = ["prepare-gift-whatsapp.mjs", "upgrade-notification-templates.mjs", "prepare-document-whatsapp.mjs", "cleanup-retired-templates.mjs", "prepare-greeting-whatsapp.mjs", "prepare-donor-login-whatsapp.mjs"];
 function fixture(broken = false) {
   const root = mkdtempSync(join(tmpdir(), "burak-metadata-"));
   mkdirSync(join(root, "scripts")); mkdirSync(join(root, "lib/communication"), { recursive: true }); mkdirSync(join(root, "lib/certificates")); mkdirSync(join(root, "lib/donations")); mkdirSync(join(root, "node_modules"));
@@ -21,7 +21,7 @@ function fixture(broken = false) {
   for (const [file, names] of Object.entries({
     "lib/donations/recurring-schedule-repair.ts": ["repairRecurringScheduleSafety"],
     "lib/communication/retired-template-policy.ts": ["retiredTemplateDisposition"],
-    "lib/paypal.ts": ["ensurePayPalWebhook"], "lib/communication/meta-template-publisher.ts": ["publishWhatsappTemplateToMeta"],
+    "lib/communication/meta-template-publisher.ts": ["publishWhatsappTemplateToMeta"],
     "lib/communication/notification-template-upgrade-service.ts": ["prepareNotificationUpgrades", "activateApprovedNotificationUpgrades"],
     "lib/certificates/manual-copy.ts": ["manualDocumentTemplate"], "lib/donations/gift-template-draft.ts": ["giftTemplateBody"], "lib/communication/greeting-template-draft.ts": ["greetingTemplateDraft", "greetingTemplateMatches"],
   })) writeFileSync(join(root, file), names.map(name => `export function ${name}(){}`).join("\n"));

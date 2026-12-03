@@ -2443,7 +2443,6 @@ html.cg-open .mia-scope:has(.mia-qb-sec) { padding-bottom: 0; }
 .mia-scope .pay-method[data-pick="1"] span { color: var(--deep) !important; }
 .mia-scope .pay-method .pay-method-short { display: none; }
 .mia-scope .pay-copy-btn:hover { border-color: var(--gold); background: var(--sand); }
-.mia-scope .pay-paypal:hover { filter: brightness(1.05); transform: translateY(-1px); }
 
 @media (max-width: 900px) {
   .mia-scope #pay-grid { grid-template-columns: minmax(0,1fr) !important; }

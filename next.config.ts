@@ -90,8 +90,8 @@ const ASSET_CACHE = { key: "Cache-Control", value: "public, max-age=10368000, st
 const IMMUTABLE_CACHE = { key: "Cache-Control", value: "public, max-age=31536000, immutable" };
 
 /* Baseline hardening. No script-src CSP: GTM, Clarity, Contentsquare, Meta,
-   TikTok, Stripe and PayPal would all need allow-listing first. COOP keeps
-   popups allowed for the PayPal and Google sign-in windows. */
+   TikTok and Stripe would all need allow-listing first. COOP keeps
+   popups allowed for the Google and Facebook sign-in windows. */
 const SECURITY_HEADERS = [
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "X-Content-Type-Options", value: "nosniff" },

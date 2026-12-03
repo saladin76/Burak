@@ -147,9 +147,9 @@ test("management views have integer cart counts, external spend inputs and blank
 });
 
 function subscription(patch: Partial<SubscriptionExportRow> = {}): SubscriptionExportRow {
-  return { id: "daily", status: "ACTIVE", frequency: "DAILY", provider: "PAYPAL", monthlyEquivalentUSD: 30.4375,
+  return { id: "daily", status: "ACTIVE", frequency: "DAILY", provider: "ALBARAKA", monthlyEquivalentUSD: 30.4375,
     donor: { id: "one-donor", name: "Synthetic donor", email: null, phone: null, countryCode: "US" },
-    amount: 1, amountUSD: 1, currency: "USD", teamSupport: 0, paymentMethod: "PAYPAL", createdAt: settled,
+    amount: 1, amountUSD: 1, currency: "USD", teamSupport: 0, paymentMethod: "CARD", createdAt: settled,
     lastBillingDate: settled, nextBillingDate: settled, campaigns: [], categories: [], referral: null,
     totalChargesCount: 3, totalChargesAmount: 3, totalChargesAmountUSD: 3, ...patch };
 }
@@ -198,9 +198,9 @@ test("one donor with several plans is distinct from plan counts; unactivated pla
 
 test("gateway and recurring breakdowns reconcile gross paid amounts, preserve currencies and disclose missing USD", async () => {
   setDashLocale("ar");
-  const rows = [gift({ id: "a", subscriptionId: "daily", type: "MONTHLY", frequency: "DAILY", provider: "PAYPAL", amountUSD: null }),
-    gift({ id: "b", subscriptionId: "daily", type: "MONTHLY", frequency: "DAILY", provider: "PAYPAL", status: "FAILED", paidAt: null }),
-    gift({ id: "c", provider: "PAYPAL", currency: "EUR", amountUSD: 99, status: "PAID", paidAt: null })];
+  const rows = [gift({ id: "a", subscriptionId: "daily", type: "MONTHLY", frequency: "DAILY", provider: "ALBARAKA", amountUSD: null }),
+    gift({ id: "b", subscriptionId: "daily", type: "MONTHLY", frequency: "DAILY", provider: "ALBARAKA", status: "FAILED", paidAt: null }),
+    gift({ id: "c", provider: "ALBARAKA", currency: "EUR", amountUSD: 99, status: "PAID", paidAt: null })];
   const wb = await workbook(rows, [subscription()]);
   const gateways = wb.getWorksheet("بوابات الدفع")!;
   assert.equal(gateways.getCell("E7").value, 2);
@@ -213,12 +213,12 @@ test("gateway and recurring breakdowns reconcile gross paid amounts, preserve cu
   assert.equal(gateways.getCell("D8").value, "EUR");
   const analysis = wb.getWorksheet("تحليل الاشتراكات")!;
   assert.equal(analysis.getCell("A7").value, "الولايات المتحدة");
-  assert.equal(analysis.getCell("C7").value, "PAYPAL");
+  assert.equal(analysis.getCell("C7").value, "ALBARAKA");
   assert.equal(analysis.getCell("P7").value, 1);
   assert.equal(analysis.getCell("Q7").value, 35.5);
   assert.equal(analysis.getCell("S7").value, 1);
   const roster = wb.getWorksheet("الاشتراكات")!;
-  assert.equal(roster.getCell("X7").value, "PAYPAL");
+  assert.equal(roster.getCell("X7").value, "ALBARAKA");
   assert.equal(roster.getCell("Y7").value, 1);
   assert.equal(roster.getCell("Z7").value, 35.5);
 });
@@ -255,9 +255,8 @@ test("plan loader reads authoritative provider and lifetime paid totals without 
       calls.push(query);
       if (query.select.frequency) return [{ id: "daily", frequency: "DAILY" }];
       assert.equal(query.select.cardDetails, undefined);
-      assert.equal(query.select.paypalVaultId, undefined);
-      return [{ id: "daily", status: "ACTIVE", provider: "PAYPAL", amount: 1, amountUSD: 1, currency: "USD", teamSupport: 0,
-        paymentMethod: "PAYPAL", createdAt: settled, lastBillingDate: settled, nextBillingDate: settled,
+      return [{ id: "daily", status: "ACTIVE", provider: "ALBARAKA", amount: 1, amountUSD: 1, currency: "USD", teamSupport: 0,
+        paymentMethod: "CARD", createdAt: settled, lastBillingDate: settled, nextBillingDate: settled,
         donor: { id: "one-donor", name: "Synthetic", email: null, phone: null, countryCode: "US" }, items: [], categoryItems: [], referral: null }];
     } },
     donation: { groupBy: async (query: { where: unknown }) => {
@@ -269,7 +268,7 @@ test("plan loader reads authoritative provider and lifetime paid totals without 
   assert.deepEqual(await loadReportSubscriptions([], client), []);
   assert.equal(calls.length, 0);
   const [plan] = await loadReportSubscriptions(["daily", "daily"], client);
-  assert.equal(plan.provider, "PAYPAL");
+  assert.equal(plan.provider, "ALBARAKA");
   assert.equal(plan.frequency, "DAILY");
   assert.equal(plan.monthlyEquivalentUSD, 30.4375);
   assert.equal(plan.totalChargesCount, 3);

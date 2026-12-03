@@ -22,8 +22,8 @@ function authorized(request: NextRequest): boolean {
   return Boolean(secret) && got.length === want.length && crypto.timingSafeEqual(Buffer.from(got), Buffer.from(want));
 }
 
-const GATEWAYS = ["ALBARAKA", "PAYFOR", "PAYPAL"] as const;
-const NAMES: Record<string, string> = { ALBARAKA: "البركة", PAYFOR: "زراعات (PayFor)", PAYPAL: "PayPal" };
+const GATEWAYS = ["ALBARAKA", "PAYFOR"] as const;
+const NAMES: Record<string, string> = { ALBARAKA: "البركة", PAYFOR: "زراعات (PayFor)" };
 type Incident = { _id: string; since: string; openedAt: string };
 
 async function openIncidents(): Promise<Incident[]> {

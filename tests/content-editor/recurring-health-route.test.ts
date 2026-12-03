@@ -13,7 +13,7 @@ function fixture(allowed = true, stale = false) {
   const deps: Record<string, unknown> = {
     "next/server": { NextResponse: { json: Response.json } }, "next-auth": { getServerSession: async () => ({ user: {} }) }, "@/app/api/auth/[...nextauth]/options": { authOptions: {} },
     "@/lib/dashboard/api-auth": { requireAdminOrDashboardPermission: (_session: unknown, permission: string) => { assert.equal(permission, "monthly"); return allowed ? null : Response.json({}, { status: 403 }); } },
-    "@/lib/albaraka": { isAlbarakaRecurringEnabled: () => true, isAlbarakaRecurringCheckoutReady: () => true }, "@/lib/paypal": { isPayPalConfigured: () => true, isPayPalRecurringEnabled: () => true },
+    "@/lib/albaraka": { isAlbarakaRecurringEnabled: () => true, isAlbarakaRecurringCheckoutReady: () => true },
     "@/lib/dashboard/recurring-frequency-filter": { loadSubscriptionFrequencies: async () => () => "DAILY" }, "@/lib/donations/recurring-schedule-snapshot": { recurringScheduleSnapshot },
     "@/lib/donations/renewal-evidence": { renewalEvidence },
     "@/lib/prisma": { prisma: { donation: { findMany: async () => [] }, subscription: { findMany: async () => { reads++; return [row]; } }, auditLog: { findFirst: async () => ({ action: "RECURRING_CHARGES_CHECK", createdAt: new Date(Date.now() - (stale ? 7200000 : 1000)), messageAr: "Read-only test", metadata: { ok: true, privateFixture: "do-not-return" } }) } } },

@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
       currency?: string;
       teamSupport?: number;
       coverFees?: boolean;
-      paymentMethod?: "CARD" | "PAYPAL";
+      paymentMethod?: "CARD";
       provider?: string | null;
       notes?: string | null;
     };
@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid request identifier or country" }, { status: 400 });
     }
     if (donorInput?.mode === "NEW" && ((donorInput.email != null && (typeof donorInput.email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donorInput.email.trim()))) || (donorInput.phone != null && typeof donorInput.phone !== "string"))) return NextResponse.json({ error: "Invalid donor contact" }, { status: 400 });
-    if ((body.provider != null && (typeof body.provider !== "string" || !["CASH", "BANK", "PAYFOR", "ALBARAKA", "STRIPE", "PAYPAL", "CHARITY_GIVING", "MANUAL"].includes(body.provider))) || (body.notes != null && (typeof body.notes !== "string" || body.notes.length > 10000))) return NextResponse.json({ error: "Invalid provider or notes" }, { status: 400 });
+    if ((body.provider != null && (typeof body.provider !== "string" || !["CASH", "BANK", "PAYFOR", "ALBARAKA", "STRIPE", "MANUAL"].includes(body.provider))) || (body.notes != null && (typeof body.notes !== "string" || body.notes.length > 10000))) return NextResponse.json({ error: "Invalid provider or notes" }, { status: 400 });
     const paymentMethod = body.paymentMethod ?? "CARD";
     const teamSupport = Number(body.teamSupport ?? 0);
     if (!Number.isFinite(teamSupport) || teamSupport < 0 || teamSupport > 1e9) return NextResponse.json({ error: "Invalid team support" }, { status: 400 });
@@ -150,9 +150,9 @@ export async function POST(request: NextRequest) {
     if (!/^[A-Z]{3}$/.test(currency)) {
       return NextResponse.json({ error: "currency is required" }, { status: 400 });
     }
-    if (paymentMethod !== "CARD" && paymentMethod !== "PAYPAL") {
+    if (paymentMethod !== "CARD") {
       return NextResponse.json(
-        { error: "paymentMethod must be CARD or PAYPAL" },
+        { error: "paymentMethod must be CARD" },
         { status: 400 }
       );
     }

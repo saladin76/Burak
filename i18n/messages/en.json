@@ -129,12 +129,7 @@
         "fix": "Try again, switch to a different card, or use the bank transfer option below."
       }
     },
-    "alternate": {
-      "cta": "Donate now the reliable way",
-      "badge": "Reliable option",
-      "title": "Complete your donation here",
-      "description": "A secure payment form, separate from the attempt that didn't go through. Enter your card details and finish your donation in one step."
-    }
+    "bankTransferCta": "Donate by bank transfer"
   },
   "BlogCard": {
     "readMore": "Read more"
@@ -686,7 +681,6 @@
     "choosePaymentMethodDesc": "Choose the method you prefer to complete your donation.",
     "bankCard": "Bank Card",
     "cardDescription": "Pay using credit or debit card",
-    "paypalDescription": "Pay using PayPal account",
     "continue": "Continue",
     "firstName": "First Name",
     "lastName": "Last Name",
@@ -708,7 +702,6 @@
     "expiryDatePlaceholder": "MM/YY",
     "securityCode": "Security Code",
     "securityCodePlaceholder": "CVV",
-    "paypalRedirect": "You will be redirected to PayPal to complete the payment.",
     "confirmDonation": "Confirm Donation",
     "processing": "Processing...",
     "donationSuccess": "Donation successful",
@@ -920,7 +913,6 @@
       "noCampaignTitle": "—",
       "sharesCount": "{count} shares",
       "paymentMethodCard": "Card",
-      "paymentMethodPaypal": "PayPal",
       "coverFeesYes": "You covered transaction fees",
       "emptyHistoryFiltered": "No donations match your filters. Try another payment status or time period.",
       "financial": {
@@ -1777,9 +1769,8 @@
     "makeMonthly": "Make it Monthly",
     "monthlyActive": "Monthly ✓",
     "cardHolder": "Cardholder Name",
-    "paypalRedirect": "You can complete your payment via PayPal.",
     "cardOnBankPage": "You will enter your card details securely on the bank’s own payment page after you continue.",
-    "cardUnavailable": "Card payment is temporarily unavailable. Please use bank transfer or PayPal.",
+    "cardUnavailable": "Card payment is temporarily unavailable. Please use bank transfer.",
     "bankPageTitle": "Our Bank Accounts",
     "bankPageLead": "You can donate directly by bank transfer to one of the association's official accounts below, in the currency that suits you. After transferring, send a photo of the receipt so your donation can be processed.",
     "bankDirectTitle": "Did you land on this page directly?",
@@ -2919,7 +2910,6 @@
     "successShareText": "I just gave through Burak Foundation for Jerusalem, Al-Aqsa and the people of Gaza  share the reward with me.",
     "successCopied": "Link copied",
     "successShares": "{count} shares",
-    "successPaypal": "PayPal",
     "processingWait": "We are contacting the payment gateway to confirm the transaction. Please wait, and do not close or refresh this page until the result appears.",
     "secureConnection": "Secure, encrypted connection to the payment gateway",
     "refNo": "Reference number:",

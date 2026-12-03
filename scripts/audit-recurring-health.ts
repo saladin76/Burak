@@ -21,7 +21,7 @@ async function main() {
       orderBy: { id: "asc" }, take: 500,
       ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
       select: { id: true, provider: true, amountChangeLock: true, billingLeaseUntil: true, status: true, stripeSubscriptionId: true, payforToken: true,
-        paymentCardId: true, paypalVaultId: true, lastBillingDate: true, nextBillingDate: true,
+        paymentCardId: true, lastBillingDate: true, nextBillingDate: true,
         _count: { select: { donations: { where: { paidAt: { not: null } } } } },
       },
     });
@@ -39,12 +39,12 @@ async function main() {
       const settled = row._count.donations > 0;
       if (!settled) count.awaitingFirstPayment++;
       if (settled && !row.lastBillingDate) count.paidWithoutBillingDate++;
-      const linked = rail === "ALBARAKA" ? Boolean(row.paymentCardId) : rail === "PAYPAL" ? Boolean(row.paypalVaultId) : rail === "STRIPE" ? Boolean(stripeId?.startsWith("sub_")) : false;
+      const linked = rail === "ALBARAKA" ? Boolean(row.paymentCardId) : rail === "STRIPE" ? Boolean(stripeId?.startsWith("sub_")) : false;
       if (!linked) count.missingPaymentMethod++;
       if (!row.nextBillingDate) count.missingNextDate++;
       const due = Boolean(row.nextBillingDate && row.nextBillingDate <= now);
       if (due) count.due++;
-      if (due && linked && settled && row.lastBillingDate && (rail === "ALBARAKA" || rail === "PAYPAL")) count.eligibleForScheduler++;
+      if (due && linked && settled && row.lastBillingDate && rail === "ALBARAKA") count.eligibleForScheduler++;
     }
     if (rows.length < 500) break;
     cursor = rows[rows.length - 1].id;
@@ -64,8 +64,6 @@ async function main() {
       albarakaRecurringUsesSignupTerminal: albarakaRecurringConfig().terminalNo === albaraka2DConfig().terminalNo,
       albarakaRecurringSwitchEnabled: process.env.ALBARAKA_RECURRING_ENABLED === "1",
       albarakaRecurringCheckoutReady: isAlbarakaRecurringCheckoutReady(),
-      paypalCredentialsPresent: Boolean(process.env.PAYPAL_CLIENT_ID?.trim() && process.env.PAYPAL_CLIENT_SECRET?.trim()),
-      paypalRecurringSwitchEnabled: (process.env.PAYPAL_RECURRING_ENABLED ?? "1").trim() !== "0",
       stripeCredentialsPresent: Boolean(process.env.STRIPE_SECRET_KEY?.trim()),
       cronSecretPresent: Boolean(process.env.CRON_SECRET?.trim()),
       cronBaseOverridePresent: Boolean(process.env.CRON_BASE_URL?.trim()),

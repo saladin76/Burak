@@ -64,9 +64,6 @@ function harness(options: {
     "@/lib/donations/reconcile-stripe-donation": {
       reconcileStripeDonation: async () => { events.push("stripe"); },
     },
-    "@/lib/donations/paypal-donation": {
-      reconcilePayPalDonation: async () => { events.push("paypal"); },
-    },
   };
   const code = ts.transpileModule(readFileSync("app/api/donations/[id]/route.ts", "utf8"), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -101,7 +98,7 @@ test("unknown donation returns 404 without provider reconciliation", async () =>
   assert.deepEqual(h.events, ["access"]);
 });
 
-test("anonymous or signed-in non-owner cannot invoke Stripe or PayPal or load details by ID", async () => {
+test("anonymous or signed-in non-owner cannot invoke Stripe or load details by ID", async () => {
   for (const session of [null, { user: { id: "other", role: "DONOR" } }]) {
     const h = harness({ session });
     for (const token of [undefined, "not-a-token"]) {
@@ -123,14 +120,14 @@ test("valid guest bearer can reconcile and view own donation without leaking rec
   assert.equal(response.headers?.["Cache-Control"], "private, no-store");
 });
 
-test("owner can reconcile by session; revenue administrator invokes PayPal only after authorization", async () => {
+test("owner and revenue administrator reconcile Stripe only after authorization", async () => {
   const owner = harness({ session: { user: { id: "owner", role: "DONOR" } } });
   assert.equal((await owner.get(id)).status, 200);
   assert.deepEqual(owner.events, ["access", "stripe", "details"]);
 
   const admin = harness({ session: { user: { id: "staff", role: "ADMIN" } } });
   assert.equal((await admin.get(id)).status, 200);
-  assert.deepEqual(admin.events, ["access", "stripe", "paypal", "details"]);
+  assert.deepEqual(admin.events, ["access", "stripe", "details"]);
 });
 
 test("rotated bearer or reassigned donor during reconciliation cannot use stale authorization to read details", async () => {

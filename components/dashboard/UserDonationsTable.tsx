@@ -23,7 +23,7 @@ interface DonationRow {
   amount: number;
   amountUSD: number;
   currency: string;
-  paymentMethod: "CARD" | "PAYPAL" | "BANK_TRANSFER" | null;
+  paymentMethod: "CARD" | "BANK_TRANSFER" | null;
   createdAt: string;
   paidAt: string | null;
   campaigns: { id: string; title: string }[];
@@ -37,9 +37,8 @@ const FREQUENCY_LABEL: Record<Frequency, string> = {
   get MONTHLY() { return dt("شهري"); },
 };
 
-const METHOD_LABEL: Record<"CARD" | "PAYPAL" | "BANK_TRANSFER", string> = {
+const METHOD_LABEL: Record<"CARD" | "BANK_TRANSFER", string> = {
   get CARD() { return dt("بطاقة"); },
-  PAYPAL: "PayPal",
   get BANK_TRANSFER() { return dt("تحويل بنكي"); },
 };
 

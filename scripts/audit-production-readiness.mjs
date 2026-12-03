@@ -21,12 +21,12 @@ export function subscriptionCounts(rows, now = new Date()) {
     const paid = row._count.donations > 0;
     if (!paid) c.awaitingFirstPayment++;
     if (paid && !row.lastBillingDate) c.paidWithoutBillingDate++;
-    const linked = provider === "ALBARAKA" ? !!row.paymentCardId : provider === "PAYPAL" ? !!row.paypalVaultId : provider === "STRIPE" ? !!stripeId?.startsWith("sub_") : false;
+    const linked = provider === "ALBARAKA" ? !!row.paymentCardId : provider === "STRIPE" ? !!stripeId?.startsWith("sub_") : false;
     if (!linked) c.missingPaymentMethod++;
     if (!row.nextBillingDate) c.missingNextDate++;
     const due = !!row.nextBillingDate && new Date(row.nextBillingDate) <= now;
     if (due) c.due++;
-    if (due && linked && paid && row.lastBillingDate && ["ALBARAKA", "PAYPAL"].includes(provider)) c.eligibleForScheduler++;
+    if (due && linked && paid && row.lastBillingDate && provider === "ALBARAKA") c.eligibleForScheduler++;
   }
   return groups;
 }
@@ -116,7 +116,7 @@ async function main() {
     report.recurring = { signupTerminalConfigured: albaraka.isAlbarakaConfigured(albaraka.albaraka2DConfig()), recurringTerminalConfigured: albaraka.isAlbarakaConfigured(albaraka.albarakaRecurringConfig()), recurringEnabled: albaraka.isAlbarakaRecurringEnabled(), cronSecretPresent: !!process.env.CRON_SECRET?.trim() };
     const groups = {}; let cursor;
     for (;;) {
-      const rows = await prisma.subscription.findMany({ orderBy: { id: "asc" }, take: 500, ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}), select: { id: true, provider: true, frequency: true, status: true, stripeSubscriptionId: true, payforToken: true, paymentCardId: true, paypalVaultId: true, lastBillingDate: true, nextBillingDate: true, _count: { select: { donations: { where: { paidAt: { not: null } } } } } } });
+      const rows = await prisma.subscription.findMany({ orderBy: { id: "asc" }, take: 500, ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}), select: { id: true, provider: true, frequency: true, status: true, stripeSubscriptionId: true, payforToken: true, paymentCardId: true, lastBillingDate: true, nextBillingDate: true, _count: { select: { donations: { where: { paidAt: { not: null } } } } } } });
       for (const [key, counts] of Object.entries(subscriptionCounts(rows))) { const target = groups[key] ??= {}; for (const [k, v] of Object.entries(counts)) target[k] = (target[k] ?? 0) + v; }
       if (rows.length < 500) break; cursor = rows.at(-1).id;
     }

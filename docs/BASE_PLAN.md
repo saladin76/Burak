@@ -35,6 +35,13 @@ This document is an **inventory only**. No code has been changed. Items marked *
 - Removed ur, sq, it, nl, sv, no, da, ms, ja, zh, hi everywhere: message and profile-card files, per-locale maps (receipts, certificates, emails, WhatsApp templates, cadence, concierge, content-localization), dashboard language pickers, CJK/Devanagari fonts (`public/fonts/locales`, `lib/locale-fonts.ts`, `styles/minbar/locale-fonts.css`), and Urdu RTL checks.
 - Shell text (navigation, buttons, footer) taken from the design for ar/en/fr/tr/id/de. es/pt for the same strings, plus about 560 untranslated strings each in es/pt/id, were translated. All of it is listed in [TRANSLATIONS_TO_REVIEW.md](TRANSLATIONS_TO_REVIEW.md).
 
+### Step 3: payments (done)
+- Gateways are Albaraka, PayFor and Stripe only (D2). Bank transfer stays as the donor's offline rail (IBAN + uploaded receipt), not a gateway.
+- **PayPal removed:** `lib/paypal.ts`, `lib/donations/paypal-{donation,recurring}.ts`, `app/api/paypal/*`, `app/api/webhooks/paypal`, `scripts/setup-paypal-webhook.mjs`, `public/paypal.webp`; Prisma `PaymentMethod.PAYPAL`, `Donation.paypalOrderId/paypalCaptureId`, `Subscription.paypalVaultId/paypalCustomerId`, `GlobalSettings.paypalWebhookId`; every PayPal branch in checkout, the cart payment API, the recurring scheduler, reconciliation, retry, dashboard (details dialog, filters, badges, manual donations, certificates, exports, team alerts, Telegram), security policies and messages in all 8 locales. `scripts/audit-payment-diagnostics.mjs` (a PayPal probe) and its test were deleted; the other tests now use Albaraka/Stripe fixtures.
+- **Charity Giving removed:** the donation-failed page embedded a hosted Charity Giving form on Minber's account; it is gone, along with the `CHARITY_GIVING` manual-donation source and `public/charity-giving.png`. When the issuing bank refuses the card, the failure page now points to bank transfer.
+- Env keys: the `MINBER_*` keys were already renamed to `APP_*` in step 1. `.env.example` lists every key the app reads, with a one-line comment; PayPal keys, `DATABASE_URL_MAIN`, `PAYFOR_3DHOST_URL` and `PAYFOR_REPORTS_URL` (unused) are not in it.
+- QUESTION: the local `.env` (gitignored) still holds Minber's values, including the Minber PayFor merchant and its comments. Burak needs its own merchant accounts and keys for every integration.
+
 ### New QUESTIONs from step 1
 - Licence/registry number and tax number for receipts: not in the design (`SITE_CONTACT.licenseNumber`/`taxNumber` are empty, so they are hidden).
 - Homepage intro film: no Burak video id (`SITE_CONFIG.introVideo` is empty, so the hero shows the Al-Aqsa photo).

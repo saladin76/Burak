@@ -44,7 +44,7 @@ test("payment mode is evidence based, with PayFor always 3D and legacy Albaraka 
   assert.equal(donationPaymentEvidence({ provider: "ALBARAKA", providerRaw: { albarakaRequest: { mode: "3D" } } }).securityMode, "3D");
   assert.equal(donationPaymentEvidence({ provider: "ALBARAKA", providerTxnType: "RecurringSale" }).securityMode, "2D");
   assert.equal(donationPaymentEvidence({ provider: "ALBARAKA" }).securityMode, null);
-  assert.equal(donationPaymentEvidence({ provider: "PAYPAL" }).securityMode, null);
+  assert.equal(donationPaymentEvidence({ provider: "STRIPE" }).securityMode, null);
 });
 
 test("historical recurring bank code is recovered for display without exposing raw fields", () => {

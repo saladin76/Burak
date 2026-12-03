@@ -5,7 +5,6 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/options";
 import { requireAdminOrDashboardPermission } from "@/lib/dashboard/api-auth";
 import { prisma } from "@/lib/prisma";
 import { isAlbarakaRecurringCheckoutReady, isAlbarakaRecurringEnabled } from "@/lib/albaraka";
-import { isPayPalConfigured, isPayPalRecurringEnabled } from "@/lib/paypal";
 import { loadSubscriptionFrequencies } from "@/lib/dashboard/recurring-frequency-filter";
 import { type BillingReadiness } from "@/lib/donations/recurring-readiness";
 import { recurringScheduleSnapshot } from "@/lib/donations/recurring-schedule-snapshot";
@@ -19,7 +18,7 @@ export async function GET() {
     let cursor: string | undefined, scanned = 0, complete = false;
     while (scanned < 100000) {
       const rows = await prisma.subscription.findMany({ where: cursor ? { id: { gt: cursor } } : {}, orderBy: { id: "asc" }, take: 1000,
-        select: { id: true, provider: true, status: true, nextBillingDate: true, lastBillingDate: true, paymentCardId: true, paypalVaultId: true, stripeSubscriptionId: true, payforToken: true, amountChangeLock: true, billingLeaseUntil: true, donations: { where: { paidAt: { not: null } }, select: { id: true }, take: 1 } } });
+        select: { id: true, provider: true, status: true, nextBillingDate: true, lastBillingDate: true, paymentCardId: true, stripeSubscriptionId: true, payforToken: true, amountChangeLock: true, billingLeaseUntil: true, donations: { where: { paidAt: { not: null } }, select: { id: true }, take: 1 } } });
       const frequencyOf = await loadSubscriptionFrequencies(prisma, rows.map(row => row.id));
       for (const row of rows) {
         const provider = row.provider || "STRIPE", frequency = frequencyOf(row.id), key = `${provider}:${frequency}`;
@@ -38,6 +37,6 @@ export async function GET() {
       select: { provider: true, billingReason: true, providerTxnType: true, subscriptionId: true, paidAt: true, status: true, providerTxnResult: true, providerProcReturnCode: true, createdAt: true } });
     const renewalFrequency = await loadSubscriptionFrequencies(prisma, renewalRows.map(row => row.subscriptionId).filter((id): id is string => Boolean(id)));
     const renewals = renewalEvidence(renewalRows.slice(0, 1000), renewalFrequency, renewalSince, renewalRows.length <= 1000);
-    return NextResponse.json({ renewals, schedule: schedule.result(), schedulerState, checkedAt: now.toISOString(), readOnly: true, complete, groups: Object.values(groups), providers: { ALBARAKA: { enabled: isAlbarakaRecurringEnabled(), signupReady: isAlbarakaRecurringCheckoutReady() }, PAYPAL: { enabled: isPayPalConfigured() && isPayPalRecurringEnabled(), signupReady: isPayPalConfigured() && isPayPalRecurringEnabled() } }, lastCheck: lastCheck ? { createdAt: lastCheck.createdAt, action: lastCheck.action, messageAr: lastCheck.messageAr } : null }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ renewals, schedule: schedule.result(), schedulerState, checkedAt: now.toISOString(), readOnly: true, complete, groups: Object.values(groups), providers: { ALBARAKA: { enabled: isAlbarakaRecurringEnabled(), signupReady: isAlbarakaRecurringCheckoutReady() } }, lastCheck: lastCheck ? { createdAt: lastCheck.createdAt, action: lastCheck.action, messageAr: lastCheck.messageAr } : null }, { headers: { "Cache-Control": "no-store" } });
   } catch { return NextResponse.json({ error: "RECURRING_HEALTH_UNAVAILABLE" }, { status: 503 }); }
 }

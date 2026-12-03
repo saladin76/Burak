@@ -129,12 +129,7 @@
         "fix": "Versuchen Sie es erneut, nutzen Sie eine andere Karte oder wählen Sie unten die Banküberweisung."
       }
     },
-    "alternate": {
-      "cta": "Jetzt zuverlässig spenden",
-      "badge": "Zuverlässige Option",
-      "title": "Spende hier abschließen",
-      "description": "Ein sicheres Zahlungsformular, getrennt vom fehlgeschlagenen Versuch. Geben Sie Ihre Kartendaten ein und schließen Sie Ihre Spende in einem Schritt ab."
-    }
+    "bankTransferCta": "Per Banküberweisung spenden"
   },
   "BlogCard": {
     "readMore": "Weiterlesen"
@@ -686,7 +681,6 @@
     "choosePaymentMethodDesc": "Wähle die passende Methode, um deine Spende abzuschließen.",
     "bankCard": "Bankkarte",
     "cardDescription": "Mit Kredit- oder Debitkarte bezahlen",
-    "paypalDescription": "Mit PayPal-Konto bezahlen",
     "continue": "Weiter",
     "firstName": "Vorname",
     "lastName": "Nachname",
@@ -708,7 +702,6 @@
     "expiryDatePlaceholder": "MM/JJ",
     "securityCode": "Sicherheitscode",
     "securityCodePlaceholder": "CVV",
-    "paypalRedirect": "Du wirst zu PayPal weitergeleitet, um die Zahlung abzuschließen.",
     "confirmDonation": "Spende bestätigen",
     "processing": "Wird verarbeitet...",
     "donationSuccess": "Spende erfolgreich",
@@ -920,7 +913,6 @@
       "noCampaignTitle": "—",
       "sharesCount": "{count} Anteile",
       "paymentMethodCard": "Karte",
-      "paymentMethodPaypal": "PayPal",
       "coverFeesYes": "Du hast die Transaktionsgebühren übernommen",
       "emptyHistoryFiltered": "Keine Spenden entsprechen deinen Filtern. Versuche einen anderen Zahlungsstatus oder Zeitraum.",
       "financial": {
@@ -1777,9 +1769,8 @@
     "makeMonthly": "Monatlich Machen",
     "monthlyActive": "Monatlich ✓",
     "cardHolder": "Name des Karteninhabers",
-    "paypalRedirect": "Sie können die Zahlung über PayPal abschließen.",
     "cardOnBankPage": "Ihre Kartendaten geben Sie nach dem Fortfahren sicher auf der Zahlungsseite der Bank ein.",
-    "cardUnavailable": "Kartenzahlung ist vorübergehend nicht verfügbar. Bitte nutzen Sie Banküberweisung oder PayPal.",
+    "cardUnavailable": "Kartenzahlung ist vorübergehend nicht verfügbar. Bitte nutzen Sie Banküberweisung.",
     "bankPageTitle": "Unsere Bankkonten",
     "bankPageLead": "Sie können direkt per Banküberweisung auf eines der offiziellen Konten unten spenden, in der Währung Ihrer Wahl. Senden Sie nach der Überweisung ein Foto des Belegs, damit Ihre Spende verbucht wird.",
     "bankDirectTitle": "Sind Sie direkt auf dieser Seite gelandet?",
@@ -2919,7 +2910,6 @@
     "successShareText": "Ich habe gerade über die Burak-Stiftung für Jerusalem, Al-Aqsa und die Menschen in Gaza gespendet  teilt den Lohn mit mir.",
     "successCopied": "Link kopiert",
     "successShares": "{count} Anteile",
-    "successPaypal": "PayPal",
     "processingWait": "Wir kontaktieren das Zahlungsgateway zur Bestätigung der Transaktion. Bitte warten Sie und schließen oder aktualisieren Sie diese Seite nicht, bis das Ergebnis erscheint.",
     "secureConnection": "Sichere, verschlüsselte Verbindung zum Zahlungsgateway",
     "refNo": "Referenznummer:",

@@ -46,7 +46,6 @@ import {
   OrderRejectedError,
   orderSchedule,
   orderType,
-  startPayPalPayment,
   submitGatewayForm,
   UnpayableItemsError,
   type CheckoutMethod,
@@ -66,7 +65,7 @@ import { withLatn } from "@/lib/i18n/latn";
 /**
  * Donor details and payment  ported from `Minbar/بيانات الدفع.dc.html`.
  *
- * Three payment paths: card, PayPal, and bank transfer.
+ * Two payment paths: card (Albaraka, PayFor or Stripe) and bank transfer.
  *
  * `[BACKEND-INTEGRATION]`, from the handoff and honoured here:
  *  - the cart is client-controlled and is never the basis for a charge. This
@@ -76,12 +75,6 @@ import { withLatn } from "@/lib/i18n/latn";
  *    preview shows. The fields are the design's; wiring them to the gateway's
  *    hosted fields is the payment integration's job, and a real card number must
  *    never reach this origin.
- *  - PayPal: the order is created here as PENDING, the server creates a
- *    PayPal order from the stored amount (`/api/paypal/orders`) and the donor
- *    is redirected to PayPal. The server captures and verifies on return
- *    (`/api/paypal/return`); nothing is paid until that capture is COMPLETED.
- *    A recurring basket works the same way, and PayPal saves the wallet for
- *    the later instalments.
  *  - bank transfer creates the order and nothing to pay: the donor copies an
  *    IBAN, transfers outside the site, and uploads a receipt on the next page.
  *    A finance officer moves it to Confirmed (`DONATION_LOGIC_SPEC §3`), and
@@ -91,7 +84,7 @@ import { withLatn } from "@/lib/i18n/latn";
  * pre-fill their name and email.
  */
 
-type PaymentMethod = "card" | "paypal" | "bank";
+type PaymentMethod = "card" | "bank";
 
 export interface CheckoutPageProps {
   projects: MinbarProject[];
@@ -427,7 +420,7 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
     setError(null);
 
     const methodForServer: CheckoutMethod =
-      method === "bank" ? "BANK_TRANSFER" : method === "paypal" ? "PAYPAL" : "CARD";
+      method === "bank" ? "BANK_TRANSFER" : "CARD";
 
     /* A signed-in donor's number goes on their account, so the next checkout
        starts with it filled in. Best effort: the order does not wait on it. */
@@ -476,17 +469,6 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
         clearCart();
         const pending = miaPath("paymentPending", locale, donation.id);
         router.push(donation.bankTransferToken ? `${pending}?t=${donation.bankTransferToken}` : pending);
-        return;
-      }
-
-      if (method === "paypal") {
-        /* The server builds the PayPal order from the donation row and hands
-           back PayPal's approval page. The basket is cleared first, as for
-           the bank rails: the order exists, and a donor coming back from
-           PayPal must not find it ready to be paid again. */
-        const approveUrl = await startPayPalPayment(donation.id, locale, donation.accessToken);
-        holdCartForPayment(donation.id, donation.accessToken);
-        window.location.assign(approveUrl);
         return;
       }
 
@@ -617,18 +599,6 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <rect x="3" y="5.5" width="18" height="13" rx="2" />
           <path d="M3 9.5h18" />
-        </svg>
-      ),
-    },
-    {
-      id: "paypal",
-      // A brand name  Latin in every language.
-      label: "PayPal",
-      short: "PayPal",
-      icon: (
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 20 8 4h6.5a3.5 3.5 0 0 1 0 7H9" />
-          <path d="M8.5 15h4.8a3.5 3.5 0 0 0 0-7" />
         </svg>
       ),
     },
@@ -989,11 +959,6 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
                 </div>
               ) : null}
 
-              {method === "paypal" ? (
-                <div style={{ display: "grid", gap: 12, justifyItems: "center", padding: "16px 14px", background: "var(--sand)", border: "1px solid var(--border)", borderRadius: 12 }}>
-                  <span style={{ fontSize: 13.5, fontWeight: 800, color: "var(--deep)", textAlign: "center", lineHeight: 1.8 }}>{t("paypalRedirect")}</span>
-                </div>
-              ) : null}
             </div>
 
             <section aria-label={tCart("totalForCurrency", { currency })} className="rounded-xl border bg-white p-4 space-y-2">
@@ -1023,18 +988,6 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
               </div>
             ) : null}
 
-            {method === "paypal" ? (
-              <button
-                type="submit"
-                disabled={submitting || !items.length || !pricingReady || belowMinimum}
-                className="pay-paypal"
-                style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%", height: 52, border: 0, borderRadius: 8, background: "#FFC439", color: "#002A3B", fontFamily: "inherit", fontWeight: 900, fontSize: 15, cursor: "pointer", boxShadow: "0 6px 16px rgba(255,196,57,.35)", boxSizing: "border-box", transition: "filter .18s ease, transform .18s ease" }}
-              >
-                <b style={{ fontStyle: "italic", fontWeight: 900, color: "#253B80", letterSpacing: "-.02em" }}>PayPal</b>
-                <span aria-hidden="true" style={{ width: 1, height: 20, background: "rgba(0, 42, 59,.2)" }} />
-                {submitting ? tSystem("processing") : t("ctaComplete")}
-              </button>
-            ) : (
               <button
                 type="submit"
                 disabled={submitting || !items.length || !pricingReady || belowMinimum || (method === "card" && cardRailUnavailable)}
@@ -1047,7 +1000,6 @@ export default function CheckoutPage({ projects, projectAliases, categories, ban
                   ? tSystem("processing")
                   : method === "bank" ? t("ctaBankContinue") : t("ctaComplete")}
               </button>
-            )}
 
             {activeBankPayment && <PaymentResultWatcher donationId={activeBankPayment.id} token={activeBankPayment.token} locale={locale} />}
             {error ? (

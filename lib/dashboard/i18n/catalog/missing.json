@@ -512,6 +512,46 @@
   ]
  },
  {
+  "ar": "You analyse conversations between visitors and the giving assistant (\"مساعد العطاء\") of {0}, a humanitarian organisation in Istanbul working for Al-Aqsa, Al-Quds and Gaza. The team wants to improve the website and the assistant from what visitors actually ask.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/ai/concierge/insights.ts (pattern)"
+  ]
+ },
+ {
+  "ar": "الصندوق الوقفي",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/minbar/home-layout.ts (runtime)"
+  ]
+ },
+ {
+  "ar": "حسابك في {0}",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/minbar/home-layout.ts (pattern)"
+  ]
+ },
+ {
+  "ar": "أخبار المؤسسة.",
+  "missing": [
+   "en",
+   "tr"
+  ],
+  "sources": [
+   "lib/minbar/home-layout.ts (runtime)"
+  ]
+ },
+ {
   "ar": "سبب فشل الدفع بلغة المتبرع (للتبرع الفاشل فقط)",
   "missing": [
    "en",

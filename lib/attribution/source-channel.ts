@@ -10,7 +10,7 @@ export const SOURCE_CHANNELS = ["facebook", "instagram", "whatsapp", "email", "g
 export type SourceChannel = (typeof SOURCE_CHANNELS)[number];
 
 const OWN_HOSTS = new RegExp(`(^|\\.)${SITE_DOMAIN_PATTERN}$`, "i");
-const PAYMENT_HOSTS = /(paypal\.com|stripe\.com|albaraka|payfor|qnb|3dsecure|acs\.|bkm\.com\.tr)/i;
+const PAYMENT_HOSTS = /(stripe\.com|albaraka|payfor|qnb|3dsecure|acs\.|bkm\.com\.tr)/i;
 
 function str(v: unknown): string { return typeof v === "string" ? v.trim().toLowerCase() : ""; }
 function host(url: unknown): string {

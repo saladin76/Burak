@@ -27,7 +27,7 @@ function harness() {
     "@/lib/dashboard/permissions": { userHasDashboardPermission: () => true }, "@/lib/dashboard/api-auth": { isRevenueDashboardUser: () => true },
     "@/lib/exchange/convert-amount-in-currency-to-usd": { normalizeDonationCurrencyCode: (value: string) => value, convertAmountInCurrencyToUsd: async (amount: number, currency: string) => { conversions++; if (failFx) throw new Error("FX unavailable"); return amount * (currency === "USD" ? 1 : 2); } },
     "@/lib/audit-log": { writeAuditLog: async () => {}, auditActorFromDashboardSession: () => ({ actorId: row.donorId }) },
-    "@/lib/donations/reconcile-stripe-donation": {}, "@/lib/donations/paypal-donation": {}, "@/lib/donations/access-token": {}, "@/lib/donations/subscription-provider-control": {},
+    "@/lib/donations/reconcile-stripe-donation": {}, "@/lib/donations/access-token": {}, "@/lib/donations/subscription-provider-control": {},
     "@/lib/campaign/current-amount": { recomputeCampaignCurrentAmount: async (context: Row) => campaigns.push(context.current.items.reduce((sum: number, item: Row) => sum + item.amountUSD, 0)), recomputeCategoryCurrentAmount: async (context: Row) => categories.push(context.current.categoryItems.reduce((sum: number, item: Row) => sum + item.amountUSD, 0)) },
   };
   const loaded = { exports: {} as Row };

@@ -21,8 +21,6 @@ test("donation listing strips internal receipt tokens, card material, payment an
     originalDonorId: "never-return-identity-link",
     providerAuthCode: "never-return-auth-code",
     providerHostRefNum: "never-return-host-reference",
-    paypalOrderId: "never-return-paypal-order",
-    paypalCaptureId: "never-return-paypal-capture",
     bankOperations: { raw: "never-return-bank-operations" },
     bankOperationLock: "never-return-lock",
     bankOperationsRevision: 3,

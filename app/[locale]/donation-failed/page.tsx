@@ -36,9 +36,6 @@ import {
   type ResolvedPaymentError,
 } from "@/lib/donations/payment-error-catalog";
 
-// User-provided donation form. It is independent of the original checkout attempt.
-const CHARITY_GIVING_IFRAME_URL = "https://charitygiving.net/iframe/eyJpdiI6IkxubFNEQnNnbU50R2V4dG5TeHg0dVE9PSIsInZhbHVlIjoiVkkwYkdUcnpwRHFsczd4dkRLY0Z2QT09IiwibWFjIjoiYjI5NTU5ZGZmZjdhMjllNTgwMzk2NTlhNTdlYzY3MjQwYWNiMjM1MzFmNjMxYjA1NTBmZGI4MDIxYTM4ODRjMyIsInRhZyI6IiJ9";
-
 const CURRENCY_SYMBOLS: Record<string, string> = {
   USD: "$",
   EUR: "€",
@@ -150,42 +147,14 @@ export default function DonationFailedPage() {
   );
 
   const ErrorIcon = ERROR_ICONS[resolved.key];
-  // Owner rule (2026-11-27): ordinary causes retry here first; the hosted alternative leads only
-  // when the issuing bank itself refuses, and is otherwise folded at the bottom.
+  // Owner rule (2026-11-27): ordinary causes retry here first; bank transfer leads only
+  // when the issuing bank itself refuses, so another card try would fail the same way.
   // Same rule as paymentRetryRoute in lib/donations/payment-error-catalog.ts (a test keeps them equal).
   const ROOT_CAUSE_KEYS = ["fraudSuspected", "lostOrStolen", "currencyNotSupported"];
   const ROOT_CAUSE_CODES = ["03", "57", "58", "62", "82", "93", "5C", "9G"];
   const route: "sameCard" | "otherCard" | "alternate" = !donation ? "sameCard"
     : ROOT_CAUSE_KEYS.includes(resolved.key) || ROOT_CAUSE_CODES.includes(String(donation.providerProcReturnCode ?? "").trim()) ? "alternate"
     : resolved.retryableSameCard ? "sameCard" : "otherCard";
-  const alternateSection = (
-    <>
-        {/* ───────────── Donate again: hosted card form ──────────────────── */}
-        {/* A separate, hosted payment page that does not depend on the card
-            rails that just failed  the first thing a donor sees, so trying
-            again is one step, not a hunt through the advice below. */}
-        <section
-          id="donate-again"
-          className="scroll-mt-6 rounded-2xl border-2 border-[#007DA5]/30 bg-white shadow-xl shadow-[#007DA5]/10 ring-4 ring-[#007DA5]/5 overflow-hidden"
-        >
-          <div className="bg-gradient-to-br from-[#007DA5] to-[#7D1830] px-5 py-4 sm:px-7 sm:py-5 text-white">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {t("alternate.badge")}
-            </span>
-            <h2 className="mt-2 text-xl sm:text-2xl font-extrabold leading-tight">{t("alternate.title")}</h2>
-            <p className="mt-1 text-sm text-white/85 leading-relaxed">{t("alternate.description")}</p>
-          </div>
-          <iframe
-            src={CHARITY_GIVING_IFRAME_URL}
-            title={t("alternate.title")}
-            allow="payment"
-            className="block w-full border-0 bg-white"
-            style={{ height: 760 }}
-          />
-        </section>
-    </>
-  );
   const isHard = resolved.severity === "hard";
 
   // Tips that are universal but order changes depending on retryability
@@ -262,24 +231,6 @@ export default function DonationFailedPage() {
       if (!newId) throw new Error("retry returned no id");
       rememberGuestDonationAccess(newId, res.data?.accessToken);
 
-      // Pick the next-step URL by provider. STRIPE → checkout session URL.
-      // The 3D Secure rails (PAYFOR, ALBARAKA) start from a signed form that needs
-      // card details, so there's nothing to redirect to  bounce those donors back
-      // to the campaign dialog. Default to Stripe for everything else.
-      const provider = (donation.provider ?? "STRIPE").toUpperCase();
-      /* PayPal: a new PayPal order for the clone, built by the server from
-         the stored amount, and straight back to PayPal. */
-      if (provider === "PAYPAL" || res.data?.paymentMethod === "PAYPAL") {
-        const order = await axios.post("/api/paypal/orders", {
-          donationId: newId,
-          locale,
-          ...(res.data?.accessToken ? { t: res.data.accessToken } : {}),
-        });
-        const approveUrl = order.data?.approveUrl as string | undefined;
-        if (!approveUrl) throw new Error("paypal returned no url");
-        window.location.href = approveUrl;
-        return;
-      }
       // Stripe path  create a new Checkout Session and redirect.
       const checkout = await axios.post("/api/stripe/checkout", {
         donationId: newId,
@@ -318,18 +269,16 @@ export default function DonationFailedPage() {
           </p>
           <p className="mt-3 text-white/70 text-xs sm:text-sm">{t("reassurance")}</p>
           <a
-            href={route === "alternate" ? "#donate-again" : "#retry-here"}
+            href={route === "alternate" ? "#bank-transfer" : "#retry-here"}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#007DA5] shadow-lg shadow-rose-900/25 transition-transform hover:-translate-y-0.5"
           >
             <ShieldCheck className="w-4 h-4" />
-            {route === "alternate" ? t("alternate.cta") : t("retry.title")}
+            {route === "alternate" ? t("bankTransferCta") : t("retry.title")}
           </a>
         </div>
       </section>
 
       <div className="max-w-3xl mx-auto px-4 py-8 sm:py-10 space-y-6 sm:space-y-8">
-        {route === "alternate" ? alternateSection : null}
-
         {/* ───────────── Loading skeleton (waiting on donation fetch) ─────── */}
         {loading && (
           <Card className="p-6 flex items-center justify-center gap-3 text-gray-500">
@@ -510,17 +459,8 @@ export default function DonationFailedPage() {
         )}
       </div>
 
-      {route !== "alternate" ? (
-        <div className="max-w-3xl mx-auto px-4 pb-8">
-          <details className="rounded-2xl border border-gray-200 bg-white">
-            <summary className="cursor-pointer select-none px-5 py-4 text-sm font-semibold text-gray-700">{t("alternate.title")}</summary>
-            {alternateSection}
-          </details>
-        </div>
-      ) : null}
-
       {/* ───────────────────────── Bank transfer fallback ──────────────── */}
-      <div className="border-y border-amber-100 bg-amber-50">
+      <div id="bank-transfer" className="scroll-mt-6 border-y border-amber-100 bg-amber-50">
         <div className="max-w-3xl mx-auto px-4 py-4 text-center">
           <p className="text-sm text-amber-800 font-medium flex items-center justify-center gap-2">
             <Landmark className="w-4 h-4" />

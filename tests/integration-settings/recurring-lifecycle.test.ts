@@ -62,7 +62,7 @@ function fixture(mainGateway = "ALBARAKA") {
     campaign: { findMany: async () => [{ id: "project", isActive: true }], update: async () => { increments++; } },
     category: { update: async () => { increments++; } },
     subscription: {
-      create: async ({ data }: Row) => { const row = { id: id(), chargeAttempts: 0, paymentCardId: null, paypalVaultId: null, ...data, items: data.items?.create ?? [], categoryItems: data.categoryItems?.create ?? [] }; plans.set(row.id, row); return row; },
+      create: async ({ data }: Row) => { const row = { id: id(), chargeAttempts: 0, paymentCardId: null, ...data, items: data.items?.create ?? [], categoryItems: data.categoryItems?.create ?? [] }; plans.set(row.id, row); return row; },
       update: async ({ where, data }: Row) => Object.assign(plans.get(where.id)!, data),
       updateMany: async ({ where, data }: Row) => { const rows = [...plans.values()].filter(row => matches(row, where)); for (const row of rows) Object.assign(row, data); return { count: rows.length }; },
       findUnique: async ({ where }: Row) => plans.get(where.id),
@@ -104,13 +104,6 @@ function fixture(mainGateway = "ALBARAKA") {
     "@/lib/albaraka": { ...albaraka, isAlbarakaRecurringCheckoutReady: () => ready, isAlbarakaRecurringEnabled: () => true,
       albarakaRecurringConfig: () => ({ merchantNo: "fixture", terminalNo: "fixture", encKey: "fixture-key", enabled: true }), albarakaChargeCurrency: () => "USD",
       albarakaService: async () => { bankCalls++; return { ServiceResponseData: { ResponseCode: "00" }, ReferenceCode: "fixture-ref" }; } },
-    "@/lib/paypal": { PayPalError: class extends Error { status=400;body={}; }, isPayPalConfigured: () => true, isPayPalRecurringEnabled: () => true,
-      paypalChargeFor: async (amount: number) => ({ value: amount.toFixed(2), currency: "USD" }),
-      paypalAmountsMatch: (a: string, b: string) => a === b,
-      paypalAuditView: (value: unknown) => value,
-      paypalCaptureOf: (order: Row) => order.purchase_units[0].payments.captures[0],
-      chargePayPalVault: async (input: Row) => { bankCalls++; return { id: "order", status: "COMPLETED", purchase_units: [{ custom_id: input.customId, payments: { captures: [{ id: "capture", status: "COMPLETED", amount: { value: input.value, currency_code: input.currency } }] } }] }; },
-    },
   };
   dependencies["./recurring-lease"] = load("lib/donations/recurring-lease.ts", { "node:crypto": crypto });
   const checkout = load("app/api/cart/payment/route.ts", dependencies);
@@ -125,30 +118,17 @@ function fixture(mainGateway = "ALBARAKA") {
       const response = await checkout.POST(request(JSON.parse(String(input.body))));
       return { ok: response.status === 200, status: response.status, json: async () => response.data };
     } });
-  const createCardDonation = driver.createDonation;
-  driver.createDonation = async (input: Row) => {
-    const result = await createCardDonation({ ...input, method: input.method === "PAYPAL" ? "CARD" : input.method });
-    if (input.method === "PAYPAL") {
-      // Legacy PayPal fixture only: new recurring checkout rejects this rail.
-      const plan = plans.get(result.subscriptionId)!;
-      Object.assign(plan, { provider: "PAYPAL" });
-      Object.assign(donations.get(result.id)!, { provider: "PAYPAL", paymentMethod: "PAYPAL", providerRaw: null });
-    }
-    return result;
-  };
   const settlement = load("lib/donations/albaraka-settlement.ts", dependencies);
-  const paypalSettlement = load("lib/donations/paypal-donation.ts", dependencies);
-  dependencies["@/lib/donations/paypal-donation"] = paypalSettlement;
-  return { plans, donations, prisma, dependencies, checkout, driver, settlement, paypalSettlement,
-    albarakaWorker: load("lib/donations/albaraka-recurring.ts", dependencies), paypalWorker: load("lib/donations/paypal-recurring.ts", dependencies),
+  return { plans, donations, prisma, dependencies, checkout, driver, settlement,
+    albarakaWorker: load("lib/donations/albaraka-recurring.ts", dependencies),
     calls: () => bankCalls, increments: () => increments, setReady: (value: boolean) => { ready = value; } };
 }
 
 for (const frequency of ["DAILY", "FRIDAY", "MONTHLY"] as const) {
-  for (const rail of ["ALBARAKA", "PAYPAL"] as const) {
+  for (const rail of ["ALBARAKA"] as const) {
     test(`${rail} ${frequency}: signup is unsettled, first payment activates the chosen schedule, and the due cycle runs once`, async () => {
       const f = fixture();
-      const result = await f.driver.createDonation({ items: [{ projectId: "fixture-project", amount: 100, freqKey: frequency.toLowerCase(), schedule: { hour: 9, minute: 30, ...(frequency === "MONTHLY" ? { dayOfMonth: 15 } : {}) } }], projects: [{ id: "project", slug: "fixture-project" }], currency: "USD", locale: "ar", method: rail === "PAYPAL" ? "PAYPAL" : "CARD", guest: null, teamSupport: 20, teamSupportRecurring: false });
+      const result = await f.driver.createDonation({ items: [{ projectId: "fixture-project", amount: 100, freqKey: frequency.toLowerCase(), schedule: { hour: 9, minute: 30, ...(frequency === "MONTHLY" ? { dayOfMonth: 15 } : {}) } }], projects: [{ id: "project", slug: "fixture-project" }], currency: "USD", locale: "ar", method: "CARD", guest: null, teamSupport: 20, teamSupportRecurring: false });
       const plan = f.plans.get(result.subscriptionId)!, donation = f.donations.get(result.id)!;
       assert.equal(plan.timezone, "Europe/Istanbul");
       assert.equal(plan.provider, rail); assert.equal(plan.frequency, frequency);
@@ -156,9 +136,8 @@ for (const frequency of ["DAILY", "FRIDAY", "MONTHLY"] as const) {
       assert.equal(plan.teamSupport, 0); assert.equal(donation.totalAmount, 120);
       assert.equal(plan.amountUSD, 100); assert.equal(plan.consentSnapshot.amount, 100);
       assert.equal(plan.consentSnapshot.nextChargeAt, plan.nextBillingDate.toISOString());
-      const worker = rail === "ALBARAKA" ? f.albarakaWorker.chargeDueAlbarakaSubscriptions : f.paypalWorker.chargeDuePayPalSubscriptions;
-      if (rail === "ALBARAKA") Object.assign(plan, { paymentCardId: "card", paymentCard: { expiryDate: "12/29", cardNumber: "encrypted" } });
-      else plan.paypalVaultId = "vault";
+      const worker = f.albarakaWorker.chargeDueAlbarakaSubscriptions;
+      Object.assign(plan, { paymentCardId: "card", paymentCard: { expiryDate: "12/29", cardNumber: "encrypted" } });
       const dueAt = new Date(plan.nextBillingDate);
       // An abandoned checkout must not be charged just because a card/vault was saved.
       const abandoned = await worker({ now: dueAt }); assert.equal(abandoned.scanned, 0); assert.equal(f.calls(), 0);
@@ -167,8 +146,7 @@ for (const frequency of ["DAILY", "FRIDAY", "MONTHLY"] as const) {
       plan.lastBillingDate = signupAt;
       const legacyUnpaid = await worker({ now: dueAt }); assert.equal(legacyUnpaid.scanned, 0); assert.equal(f.calls(), 0);
       plan.lastBillingDate = null;
-      if (rail === "ALBARAKA") await f.settlement.settleAlbarakaDonation(donation.id, { ServiceResponseData: { ResponseCode: "00" } });
-      else await f.paypalSettlement.settlePayPalDonation({ donationId: donation.id, orderId: "first", captureId: "first", paidAmount: 120, paidCurrency: "USD", audit: {}, vault: { id: "vault", customerId: null }, paidAt: signupAt });
+      await f.settlement.settleAlbarakaDonation(donation.id, { ServiceResponseData: { ResponseCode: "00" } });
       assert.equal(plan.status, "ACTIVE"); assert.ok(donation.paidAt); assert.ok(plan.lastBillingDate);
       const expectedNext = schedule.firstChargeForPlan({ frequency: plan.frequency, timezone: plan.timezone, scheduleRule: plan.scheduleRule }, signupAt);
       assert.equal(plan.nextBillingDate.toISOString(), expectedNext.toISOString());
@@ -336,15 +314,12 @@ test("a missing Stripe secret retains the external subscription link so retry ca
   const retry = await f.route.POST(request({ donationId: "donation" })); assert.equal(retry.status, 409); assert.equal(f.creates(), 1);
 });
 
-test("one scheduler provider throwing does not stop the other provider", async () => {
-  let paypalCalls = 0;
-  const empty = { charged: [], failed: [], skipped: [], scanned: 0, enabled: true, dryRun: false };
+test("a failing Albaraka run reports the scheduler as failed", async () => {
   const route = load("app/api/cron/recurring-charges/route.ts", { "next/server": next, "@/lib/telegram/client": { tgNotify: async () => true }, "@/lib/events/after-response": { runAfterResponse: () => {} }, "@/lib/communication/cron-auth": { isCronAuthorizationValid: () => true },
     "@/lib/donations/albaraka-recurring": { chargeDueAlbarakaSubscriptions: async () => { throw new Error("fixture provider error"); } },
-    "@/lib/donations/paypal-recurring": { chargeDuePayPalSubscriptions: async () => { paypalCalls++; return empty; } },
     "@/lib/audit-log": { writeAuditLog: async () => {} } });
   const req = { headers: new Headers(), nextUrl: new URL("https://fixture.invalid/api/cron/recurring-charges?dryRun=1") };
-  const result = await route.GET(req); assert.equal(paypalCalls, 1); assert.equal(result.status, 500); assert.equal(result.data.ok, false); assert.equal(result.data.paypal.scanned, 0);
+  const result = await route.GET(req); assert.equal(result.status, 500); assert.equal(result.data.ok, false); assert.equal(result.data.providerErrors.albaraka, true);
 });
 
 for (const mismatch of ["ALBARAKA", "DAILY", "FRIDAY"]) {
@@ -382,16 +357,16 @@ test("an expired recurring card retains a repairable failed plan and never emits
  assert.equal(result.failed[0].result,"card_expired");assert.equal(f.plan.status,"PAYMENT_FAILED");assert.equal(f.calls(),0);assert.deepEqual(events,[]);assert.equal(f.donations.size,1);
 });
 
-async function confirmedPlan(rail:"ALBARAKA"|"PAYPAL",frequency:"DAILY"|"FRIDAY"|"MONTHLY"="DAILY") {
- const f=fixture(),checkout=await f.driver.createDonation({items:[{projectId:"fixture-project",amount:1,freqKey:frequency.toLowerCase(),schedule:{hour:19,minute:30,...(frequency==="MONTHLY"?{dayOfMonth:1}:{})}}],projects:[{id:"project",slug:"fixture-project"}],currency:"USD",locale:"ar",method:rail==="PAYPAL"?"PAYPAL":"CARD",guest:null,teamSupport:0,teamSupportRecurring:false}),plan=f.plans.get(checkout.subscriptionId)!;
- if(rail==="ALBARAKA")Object.assign(plan,{paymentCardId:"card",paymentCard:{expiryDate:"12/29",cardNumber:"encrypted"}});else plan.paypalVaultId="vault";
- if(rail==="ALBARAKA")await f.settlement.settleAlbarakaDonation(checkout.id,{ServiceResponseData:{ResponseCode:"00"}});else await f.paypalSettlement.settlePayPalDonation({donationId:checkout.id,orderId:"first",captureId:"first",paidAmount:1,paidCurrency:"USD",audit:{},vault:{id:"vault",customerId:null},paidAt:signupAt});
- return{...f,plan,first:f.donations.get(checkout.id)!,worker:rail==="ALBARAKA"?f.albarakaWorker.chargeDueAlbarakaSubscriptions:f.paypalWorker.chargeDuePayPalSubscriptions};
+async function confirmedPlan(rail:"ALBARAKA",frequency:"DAILY"|"FRIDAY"|"MONTHLY"="DAILY") {
+ const f=fixture(),checkout=await f.driver.createDonation({items:[{projectId:"fixture-project",amount:1,freqKey:frequency.toLowerCase(),schedule:{hour:19,minute:30,...(frequency==="MONTHLY"?{dayOfMonth:1}:{})}}],projects:[{id:"project",slug:"fixture-project"}],currency:"USD",locale:"ar",method:"CARD",guest:null,teamSupport:0,teamSupportRecurring:false}),plan=f.plans.get(checkout.subscriptionId)!;
+ void rail;Object.assign(plan,{paymentCardId:"card",paymentCard:{expiryDate:"12/29",cardNumber:"encrypted"}});
+ await f.settlement.settleAlbarakaDonation(checkout.id,{ServiceResponseData:{ResponseCode:"00"}});
+ return{...f,plan,first:f.donations.get(checkout.id)!,worker:f.albarakaWorker.chargeDueAlbarakaSubscriptions};
 }
-for(const rail of ["ALBARAKA","PAYPAL"] as const){
+for(const rail of ["ALBARAKA"] as const){
  test(`${rail}: late 03:00 daily success prevents 19:30; following day collects only once`,async()=>{
   const f=await confirmedPlan(rail),paidAt=new Date("2026-11-02T00:00:00Z"),due=new Date("2026-11-02T16:30:00Z");
-  f.donations.set("retry",{...f.first,id:"retry",paidAt,billingReason:"subscription_cycle",providerTxnType:rail==="ALBARAKA"?"RecurringSale":"RecurringCapture"});Object.assign(f.plan,{lastBillingDate:paidAt,nextBillingDate:due});
+  f.donations.set("retry",{...f.first,id:"retry",paidAt,billingReason:"subscription_cycle",providerTxnType:"RecurringSale"});Object.assign(f.plan,{lastBillingDate:paidAt,nextBillingDate:due});
   const count=f.donations.size,snapshot=JSON.stringify(f.plan);assert.equal((await f.worker({now:due,dryRun:true})).skipped[0].result,"schedule_postponed");assert.equal(JSON.stringify(f.plan),snapshot);
   assert.equal((await f.worker({now:due})).skipped[0].result,"schedule_postponed");assert.equal(f.calls(),0);assert.equal(f.donations.size,count);assert.equal(f.plan.nextBillingDate.toISOString(),"2026-11-03T16:30:00.000Z");
   const next=new Date(f.plan.nextBillingDate);assert.equal((await f.worker({now:next})).charged.length,1);await f.worker({now:next});assert.equal(f.calls(),1);assert.equal(f.plan.nextBillingDate.toISOString(),"2026-11-04T16:30:00.000Z");
@@ -407,32 +382,27 @@ for(const rail of ["ALBARAKA","PAYPAL"] as const){
   assert.equal((await f.worker({now:due})).failed[0].result,"review_required");assert.equal(f.calls(),0);assert.equal(f.plan.status,"PAUSED");assert.equal(f.plan.lastChargeError,"RECURRING_OUTCOME_REVIEW_REQUIRED");assert.equal(f.donations.size,count);
  });
  test(`${rail}: cancellation during capture cannot restart future billing`,async()=>{
-  const f=await confirmedPlan(rail),due=new Date(f.plan.nextBillingDate),provider=f.dependencies[rail==="ALBARAKA"?"@/lib/albaraka":"@/lib/paypal"],name=rail==="ALBARAKA"?"albarakaService":"chargePayPalVault",original=provider[name];provider[name]=async(...args:unknown[])=>{f.plan.status="CANCELLED";return original(...args);};
+  const f=await confirmedPlan(rail),due=new Date(f.plan.nextBillingDate),provider=f.dependencies["@/lib/albaraka"],name="albarakaService",original=provider[name];provider[name]=async(...args:unknown[])=>{f.plan.status="CANCELLED";return original(...args);};
   assert.equal((await f.worker({now:due})).charged.length,1);assert.equal(f.plan.status,"CANCELLED");await f.worker({now:new Date(due.getTime()+86400000)});assert.equal(f.calls(),1);
  });
  for(const status of ["PAUSED","CANCELLED"])test(`${rail}: late first success preserves donor ${status}`,async()=>{
-  const f=fixture(),result=await f.driver.createDonation({items:[{projectId:"fixture-project",amount:1,freqKey:"monthly"}],projects:[{id:"project",slug:"fixture-project"}],currency:"USD",locale:"ar",method:rail==="PAYPAL"?"PAYPAL":"CARD",guest:null,teamSupport:0,teamSupportRecurring:false}),plan=f.plans.get(result.subscriptionId)!;plan.status=status;
-  if(rail==="ALBARAKA")await f.settlement.settleAlbarakaDonation(result.id,{ServiceResponseData:{ResponseCode:"00"}});else await f.paypalSettlement.settlePayPalDonation({donationId:result.id,orderId:"first",captureId:"first",paidAmount:1,paidCurrency:"USD",audit:{},vault:{id:"vault",customerId:null},paidAt:signupAt});assert.ok(f.donations.get(result.id)!.paidAt);assert.equal(plan.status,status);assert.ok(plan.lastBillingDate);assert.equal(f.calls(),0);
+  const f=fixture(),result=await f.driver.createDonation({items:[{projectId:"fixture-project",amount:1,freqKey:"monthly"}],projects:[{id:"project",slug:"fixture-project"}],currency:"USD",locale:"ar",method:"CARD",guest:null,teamSupport:0,teamSupportRecurring:false}),plan=f.plans.get(result.subscriptionId)!;plan.status=status;
+  await f.settlement.settleAlbarakaDonation(result.id,{ServiceResponseData:{ResponseCode:"00"}});assert.ok(f.donations.get(result.id)!.paidAt);assert.equal(plan.status,status);assert.ok(plan.lastBillingDate);assert.equal(f.calls(),0);
  });
  test(`${rail}: midnight crossed during capture uses the actual settlement day`,async()=>{
   const f=await confirmedPlan(rail),before=new Date("2026-11-02T20:59:00Z"),after=new Date("2026-11-02T21:01:00Z");let clock=before.getTime();f.plan.nextBillingDate=before;
-  const provider=f.dependencies[rail==="ALBARAKA"?"@/lib/albaraka":"@/lib/paypal"],name=rail==="ALBARAKA"?"albarakaService":"chargePayPalVault",original=provider[name];provider[name]=async(...args:unknown[])=>{const result=await original(...args);clock=after.getTime();return result;};
+  const provider=f.dependencies["@/lib/albaraka"],name="albarakaService",original=provider[name];provider[name]=async(...args:unknown[])=>{const result=await original(...args);clock=after.getTime();return result;};
   class PaymentClock extends Clock{static now(){return clock;}}
-  const workerModule=load(rail==="ALBARAKA"?"lib/donations/albaraka-recurring.ts":"lib/donations/paypal-recurring.ts",f.dependencies,{Date:PaymentClock}),worker=rail==="ALBARAKA"?workerModule.chargeDueAlbarakaSubscriptions:workerModule.chargeDuePayPalSubscriptions;
+  const workerModule=load("lib/donations/albaraka-recurring.ts",f.dependencies,{Date:PaymentClock}),worker=workerModule.chargeDueAlbarakaSubscriptions;
   assert.equal((await worker({now:before})).charged.length,1);assert.equal(f.plan.lastBillingDate.toISOString(),after.toISOString());assert.equal(f.plan.nextBillingDate.toISOString(),"2026-11-04T16:30:00.000Z");await worker({now:new Date("2026-11-03T16:30:00Z")});assert.equal(f.calls(),1);
  });
 }
-for(const response of ["decline","unknown"])test(`PayPal: late ${response} cannot replace confirmed payment or schedule a retry`,async()=>{
- const f=await confirmedPlan("PAYPAL"),due=new Date(f.plan.nextBillingDate),next=new Date(due.getTime()+86400000);let sends=0;f.dependencies["@/lib/events/after-response"].runAfterResponse=()=>{sends++;};
- f.dependencies["@/lib/paypal"].chargePayPalVault=async()=>{const row=[...f.donations.values()].find(row=>row.billingReason==="subscription_cycle")!;Object.assign(row,{paidAt:due,status:"PAID",providerTxnResult:"Success"});Object.assign(f.plan,{lastBillingDate:due,nextBillingDate:next,chargeAttempts:0});if(response==="unknown")throw new Error("Synthetic timeout");throw new f.dependencies["@/lib/paypal"].PayPalError("Synthetic decline");};
- assert.equal((await f.worker({now:due})).skipped[0].result,"already_attempted");assert.equal(f.plan.nextBillingDate,next);assert.equal(f.plan.chargeAttempts,0);assert.equal(f.plan.status,"ACTIVE");assert.equal(sends,0);
-});
-for(const rail of ["ALBARAKA","PAYPAL"] as const)test(`${rail}: Friday window is checked again after preparing the attempt`,async()=>{
+for(const rail of ["ALBARAKA"] as const)test(`${rail}: Friday window is checked again after preparing the attempt`,async()=>{
  const f=await confirmedPlan(rail,"FRIDAY"),before=new Date("2026-11-06T20:59:00Z"),after=new Date("2026-11-06T21:01:00Z");let clock=before.getTime();f.plan.nextBillingDate=before;
  const create=f.prisma.donation.create;f.prisma.donation.create=async(...args:unknown[])=>{const row=await create(...args);clock=after.getTime();return row;};
  f.prisma.donation.updateMany=async({where,data}:Row)=>{const selected=[...f.donations.values()].filter(row=>matches(row,where));for(const row of selected)Object.assign(row,data);return{count:selected.length};};
  class PaymentClock extends Clock{static now(){return clock;}}
- const workerModule=load(rail==="ALBARAKA"?"lib/donations/albaraka-recurring.ts":"lib/donations/paypal-recurring.ts",f.dependencies,{Date:PaymentClock}),worker=rail==="ALBARAKA"?workerModule.chargeDueAlbarakaSubscriptions:workerModule.chargeDuePayPalSubscriptions;
+ const workerModule=load("lib/donations/albaraka-recurring.ts",f.dependencies,{Date:PaymentClock}),worker=workerModule.chargeDueAlbarakaSubscriptions;
  assert.equal((await worker({now:before})).skipped[0].result,"schedule_postponed");assert.equal(f.calls(),0);assert.equal(f.plan.chargeAttempts,0);assert.equal(f.plan.nextBillingDate.toISOString(),"2026-11-13T16:30:00.000Z");
  const row=[...f.donations.values()].find(row=>row.billingReason==="subscription_cycle")!;assert.equal(row.paidAt,null);assert.match(row.providerErrorMessage,/NOT_SENT/);
 });

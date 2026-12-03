@@ -132,16 +132,15 @@ try {
       const byGateway = {}, byProofFlags = {}, byBilling = {}, byAge = {};
       const scanResult = await scan(db.donation, { createdAt: { gte: since } }, {
         id: true, createdAt: true, status: true, paidAt: true, provider: true,
-        paymentMethod: true, billingReason: true, paypalOrderId: true,
-        paypalCaptureId: true, providerOrderId: true, providerAuthCode: true,
+        paymentMethod: true, billingReason: true,
+        providerOrderId: true, providerAuthCode: true,
         providerTxnResult: true, providerProcReturnCode: true,
       }, row => {
         if (row.status !== "PAID" || row.paidAt != null || row.paymentMethod === "BANK_TRANSFER") return;
         statusPaidWithoutPaidAt++;
         const provider = safe(row.provider), method = safe(row.paymentMethod);
         bump(byGateway, provider + "/" + method);
-        const flags = "order=" + Number(Boolean(row.paypalOrderId || row.providerOrderId)) +
-          "/capture=" + Number(Boolean(row.paypalCaptureId)) +
+        const flags = "order=" + Number(Boolean(row.providerOrderId)) +
           "/bankAuth=" + Number(Boolean(row.providerAuthCode)) +
           "/returnCode=" + Number(Boolean(row.providerProcReturnCode)) +
           "/txnSuccess=" + Number(/SUCCESS|APPROVED|SUCCEEDED|CAPTURED/i.test(String(row.providerTxnResult ?? "")));

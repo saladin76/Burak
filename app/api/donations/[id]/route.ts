@@ -15,7 +15,6 @@ import {
   auditStreamForRole,
 } from '@/lib/audit-log';
 import { reconcileStripeDonation } from "@/lib/donations/reconcile-stripe-donation";
-import { reconcilePayPalDonation } from "@/lib/donations/paypal-donation";
 import { DONATION_TOKEN_PARAM, donationTokenMatches } from "@/lib/donations/access-token";
 import {
   applyPlanStatusAtProvider,
@@ -67,9 +66,6 @@ export async function GET(
     // preserves the existing success-page semantics, but unknown IDs and
     // unauthorized requests cannot cause gateway calls or financial writes.
     await reconcileStripeDonation(id);
-    if (isRevenueDashboardUser(session)) {
-      await reconcilePayPalDonation(id).catch((err) => console.error("[donation GET] PayPal reconcile failed:", id, err));
-    }
 
     const donation = await prisma.donation.findUnique({
       where: { id },
@@ -155,7 +151,7 @@ export async function GET(
       ...donationListSafeFields(donation, { revenueAuthorized: isRevenueDashboardUser(session) }),
       type: donation.subscriptionId ? ('MONTHLY' as const) : ('ONE_TIME' as const),
       // Default to CARD on read for legacy rows where the field was never
-      // written. Every current create path sets CARD or PAYPAL explicitly,
+      // written. Every current create path sets CARD or BANK_TRANSFER explicitly,
       // so this only kicks in for historical donations.
       paymentMethod: donation.paymentMethod ?? 'CARD',
       paymentStatus: donation.status,
@@ -534,7 +530,7 @@ export async function PATCH(
       return NextResponse.json({ error: 'Donation not found' }, { status: 404 });
     }
 
-    if ((body.currency !== undefined && (typeof body.currency !== "string" || !/^[A-Z]{3}$/.test(body.currency))) || (body.provider !== undefined && (typeof body.provider !== "string" || !["CASH", "BANK", "BANK_TRANSFER", "PAYFOR", "ALBARAKA", "STRIPE", "PAYPAL", "CHARITY_GIVING", "MANUAL"].includes(body.provider)))) return NextResponse.json({ error: "Invalid currency or provider" }, { status: 400 });
+    if ((body.currency !== undefined && (typeof body.currency !== "string" || !/^[A-Z]{3}$/.test(body.currency))) || (body.provider !== undefined && (typeof body.provider !== "string" || !["CASH", "BANK", "BANK_TRANSFER", "PAYFOR", "ALBARAKA", "STRIPE", "MANUAL"].includes(body.provider)))) return NextResponse.json({ error: "Invalid currency or provider" }, { status: 400 });
     const currencyChanged = body.currency !== undefined && body.currency !== existing.currency;
     if (body.teamSupport !== undefined &&
       (typeof body.teamSupport !== "number" || !Number.isFinite(body.teamSupport) || body.teamSupport < 0 || body.teamSupport > 1_000_000_000)) {

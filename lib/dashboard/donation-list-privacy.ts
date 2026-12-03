@@ -16,8 +16,6 @@ export const PRIVATE_DONATION_LIST_KEYS = [
   "originalDonorId",
   "providerAuthCode",
   "providerHostRefNum",
-  "paypalOrderId",
-  "paypalCaptureId",
   "bankOperations",
   "bankOperationLock",
   "bankOperationsRevision",

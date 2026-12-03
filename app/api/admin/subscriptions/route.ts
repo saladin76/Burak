@@ -118,7 +118,7 @@ export async function GET(request: NextRequest) {
           nextBillingDate: true,
           lastBillingDate: true,
           donations: { where: ACTIVATING_DONATION_WHERE, select: { id: true }, take: 1 },
-          provider: true, paymentCardId: true, paypalVaultId: true, stripeSubscriptionId: true, payforToken: true,
+          provider: true, paymentCardId: true, stripeSubscriptionId: true, payforToken: true,
           amountChangeLock: true, billingLeaseUntil: true, chargeAttempts: true, lastChargeError: true,
           donor: {
             select: {

@@ -221,40 +221,6 @@ test("profile edits atomically update contact routing and audit field names with
   assert.deepEqual(stale.calls.map(call => call.operation), ["lookup", "profile"]);
 });
 
-function paypalFixture(paid = false, missing = false) {
-  let writes = 0, captures = 0;
-  class PayPalError extends Error { status = 404; }
-  const service = load<{
-    completePayPalReturn: (input: { donationId: string; orderId: string }) => Promise<{ kind: string; accessToken?: string }>;
-    reconcilePayPalDonation: (id: string) => Promise<{ outcome: string }>;
-  }>("lib/donations/paypal-donation.ts", {
-    "./mongo-null": { donationFieldEmpty: () => ({}), donationWhereAll: () => ({}) },
-    "server-only": {}, "@/lib/events/after-response": {}, "@/lib/donations/recurring-schedule": {}, "@/lib/events/dispatch": {}, "@/lib/tracking/donation-conversion-server": {},
-    "@/lib/prisma": { prisma: { donation: {
-      findUnique: async () => ({ id: "donation", paidAt: paid ? new Date() : null, accessToken: "private-token", status: "PAID", paymentMethod: "PAYPAL", createdAt: new Date("2020-01-01"), paypalOrderId: "ORDER", providerRaw: { paypalRequest: { value: "10.00", currency: "USD" } } }),
-      update: async () => { writes++; throw new Error("unexpected mutation"); },
-      updateMany: async () => { writes++; throw new Error("unexpected mutation"); },
-    } } },
-    "@/lib/paypal": { PayPalError, isPayPalConfigured: () => true, getPayPalOrder: async () => { if (missing) throw new PayPalError(); throw new Error("unexpected lookup"); },
-      capturePayPalOrder: async () => { captures++; throw new Error("unexpected capture"); } },
-  });
-  return { service, writes: () => writes, captures: () => captures };
-}
-
-test("wrong PayPal return tokens cannot fail a donation, reveal an existing access token or capture", async () => {
-  for (const paid of [false, true]) {
-    const h = paypalFixture(paid); const result = await h.service.completePayPalReturn({ donationId: "donation", orderId: "OTHER" });
-    assert.equal(result.kind, "failed"); assert.equal(result.accessToken, undefined); assert.equal(h.writes(), 0); assert.equal(h.captures(), 0);
-  }
-  const h = paypalFixture(true); assert.equal((await h.service.completePayPalReturn({ donationId: "donation", orderId: "ORDER" })).kind, "paid");
-  assert.equal(h.captures(), 0);
-});
-
-test("even an aged PayPal order returning 404 remains unresolved without a fabricated decline or repeated capture", async () => {
-  const h = paypalFixture(false, true); assert.equal((await h.service.reconcilePayPalDonation("donation")).outcome, "open");
-  assert.equal(h.writes(), 0); assert.equal(h.captures(), 0);
-});
-
 test("the existing user-update endpoint never serializes a stored password hash", async () => {
   const route = load<{ PUT: (request: { json: () => Promise<unknown> }, context: { params: Promise<{ id: string }> }) => Promise<{ data: Record<string, unknown> }> }>("app/api/users/[id]/route.ts", {
     "next/server": { NextResponse: { json: (data: unknown) => ({ data }) } }, "next-auth": { getServerSession: async () => ({ user: { id: "admin", role: "ADMIN" } }) },

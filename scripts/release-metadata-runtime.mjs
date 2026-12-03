@@ -46,7 +46,6 @@ export function checkMetadataImports(root, executable) {
       for (const [file, names] of [
         ["lib/donations/recurring-schedule-repair.ts", ["repairRecurringScheduleSafety"]],
         ["lib/communication/retired-template-policy.ts", ["retiredTemplateDisposition"]],
-        ["lib/paypal.ts", ["ensurePayPalWebhook"]],
         ["lib/communication/meta-template-publisher.ts", ["publishWhatsappTemplateToMeta"]],
         ["lib/communication/notification-template-upgrade-service.ts", ["prepareNotificationUpgrades", "activateApprovedNotificationUpgrades"]],
         ["lib/certificates/manual-copy.ts", ["manualDocumentTemplate"]],

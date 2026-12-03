@@ -120,7 +120,7 @@ export default function SuccessPage({
       return donation.date.slice(0, 10);
     }
   })();
-  const methodText = donation.paymentMethod === "PAYPAL" ? t("successPaypal") : donation.paymentMethod === "CARD" ? tCart("card") : "";
+  const methodText = donation.paymentMethod === "CARD" ? tCart("card") : "";
   /* First name only: a greeting is warmer with it and the surname adds nothing. */
   const firstName = (donation.donorName ?? "").trim().split(/\s+/)[0] ?? "";
 

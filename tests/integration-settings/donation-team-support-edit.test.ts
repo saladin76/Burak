@@ -26,7 +26,7 @@ function harness(role = "ADMIN") {
     "@/lib/audit-log": { auditActorFromDashboardSession: () => ({ actorName: "Reviewer" }), writeAuditLog: async (entry: unknown) => audits.push(entry as Audit) },
     "@/lib/donations/edit-totals": { donationEditTotals },
     "@/lib/dashboard/donation-list-privacy": { donationListSafeFields },
-    "@/lib/donations/reconcile-stripe-donation": {}, "@/lib/donations/paypal-donation": {},
+    "@/lib/donations/reconcile-stripe-donation": {}, 
     "@/lib/donations/access-token": {}, "@/lib/donations/subscription-provider-control": {},
     "@/lib/campaign/current-amount": { recomputeCampaignCurrentAmount: async (_tx: unknown, id: string) => totals.push(id) },
   };

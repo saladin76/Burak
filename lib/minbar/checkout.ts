@@ -39,7 +39,7 @@ import { getDonationAttributionPayload } from "@/lib/attribution/client-payload"
  */
 
 /** How the server names the payment rails. */
-export type CheckoutMethod = "CARD" | "PAYPAL" | "BANK_TRANSFER";
+export type CheckoutMethod = "CARD" | "BANK_TRANSFER";
 
 export interface CheckoutDonor {
   firstName: string;
@@ -358,22 +358,6 @@ export async function createDonation(input: CreateDonationInput): Promise<Create
     subscriptionId: payload.subscription?.id ?? null,
     bankTransferToken: payload.bankTransfer?.accessToken ?? null,
   };
-}
-
-/**
- * Create the PayPal order for a donation and get the URL to send the donor
- * to. Only the donation id (and a guest's access token) is sent: the server
- * reads the amount and currency from the donation itself.
- */
-export async function startPayPalPayment(donationId: string, locale: string, accessToken: string | null): Promise<string> {
-  const response = await fetch("/api/paypal/orders", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ donationId, locale, ...(accessToken ? { t: accessToken } : {}) }),
-  });
-  const payload = (await response.json().catch(() => null)) as { approveUrl?: string; error?: string } | null;
-  if (!response.ok || !payload?.approveUrl) throw new Error(payload?.error || "paypal-failed");
-  return payload.approveUrl;
 }
 
 /**

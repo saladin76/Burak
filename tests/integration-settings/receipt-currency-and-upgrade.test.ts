@@ -20,7 +20,7 @@ test("TRY bank proof uses exact paid order, provider, currency and the provider'
   assert.equal(confirmedTryCharge(evidence), 4100.25);
   assert.equal(confirmedTryCharge({ ...evidence, providerRaw: { albarakaRecurring: { orderId: "order-a", amount: 410025, currencyCode: "TL" } } }), 4100.25);
   assert.equal(confirmedTryCharge({ ...evidence, provider: "PAYFOR", providerRaw: { payforRequest: { orderId: "order-a", purchAmount: "4100.25", currency: "949" } } }), 4100.25);
-  for (const change of [ { paidAt: null }, { paidAt: "invalid" }, { status: "FAILED" }, { status: "REFUNDED" }, { provider: "PAYPAL" }, { provider: "STRIPE" }, { provider: "CASH" }, { providerOrderId: "another-attempt" }, { providerOrderId: null }, { providerRaw: null } ]) assert.equal(confirmedTryCharge({ ...evidence, ...change }), null);
+  for (const change of [ { paidAt: null }, { paidAt: "invalid" }, { status: "FAILED" }, { status: "REFUNDED" }, { provider: "BANK_TRANSFER" }, { provider: "STRIPE" }, { provider: "CASH" }, { providerOrderId: "another-attempt" }, { providerOrderId: null }, { providerRaw: null } ]) assert.equal(confirmedTryCharge({ ...evidence, ...change }), null);
   for (const request of [{ amount: 0 }, { amount: -1 }, { amount: 1.1 }, { amount: "Infinity" }, { amount: Number.MAX_SAFE_INTEGER + 1 }, { currencyCode: "US" }, { currencyCode: "EU" }, { orderId: "old-order" }]) assert.equal(confirmedTryCharge({ ...evidence, providerRaw: { albarakaRequest: { ...evidence.providerRaw.albarakaRequest, ...request } } }), null);
   for (const purchAmount of ["0", "-1", "1.001", "1e3", "Infinity", "invalid"]) assert.equal(confirmedTryCharge({ ...evidence, provider: "PAYFOR", providerRaw: { payforRequest: { orderId: "order-a", currency: "949", purchAmount } } }), null);
 });
@@ -34,7 +34,7 @@ for (const locale of SUPPORTED_LOCALES) test(`${locale}: only the stored total a
   assert.equal(localizeReceiptFooter("Minbar Al-Aqsa | منبر الأقصى", locale), RECEIPT_BRANDS[locale]);
   assert.equal(receiptDate(evidence.paidAt, locale), new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Istanbul" }).format(evidence.paidAt));
   if (!["ar", "ur"].includes(locale)) assert.ok(!/[\u0600-\u06ff]/.test(value + RECEIPT_BRANDS[locale]));
-  for (const change of [{ paidAt: null }, { providerOrderId: "mismatch" }, { provider: "PAYPAL" }, { providerRaw: null }, { currency: "TRY" }]) assert.ok(!donationMoneyFields({ ...donation, ...change }, locale).receiptSummary.includes(RECEIPT_BANK_COPY[locale][0]));
+  for (const change of [{ paidAt: null }, { providerOrderId: "mismatch" }, { provider: "STRIPE" }, { providerRaw: null }, { currency: "TRY" }]) assert.ok(!donationMoneyFields({ ...donation, ...change }, locale).receiptSummary.includes(RECEIPT_BANK_COPY[locale][0]));
 });
 
 test("native currency precision is retained; no USD snapshot is used for receipt values", () => {

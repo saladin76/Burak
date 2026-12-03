@@ -36,7 +36,7 @@ export interface MinbarDonationSummary {
   donationAmount: number;
   teamSupport: number;
   fees: number;
-  paymentMethod: "CARD" | "PAYPAL" | "BANK_TRANSFER" | null;
+  paymentMethod: "CARD" | "BANK_TRANSFER" | null;
   /** The donor's name as recorded, for pre-filling the certificate. */
   donorName: string | null;
   /** `true` when the donation was charged against a recurring plan. */

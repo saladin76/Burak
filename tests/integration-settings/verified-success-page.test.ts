@@ -15,12 +15,12 @@ test("confirmed success is never inferred from the optimistic PAID state", () =>
   const paidAt = new Date("2026-11-08T12:00:00Z");
   assert.equal(donationPageOutcome({ status: "PAID", paidAt, provider: "ALBARAKA" }), "CONFIRMED");
   assert.equal(donationPageOutcome({ status: "PAID", paidAt, provider: "BANK_TRANSFER" }), "CONFIRMED");
-  for (const provider of ["ALBARAKA", "PAYPAL", "STRIPE", "PAYFOR", null]) {
+  for (const provider of ["ALBARAKA", "STRIPE", "PAYFOR", null]) {
     assert.equal(donationPageOutcome({ status: "PAID", paidAt: null, provider }), "PENDING_PAYMENT");
   }
   assert.equal(donationPageOutcome({ status: "PAID", paidAt: null, provider: "BANK_TRANSFER" }), "PENDING_TRANSFER");
-  assert.equal(donationPageOutcome({ status: "FAILED", paidAt: null, provider: "PAYPAL" }), "FAILED");
-  assert.equal(donationPageOutcome({ status: "FAILED", paidAt, provider: "PAYPAL" }), "INCONSISTENT");
+  assert.equal(donationPageOutcome({ status: "FAILED", paidAt: null, provider: "STRIPE" }), "FAILED");
+  assert.equal(donationPageOutcome({ status: "FAILED", paidAt, provider: "STRIPE" }), "INCONSISTENT");
   assert.equal(donationPageOutcome(null), "NOT_FOUND");
 });
 

@@ -409,7 +409,7 @@ Points to check first:
 | `aqsa.th6_text` | Taxes and demolition and eviction orders against Old City residents to displace them from the mosque. | Impuestos y órdenes de demolición y desalojo contra los residentes de la Ciudad Vieja para alejarlos de la mezquita. |
 | `aqsa.mapQaytbay` | Sabil Qaytbay | Fuente de Qaytbay |
 | `cart.cardOnBankPage` | You will enter your card details securely on the bank’s own payment page after you continue. | Introducirás los datos de tu tarjeta de forma segura en la propia página de pago del banco después de continuar. |
-| `cart.cardUnavailable` | Card payment is temporarily unavailable. Please use bank transfer or PayPal. | El pago con tarjeta no está disponible temporalmente. Usa la transferencia bancaria o PayPal. |
+| `cart.cardUnavailable` | Card payment is temporarily unavailable. Please use bank transfer. | El pago con tarjeta no está disponible temporalmente. Usa la transferencia bancaria. |
 | `common.bookletTagFoundation` | Association Publication | Publicación de la Asociación |
 | `common.bookletIsharatSummary` | A reading of the Qur'anic signs concerning the Children of Israel and the qualities of those raised against them, in a plain, foundational style. | Una lectura de las señales coránicas sobre los Hijos de Israel y las cualidades de quienes se alzarán contra ellos, en un estilo sencillo y fundamental. |
 | `common.readBooklet` | Read the Booklet | Leer el folleto |
@@ -996,7 +996,7 @@ Points to check first:
 | `aqsa.minbarSaladinName` | Salah Al-Din Yusuf | Salah al-Din Yusuf (Saladino) |
 | `aqsa.mapQaytbay` | Sabil Qaytbay | Fonte de Qaytbay |
 | `cart.cardOnBankPage` | You will enter your card details securely on the bank’s own payment page after you continue. | Depois de continuar, introduzirá os dados do seu cartão em segurança na própria página de pagamento do banco. |
-| `cart.cardUnavailable` | Card payment is temporarily unavailable. Please use bank transfer or PayPal. | O pagamento por cartão está temporariamente indisponível. Utilize a transferência bancária ou o PayPal. |
+| `cart.cardUnavailable` | Card payment is temporarily unavailable. Please use bank transfer. | O pagamento por cartão está temporariamente indisponível. Utilize a transferência bancária. |
 | `certificates.rcpColItem` | Item | Artigo |
 | `common.bookletTagFoundation` | Association Publication | Publicação da Associação |
 | `common.bookletIsharatSummary` | A reading of the Qur'anic signs concerning the Children of Israel and the qualities of those raised against them, in a plain, foundational style. | Uma leitura dos sinais corânicos sobre os Filhos de Israel e as qualidades daqueles que são enviados contra eles, num estilo simples e fundamental. |
@@ -1576,7 +1576,7 @@ Points to check first:
 | `aqsa.th6_title` | Emptying the surroundings of their people | Mengosongkan sekitarnya dari penduduknya |
 | `aqsa.th6_text` | Taxes and demolition and eviction orders against Old City residents to displace them from the mosque. | Pajak serta perintah pembongkaran dan pengusiran terhadap penduduk Kota Tua untuk menjauhkan mereka dari masjid. |
 | `cart.cardOnBankPage` | You will enter your card details securely on the bank’s own payment page after you continue. | Anda akan memasukkan data kartu dengan aman di halaman pembayaran milik bank setelah melanjutkan. |
-| `cart.cardUnavailable` | Card payment is temporarily unavailable. Please use bank transfer or PayPal. | Pembayaran kartu sedang tidak tersedia untuk sementara. Silakan gunakan transfer bank atau PayPal. |
+| `cart.cardUnavailable` | Card payment is temporarily unavailable. Please use bank transfer. | Pembayaran kartu sedang tidak tersedia untuk sementara. Silakan gunakan transfer bank. |
 | `cart.bankSubAccountLabel` | Sub No. | No. Sub |
 | `common.bookletTagFoundation` | Association Publication | Publikasi Yayasan |
 | `common.bookletIsharatSummary` | A reading of the Qur'anic signs concerning the Children of Israel and the qualities of those raised against them, in a plain, foundational style. | Bacaan atas isyarat-isyarat Al-Qur'an tentang Bani Israil dan sifat-sifat orang yang dibangkitkan untuk menghadapi mereka, dengan gaya yang sederhana dan mendasar. |
@@ -1880,6 +1880,23 @@ Points to check first:
 | `giftPage.errors.generic` | The gift could not be added to the basket. Check the details and try again. | Hadiah tidak dapat ditambahkan ke keranjang. Periksa detailnya, lalu coba lagi. |
 
 </details>
+
+## 3. Added when payments were limited to Albaraka, PayFor and Stripe
+
+`DonationFailed.bankTransferCta` is new (the failure page button that points to bank transfer when the bank refuses the card). It was written here in all 8 languages and needs review:
+
+| Locale | Text |
+|---|---|
+| ar | تبرّع بالتحويل البنكي |
+| en | Donate by bank transfer |
+| fr | Faire un don par virement bancaire |
+| tr | Banka havalesiyle bağış yap |
+| id | Berdonasi melalui transfer bank |
+| pt | Doar por transferência bancária |
+| es | Dona por transferencia bancaria |
+| de | Per Banküberweisung spenden |
+
+`cart.cardUnavailable` lost its "or PayPal" ending in every language.
 
 ## Common note
 

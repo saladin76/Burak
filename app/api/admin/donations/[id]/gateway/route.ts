@@ -7,14 +7,13 @@ import { sessionHasDashboardPermission } from "@/lib/dashboard/permissions";
 import { donationCardLastFour } from "@/lib/donations/card-last-four";
 import { decryptCard } from "@/lib/card-crypto";
 import { flattenGatewayRaw } from "@/lib/donations/gateway-raw";
-import { getPayPalOrder, isPayPalConfigured } from "@/lib/paypal";
-import { gatewayDisplayAmounts, inspectPayPalCheckout } from "@/lib/donations/gateway-diagnostics";
+import { gatewayDisplayAmounts } from "@/lib/donations/gateway-diagnostics";
 import { donationPaymentEvidence } from "@/lib/donations/payment-evidence";
 
 /**
  * What the payment gateway told us about one donation  the references a
  * finance user needs to find the transaction in Albaraka's, Ziraat Katılım's
- * (PayFor), PayPal's or Stripe's own panel, and the gateway's raw answer.
+ * (PayFor) or Stripe's own panel, and the gateway's raw answer.
  *
  * Fetched on demand by the gateway popup in the donation tables, so the tables
  * never carry `providerRaw`. Readable by anyone who can see one of those tables.
@@ -54,8 +53,6 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       providerErrorMessage: true,
       providerRaw: true,
       cardDetails: { select: { cardNumber: true } },
-      paypalOrderId: true,
-      paypalCaptureId: true,
       billingReason: true,
       subscription: { select: { id: true, stripeSubscriptionId: true, payforMaskedPan: true, frequency: true, paymentCard: { select: { cardNumber: true } } } },
     },
@@ -66,10 +63,6 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
 
   const amounts = gatewayDisplayAmounts(donation);
   const evidence = donationPaymentEvidence(donation);
-  // Viewing a donation must never capture, settle, fail or notify. Checkout/cron own those actions.
-  const paypalInspection = donation.paymentMethod === "PAYPAL" && !donation.paidAt && donation.status !== "FAILED"
-    ? await inspectPayPalCheckout(donation, { configured: isPayPalConfigured(), readOrder: getPayPalOrder })
-    : null;
 
   const financialSummary = ["ALBARAKA", "PAYFOR"].includes(donation.provider || "") ? (await loadDonationFinancialSummaries(prisma, [id])).get(id) ?? null : null;
   return NextResponse.json({
@@ -84,7 +77,6 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     amountUSD: donation.amountUSD,
     ...amounts,
     securityMode: evidence.securityMode,
-    paypalInspection,
     createdAt: donation.createdAt,
     paidAt: donation.paidAt,
     billingReason: donation.billingReason,
@@ -92,8 +84,6 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
       providerOrderId: donation.providerOrderId,
       providerAuthCode: donation.providerAuthCode,
       providerHostRefNum: donation.providerHostRefNum,
-      paypalOrderId: donation.paypalOrderId,
-      paypalCaptureId: donation.paypalCaptureId,
       stripeSubscriptionId: donation.subscription?.stripeSubscriptionId ?? null,
       subscriptionId: donation.subscription?.id ?? null,
       cardLast4: donationCardLastFour({ providerRaw: donation.providerRaw, legacyPan: donation.cardDetails?.cardNumber, maskedPan: donation.subscription?.payforMaskedPan, encryptedPan: donation.subscription?.paymentCard?.cardNumber }, decryptCard),

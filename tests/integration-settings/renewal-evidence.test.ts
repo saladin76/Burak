@@ -8,9 +8,9 @@ test("signup success and a future schedule never become proof of automatic renew
   assert.equal(data.groups.length, 0);
 });
 test("confirmed, declined and unresolved renewals remain separate by provider and cadence", () => {
-  const data = renewalEvidence([row(), row({ status: "PAID", paidAt: new Date("2026-11-01T12:00:00Z") }), row({ status: "PAID", providerTxnResult: "PendingConfirmation" }), row({ status: "FAILED", providerTxnResult: "Unknown" }), row({ provider: "PAYPAL", providerProcReturnCode: "DECLINED" })], () => "MONTHLY", since, false);
+  const data = renewalEvidence([row(), row({ status: "PAID", paidAt: new Date("2026-11-01T12:00:00Z") }), row({ status: "PAID", providerTxnResult: "PendingConfirmation" }), row({ status: "FAILED", providerTxnResult: "Unknown" }), row({ provider: "STRIPE", providerProcReturnCode: "DECLINED" })], () => "MONTHLY", since, false);
   assert.equal(data.complete, false); assert.deepEqual(data.groups[0], { provider: "ALBARAKA", frequency: "MONTHLY", confirmed: 1, declined: 1, notCollected: 0, unresolved: 2, latestConfirmedAt: "2026-11-01T12:00:00.000Z", lastDeclineCode: "05" });
-  assert.equal(data.groups[1].provider, "PAYPAL"); assert.equal(data.groups[1].confirmed, 0);
+  assert.equal(data.groups[1].provider, "STRIPE"); assert.equal(data.groups[1].confirmed, 0);
 });
 
 test("local failures without a bank refusal stay separate from bank declines and uncertain responses", () => {

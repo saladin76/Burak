@@ -4,7 +4,6 @@ import { albarakaConfig, albaraka2DConfig, albarakaInquireSale, isAlbarakaConfig
 import { settleAlbarakaDonation } from "./albaraka-settlement";
 import { donationFieldEmpty, donationWhereAll } from "./mongo-null";
 import { PAYFOR_UNVERIFIED_APPROVAL } from "@/lib/payfor";
-import { reconcilePayPalDonation } from "@/lib/donations/paypal-donation";
 import { prisma } from "@/lib/prisma";
 import { runAfterResponse } from "@/lib/events/after-response";
 import { dispatchDonationPaid } from "@/lib/events/dispatch";
@@ -91,8 +90,8 @@ async function askStripe(providerOrderId: string | null): Promise<{ verdict: Str
 
 export async function reconcileUnconfirmedDonations(options: ReconcileOptions = {}): Promise<ReconcileSummary> {
   const { dryRun = false, minAgeHours = 0.5, staleAfterHours = 24, now = new Date(), donationId } = options;
-  // Only re-check recent failed card/PayPal attempts. A FAILED status must never
-  // be promoted without verified bank Sale or completed PayPal capture evidence.
+  // Only re-check recent failed card attempts. A FAILED status must never
+  // be promoted without verified bank Sale evidence.
   const failedRecoverySince = new Date(now.getTime() - 72 * 3_600_000);
   const started = Date.now();
 
@@ -111,7 +110,6 @@ export async function reconcileUnconfirmedDonations(options: ReconcileOptions = 
         // is read-only and never initiates another bank charge.
         { provider: "ALBARAKA", providerTxnResult: { in: ["Processing", "PendingConfirmation"] } },
         { status: "FAILED", provider: "ALBARAKA", createdAt: { gte: failedRecoverySince } },
-        { status: "FAILED", paymentMethod: "PAYPAL", createdAt: { gte: failedRecoverySince } },
       ],
       // A bank transfer waits on a finance officer, not on Stripe, and has no
       // clock: it stays "قيد التأكيد" until someone confirms or rejects it from
@@ -160,30 +158,6 @@ export async function reconcileUnconfirmedDonations(options: ReconcileOptions = 
     });
     if (claimed.count !== 1) { summary.leftAlone++; continue; }
     try {
-
-    /* PayPal rows are asked of PayPal, through the same checks the return
-       route settles with (`reconcilePayPalDonation`). A dry run does not call
-       it: settling or failing is all it does. */
-    if (donation.paymentMethod === "PAYPAL") {
-      if (dryRun) {
-        summary.leftAlone++;
-        continue;
-      }
-      try {
-        const { outcome } = await reconcilePayPalDonation(donation.id, { now, recoverFailed: donation.status === "FAILED" });
-        if (outcome === "paid") {
-          summary.credited.push({ donationId: donation.id, amountUSD: donation.amountUSD ?? 0, paidAt: now.toISOString() });
-          summary.creditedTotalUSD += donation.amountUSD ?? 0;
-        } else if (outcome === "failed" && donation.status !== "FAILED") {
-          summary.markedFailed.push({ donationId: donation.id, amountUSD: donation.amountUSD ?? 0, ageDays: Math.round(ageHours / 24) });
-        } else {
-          summary.leftAlone++;
-        }
-      } catch (error) {
-        summary.errors.push({ donationId: donation.id, error: error instanceof Error ? error.message.slice(0, 200) : String(error) });
-      }
-      continue;
-    }
 
     if (donation.provider === "ALBARAKA") {
       const raw = donation.providerRaw && typeof donation.providerRaw === "object" && !Array.isArray(donation.providerRaw) ? donation.providerRaw as Record<string, unknown> : {};

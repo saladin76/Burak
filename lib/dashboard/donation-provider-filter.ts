@@ -3,9 +3,7 @@ import type { Prisma } from "@prisma/client";
 export const DONATION_PROVIDER_OPTIONS = [
   { value: "CASH", label: "نقدي / كاش" },
   { value: "ALBARAKA", label: "Albaraka" },
-  { value: "PAYPAL", label: "PayPal" },
   { value: "STRIPE", label: "Stripe" },
-  { value: "CHARITY_GIVING", label: "Charity Giving" },
   { value: "BANK_TRANSFER", label: "BANK_TRANSFER" },
   { value: "PAYFOR", label: "PayFor" },
 ] as const;

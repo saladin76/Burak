@@ -60,7 +60,6 @@ function orderFixture() {
     "@/lib/donations/recurring-schedule": schedule,
     "@/lib/payment-gateway": { parseMainGateway: () => "ALBARAKA" },
     "@/lib/albaraka": { isAlbarakaRecurringCheckoutReady: () => true },
-    "@/lib/paypal": { isPayPalRecurringEnabled: () => true, isPayPalConfigured: () => true },
     "@/lib/donations/access-token": { mintDonationAccessToken: () => "synthetic-access" },
     "@/lib/donations/gift-order": { parseGiftOrder: () => ({ ok: true, gift: null }), giftLineData: () => ({}) },
     "@/lib/ai/concierge/events": { recordConciergeEvents: async () => {} },
@@ -195,7 +194,7 @@ test("Stripe hosted checkout separates recurring and first-invoice-only prices",
   assert.equal(once.requests[0].mode, "payment");
   assert.equal(once.requests[0].line_items[0].price_data.unit_amount, 1500);
 });
-test("recurring baskets reject PayPal before creating either accounting record", async () => {
+test("recurring baskets reject an unsupported payment method before creating either accounting record", async () => {
   const f = orderFixture();
   assert.equal((await f.post({ type: "MONTHLY", paymentMethod: "PAYPAL", items: [{ campaignId: campaign, amount: 10 }, { campaignId: campaign, amount: 5 }], lineFrequencies: ["once", "monthly"] })).status, 400);
   assert.equal(f.plans.length, 0); assert.equal(f.donations.length, 0);

@@ -287,7 +287,6 @@ export async function GET(request: NextRequest) {
       omit: {
         accessToken: true, cardDetails: true,
         originalDonorId: true, providerAuthCode: true, providerHostRefNum: true,
-        paypalOrderId: true, paypalCaptureId: true,
         bankOperations: true, bankOperationLock: true,
         bankOperationsRevision: true, bankLastInquiry: true,
         reconciliationLeaseToken: true, reconciliationLeaseUntil: true,
@@ -342,7 +341,7 @@ export async function GET(request: NextRequest) {
       fees: donation.fees,
       teamSupport: donation.teamSupport,
       // Legacy rows can have paymentMethod unset in MongoDB even though every
-      // current create path sets CARD or PAYPAL. Default to CARD on read so
+      // current create path sets CARD or BANK_TRANSFER. Default to CARD on read so
       // table cells / receipts never render blank.
       paymentMethod: donation.paymentMethod ?? "CARD",
       donor: { id: donation.donor.id, name: donation.donor.name, email: donation.donor.email, image: donation.donor.image, accountStatus: donorAccountStatus(donation.donor) },

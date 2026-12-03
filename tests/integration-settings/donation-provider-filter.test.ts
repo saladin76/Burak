@@ -7,7 +7,7 @@ import { recentMarketingDeliveryWhere } from "../../lib/communication/recent-mar
 test("gateway filter composes with existing OR/AND without replacing dates or status", () => {
   const base = { AND: [{ status: "PAID", paidAt: { not: null } }, { OR: [{ locale: "ar" }, { locale: "tr" }] }] };
   const snapshot = structuredClone(base);
-  assert.deepEqual(mergeDonationProviderFilter(base, "paypal"), { AND: [base, { provider: "PAYPAL" }] });
+  assert.deepEqual(mergeDonationProviderFilter(base, "stripe"), { AND: [base, { provider: "STRIPE" }] });
   assert.deepEqual(base, snapshot);
   assert.equal(mergeDonationProviderFilter(base, "all"), base);
   assert.equal(donationProviderWhere(null), null);

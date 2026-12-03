@@ -2844,7 +2844,7 @@ function MonthlySubscriptionsDashboard() {
                                 (() => {
                                   const r = providerChecks[s.id]!.result!;
                                   if (r.error) return <span className="font-bold text-red-700">{dtx("تعذّر التحقق: {0}", [r.error])}</span>;
-                                  if (r.rail !== "STRIPE") return <span className="text-slate-500">{r.rail === "ALBARAKA" ? dt("جدولة داخلية (البركة)") : r.rail === "PAYPAL" ? dt("جدولة داخلية (PayPal)") : dt("لا يوجد اشتراك لدى مزوّد")}</span>;
+                                  if (r.rail !== "STRIPE") return <span className="text-slate-500">{r.rail === "ALBARAKA" ? dt("جدولة داخلية (البركة)") : dt("لا يوجد اشتراك لدى مزوّد")}</span>;
                                   return r.inSync ? (
                                     <span className="text-emerald-700">Stripe: {r.providerStatus}{r.providerPaused ? dt(" (موقوف)") : ""} ✓</span>
                                   ) : (

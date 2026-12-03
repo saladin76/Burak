@@ -129,12 +129,7 @@
         "fix": "حاول مجددًا، أو استخدم بطاقة أخرى، أو اختر التحويل البنكي أدناه."
       }
     },
-    "alternate": {
-      "cta": "تبرّع الآن بطريقة مضمونة",
-      "badge": "طريقة مضمونة",
-      "title": "أكمل تبرعك هنا",
-      "description": "نموذج دفع آمن ومنفصل عن المحاولة التي لم تكتمل. أدخل بيانات بطاقتك وأتمّ تبرعك في خطوة واحدة."
-    }
+    "bankTransferCta": "تبرّع بالتحويل البنكي"
   },
   "BlogCard": {
     "readMore": "اقرأ المزيد"
@@ -686,7 +681,6 @@
     "choosePaymentMethodDesc": "اختر الطريقة المناسبة لك لإتمام التبرع.",
     "bankCard": "البطاقة البنكية",
     "cardDescription": "الدفع باستخدام بطاقة ائتمان أو بطاقة خصم",
-    "paypalDescription": "الدفع باستخدام حساب PayPal",
     "continue": "متابعة",
     "firstName": "الاسم الأول",
     "lastName": "اسم العائلة",
@@ -708,7 +702,6 @@
     "expiryDatePlaceholder": "MM/YY",
     "securityCode": "رمز الأمان",
     "securityCodePlaceholder": "CVV",
-    "paypalRedirect": "سيتم تحويلك إلى PayPal لإتمام عملية الدفع.",
     "confirmDonation": "تأكيد التبرع",
     "processing": "جاري المعالجة...",
     "donationSuccess": "تم التبرع بنجاح",
@@ -920,7 +913,6 @@
       "noCampaignTitle": "—",
       "sharesCount": "{count} سهم",
       "paymentMethodCard": "بطاقة",
-      "paymentMethodPaypal": "PayPal",
       "coverFeesYes": "لقد غطيت رسوم المعاملة",
       "emptyHistoryFiltered": "لا توجد تبرعات مطابقة للفلاتر. جرّب حالة دفع أخرى أو فترة زمنية مختلفة.",
       "financial": {
@@ -1777,9 +1769,8 @@
     "makeMonthly": "اجعله شهريًا",
     "monthlyActive": "شهري ✓",
     "cardHolder": "اسم حامل البطاقة",
-    "paypalRedirect": "يمكنك إكمال الدفع عبر PayPal.",
     "cardOnBankPage": "ستُدخل بيانات بطاقتك بأمان على صفحة الدفع الخاصة بالبنك بعد المتابعة.",
-    "cardUnavailable": "الدفع بالبطاقة غير متاح مؤقتًا. يُرجى استخدام التحويل البنكي أو PayPal.",
+    "cardUnavailable": "الدفع بالبطاقة غير متاح مؤقتًا. يُرجى استخدام التحويل البنكي.",
     "bankPageTitle": "حساباتنا البنكية",
     "bankPageLead": "يمكنك التبرع مباشرة عبر التحويل البنكي إلى أحد حسابات المؤسسة الرسمية أدناه بالعملة التي تناسبك. بعد التحويل، أرسل صورة الإيصال ليتم تفعيل تبرعك.",
     "bankDirectTitle": "دخلت هذه الصفحة مباشرة؟",
@@ -2917,7 +2908,6 @@
     "successShareText": "تبرعتُ للتو عبر مؤسسة البراق لخدمة القدس والمسجد الأقصى وأهل غزة  شاركني الأجر.",
     "successCopied": "نُسخ الرابط",
     "successShares": "{count} سهم",
-    "successPaypal": "PayPal",
     "processingWait": "يتواصل الموقع الآن مع بوابة الدفع لتأكيد العملية. يرجى الانتظار ولا تغلق هذه الصفحة أو تحدّثها حتى تظهر النتيجة.",
     "secureConnection": "اتصال آمن ومشفّر ببوابة الدفع",
     "refNo": "رقم المرجع:",

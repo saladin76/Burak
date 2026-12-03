@@ -3,7 +3,7 @@ import { withRecurringLease } from "./recurring-lease";
 import { inspectRecurringBillingSafety, applyRecurringBillingSafety } from "./recurring-billing-safety";
 
 type RepairDatabase = Pick<PrismaClient, "subscription" | "donation">;
-const select = { id:true,provider:true,status:true,frequency:true,timezone:true,scheduleRule:true,amount:true,nextBillingDate:true,lastBillingDate:true,chargeAttempts:true,paymentCardId:true,paypalVaultId:true,amountChangeLock:true,billingLeaseUntil:true } as const;
+const select = { id:true,provider:true,status:true,frequency:true,timezone:true,scheduleRule:true,amount:true,nextBillingDate:true,lastBillingDate:true,chargeAttempts:true,paymentCardId:true,amountChangeLock:true,billingLeaseUntil:true } as const;
 
 /** Read-only by default; apply only postpones dates or pauses uncertain plans.
  * Provider-managed billing and QA/repricing locks are outside this repair. */
@@ -15,7 +15,7 @@ export async function repairRecurringScheduleSafety(db:RepairDatabase, options:{
   };
   let cursor:string|undefined;
   for(;;){
-    const rows=await db.subscription.findMany({where:{provider:{in:["ALBARAKA","PAYPAL"]},status:"ACTIVE",lastBillingDate:{not:null},nextBillingDate:{not:null},...(cursor?{id:{gt:cursor}}:{})},orderBy:{id:"asc"},take:100,select});
+    const rows=await db.subscription.findMany({where:{provider:"ALBARAKA",status:"ACTIVE",lastBillingDate:{not:null},nextBillingDate:{not:null},...(cursor?{id:{gt:cursor}}:{})},orderBy:{id:"asc"},take:100,select});
     for(const row of rows){
       if(result.scanned>=maxPlans){result.complete=false;return result;}
       if(cursor&&row.id<=cursor)throw new Error("RECURRING_REPAIR_CURSOR_STALLED");

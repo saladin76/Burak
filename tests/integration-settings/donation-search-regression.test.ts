@@ -125,9 +125,9 @@ test("changing dashboard category clears a selected project outside that categor
   assert.match(source, /setSelectedCampaign\(\(cur\) => pickValue\(pickList\(cur\)\.filter\([^]*?next\.some\(\(cid\) => dashboardCampaignBelongsToCategory\(c, cid\)\)/);
 });
 
-test("donation-failed page has one hosted donation form instead of duplicate embeds", () => {
+test("donation-failed page embeds no third-party donation form", () => {
   const source = readFileSync("app/[locale]/donation-failed/page.tsx", "utf8");
-  assert.equal((source.match(/<iframe\b/g) ?? []).length, 1);
-  assert.match(source, /id="donate-again"/);
-  assert.doesNotMatch(source, /CHARITY_GIVING_NOTICES/);
+  assert.equal((source.match(/<iframe\b/g) ?? []).length, 0);
+  assert.doesNotMatch(source, /charitygiving|CHARITY_GIVING/i);
+  assert.match(source, /id="bank-transfer"/);
 });

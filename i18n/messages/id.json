@@ -205,12 +205,7 @@
         "fix": "Coba lagi, gunakan kartu lain, atau gunakan opsi transfer bank di bawah ini."
       }
     },
-    "alternate": {
-      "cta": "Donasi sekarang dengan cara andal",
-      "badge": "Pilihan andal",
-      "title": "Selesaikan donasi Anda di sini",
-      "description": "Formulir pembayaran aman, terpisah dari percobaan yang gagal. Masukkan data kartu Anda dan selesaikan donasi dalam satu langkah."
-    }
+    "bankTransferCta": "Berdonasi melalui transfer bank"
   },
   "BlogCard": {
     "readMore": "Baca selengkapnya"
@@ -686,7 +681,6 @@
     "choosePaymentMethodDesc": "Pilih metode yang sesuai untuk menyelesaikan donasi Anda.",
     "bankCard": "Kartu Bank",
     "cardDescription": "Bayar dengan kartu kredit atau debit",
-    "paypalDescription": "Bayar dengan akun PayPal",
     "continue": "Lanjutkan",
     "firstName": "Nama Depan",
     "lastName": "Nama Belakang",
@@ -708,7 +702,6 @@
     "expiryDatePlaceholder": "MM/YY",
     "securityCode": "Kode Keamanan",
     "securityCodePlaceholder": "CVV",
-    "paypalRedirect": "Anda akan diarahkan ke PayPal untuk menyelesaikan pembayaran.",
     "confirmDonation": "Konfirmasi Donasi",
     "processing": "Memproses...",
     "donationSuccess": "Donasi berhasil",
@@ -920,7 +913,6 @@
       "noCampaignTitle": "—",
       "sharesCount": "{count} paket",
       "paymentMethodCard": "Kartu",
-      "paymentMethodPaypal": "PayPal",
       "coverFeesYes": "Anda menanggung biaya transaksi",
       "emptyHistoryFiltered": "Tidak ada donasi yang cocok dengan filter. Coba status atau periode lain.",
       "financial": {
@@ -1777,9 +1769,8 @@
     "makeMonthly": "Jadikan Bulanan",
     "monthlyActive": "Bulanan ✓",
     "cardHolder": "Nama Pemegang Kartu",
-    "paypalRedirect": "Anda dapat menyelesaikan pembayaran melalui PayPal.",
     "cardOnBankPage": "Anda akan memasukkan data kartu dengan aman di halaman pembayaran milik bank setelah melanjutkan.",
-    "cardUnavailable": "Pembayaran kartu sedang tidak tersedia untuk sementara. Silakan gunakan transfer bank atau PayPal.",
+    "cardUnavailable": "Pembayaran kartu sedang tidak tersedia untuk sementara. Silakan gunakan transfer bank.",
     "bankPageTitle": "Rekening Bank Kami",
     "bankPageLead": "Anda dapat berdonasi langsung melalui transfer bank ke salah satu rekening resmi perkumpulan di bawah ini, dalam mata uang yang sesuai. Setelah transfer, kirim foto bukti agar donasi Anda diproses.",
     "bankDirectTitle": "Langsung masuk ke halaman ini?",
@@ -2919,7 +2910,6 @@
     "successShareText": "Saya baru saja berdonasi melalui Yayasan Burak untuk Al-Quds, Al-Aqsa dan warga Gaza  mari berbagi pahala bersama saya.",
     "successCopied": "Tautan disalin",
     "successShares": "{count} saham",
-    "successPaypal": "PayPal",
     "processingWait": "Kami sedang menghubungi gerbang pembayaran untuk mengonfirmasi transaksi. Mohon tunggu dan jangan tutup atau muat ulang halaman ini sampai hasilnya muncul.",
     "secureConnection": "Koneksi aman dan terenkripsi ke gerbang pembayaran",
     "refNo": "Nomor referensi:",

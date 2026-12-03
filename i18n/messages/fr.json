@@ -208,12 +208,7 @@
         "fix": "Réessayez, utilisez une autre carte ou choisissez le virement bancaire ci-dessous."
       }
     },
-    "alternate": {
-      "cta": "Faire un don maintenant, en toute fiabilité",
-      "badge": "Option fiable",
-      "title": "Finalisez votre don ici",
-      "description": "Un formulaire de paiement sécurisé, distinct de la tentative qui n'a pas abouti. Saisissez votre carte et finalisez votre don en une seule étape."
-    }
+    "bankTransferCta": "Faire un don par virement bancaire"
   },
   "HomePage": {
     "donationCategories": "Domaines de don",
@@ -686,7 +681,6 @@
     "choosePaymentMethodDesc": "Choisissez le mode qui vous convient pour finaliser votre don.",
     "bankCard": "Carte bancaire",
     "cardDescription": "Payer par carte bancaire",
-    "paypalDescription": "Payer avec PayPal",
     "continue": "Continuer",
     "firstName": "Prénom",
     "lastName": "Nom",
@@ -708,7 +702,6 @@
     "expiryDatePlaceholder": "MM/AA",
     "securityCode": "Code de sécurité",
     "securityCodePlaceholder": "CVV",
-    "paypalRedirect": "Vous serez redirigé vers PayPal pour finaliser le paiement.",
     "confirmDonation": "Confirmer le don",
     "processing": "Traitement...",
     "donationSuccess": "Don réussi",
@@ -920,7 +913,6 @@
       "noCampaignTitle": "—",
       "sharesCount": "{count} parts",
       "paymentMethodCard": "Carte",
-      "paymentMethodPaypal": "PayPal",
       "coverFeesYes": "Vous avez couvert les frais",
       "emptyHistoryFiltered": "Aucun don ne correspond aux filtres. Essayez un autre statut ou une autre période.",
       "financial": {
@@ -1777,9 +1769,8 @@
     "makeMonthly": "Rendre Mensuel",
     "monthlyActive": "Mensuel ✓",
     "cardHolder": "Nom du Titulaire",
-    "paypalRedirect": "Vous pouvez finaliser votre paiement via PayPal.",
     "cardOnBankPage": "Vous saisirez les données de votre carte en toute sécurité sur la page de paiement de la banque après avoir continué.",
-    "cardUnavailable": "Le paiement par carte est temporairement indisponible. Veuillez utiliser le virement bancaire ou PayPal.",
+    "cardUnavailable": "Le paiement par carte est temporairement indisponible. Veuillez utiliser le virement bancaire.",
     "bankPageTitle": "Nos comptes bancaires",
     "bankPageLead": "Vous pouvez faire un don par virement bancaire sur l'un des comptes officiels ci-dessous, dans la devise de votre choix. Après le virement, envoyez une photo du reçu pour que votre don soit traité.",
     "bankDirectTitle": "Vous êtes arrivé directement sur cette page ?",
@@ -2919,7 +2910,6 @@
     "successShareText": "Je viens de donner via la Fondation Burak pour Jérusalem, Al-Aqsa et les habitants de Gaza  partagez la récompense avec moi.",
     "successCopied": "Lien copié",
     "successShares": "{count} parts",
-    "successPaypal": "PayPal",
     "processingWait": "Nous contactons la passerelle de paiement pour confirmer la transaction. Veuillez patienter et ne pas fermer ni actualiser cette page avant l'affichage du résultat.",
     "secureConnection": "Connexion sécurisée et chiffrée à la passerelle de paiement",
     "refNo": "Numéro de référence :",

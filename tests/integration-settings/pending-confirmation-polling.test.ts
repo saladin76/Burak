@@ -34,7 +34,6 @@ function fixture(options: { age?: number; state?: "approved" | "absent" | "unkno
   const deps: Record<string, unknown> = {
     stripe: class {}, "node:crypto": crypto, "@/lib/payfor": { PAYFOR_UNVERIFIED_APPROVAL: "UNVERIFIED" }, "@/lib/prisma": { prisma }, "./mongo-null": nulls,
     "@/lib/events/after-response": {}, "@/lib/events/dispatch": {},
-    "@/lib/donations/paypal-donation": { reconcilePayPalDonation: async () => { throw new Error("Unexpected PayPal call"); } },
     "@/lib/albaraka": { albarakaConfig: () => cfg, albaraka2DConfig: () => cfg, isAlbarakaConfigured: () => true,
       albarakaInquireSale: async () => { inquiries++; if (options.paidRace) row.paidAt = now; if (options.state === "throw") throw new Error("BANK_UNREACHABLE"); return options.state === "approved" ? { state: "approved", authCode: "AUTH", raw: { ServiceResponseData: { ResponseCode: "00" }, TransactionData: [{ TransactionType: "Sale", OrderId: "order", AuthCode: "AUTH", Amount: options.wrongAmount ? 1 : 10000, Currency: "TL" }] } } : { state: options.state ?? "absent", raw: {} }; },
     },

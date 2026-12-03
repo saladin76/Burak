@@ -24,9 +24,8 @@ test("the basket is held, not emptied, while a card payment is with the bank", (
 
 test("the failure page leads with a retry here unless the cause is a root cause", () => {
   const page = fs.readFileSync("app/[locale]/donation-failed/page.tsx", "utf8");
-  assert.match(page, /\{route === "alternate" \? alternateSection : null\}/);
-  assert.match(page, /href=\{route === "alternate" \? "#donate-again" : "#retry-here"\}/);
-  assert.match(page, /<details className="rounded-2xl border border-gray-200 bg-white">/);
+  assert.match(page, /href=\{route === "alternate" \? "#bank-transfer" : "#retry-here"\}/);
+  assert.match(page, /<div id="bank-transfer"/);
 });
 
 test("the failure page and the catalog use the same root causes", () => {

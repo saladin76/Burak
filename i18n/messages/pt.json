@@ -205,12 +205,7 @@
         "fix": "Tente novamente, mude para outro cartão ou utilize a opção de transferência bancária abaixo."
       }
     },
-    "alternate": {
-      "cta": "Doe agora de forma confiável",
-      "badge": "Opção confiável",
-      "title": "Conclua sua doação aqui",
-      "description": "Um formulário de pagamento seguro, separado da tentativa que não foi concluída. Insira seu cartão e finalize sua doação em uma única etapa."
-    }
+    "bankTransferCta": "Doar por transferência bancária"
   },
   "BlogCard": {
     "readMore": "Ler mais"
@@ -686,7 +681,6 @@
     "choosePaymentMethodDesc": "Escolha o método que preferir para concluir sua doação.",
     "bankCard": "Cartão bancário",
     "cardDescription": "Pagar com cartão de crédito ou débito",
-    "paypalDescription": "Pagar com conta PayPal",
     "continue": "Continuar",
     "firstName": "Nome",
     "lastName": "Sobrenome",
@@ -708,7 +702,6 @@
     "expiryDatePlaceholder": "MM/AA",
     "securityCode": "Código de segurança",
     "securityCodePlaceholder": "CVV",
-    "paypalRedirect": "Você será redirecionado para o PayPal para concluir o pagamento.",
     "confirmDonation": "Confirmar doação",
     "processing": "Processando...",
     "donationSuccess": "Doação realizada com sucesso",
@@ -920,7 +913,6 @@
       "noCampaignTitle": "—",
       "sharesCount": "{count} cotas",
       "paymentMethodCard": "Cartão",
-      "paymentMethodPaypal": "PayPal",
       "coverFeesYes": "Você cobriu as taxas da transação",
       "emptyHistoryFiltered": "Nenhuma doação corresponde aos filtros. Tente outro status ou período.",
       "financial": {
@@ -1777,9 +1769,8 @@
     "makeMonthly": "Tornar Mensal",
     "monthlyActive": "Mensal ✓",
     "cardHolder": "Nome do Titular",
-    "paypalRedirect": "Pode concluir o pagamento através do PayPal.",
     "cardOnBankPage": "Depois de continuar, introduzirá os dados do seu cartão em segurança na própria página de pagamento do banco.",
-    "cardUnavailable": "O pagamento por cartão está temporariamente indisponível. Utilize a transferência bancária ou o PayPal.",
+    "cardUnavailable": "O pagamento por cartão está temporariamente indisponível. Utilize a transferência bancária.",
     "bankPageTitle": "As nossas contas bancárias",
     "bankPageLead": "Pode doar diretamente por transferência bancária para uma das contas oficiais abaixo, na moeda que preferir. Após a transferência, envie uma foto do comprovativo para processar o seu donativo.",
     "bankDirectTitle": "Chegou diretamente a esta página?",
@@ -2919,7 +2910,6 @@
     "successShareText": "Acabei de doar através da Fundação Burak por Jerusalém, Al-Aqsa e o povo de Gaza  partilhe a recompensa comigo.",
     "successCopied": "Ligação copiada",
     "successShares": "{count} quotas",
-    "successPaypal": "PayPal",
     "processingWait": "Estamos a contactar o gateway de pagamento para confirmar a transação. Aguarde e não feche nem atualize esta página até aparecer o resultado.",
     "secureConnection": "Ligação segura e cifrada ao gateway de pagamento",
     "refNo": "Número de referência:",

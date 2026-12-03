@@ -106,7 +106,7 @@ async function runRetry(session: unknown, body: unknown, overrides: Record<strin
   const source = {
     id: ID, accessToken: TOKEN, donorId: "owner", paidAt: null, subscriptionId: null,
     amount: 25, amountUSD: 25, currency: "USD", totalAmount: 25, teamSupport: 0,
-    items: [], categoryItems: [], paymentMethod: "PAYPAL", provider: "PAYPAL", ...overrides,
+    items: [], categoryItems: [], paymentMethod: "CARD", provider: "STRIPE", ...overrides,
   };
   const handler = loadClient("app/api/donations/[id]/retry/route.ts", {
     "next/server": { NextResponse: { json: (data: unknown, options?: ResponseInit) => Response.json(data, options) } },

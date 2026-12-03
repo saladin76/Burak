@@ -139,8 +139,6 @@ test("IP exceptions, country rules, expiry and recovery/payment paths use the sa
     "/auth/signin",
     "/api/albaraka/3d/callback",
     "/api/payfor/3dpay/ok",
-    "/api/paypal/return",
-    "/api/webhooks/paypal",
   ])
     assert.equal(policy.isSecurityExemptPath(path), true, path);
   for (const path of [

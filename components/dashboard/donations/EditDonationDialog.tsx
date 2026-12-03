@@ -39,8 +39,8 @@ interface DonationDetail {
   status: "PAID" | "FAILED";
   paidAt: string | null;
   // null on one-time donations; set for recurring plan rows. A plan row with
-  // paidAt=null is as unconfirmed as a one-time one (e.g. a PayPal first
-  // instalment the donor never approved), so it gets the same قيد التأكيد.
+  // paidAt=null is as unconfirmed as a one-time one (e.g. a first
+  // instalment the bank never confirmed), so it gets the same قيد التأكيد.
   subscriptionId?: string | null;
   donor?: { name: string | null; email: string | null } | null;
   items: { campaignId: string; amount: number; campaign: { title: string } }[];
@@ -355,7 +355,7 @@ export function EditDonationDialog({ donationId, onClose, onSaved }: Props) {
 
             {/* Status */}
             {currency !== donation.currency ? <p role="status" className="rounded-lg bg-amber-50 p-3 text-xs leading-6 text-amber-900">{dt("تغيير العملة يُبقي الأرقام كما هي، ويعيد حساب قيمتها بالدولار وإجماليات المشاريع عند الحفظ.")}</p> : null}
-            <label className="flex items-center justify-between gap-3 text-sm"><span>{dt("مصدر التبرع")}</span><select aria-label={dt("مصدر التبرع")} value={provider} onChange={event => setProvider(event.target.value)} className="min-w-0 rounded border p-2">{Array.from(new Set([donation.provider ?? "MANUAL", "CASH", "BANK", "PAYFOR", "ALBARAKA", "STRIPE", "PAYPAL", "CHARITY_GIVING", "MANUAL"])).map(value => <option key={value} value={value}>{value === "CASH" ? dt("نقدي / كاش") : value}</option>)}</select></label>
+            <label className="flex items-center justify-between gap-3 text-sm"><span>{dt("مصدر التبرع")}</span><select aria-label={dt("مصدر التبرع")} value={provider} onChange={event => setProvider(event.target.value)} className="min-w-0 rounded border p-2">{Array.from(new Set([donation.provider ?? "MANUAL", "CASH", "BANK", "PAYFOR", "ALBARAKA", "STRIPE", "MANUAL"])).map(value => <option key={value} value={value}>{value === "CASH" ? dt("نقدي / كاش") : value}</option>)}</select></label>
             <div className="space-y-1">
               <label className="text-xs font-medium text-slate-700">{dt("الحالة")}</label>
               <Select

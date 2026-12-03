@@ -179,7 +179,7 @@ export interface DonationErrorInputs {
 
 /**
  * Where a declined donor should go next (owner rule, 2026-11-27): try again HERE for ordinary
- * causes; the hosted alternative only when the issuing bank itself refuses this merchant or
+ * causes; bank transfer (`alternate`) only when the issuing bank itself refuses this merchant or
  * card, so another try here would fail the same way.
  */
 export type PaymentRetryRoute = "sameCard" | "otherCard" | "alternate";

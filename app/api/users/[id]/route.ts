@@ -53,7 +53,6 @@ export async function GET(
           omit: {
             accessToken: true, cardDetails: true, providerRaw: true,
             originalDonorId: true, providerAuthCode: true, providerHostRefNum: true,
-            paypalOrderId: true, paypalCaptureId: true,
             bankOperations: true, bankOperationLock: true, bankOperationsRevision: true, bankLastInquiry: true,
             reconciliationLeaseToken: true, reconciliationLeaseUntil: true,
             reconciliationNextAt: true, reconciliationCheckedAt: true,

@@ -153,8 +153,7 @@ export async function POST(
       provider: source.provider ?? null,
       paymentMethod: source.paymentMethod,
       currency: source.currency,
-      /* A PayPal retry goes straight back to PayPal, and /api/paypal/orders
-         wants the clone's key from a guest. Handed to whoever may retry the
+      /* The clone's key for a guest. Handed to whoever may retry the
          source, who could open the clone's success page anyway. */
       accessToken: clone.accessToken,
     });

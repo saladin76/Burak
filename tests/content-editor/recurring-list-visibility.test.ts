@@ -192,7 +192,6 @@ test("donor GET response redacts receipt bearer and raw gateway/card evidence, b
     conversionFailedEventsSentAt: null,
     bankOperations: { sale: "never-return-ledger" },
     reconciliationLeaseToken: "never-return-lease",
-    paypalCaptureId: "never-return-capture",
     items: [], categoryItems: [], comments: [], referral: null,
     donor: {
       id: "own-id", name: "Fixture Donor", email: "fixture@example.test",
@@ -212,7 +211,7 @@ test("donor GET response redacts receipt bearer and raw gateway/card evidence, b
   assert.equal((result.donor as Row).email, "fixture@example.test");
   for (const key of [
     "accessToken", "providerRaw", "cardDetails", "attribution",
-    "bankOperations", "reconciliationLeaseToken", "paypalCaptureId",
+    "bankOperations", "reconciliationLeaseToken",
   ]) assert.equal(Object.hasOwn(result, key), false, key);
   const revenueResponse = await harness("revenue", [fixture]).get("page=1&limit=10");
   assert.equal(revenueResponse.status, 200);

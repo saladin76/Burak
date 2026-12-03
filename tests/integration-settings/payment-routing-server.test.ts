@@ -21,9 +21,9 @@ test("country lookup only accepts trusted country headers or a validated public 
  assert.equal(await fixture({ TRACKING_TRUST_CLOUDFLARE: "true" }).paymentRoutingCountry(new Headers({ "cf-ipcountry": "SA" })), "SA");
  assert.equal(await fixture({ VERCEL: "1" }).paymentRoutingCountry(new Headers({ "x-vercel-ip-country": "SA" })), "SA");
 });
-test("shared server resolver excludes PayPal, transfers and recurring orders before any configuration or geolocation read", async () => {
+test("shared server resolver excludes transfers and recurring orders before any configuration or geolocation read", async () => {
  let reads = 0; const route = load("lib/donations/payment-routing-server.ts", { "server-only": {}, "../prisma": { prisma: { globalSettings: { findFirst: () => { reads++; throw new Error("must not read"); } } } }, "../payment-gateway": { parseMainGateway }, "./payment-routing": { decideNewCardRoute }, "./payment-routing-country": { paymentRoutingCountry: () => { reads++; throw new Error("must not look up"); } } });
- for (const [method,type] of [["PAYPAL","ONE_TIME"],["BANK_TRANSFER","ONE_TIME"],["CARD","DAILY"],["CARD","FRIDAY"],["CARD","MONTHLY"]]) assert.equal(await route.resolveNewCardPaymentRoute(new Headers(), { method, type, currency:"TRY" }), null);
+ for (const [method,type] of [["BANK_TRANSFER","ONE_TIME"],["CARD","DAILY"],["CARD","FRIDAY"],["CARD","MONTHLY"]]) assert.equal(await route.resolveNewCardPaymentRoute(new Headers(), { method, type, currency:"TRY" }), null);
  assert.equal(reads, 0);
 });
 test("the server uses the signed-in donor phone only when no checkout phone is supplied, without accepting account country", async () => {

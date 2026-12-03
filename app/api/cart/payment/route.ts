@@ -40,7 +40,6 @@ import {
   scheduleRuleFor,
 } from "@/lib/donations/recurring-schedule";
 import { isAlbarakaRecurringCheckoutReady } from "@/lib/albaraka";
-import { isPayPalConfigured, isPayPalRecurringEnabled } from "@/lib/paypal";
 import { mintDonationAccessToken } from "@/lib/donations/access-token";
 import { giftCardData, giftLineData, parseGiftOrder, type GiftOrderInput } from "@/lib/donations/gift-order";
 import { recordConciergeEvents } from "@/lib/ai/concierge/events";
@@ -75,7 +74,7 @@ function parseConciergeTouch(raw: unknown): { sessionId: string; at: string } | 
   return sessionId && at ? { sessionId, at: at.toISOString() } : null;
 }
 
-const PAYMENT_METHODS = new Set(["CARD", "PAYPAL", "BANK_TRANSFER"]);
+const PAYMENT_METHODS = new Set(["CARD", "BANK_TRANSFER"]);
 
 export async function GET(request: NextRequest) {
   try {
@@ -113,7 +112,6 @@ export async function GET(request: NextRequest) {
       omit: {
         accessToken: true, cardDetails: true, providerRaw: true,
         originalDonorId: true, providerAuthCode: true, providerHostRefNum: true,
-        paypalOrderId: true, paypalCaptureId: true,
         bankOperations: true, bankOperationLock: true, bankOperationsRevision: true,
         bankLastInquiry: true, reconciliationLeaseToken: true,
         reconciliationLeaseUntil: true, reconciliationNextAt: true,
@@ -316,15 +314,6 @@ export async function POST(request: NextRequest) {
        recurring basket, and this is the server's half of that rule. */
     if (isBankTransfer && frequency) {
       return NextResponse.json({ error: "Bank transfer cannot be used for a recurring donation" }, { status: 400 });
-    }
-    /* PayPal is refused before an order exists when the server cannot take
-       it: a PENDING row the donor can never pay helps nobody. */
-    const isPayPal = paymentMethod === "PAYPAL";
-    if (isPayPal && !(frequency ? isPayPalRecurringEnabled() : isPayPalConfigured())) {
-      return NextResponse.json(
-        { error: frequency ? "Recurring donations with PayPal are not available at the moment" : "PayPal is not available at the moment" },
-        { status: 400 }
-      );
     }
     const lineOk = (line: { amount: unknown }) =>
       typeof line?.amount === "number" && Number.isFinite(line.amount) && line.amount > 0;
@@ -979,9 +968,7 @@ export async function POST(request: NextRequest) {
           ...(paymentRoute ? { provider: paymentRoute.gateway, providerRaw: { paymentRouting: paymentRoute } as unknown as Prisma.InputJsonValue } : {}),
           ...(isBankTransfer
             ? { provider: BANK_TRANSFER_PROVIDER, providerTxnResult: "Pending" }
-            : isPayPal
-              ? { provider: "PAYPAL" }
-              : {}),
+            : {}),
           ...(donationAttribution ? { attribution: donationAttribution } : {}),
           ...campaignLines,
           ...categoryLines,
@@ -1032,7 +1019,7 @@ export async function POST(request: NextRequest) {
         : `${donorName ?? "متبرع"} بدأ عملية دفع تبرعًا لمرة واحدة عبر السلة (≈ ${donationTotalUsd.toFixed(0)} USD)`,
       entityType: "Donation",
       entityId: donationRow.id,
-      metadata: { amountUSD: donationTotalUsd, via: "cart_payment", status: "PENDING", provider: isBankTransfer ? BANK_TRANSFER_PROVIDER : isPayPal ? "PAYPAL" : "PAYFOR" },
+      metadata: { amountUSD: donationTotalUsd, via: "cart_payment", status: "PENDING", provider: isBankTransfer ? BANK_TRANSFER_PROVIDER : "PAYFOR" },
       stream: "SITE",
     });
 
