@@ -262,7 +262,7 @@ export function settingsFor(
   return result;
 }
 const CATEGORY_PAGE_SETTINGS: SettingField[] = [
-  field("pageTemplate", "قالب الصفحة", "page", "select", [["", "صفحة مستقلة"], ["aqsa", "المسجد الأقصى"], ["zakat", "الزكاة"]]),
+  field("pageTemplate", "قالب الصفحة", "page", "select", [["", "صفحة مستقلة"], ["zakat", "الزكاة"]]),
   field("currencyOverrides", "استثناءات العملات", "page", "custom"),
   field("heroImage", "صورة واجهة صفحة التصنيف", "page", "image"),
   field("heroVideoUrl", "فيديو الواجهة (رابط YouTube أو معرّف)", "page"),

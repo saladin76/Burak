@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../../site-config";
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { SearchApiError, googleSearchClient, searchCredentials, type GoogleSearchClient } from "./client";

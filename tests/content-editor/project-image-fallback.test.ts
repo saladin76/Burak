@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { selectProjectImages, projectImageAttempts, publicCampaignImage, publicCampaignImages, PUBLIC_CAMPAIGN_IMAGE_PLACEHOLDER } from "../../lib/minbar/project-image-fallback";
+import { SITE_CONFIG } from "../../lib/site-config";
 
 test("localized cover keeps the campaign's original cover as a fallback", () => {
   const media = selectProjectImages("https://example.com/tr-cover.jpg", [
@@ -78,5 +79,6 @@ test("legacy campaigns with no recoverable image use only the neutral local inst
   const old = "https://res.cloudinary.com/z9drzccl/image/upload/v1/lost.jpg";
   assert.deepEqual(publicCampaignImages([old]), []);
   assert.equal(publicCampaignImage([old]), PUBLIC_CAMPAIGN_IMAGE_PLACEHOLDER);
-  assert.equal(publicCampaignImage([]), "/minbar/assets/logo-mark.png");
+  assert.equal(publicCampaignImage([]), SITE_CONFIG.logo.mark);
+  assert.match(PUBLIC_CAMPAIGN_IMAGE_PLACEHOLDER, /^\/[^/]/, "a local asset, never a remote photo");
 });

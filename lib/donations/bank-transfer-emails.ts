@@ -1,4 +1,4 @@
-import { siteName } from "@/lib/site-config";
+import { siteName } from "../site-config";
 import { automaticEmailHtml } from "@/lib/templates/font";
 import "server-only";
 

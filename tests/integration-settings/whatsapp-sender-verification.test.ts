@@ -35,7 +35,7 @@ const config = (overrides: Partial<MetaGraphConfig> = {}): MetaGraphConfig => ({
   ...overrides,
 });
 
-const appRow = (id: string, name = "Minberi Aksa") => ({ whatsapp_business_api_data: { name, id } });
+const appRow = (id: string, name = "Burak Foundation") => ({ whatsapp_business_api_data: { name, id } });
 
 type Reply = { status?: number; body?: unknown; throws?: boolean };
 type Call = { method: string; path: string; authorization: string | null };

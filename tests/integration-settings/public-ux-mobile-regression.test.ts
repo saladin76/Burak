@@ -50,14 +50,6 @@ test("team support remains optional and never blocks checkout", () => {
 });
 
 
-test("zakat calculator uses the visitor currency instead of a fixed dollar unit", () => {
-  const page = read("components/minbar/zakat/ZakatPage.tsx");
-  assert.match(page, /formatLocal, code: visitorCode/);
-  assert.match(page, /\{visitorCode\}/);
-  assert.match(page, /addZakat\(dueRounded, visitorCode\)/);
-  assert.doesNotMatch(page, /addZakat\(Math\.round\(due\)\)/);
-});
-
 test("mobile donor controls cannot regress below the 44px touch target", () => {
   const css = read("styles/minbar/minbar.css");
   assert.match(css, /#meter-picker \.wq-step[\s\S]*width: 44px !important;[\s\S]*height: 44px !important/);
@@ -149,25 +141,17 @@ test("mobile giving assistant stays fully visible and draggable", () => {
   assert.match(css, /cg-launcher-badge[\s\S]*display: inline-flex !important/);
 });
 
-test("long-form Al-Aqsa and Jerusalem pages stay inside the phone viewport", () => {
-  const css = read("styles/minbar/minbar.css");
-  assert.match(css, /:is\(\.aq-page, \.qd-page\)[\s\S]*overflow-x: clip/);
-  assert.match(css, /\.qd-two,[\s\S]*\.qd-map[\s\S]*grid-template-columns: minmax\(0,1fr\) !important/);
-  assert.match(css, /\.qd-grid3,[\s\S]*\.qd-grid4,[\s\S]*\.qd-gates[\s\S]*grid-template-columns: minmax\(0,1fr\) !important/);
-});
-
-
 test("mobile bottom navigation exposes the seven requested destinations", () => {
   const nav = read("components/minbar/shell/MobileBottomNav.tsx");
   const layout = read("app/[locale]/layout.tsx");
   assert.match(layout, /<MobileBottomNav signedIn=/);
   assert.match(nav, /route: "account"/);
   assert.match(nav, /route: "projects"/);
-  assert.match(nav, /route: "achievementVideos"/);
+  assert.match(nav, /route: "news"/);
   assert.match(nav, /route: "home"/);
   assert.match(nav, /route: "waqf"/);
   assert.match(nav, /route: "recurring"/);
-  assert.match(nav, /route: "zakat"/);
+  assert.match(nav, /route: "zakatCalculator"/);
 });
 
 test("mobile bottom navigation persists through payment flows and clears floating actions", () => {
@@ -252,7 +236,7 @@ test("responsive public catalogue and donor account preserve readable narrow gri
 test("mobile project hero keeps photography visible under a light overlay", () => {
   const css = read("styles/minbar/minbar.css");
   assert.match(css, /proj-hero-stage > div\[aria-hidden\] > span\[role="img"\] \+ span/);
-  assert.match(css, /rgba\(16,33,43,\.11\)/);
+  assert.match(css, /proj-hero-stage > div\[aria-hidden\] > span\[role="img"\] \+ span \{\s*background: linear-gradient\(0deg,rgba\([^)]*\),rgba\(\d+, ?\d+, ?\d+,\.11\) 85%\)/);
 });
 
 test("Jerusalem impact cards keep long totals in a full-width featured panel", () => {
@@ -265,44 +249,16 @@ test("Jerusalem impact cards keep long totals in a full-width featured panel", (
   assert.match(css, /mia-impact-sectors > \.mia-impact-sector[\s\S]*min-width: 0/);
 });
 
-test("shared Ibadan and travel banners do not force headlines or CTA labels outside mobile viewport", () => {
-  const travel = read("components/minbar/banners/TravelBanner.tsx");
-  const ibadan = read("components/minbar/banners/IbadanBanner.tsx");
-  const css = read("styles/minbar/minbar.css");
-  for (const component of [travel, ibadan]) {
-    assert.match(component, /mia-campaign-banner-content/);
-    assert.match(component, /mia-campaign-banner-actions/);
-    assert.doesNotMatch(component, /whiteSpace: "nowrap", fontSize: "clamp\(18px,2vw,28px\)"/);
-  }
-  assert.match(css, /mia-campaign-banner-content h2[\s\S]*white-space: normal !important/);
-  assert.match(css, /mia-campaign-banner-actions > \.mia-campaign-banner-button[\s\S]*white-space: normal !important/);
-  assert.match(css, /friday-prices[\s\S]*grid-template-columns: repeat\(2,minmax\(0,1fr\)\)/);
-});
-
-test("recurring, zakat, and waqf layouts remain responsive without touching transaction logic", () => {
+test("recurring and waqf layouts remain responsive without touching transaction logic", () => {
   const css = read("styles/minbar/minbar.css");
   const pages = [
     ["components/minbar/recurring/RecurringPage.tsx", "mia-recurring-page"],
-    ["components/minbar/zakat/ZakatPage.tsx", "mia-zakat-page"],
     ["components/minbar/waqf/WaqfPage.tsx", "mia-waqf-page"],
   ];
   for (const [path, name] of pages) assert.match(read(path), new RegExp(`className="${name}"`));
   assert.match(css, /\.mia-recurring-page \.mia-recurring-amounts \{ display:grid !important/);
-  assert.match(css, /\.mia-zakat-page #zk-amounts \{ display:grid !important/);
   assert.match(css, /\.mia-waqf-page \.mia-waqf-picker \{ padding:15px !important/);
   assert.match(css, /\.mia-waqf-page #waqf-cert-preview\[data-open="1"\]/);
-});
-
-test("Al-Aqsa and Jerusalem mobile heroes use separate media and flow-based copy", () => {
-  const css = read("styles/minbar/minbar.css");
-  for (const path of ["components/minbar/aqsa/AqsaPage.tsx", "components/minbar/jerusalem/JerusalemPage.tsx"]) {
-    const page = read(path);
-    assert.match(page, /mia-story-hero__image/);
-    assert.match(page, /mia-story-hero__overlay/);
-    assert.match(page, /mia-story-hero__copy/);
-  }
-  assert.match(css, /mia-story-hero__overlay[\s\S]*position: relative !important/);
-  assert.match(css, /mia-story-hero__image[\s\S]*object-fit: cover !important/);
 });
 
 test("impact cards occupy one wide and two equally narrow rows and mobile assistant stays compact", () => {

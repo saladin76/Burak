@@ -42,6 +42,14 @@ This document is an **inventory only**. No code has been changed. Items marked *
 - Env keys: the `MINBER_*` keys were already renamed to `APP_*` in step 1. `.env.example` lists every key the app reads, with a one-line comment; PayPal keys, `DATABASE_URL_MAIN`, `PAYFOR_3DHOST_URL` and `PAYFOR_REPORTS_URL` (unused) are not in it.
 - QUESTION: the local `.env` (gitignored) still holds Minber's values, including the Minber PayFor merchant and its comments. Burak needs its own merchant accounts and keys for every integration.
 
+### Step 4: clean base (done, tag `clean-base`)
+- Build verified with `DATABASE_URL` pointed at an unreachable local address and payment keys blanked (the local `.env` holds Minber's live database and keys; nothing was run against them). `next build` passes (158 pages). The last step of `npm run build` (`ensure-content-editor-indexes`) needs a real Burak database and was not run.
+- Tests: 81 test files that still expected Minber (19 languages, deleted pages, Minber names, PayPal) were updated or, for deleted features, removed. The remaining local failures (8 content-editor and 12 integration-settings files, plus `release-job.test.ts`, which hangs on Windows) fail identically on the untouched Minber import `ddb0e7e`: Linux-only deploy tooling (bash/PM2/SIGHUP), missing `python3`/ffmpeg, Windows symlink permissions, and source regexes that expect LF line endings. Re-check them on Linux CI.
+- Playwright (`e2e/`, 62 tests) lists and compiles but was not run: it needs a running app with a real, seeded Burak database, and there is none yet (no local MongoDB, and Minber's database must not be used).
+- Leftover sweep for minber / aqsa / منبر / الأقصى: no Minber name remains in code, messages, scripts or tests, except tests that assert its absence and these plan docs. Al-Aqsa / الأقصى stay on purpose: they are Burak's own subject per the design. Removed: the orphaned `aqsa`, `jerusalem`, `zenki` and `about` message namespaces, Minber-programme keys (Ibadan Lana, Zengi course, conferences, restoration programme, Friday travel), the Al-Aqsa category-page binding, Minber workstream docs and Minber ad-URL probes.
+- QUESTION: the homepage `achievements` block and the `waqf` page copy still show Minber's figures and programme claims (e.g. 2,500 food parcels, 600 students, the $1,500 waqf metre). They need Burak's real numbers or the design's data.
+- QUESTION: internal `mia_` storage keys and WhatsApp template names (e.g. `mia_greeting_7be4a780e508`, `mia_donor_login_v1`) are Minber's. Rename them with the planned `minbar` rename, before registering Burak's own Meta templates.
+
 ### New QUESTIONs from step 1
 - Licence/registry number and tax number for receipts: not in the design (`SITE_CONTACT.licenseNumber`/`taxNumber` are empty, so they are hidden).
 - Homepage intro film: no Burak video id (`SITE_CONFIG.introVideo` is empty, so the hero shows the Al-Aqsa photo).

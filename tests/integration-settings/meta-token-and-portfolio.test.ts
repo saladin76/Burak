@@ -37,10 +37,10 @@ function meta(token: { expiresAt: number; scopes?: string[] }, ownedStatus = 403
     if (url.includes("appsecret_proof=") && !url.includes(`appsecret_proof=${proof}`)) return json(400, { error: { code: 100 } });
     if (url.includes("/owned_whatsapp_business_accounts")) {
       return ownedStatus === 200
-        ? json(200, { data: [{ id: "1077508008426130", name: "Minberi Aksa" }] })
+        ? json(200, { data: [{ id: "1077508008426130", name: "Burak Foundation" }] })
         : json(ownedStatus, { error: { code: 200, message: "(#200) Requires business_management permission to manage the object" } });
     }
-    if (url.includes(`/${values.BUSINESS_PORTFOLIO_ID}?fields=id,name`)) return json(200, { id: values.BUSINESS_PORTFOLIO_ID, name: "Minberi Aksa" });
+    if (url.includes(`/${values.BUSINESS_PORTFOLIO_ID}?fields=id,name`)) return json(200, { id: values.BUSINESS_PORTFOLIO_ID, name: "Burak Foundation" });
     return json(200, { id: "532869006306152", name: "Admin" });
   };
   return { fetch, calls };

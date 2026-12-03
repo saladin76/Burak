@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
+import { SITE_CONFIG } from "../../lib/site-config";
 import { z } from "zod";
 import { searchAdCopy } from "../../lib/marketing/google-search/contracts";
 import * as searchContracts from "../../lib/marketing/google-search/contracts";
@@ -17,7 +18,7 @@ const creative = { headlines: ["Bring winter warmth", "Help families", "Support 
 const proposal = { campaigns: [{ locale: "en", adGroups: [{ name: "Warmth", projectId: planId, ...original, keywords: [{ text: "winter donation", matchType: "EXACT" }], negativeKeywords: ["jobs"] }] }] };
 const destination = { projectId: planId, locale: "en", title: "Winter support", description: "Published winter project", url: "https://burakdernegi.org/en/bagislar/winter" };
 function fixture(options: { outside?: boolean; aiFail?: boolean; duplicate?: boolean } = {}) {
-  const rows = { campaign: { resourceName: campaign, name: `Minber ${planId} | en | Winter` }, adGroup: { resourceName: adGroup, name: "Warmth", status: "ENABLED" } };
+  const rows = { campaign: { resourceName: campaign, name: `${SITE_CONFIG.shortName} ${planId} | en | Winter` }, adGroup: { resourceName: adGroup, name: "Warmth", status: "ENABLED" } };
   const keywords: Row[] = [{ ...rows, adGroupCriterion: { resourceName: "customers/1234567890/adGroupCriteria/12~1", status: "ENABLED", keyword: { text: "winter donation", matchType: "EXACT" } } }, { ...rows, adGroupCriterion: { negative: true, keyword: { text: "jobs", matchType: "PHRASE" } } }];
   const ads: Row[] = [{ ...rows, adGroupAd: { resourceName: "customers/1234567890/adGroupAds/12~1", status: "ENABLED", ad: { finalUrls: [destination.url], responsiveSearchAd: { headlines: original.headlines.map(text => ({ text })), descriptions: original.descriptions.map(text => ({ text })) } } } }];
   const terms: Row[] = ["winter donation", "winter donation help", "winter donation families", "winter donation relief", "winter donation more", "winter donation jobs", "unrelated crypto", "winter donation 123456", "winter donation email@example.com"].map(text => ({ ...rows, searchTermView: { searchTerm: text }, metrics: { clicks: 10, conversions: 3, costMicros: 6000000 } }));

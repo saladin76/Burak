@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import { loadEmailHistoryLinks } from "./campaign-email-history";
 import { readAttributionStage } from "./campaign-attribution-diagnostics";
 import { prisma } from "@/lib/prisma";

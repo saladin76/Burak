@@ -6,6 +6,7 @@ import { institutionalHomeTitle, siteIdentitySchemas, withInstitutionalHomeIdent
 import { redirectLegacyPath } from "../../lib/minbar/slug-routing";
 import { buildPageMetadata, LOCALE_SEO, SITE_NAME } from "../../lib/seo";
 import { SUPPORTED_LOCALES } from "../../lib/locales";
+import { SITE_CONFIG, siteName } from "../../lib/site-config";
 
 const id = "111111111111111111111111", other = "222222222222222222222222";
 function fixture(options: { count?: number; live?: boolean; donations?: number; subscriptions?: number; pages?: number; stale?: boolean; rawFailure?: boolean; auditFailure?: boolean; missing?: boolean } = {}) {
@@ -87,9 +88,9 @@ test("all locale homepages identify the same hostname with the full institution 
   for (const locale of SUPPORTED_LOCALES) {
     const schema = siteIdentitySchemas(locale), [org, website] = schema["@graph"];
     assert.equal(org.name, LOCALE_SEO[locale].siteName);
-    assert.equal(org.logo?.url, "https://burakdernegi.org/brand/minber-logo-full.webp");
+    assert.equal(org.logo?.url, `${SITE_CONFIG.url}${SITE_CONFIG.logo.mark}`);
     assert.equal(website["@type"], "WebSite");
-    assert.equal(website.name, "مؤسسة منبر الأقصى الدولية");
+    assert.equal(website.name, siteName("ar"));
     assert.equal(website.url, "https://burakdernegi.org/");
     assert.equal(website["@id"], "https://burakdernegi.org/#website");
   }
@@ -97,7 +98,8 @@ test("all locale homepages identify the same hostname with the full institution 
 });
 
 test("published homepage overrides keep their intent, currency/query/canonical data and complete localized institutional branding", () => {
-  assert.equal(institutionalHomeTitle("تبرع للقدس وغزة | مؤسسة منبر الأقصى", "ar"), "تبرع للقدس وغزة | مؤسسة منبر الأقصى الدولية");
+  assert.equal(institutionalHomeTitle("تبرع للقدس وغزة", "ar"), `تبرع للقدس وغزة | ${siteName("ar")}`);
+  assert.equal(institutionalHomeTitle(`تبرع للقدس وغزة | ${siteName("ar")}`, "ar"), `تبرع للقدس وغزة | ${siteName("ar")}`);
   for (const locale of SUPPORTED_LOCALES) {
     const name = LOCALE_SEO[locale].siteName;
     const input = { title: `Home | ${name}`, description: "Original description", alternates: { canonical: `https://burakdernegi.org/${locale}` }, openGraph: { title: "Authored share title" }, twitter: { title: "Authored social title" } };

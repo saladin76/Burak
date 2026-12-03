@@ -8,9 +8,8 @@ test("read-only audit detects leaked prose and altered protected values independ
   assert.deepEqual(issues.map(issue => issue.code).sort(), ["PROTECTED_VALUE_CHANGED", "SOURCE_LEAK"]);
 });
 
-test("source language detection excludes unchanged Quran text and never flags Urdu", () => {
+test("source language detection excludes unchanged Quran text", () => {
   assert.deepEqual(localizationQualityIssues("body", "﴿وقولوا للناس حسنا﴾ أسرة", "Families ﴿وقولوا للناس حسنا﴾", "en"), []);
-  assert.ok(!localizationQualityIssues("body", "مساعدة أسر", "خاندانوں کی مدد", "ur").some(issue => issue.code === "SOURCE_LEAK"));
 });
 
 test("Tiptap shape and image/link metadata remain intact", () => {

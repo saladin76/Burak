@@ -1,4 +1,4 @@
-import { SITE_HOSTS } from "@/lib/site-config";
+import { SITE_HOSTS } from "../site-config";
 /**
  * Measurement-only policy. Never use these URLs to navigate, create an order,
  * change a currency cookie, or attribute a server-confirmed donation.

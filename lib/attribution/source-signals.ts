@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import type { AdPlatform } from "./detect-source";
 
 const PLATFORMS: Record<string, AdPlatform> = { fb:"meta",facebook:"meta",ig:"meta",instagram:"meta",meta:"meta",google:"google",google_ads:"google",googleads:"google",google_adwords:"google",google_adsense:"google",facebook_ads:"meta",meta_ads:"meta",instagram_ads:"meta",adwords:"google",youtube:"google",yt:"google",gdn:"google",tiktok:"tiktok",tt:"tiktok",twitter:"x",x:"x",snapchat:"snapchat",snap:"snapchat",linkedin:"linkedin",li:"linkedin",reddit:"reddit" };

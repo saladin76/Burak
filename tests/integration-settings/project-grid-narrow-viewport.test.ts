@@ -6,8 +6,6 @@ const responsiveTrack = /gridTemplateColumns:\s*"repeat\(auto-fill, minmax\(min\
 const unsafeTrack = /gridTemplateColumns:\s*"repeat\(auto-fill, minmax\(340px, 1fr\)\)"/;
 
 for (const path of [
-  "components/minbar/aqsa/AqsaPage.tsx",
-  "components/minbar/jerusalem/JerusalemPage.tsx",
   "components/minbar/projects/ProjectsPage.tsx",
 ]) {
   test(`${path} constrains project columns to their container`, () => {

@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { preparePublicPreviewFrame } from "../../lib/content-editor/preview-frame";
-import { LOCALE_FONT_STYLESHEETS } from "../../lib/locale-fonts";
 
 function documentFixture(variables: Record<string, string>, sheets: string[] = []) {
   const properties = new Map(Object.entries(variables));
@@ -23,13 +22,6 @@ test("preview inherits the same body font variables and CSS without importing da
   assert.equal(target.properties.get("--font-cairo"), "'Cairo'"); assert.equal(target.properties.has("background"), false);
   assert.equal(target.documentElement.lang, "fr"); assert.equal(target.documentElement.dir, "ltr");
   assert.deepEqual(target.nodes.map(node => node.value), ["public.css", "fonts.css"]);
-  preparePublicPreviewFrame(source as unknown as Document, target as unknown as Document, "ur");
+  preparePublicPreviewFrame(source as unknown as Document, target as unknown as Document, "ar");
   assert.equal(target.documentElement.dir, "rtl"); assert.equal(target.nodes.length, 2);
-});
-test("Japanese, Chinese and Hindi previews load their public locale stylesheet", () => {
-  for (const locale of ["ja", "zh", "hi"]) {
-    const source = documentFixture({}, []), target = documentFixture({}, []);
-    preparePublicPreviewFrame(source as unknown as Document, target as unknown as Document, locale);
-    assert.equal((target.nodes[0] as unknown as { href: string }).href, LOCALE_FONT_STYLESHEETS[locale]);
-  }
 });

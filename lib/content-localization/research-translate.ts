@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import "server-only";
 import { generateResearchedSeo } from "../content-editor/seo-research";
 import { seoSourceText } from "../content-editor/seo-source";

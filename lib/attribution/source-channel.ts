@@ -1,4 +1,4 @@
-import { SITE_DOMAIN_PATTERN } from "@/lib/site-config";
+import { SITE_DOMAIN_PATTERN } from "../site-config";
 /**
  * Where a donation came from, as one dashboard category (2026-11-19). Built from the attribution values
  * actually recorded on production donations: utm_source / platform (fb, ig, Meta, an, whatsapp, email,

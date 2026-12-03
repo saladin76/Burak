@@ -1,4 +1,4 @@
-import { siteName } from "@/lib/site-config";
+import { siteName } from "../../../site-config";
 import { normalizeCampaignContact } from "../../campaign-contact-validation";
 import type { ElasticEmailRuntimeConfig } from "../elastic-email/client";
 import type { EmailAttachmentInput } from "../elastic-email/types";

@@ -5,7 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import { galleryCaption, galleryEmailHtml, galleryHiddenOn, galleryTexts, galleryVariant, isGalleryImageUrl } from "../../lib/site-gallery/shared";
 
-const URL = "https://res.cloudinary.com/idhqsozi/image/upload/v1731900000/minber/field/a1.jpg";
+const URL = "https://res.cloudinary.com/idhqsozi/image/upload/v1731900000/burak/field/a1.jpg";
 
 test("only our Cloudinary uploads are accepted", () => {
   assert.equal(isGalleryImageUrl(URL), true);

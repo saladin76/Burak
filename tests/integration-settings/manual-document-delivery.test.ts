@@ -7,6 +7,8 @@ import * as crypto from "node:crypto";
 import ts from "typescript";
 import { readGiftDeliveryState } from "../../lib/donations/gift-delivery-state";
 import * as locales from "../../lib/locales";
+import * as siteConfig from "../../lib/site-config";
+const { SITE_CONFIG, siteName } = siteConfig;
 import * as copy from "../../lib/certificates/manual-copy";
 import { manualCertificateInput } from "../../lib/certificates/manual-input";
 
@@ -34,10 +36,10 @@ function deliveryFixture(options: { unknown?: boolean; beforeProviderFailure?: b
     "../communication/delivery-log-service": { createDeliveryRecord: async () => { archives++; return { ok: true, data: { id: "archive" } }; }, markDeliveryStatus: async () => {} },
     "../communication/provider-router": { sendPreparedDelivery: async (value: Payload) => { providers++; sent.push(value); return options.unknown ? { ok: false, reason: "ELASTIC_REQUEST_FAILED" } : { ok: true, providerMessageId: "email-message" }; } },
     "../donations/gift-whatsapp": { sendGiftWhatsapp: async (value: Payload) => { providers++; sent.push(value); return options.unknown ? { ok: false, uncertain: true, reason: "MEDIA_SEND_UNCONFIRMED" } : { ok: true, providerMessageId: "wa-message" }; } },
-    "../donations/gift-delivery-state": { readGiftDeliveryState }, "../locales": locales,
-    "../payment-public-origin": { paymentPublicOrigin: () => "https://burakdernegi.org" },
-    "../templates/receipt-localization": { RECEIPT_BRANDS: { tr: "Minber-i Aksâ" } },
-    "./manual-copy": copy, "../templates/email-assets": { INSTITUTION_EMAIL_LOGO_PATH: "/minbar/assets/logo-horizontal.png" },
+    "../donations/gift-delivery-state": { readGiftDeliveryState }, "../locales": locales, "../site-config": siteConfig,
+    "../payment-public-origin": { paymentPublicOrigin: () => SITE_CONFIG.url },
+    "../templates/receipt-localization": { RECEIPT_BRANDS: { tr: siteName("tr") } },
+    "./manual-copy": copy, "../templates/email-assets": { INSTITUTION_EMAIL_LOGO_PATH: SITE_CONFIG.logo.emailAr },
     "./manual-render": { issuedDocumentToken: () => "scoped-token", manualDocumentTitle: () => "Bağış Belgesi", manualDocumentPdf: async () => { pdfs++; if (options.beforeProviderFailure) throw new Error("PDF_UNAVAILABLE"); return { filename: "document.pdf", pdf: Buffer.from("%PDF-fixture") }; } },
   };
   return { row, sent, run: load<{ deliverIssuedCertificate: (id: string, channel: "EMAIL" | "WHATSAPP") => Promise<{ ok: boolean; alreadySent?: boolean; reason?: string }> }>("lib/certificates/manual-delivery.ts", deps).deliverIssuedCertificate, stats: () => ({ providers, archives, pdfs }) };
@@ -50,7 +52,7 @@ test("manual document delivery accepts each channel once, archives email with PD
   assert.equal((await f.run(f.row.id, "WHATSAPP")).alreadySent, true);
   assert.deepEqual(f.stats(), { providers: 2, archives: 1, pdfs: 2 });
   assert.equal(f.sent[0].attachments![0].contentType, "application/pdf");
-  assert.ok(f.sent[0].html!.includes("Cairo") && f.sent[0].html!.includes("https://burakdernegi.org/minbar/assets/logo-horizontal.png"));
+  assert.ok(f.sent[0].html!.includes("Cairo") && f.sent[0].html!.includes(SITE_CONFIG.url + SITE_CONFIG.logo.emailAr));
   assert.ok(!/[\u0600-\u06ff]/.test(f.sent[0].html!));
   assert.equal(f.sent[1].templateName, "mia_document_delivery_v1");
   assert.equal(f.sent[1].sender!.id, "default");

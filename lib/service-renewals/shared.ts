@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 /**
  * Service renewals (owner, 2026-11-18): the paid services the site depends on, when each renews,
  * and how urgent it is. Pure and dependency-free: shared by the dashboard, the API and tests.

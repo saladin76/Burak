@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { translateItem, translateToLocales, TRANSLATION_TARGET_LOCALES } from "../../lib/content-localization/translate";
 import { missingProtectedTokens } from "../../lib/content-localization/protected-tokens";
+import { SUPPORTED_LOCALES } from "../../lib/locales";
 
 /** All provider requests are intercepted: no network, production data or credentials. */
 async function withProvider(
@@ -32,9 +33,10 @@ async function withProvider(
   }
 }
 
-test("the canonical Arabic source has eighteen distinct target locales", () => {
-  assert.equal(TRANSLATION_TARGET_LOCALES.length, 18);
-  assert.equal(new Set(TRANSLATION_TARGET_LOCALES).size, 18);
+test("the canonical Arabic source targets every other supported locale exactly once", () => {
+  assert.equal(TRANSLATION_TARGET_LOCALES.length, SUPPORTED_LOCALES.length - 1);
+  assert.equal(new Set(TRANSLATION_TARGET_LOCALES).size, SUPPORTED_LOCALES.length - 1);
+  assert.deepEqual([...TRANSLATION_TARGET_LOCALES].sort(), SUPPORTED_LOCALES.filter((locale) => locale !== "ar").sort());
   assert.ok(!TRANSLATION_TARGET_LOCALES.includes("ar"));
 });
 

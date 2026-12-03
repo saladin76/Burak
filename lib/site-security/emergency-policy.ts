@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import { isSecurityExemptPath } from "./policy";
 /**
  * Emergency switch, two levels (owner, 2026-11-15):

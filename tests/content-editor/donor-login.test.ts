@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import * as policy from "../../lib/auth/donor-login-policy";
 import { phoneMatchVariants } from "../../lib/communication/phone";
+import * as siteConfig from "../../lib/site-config";
 
 type Row = Record<string, unknown>;
 type Input = { where?: Row; data?: Row; create?: Row; update?: Row; orderBy?: Row; take?: number };
@@ -77,6 +78,7 @@ function fixture(seed: Row[] = [], deliveryFailure = false) {
     module: serviceModule, exports: serviceModule.exports, Date, Set, process,
     require: (name: string) => {
       if (name === "@/lib/prisma") return { prisma };
+      if (name === "../site-config") return siteConfig;
       if (name === "./donor-login-policy") return policy;
       if (name === "@/lib/communication/phone") return { phoneMatchVariants };
       if (name === "./donor-login-delivery") return { deliverLoginCode: async (input: { code: string; contact: string }) => { if (deliveryFailure) throw Error("provider offline"); sent.push(input); return { deliveryId: "delivery-1", providerMessageId: "wamid.synthetic" }; } };

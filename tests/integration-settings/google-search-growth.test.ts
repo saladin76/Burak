@@ -4,7 +4,7 @@ import { collectSearchGrowth } from "../../lib/marketing/google-search/growth";
 import type { GoogleSearchClient } from "../../lib/marketing/google-search/client";
 
 const campaign = "customers/1234567890/campaigns/456";
-const campaignRow = () => ({ campaign: { resourceName: campaign, name: "Minber plan | ar | Winter", status: "ENABLED" }, campaignBudget: { amountMicros: "10000000", recommendedBudgetAmountMicros: "15000000", explicitlyShared: false }, customer: { currencyCode: "TRY", timeZone: "Europe/Istanbul" }, metrics: { clicks: "35", costMicros: "14000000", conversions: "4.5", searchBudgetLostImpressionShare: "0.25", searchRankLostImpressionShare: "0.1" } });
+const campaignRow = () => ({ campaign: { resourceName: campaign, name: "Burak plan | ar | Winter", status: "ENABLED" }, campaignBudget: { amountMicros: "10000000", recommendedBudgetAmountMicros: "15000000", explicitlyShared: false }, customer: { currencyCode: "TRY", timeZone: "Europe/Istanbul" }, metrics: { clicks: "35", costMicros: "14000000", conversions: "4.5", searchBudgetLostImpressionShare: "0.25", searchRankLostImpressionShare: "0.1" } });
 const termRow = (text = "تبرع للقدس", conversions = "2") => ({ campaign: { resourceName: campaign }, searchTermView: { searchTerm: text }, metrics: { clicks: "7", costMicros: "2100000", conversions } });
 function client(campaigns: unknown[] = [campaignRow()], terms: unknown[] = [termRow()], customers: unknown[] = []) {
   const queries: string[] = [];

@@ -1,4 +1,4 @@
-import { SITE_CONFIG, siteName } from "@/lib/site-config";
+import { SITE_CONFIG, siteName } from "../site-config";
 import { SUPPORTED_LOCALES, type SupportedLocale } from "../locales";
 
 /** The foundation's name per locale, from the central site config. */

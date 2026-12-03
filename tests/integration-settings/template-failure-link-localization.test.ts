@@ -4,6 +4,7 @@ import test from "node:test";
 import ts from "typescript";
 import vm from "node:vm";
 import { SUPPORTED_LOCALES } from "../../lib/locales";
+import * as siteConfig from "../../lib/site-config";
 
 type Localizer = (content: string, locale: string) => string;
 const source = readFileSync("lib/templates/localize-donation-failure-link.ts", "utf8");
@@ -15,6 +16,7 @@ new vm.Script(output).runInNewContext({
   module: loaded,
   exports: loaded.exports,
   require: (id: string) => {
+    if (id === "../site-config") return siteConfig;
     if (id !== "../locales") throw new Error(`Unexpected dependency: ${id}`);
     return {
       SUPPORTED_LOCALES,

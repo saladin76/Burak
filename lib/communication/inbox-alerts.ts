@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 /**
  * WhatsApp inbox alerts in the dashboard (owner decision, 2026-11-18): a short sound, a browser notification
  * when the dashboard tab is in the background, and the unread count in the tab title. Per staff member and

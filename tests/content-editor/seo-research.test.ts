@@ -4,6 +4,7 @@ import { openAiFailure } from "../../lib/ai/core/openai-response";
 import { hasUnexpectedArabicProse } from "../../lib/content-localization/translation-language";
 import { seoSourceText } from "../../lib/content-editor/seo-source";
 import { missingProtectedTokens } from "../../lib/content-localization/protected-tokens";
+import * as siteConfig from "../../lib/site-config";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -39,6 +40,7 @@ function service(payload: unknown, capture: unknown[] = [], repairPayload: unkno
       if (name === "./seo-source") return { seoSourceText };
       if (name === "../content-localization/protected-tokens") return { missingProtectedTokens };
       if (name === "server-only") return {};
+      if (name === "../site-config") return siteConfig;
       if (name === "@/lib/locales") return { isValidLocale: (value: string) => ["ar", "en", "tr"].includes(value) };
       if (name === "@/lib/content-localization/translate") return { LOCALE_ENGLISH_NAMES: { en: "English" } };
       throw new Error("Unexpected dependency: " + name);

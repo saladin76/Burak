@@ -4,6 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
 import { projectImageAttempts } from "../../lib/minbar/project-image-fallback";
+import * as siteConfig from "../../lib/site-config";
 
 function expression(path: string, name: string): string {
   const ast = ts.createSourceFile(path, fs.readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -159,6 +160,7 @@ test("actual project media delivers responsive resized images, prioritizes the c
     "next-intl": { useTranslations: () => (key: string) => key },
     "@/components/minbar/home/TopSections": { ArrowGlyph: "arrow" },
     "@/lib/minbar/project-image-fallback": { projectImageAttempts },
+    "@/lib/site-config": siteConfig,
   };
   const imageModule = { exports: {} as { default: (props: RenderNode["props"]) => RenderNode } };
   const imageSource = ts.transpileModule(fs.readFileSync("components/minbar/projects/ProjectImage.tsx", "utf8"), {

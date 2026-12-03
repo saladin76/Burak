@@ -42,7 +42,7 @@ export function cardIcon(v: unknown): CategoryCardIcon {
 }
 
 /** The site pages a category may be published as, instead of its own. */
-export const CATEGORY_PAGE_TEMPLATES = ["aqsa", "zakat"] as const;
+export const CATEGORY_PAGE_TEMPLATES = ["zakat"] as const;
 export type CategoryPageTemplate = (typeof CATEGORY_PAGE_TEMPLATES)[number];
 
 export function pageTemplate(v: unknown): CategoryPageTemplate | null {

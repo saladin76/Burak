@@ -570,14 +570,14 @@ test("preview engagement mounts no listeners and emits nothing", () => {
 
 
 test("donation stage diagnostics distinguish cart/checkout and never prove payment settlement", () => {
-  for (const locale of ["ar", "tr", "en", "pt", "sq", "ja", "hi"]) {
+  for (const locale of ["ar", "tr", "en", "pt", "fr", "id", "es", "de"]) {
     assert.equal(donationStageView(`/${locale}/cart`), "donation_cart_view");
     assert.equal(donationStageView(`/${locale}/checkout`), "donation_checkout_view");
     assert.equal(donationStageView(`/${locale}/success/private-id`), "donation_success_view");
     assert.equal(donationStageView(`/${locale}/payment-pending`), "donation_pending_view");
     assert.equal(donationStageView(`/${locale}/donation-failed`), "donation_failure_view");
   }
-  for (const path of ["/ar/cart-settings", "/dashboard/checkout", "/tr/blog/checkout", "/xx/cart"]) assert.equal(donationStageView(path), undefined);
+  for (const path of ["/ar/cart-settings", "/dashboard/checkout", "/tr/blog/checkout", "/xx/cart", "/ja/cart"]) assert.equal(donationStageView(path), undefined);
 });
 
 test("actual stage recorder ignores query cleanup/replay and records return visits without GA/GTM events", () => {

@@ -1,4 +1,4 @@
-import { SITE_CONFIG, localized } from "@/lib/site-config";
+import { SITE_CONFIG, localized } from "../../site-config";
 /**
  * The few pieces of homepage media that are configuration rather than content.
  *

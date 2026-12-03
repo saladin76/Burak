@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../../site-config";
 import { proposalCampaignForResource } from "./scope";
 import { z } from "zod";
 import type { GoogleSearchClient } from "./client";

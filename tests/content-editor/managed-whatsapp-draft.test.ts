@@ -7,7 +7,10 @@ import { giftTemplateBody, giftTemplateVariant, legacyGiftTemplateBody, GIFT_WHA
 import { SUPPORTED_LOCALES } from "../../lib/locales";
 import { messagesFor } from "../../i18n/locale-messages";
 
-const greeting = (legacy = false) => ({ ...greetingTemplateDraft(legacy), provider: "META_WHATSAPP", channel: "WHATSAPP", kind: "CAMPAIGN", purpose: "MARKETING", category: "MARKETING", language: "ar" });
+const greeting = () => ({ ...greetingTemplateDraft(), provider: "META_WHATSAPP", channel: "WHATSAPP", kind: "CAMPAIGN", purpose: "MARKETING", category: "MARKETING", language: "ar" });
+// A previous greeting seed that differs from the current draft in one non-root locale only.
+const staleLocale = "tr";
+const staleGreeting = () => { const value = greeting(); value.translations = { ...value.translations, [staleLocale]: { ...value.translations[staleLocale], body: "Earlier seed wording" } }; return value; };
 const gift = (legacy = false) => {
   const translations = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [locale, { body: (legacy ? legacyGiftTemplateBody : giftTemplateBody)(messagesFor(locale).Gift, locale) }]));
   return { name: GIFT_WHATSAPP_TEMPLATE, body: translations.ar.body, translations, provider: "META_WHATSAPP", channel: "WHATSAPP", kind: "SYSTEM", purpose: "UTILITY", category: "UTILITY", language: "ar" };
@@ -59,14 +62,14 @@ test("the complete gift draft passes the real generated Prisma input validator b
     );
   } finally { await client.$disconnect(); }
 });
-test("a new gift successor persists schema fields and all 19 variants and is idempotent", async () => {
+test("a new gift successor persists schema fields and every supported-language variant and is idempotent", async () => {
   const draft = successorGift(), f = fixture(), options = { draft, mutableLocales: [] };
   const result = await ensureManagedWhatsappDraft(f.prisma, options);
   assert.equal(result.created, true);
   assert.equal(Object.hasOwn(result.template, "headerText"), false);
   assert.deepEqual(result.template.header, { type: "NONE" });
   assert.deepEqual(result.template.translations, draft.translations);
-  assert.equal(Object.keys(result.template.translations).length, 19);
+  assert.equal(Object.keys(result.template.translations).length, SUPPORTED_LOCALES.length);
   assert.equal(result.template.footerText, draft.footerText);
   assert.deepEqual(result.template.buttons, draft.buttons);
   const fields = new Set(Prisma.dmmf.datamodel.models.find(model => model.name === "WhatsappTemplate")!.fields.map(field => field.name));
@@ -82,19 +85,18 @@ test("the exact failed gift seed is repaired in every language and then remains 
   assert.equal(result.template.name, GIFT_WHATSAPP_TEMPLATE); assert.equal(f.calls.updates, 1);
   await ensureManagedWhatsappDraft(f.prisma, options); assert.equal(f.calls.updates, 1);
 });
-test("only Japanese and Chinese change in the greeting's existing provider family", async () => {
-  const before = greeting(true), after = greeting();
-  assert.equal(before.name, after.name);
-  const exact = SUPPORTED_LOCALES.filter(locale => !["ja", "zh"].includes(locale)).map(locale => ({ locale, languageCode: locale, providerTemplateId: "accepted-" + locale, approvalStatus: "APPROVED" }));
+test("only the unsubmitted mutable locale changes in the greeting's existing provider family", async () => {
+  const before = staleGreeting(), after = greeting();
+  const exact = SUPPORTED_LOCALES.filter(locale => locale !== staleLocale).map(locale => ({ locale, languageCode: locale, providerTemplateId: "accepted-" + locale, approvalStatus: "APPROVED" }));
   const f = fixture({ ...before, externalTemplateId: "existing-family" }, { exact });
-  const result = await ensureManagedWhatsappDraft(f.prisma, { draft: after, previousDraft: before, mutableLocales: ["ja", "zh"] });
-  assert.deepEqual(result.repairedLocales.sort(), ["ja", "zh"]);
-  for (const locale of SUPPORTED_LOCALES.filter(locale => !["ja", "zh"].includes(locale))) assert.deepEqual(after.translations[locale], before.translations[locale]);
+  const result = await ensureManagedWhatsappDraft(f.prisma, { draft: after, previousDraft: before, mutableLocales: [staleLocale] });
+  assert.deepEqual(result.repairedLocales, [staleLocale]);
+  for (const locale of SUPPORTED_LOCALES.filter(locale => locale !== staleLocale)) assert.deepEqual(after.translations[locale], before.translations[locale]);
   assert.equal(f.current()?.externalTemplateId, "existing-family");
 });
 for (const mode of ["exact", "aggregate"] as const) test(`a submitted greeting locale in ${mode} evidence cannot be overwritten`, async () => {
-  const f = fixture(greeting(true), { [mode]: [{ languageCode: "zh_CN", providerTemplateId: "provider-owned", approvalStatus: "PENDING" }] });
-  await assert.rejects(() => ensureManagedWhatsappDraft(f.prisma, { draft: greeting(), previousDraft: greeting(true), mutableLocales: ["ja", "zh"] }), /SUBMITTED_CONTENT_IS_IMMUTABLE/);
+  const f = fixture(staleGreeting(), { [mode]: [{ languageCode: "tr_TR", providerTemplateId: "provider-owned", approvalStatus: "PENDING" }] });
+  await assert.rejects(() => ensureManagedWhatsappDraft(f.prisma, { draft: greeting(), previousDraft: staleGreeting(), mutableLocales: [staleLocale] }), /SUBMITTED_CONTENT_IS_IMMUTABLE/);
   assert.equal(f.calls.updates, 0);
 });
 for (const fail of ["exact", "aggregate"] as const) test(`${fail} evidence read failure stops repair before a write`, async () => {

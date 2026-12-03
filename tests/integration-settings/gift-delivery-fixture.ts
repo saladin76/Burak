@@ -3,6 +3,7 @@ import vm from "node:vm";
 import crypto from "node:crypto";
 import assert from "node:assert/strict";
 import ts from "typescript";
+import * as siteConfig from "../../lib/site-config";
 import * as stateHelpers from "../../lib/donations/gift-delivery-state";
 import * as giftTokens from "../../lib/donations/gift-certificate-token";
 import * as projects from "../../lib/templates/donation-projects";
@@ -30,7 +31,7 @@ export function giftFixture(options: { paid?: boolean; locale?: string; emailFai
   const emails: { html: string; to: string }[] = [], whatsapps: { body: string; phone: string }[] = [], pdfNames: string[] = [];
   const queries: unknown[] = [];
   const service = fixtureModule<{ deliverDonationGifts: (id: string, options?: {approvalBlockedOnly?: boolean}) => Promise<{ lines: number; errors: number; emailsSent: number; whatsappSent: number }> }>("lib/donations/gift-delivery.ts", {
-    "server-only": {}, "node:crypto": crypto, "@/lib/templates/donation-projects": projects,
+    "server-only": {}, "node:crypto": crypto, "../site-config": siteConfig, "@/lib/templates/donation-projects": projects,
     "@/lib/templates/font": { applyAppFont, automaticEmailHtml },
     "./gift-delivery-state": stateHelpers, "./gift-certificate-token": giftTokens,
     "@/lib/prisma": { prisma: {

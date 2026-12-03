@@ -1,4 +1,4 @@
-import { SITE_DOMAIN_PATTERN } from "@/lib/site-config";
+import { SITE_DOMAIN_PATTERN } from "../site-config";
 import { isValidLocale, SUPPORTED_LOCALES, type SupportedLocale } from "../locales";
 
 const SUPPORTED_LOCALE_PATTERN = SUPPORTED_LOCALES.join("|");

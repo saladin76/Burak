@@ -1,11 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { donorLoginEmail } from "../../lib/auth/donor-login-email";
+import { emailLogoFor, siteName } from "../../lib/site-config";
 
 test("Arabic sign-in email contains the brand, a readable code and expiry", () => {
   const email = donorLoginEmail("123456", "ar");
   assert.ok(email.html.includes('dir="rtl"'));
-  assert.ok(email.html.includes("/minbar/assets/logo-horizontal.png"));
+  assert.ok(email.html.includes(emailLogoFor("ar")));
+  assert.ok(email.html.includes(siteName("ar")));
   assert.ok(email.html.includes("123456"));
   assert.ok(email.html.includes("10"));
   assert.ok(email.text.includes("123456"));

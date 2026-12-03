@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "./site-config";
 const ORIGIN = SITE_CONFIG.url;
 /** Only a same-origin local path may leave the authentication error page. */
 export function safeAuthCallback(raw: unknown, locale = "ar"): string {

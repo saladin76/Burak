@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../../site-config";
 import { economicalAiFetch } from "@/lib/ai/core/economical-fetch";
 import { getOpenAiRuntime } from "@/lib/ai/core/connection-settings";
 import "server-only";

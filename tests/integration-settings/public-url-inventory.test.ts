@@ -67,14 +67,8 @@ test("SEO inspection reads canonical and language alternates from server HTML", 
 
 test("known old ad URLs are inventoried, not deleted or redirected to a guessed recipient", async () => {
   const audit = await loadAudit();
-  assert.ok(audit.LEGACY_AD_PROBES.includes("/ar/donates"));
-  assert.ok(audit.LEGACY_AD_PROBES.includes("/ar/monthly-donate"));
-  assert.ok(audit.LEGACY_AD_PROBES.includes("/ar/ghr"));
-  const config = readFileSync("next.config.ts", "utf8");
-  assert.match(config, /source: "\/ar\/ghr"/);
-  assert.match(config, /source: "\/ar\/monthly-donate"/);
-  assert.match(config, /source: "\/ar\/donates"/);
-  assert.match(config, /source: "\/donates"/);
+  assert.ok(audit.LEGACY_AD_PROBES.includes("/en/projects"));
+  assert.ok(!audit.LEGACY_AD_PROBES.some(p => /ghr|donates|monthly-donate|relief-in-gaza/.test(p)));
   assert.ok(readFileSync("app/[locale]/campaigns/page.tsx", "utf8").includes("CampaignsPageContent"),
     "legacy /campaigns is still a real page and must not be removed by assumption");
 });

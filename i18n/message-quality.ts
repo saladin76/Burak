@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../lib/site-config";
 type MessageValue = string | number | boolean | null | MessageObject | MessageValue[];
 export type MessageObject = { [key: string]: MessageValue };
 

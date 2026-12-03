@@ -47,8 +47,8 @@ test("neutral Meta successor has one cadence slot in every language and retains 
     }
     return {locale,languageCode:locale,approvalStatus:"APPROVED",category:"UTILITY",providerTemplateName:draft.name,componentsSchema:schema.components,rejectionReason:null,lastSyncedAt:new Date()};
   });
-  assert.equal(approvedNotificationLocales(draft,variants).length,19);
-  variants[0].approvalStatus="PENDING";assert.equal(approvedNotificationLocales(draft,variants).length,18);
+  assert.equal(approvedNotificationLocales(draft,variants).length,SUPPORTED_LOCALES.length);
+  variants[0].approvalStatus="PENDING";assert.equal(approvedNotificationLocales(draft,variants).length,SUPPORTED_LOCALES.length-1);
   assert.equal(JSON.stringify(source),before);
 });
 

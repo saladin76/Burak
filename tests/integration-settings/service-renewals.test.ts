@@ -4,6 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
 import { daysLeft, dueRenewals, nextRenewal, renewalLevel, type ServiceRenewal } from "../../lib/service-renewals/shared";
+import * as siteConfig from "../../lib/site-config";
 
 const NOW = new Date("2026-11-18T10:00:00Z");
 const item = (renewsAt: string | null, extra: Partial<ServiceRenewal> = {}): ServiceRenewal => ({ id: "x", name: "S", provider: "P", renewsAt, cycle: "MONTHLY", amount: null, currency: null, cardLast4: null, owner: null, billingUrl: null, notes: null, lastConfirmedAt: null, ...extra });
@@ -44,7 +45,7 @@ type Store = {
 function loadStore(db: { docs: Record<string, Doc[]> }): Store {
   const js = (f: string) => ts.transpileModule(fs.readFileSync(f, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const shared: { exports: Record<string, unknown> } = { exports: {} };
-  vm.runInNewContext(js("lib/service-renewals/shared.ts"), { module: shared, exports: shared.exports, Date, Math, Number });
+  vm.runInNewContext(js("lib/service-renewals/shared.ts"), { module: shared, exports: shared.exports, Date, Math, Number, require: (name: string) => { if (name === "../site-config") return siteConfig; throw new Error("unexpected " + name); } });
   const col = (n: string) => (db.docs[n] ??= []);
   const match = (d: Doc, q: Doc) => Object.entries(q).every(([k, v]) => (v && typeof v === "object" && "$ne" in (v as Doc) ? d[k] !== (v as Doc).$ne : d[k] === v));
   let n = 0;
@@ -55,7 +56,7 @@ function loadStore(db: { docs: Record<string, Doc[]> }): Store {
     throw new Error("unsupported"); } };
   const mod: { exports: Record<string, unknown> } = { exports: {} };
   vm.runInNewContext(js("lib/service-renewals/store.ts"), { module: mod, exports: mod.exports, Date, JSON, Math, Promise, Number, Object, String, Array,
-    require: (name: string) => name === "server-only" ? {} : name === "../prisma" ? { prisma } : name === "./shared" ? shared.exports
+    require: (name: string) => name === "server-only" ? {} : name === "../site-config" ? siteConfig : name === "../prisma" ? { prisma } : name === "./shared" ? shared.exports
       : name === "node:crypto" ? { randomBytes: () => ({ toString: () => (++n).toString(16).padStart(24, "0") }) }
       : name === "node:tls" ? { default: { connect: (_o: unknown, cb: () => void) => { const s = { getPeerCertificate: () => ({ valid_to: "Jan 11 05:13:57 2027 GMT" }), end() {}, on() { return s; } }; setTimeout(cb, 0); return s; } } }
       : (() => { throw new Error("unexpected " + name); })() });

@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../../site-config";
 import { prisma } from "@/lib/prisma";
 import { queueAuditLog } from "@/lib/audit-log";
 import { googleSearchClient, searchCredentials } from "./client";

@@ -18,12 +18,12 @@ function fixture() {
     "next/server": { NextResponse: { json: (data: unknown, init?: ResponseInit) => new Response(JSON.stringify(data), init) } },
     "next-auth": { getServerSession: async () => state.session }, "@/app/api/auth/[...nextauth]/options": { authOptions: {} },
     "@/lib/prisma": { prisma: { $transaction: async (fn: (client: unknown) => unknown) => fn(tx) } },
-    "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://minber.test" },
+    "@/lib/payment-public-origin": { paymentPublicOrigin: () => "https://burak.test" },
   };
   const mod = { exports: {} as Data };
   runInNewContext(ts.transpileModule(readFileSync("app/api/credit-cards/[id]/route.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText,
     { module: mod, exports: mod.exports, Date, require: (name: string) => { assert.ok(name in deps, name); return deps[name]; } });
-  const invoke = (method: string, body: unknown = { nickname: "Fixture" }, origin = "https://minber.test", id = cardId) => mod.exports[method](new Request("https://minber.test/api/credit-cards/" + id, { method, headers: { origin, "Content-Type": "application/json" }, ...(method === "PATCH" ? { body: JSON.stringify(body) } : {}) }), { params: Promise.resolve({ id }) });
+  const invoke = (method: string, body: unknown = { nickname: "Fixture" }, origin = "https://burak.test", id = cardId) => mod.exports[method](new Request("https://burak.test/api/credit-cards/" + id, { method, headers: { origin, "Content-Type": "application/json" }, ...(method === "PATCH" ? { body: JSON.stringify(body) } : {}) }), { params: Promise.resolve({ id }) });
   return { state, invoke };
 }
 test("payment-card edits require the owner, valid input and same-origin requests before writing", async () => {

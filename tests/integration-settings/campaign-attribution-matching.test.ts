@@ -9,6 +9,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import * as emailHistory from "../../lib/communication/campaign-email-history";
 import * as donationScan from "../../lib/communication/campaign-donation-scan";
+import * as siteConfig from "../../lib/site-config";
 import * as attributionDiagnostics from "../../lib/communication/campaign-attribution-diagnostics";
 import {
   buildUniqueCampaignUtmAliases,
@@ -319,6 +320,7 @@ function isolated<T>(file: string, dependencies: ServiceDependencies): T {
     require: (id: string) => {
     if (id === "./recurring-cadence" || id === "@/lib/templates/recurring-cadence") return cadence;
       if (id === "./campaign-donation-scan") return donationScan;
+      if (id === "../site-config") return siteConfig;
       if (id === "./campaign-email-history") return emailHistory;
       if (id === "./campaign-attribution-diagnostics") return attributionDiagnostics;
       if (!(id in dependencies)) throw new Error(`Unexpected dependency: ${id}`);

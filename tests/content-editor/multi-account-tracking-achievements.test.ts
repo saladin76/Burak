@@ -172,7 +172,7 @@ test("public project achievements follow the linked video publication, language 
       title: "إنجاز",
       description: "وصف",
       thumbnail: null,
-      url: "https://www.facebook.com/minber/videos/123456789/",
+      url: "https://www.facebook.com/example/videos/123456789/",
       youtubeId: null,
       startSeconds: 0,
       createdAt: at,

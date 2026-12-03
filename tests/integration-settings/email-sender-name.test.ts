@@ -3,21 +3,21 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
+import { siteName } from "../../lib/site-config";
+import { SUPPORTED_LOCALES } from "../../lib/locales";
 
 const src = fs.readFileSync("lib/communication/providers/email/client.ts", "utf8");
-const start = src.indexOf("const INSTITUTION_SENDER_NAMES"), end = src.indexOf("export type EmailSendResult");
+const start = src.indexOf("export function institutionSenderName"), end = src.indexOf("export type EmailSendResult");
 const js = ts.transpileModule(src.slice(start, end).replace("export function", "function") + "\nmodule.exports = { institutionSenderName };", { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const mod: { exports: { institutionSenderName: (l: string | null | undefined) => string | null } } = { exports: {} as never };
-vm.runInNewContext(js, { module: mod });
+vm.runInNewContext(js, { module: mod, siteName });
 const name = mod.exports.institutionSenderName;
 
 test("the sender is the institution's name in the message's language", () => {
-  assert.equal(name("ar"), "مؤسسة منبر الأقصى الدولية");
-  assert.equal(name("tr"), "Uluslararası Minber-i Aksâ Derneği");
-  assert.equal(name("en"), "Minbar al-Aqsa International Association");
-  assert.equal(name("fr"), "Association internationale Minbar al-Aqsa");
-  assert.equal(name("tr-TR"), "Uluslararası Minber-i Aksâ Derneği");
-  assert.equal(name("de"), "Minbar al-Aqsa International Association", "other languages: English form");
+  for (const locale of SUPPORTED_LOCALES) assert.equal(name(locale), siteName(locale), locale);
+  assert.equal(name("tr-TR"), siteName("tr"));
+  assert.equal(name("fr_FR"), siteName("fr"));
+  assert.notEqual(name("ar"), name("en"));
 });
 
 test("no language keeps the configured sender; an explicit sender name always wins", () => {

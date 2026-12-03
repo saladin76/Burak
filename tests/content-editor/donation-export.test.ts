@@ -5,6 +5,7 @@ import ExcelJS from "exceljs";
 import { buildDonationExport, type DonationExportRow, type SubscriptionExportRow } from "../../lib/dashboard/donation-export";
 import { exportCountryName } from "../../lib/dashboard/export-labels";
 import { dt, setDashLocale } from "../../lib/dashboard/i18n";
+import { SITE_CONFIG } from "../../lib/site-config";
 
 const settled = new Date("2026-11-04T09:15:00Z");
 function gift(patch: Partial<DonationExportRow> = {}): DonationExportRow {
@@ -43,7 +44,7 @@ for (const [locale, name, rtl] of [["ar", "المملكة العربية الس�
       assert.ok(values.includes(name), sheetName);
       assert.ok(!values.includes("SA"), sheetName);
     }
-    assert.equal(wb.creator, "Minber Al-Aqsa");
+    assert.equal(wb.creator, SITE_CONFIG.name.en);
     setDashLocale("ar");
   });
 }

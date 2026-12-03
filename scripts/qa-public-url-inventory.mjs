@@ -66,11 +66,10 @@ export function extractSeoLinks(html) {
   return { canonical, alternates, robots };
 }
 
+// Public paths an old ad or bookmark may still use; probed read-only.
 export const LEGACY_AD_PROBES = [
-  "/ar/ghr", "/ar/monthly-donate",
-  "/ar/donates", "/donates", "/ar/المشاريع",
+  "/ar/المشاريع",
   "/en/projects", "/tr/projects", "/fr/projects",
-  "/ar/relief-in-gaza",
 ];
 
 async function retrieve(url, options = {}) {

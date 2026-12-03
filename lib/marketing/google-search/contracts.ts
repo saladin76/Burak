@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../../site-config";
 import { z } from "zod";
 import { SUPPORTED_LOCALES } from "../../locales";
 

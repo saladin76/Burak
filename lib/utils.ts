@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "./site-config";
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 

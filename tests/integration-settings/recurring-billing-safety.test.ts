@@ -4,6 +4,7 @@ import { recurringBillingDecision, inspectRecurringBillingSafety, applyRecurring
 import { firstChargeForPlan, nextChargeAfterPayment, nextRetryForPlan, wallClock } from "../../lib/donations/recurring-schedule";
 import { recurringBillingPolicy } from "../../lib/donations/recurring-policy-copy";
 import { readdirSync } from "node:fs";
+import { SUPPORTED_LOCALES } from "../../lib/locales";
 
 const at=(iso:string)=>new Date(iso);
 const plan=(values:Partial<BillingSafetyPlan>={}):BillingSafetyPlan=>({id:"plan",provider:"ALBARAKA",status:"ACTIVE",amount:1,frequency:"DAILY",timezone:"Europe/Istanbul",scheduleRule:{kind:"daily",hour:19,minute:30},nextBillingDate:at("2026-11-02T16:30:00Z"),lastBillingDate:at("2026-11-02T00:00:00Z"),chargeAttempts:0,...values});
@@ -56,6 +57,6 @@ test("conditional updates only postpone and never activate a concurrently change
  assert.equal(q.where.status,"ACTIVE");assert.equal(q.data.status,undefined);assert.ok(q.data.nextBillingDate>p.nextBillingDate!);count=0;assert.equal(await applyRecurringBillingSafety(db,p,decision),false);
 });
 test("all supported checkout languages have distinct nonempty policies for all three cadences",()=>{
- const locales=readdirSync("i18n/messages").filter(file=>file.endsWith(".json")).map(file=>file.slice(0,-5));assert.equal(locales.length,19);
+ const locales=readdirSync("i18n/messages").filter(file=>file.endsWith(".json")).map(file=>file.slice(0,-5));assert.deepEqual([...locales].sort(),[...SUPPORTED_LOCALES].sort());
  for(const locale of locales){const values=(["DAILY","FRIDAY","MONTHLY"] as const).map(frequency=>recurringBillingPolicy(locale,frequency));assert.equal(new Set(values).size,3);assert.ok(values.every(value=>value.trim().length>10));if(locale!=="en")assert.notEqual(values[0],recurringBillingPolicy("en","DAILY"));}
 });

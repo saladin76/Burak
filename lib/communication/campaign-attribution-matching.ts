@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 /** Pure helpers for safely resolving communication UTMs to their campaign. */
 
 export type CampaignUtmLink = {

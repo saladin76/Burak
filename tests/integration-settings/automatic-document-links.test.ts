@@ -7,6 +7,7 @@ import * as links from "../../lib/templates/donation-link-parameters";
 import { donationDocumentPathToken, parseDonationDocumentPathToken } from "../../lib/donations/access-token-link";
 import { templateDonorName, donationProjectSummary } from "../../lib/templates/donation-projects";
 import { SUPPORTED_LOCALES } from "../../lib/locales";
+import * as siteConfig from "../../lib/site-config";
 const donationId="507f1f77bcf86cd799439011";
 const token="a".repeat(48);
 const schema=[{type:"BUTTONS",buttons:[{type:"URL",url:"https://donor.example/api/certificates/thanks/{{1}}"},{type:"URL",url:"https://donor.example/api/receipts/{{1}}"}]}];
@@ -29,6 +30,7 @@ function loadDonationTemplateValues(findUnique: () => Promise<unknown>): Donatio
   const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
   const dependencies: Record<string, unknown> = {
     "server-only": {},
+    "../site-config": siteConfig,
     "../templates/donation-link-parameters": links,
     "@/lib/prisma": { prisma: { donation: { findUnique } } },
   };

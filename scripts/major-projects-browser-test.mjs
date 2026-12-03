@@ -83,7 +83,7 @@ try{
    }
    await page.screenshot({path:path.join(artifacts,`${locale}-major-logo-${titles.indexOf(title)}-320.png`),fullPage:true,animations:"disabled"});
   }
-  for(const template of ["aqsa","zakat"]){await page.goto(`${origin}/?surface=preview&kind=categories&template=${template}&lang=${locale}`);await page.frameLocator("iframe").locator("h1").waitFor();await page.screenshot({path:path.join(artifacts,`${locale}-${template}-preview.png`),fullPage:true,animations:"disabled"});checks++;}
+  for(const template of ["zakat"]){await page.goto(`${origin}/?surface=preview&kind=categories&template=${template}&lang=${locale}`);await page.frameLocator("iframe").locator("h1").waitFor();await page.screenshot({path:path.join(artifacts,`${locale}-${template}-preview.png`),fullPage:true,animations:"disabled"});checks++;}
   await page.goto(`${origin}/?surface=majors&lang=${locale}`);await page.getByRole("heading",{name:ui(locale,"المشاريع الكبرى"),exact:true}).waitFor();await expect(page.locator("tbody tr")).toHaveCount(2);
   await page.getByRole("searchbox",{name:ui(locale,"البحث في المشاريع الكبرى"),exact:true}).fill("Published");await expect(page.locator("tbody tr")).toHaveCount(1);checks++;
   await page.getByRole("searchbox").fill("");await page.getByLabel(ui(locale,"حالة النشر"),{exact:true}).selectOption("draft");await expect(page.locator("tbody tr")).toHaveCount(1);checks++;

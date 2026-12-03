@@ -1,4 +1,4 @@
-import { SITE_DOMAIN_PATTERN } from "@/lib/site-config";
+import { SITE_DOMAIN_PATTERN } from "../site-config";
 import { publicDonationUrl } from "./campaign-public-url";
 import { isCommunicationUtmMedium, type CampaignUtmLink } from "./campaign-attribution-matching";
 

@@ -3,7 +3,7 @@ import { pickLocaleSlug } from "./slug";
 import { clipSeoDescription } from "@/lib/seo-description";
 import type { Metadata } from "next";
 import { SUPPORTED_LOCALES, isValidLocale, type SupportedLocale } from "@/lib/locales";
-import { SITE_CONFIG, seoFor, ogLocaleFor, type LocaleSeo } from "@/lib/site-config";
+import { SITE_CONFIG, seoFor, ogLocaleFor, type LocaleSeo } from "./site-config";
 
 /* The bare domain is the one the site is served, signed in (NEXTAUTH_URL) and
    tested on; `www` 301s to it (next.config.ts). Canonicals and hreflang used to

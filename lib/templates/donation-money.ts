@@ -31,11 +31,11 @@ type MoneySource = ReceiptPaymentEvidence & {
 };
 
 export const RECURRING_RENEWAL_LABELS = {
-  ar:"تجديد التبرع الدوري",tr:"Düzenli bağış yenilemesi",en:"Recurring donation renewal",fr:"Renouvellement du don récurrent",de:"Verlängerung der regelmäßigen Spende",es:"Renovación de la donación periódica",pt:"Renovação do donativo recorrente",id:"Perpanjangan donasi rutin",ur:"باقاعدہ عطیے کی تجدید",sq:"Rinovimi i dhurimit periodik",it:"Rinnovo della donazione ricorrente",nl:"Verlenging van de periodieke donatie",sv:"Förnyelse av återkommande donation",no:"Fornyelse av fast donasjon",da:"Fornyelse af fast donation",ms:"Pembaharuan sumbangan berkala",ja:"継続寄付の更新",zh:"定期捐赠续期",hi:"नियमित दान का नवीनीकरण",
+  ar:"تجديد التبرع الدوري",tr:"Düzenli bağış yenilemesi",en:"Recurring donation renewal",fr:"Renouvellement du don récurrent",de:"Verlängerung der regelmäßigen Spende",es:"Renovación de la donación periódica",pt:"Renovação do donativo recorrente",id:"Perpanjangan donasi rutin"
 } as const;
 
 export function donationMoneyFields(donation: MoneySource, locale = "ar") {
-  const language = locale.toLowerCase().split(/[-_]/)[0].replace(/^nb$/, "no");
+  const language = locale.toLowerCase().split(/[-_]/)[0];
   const labels = DONATION_MONEY_LABELS[language as keyof typeof DONATION_MONEY_LABELS] ?? DONATION_MONEY_LABELS.en;
   const projectsAmount = formatTemplateMoney(donation.amount, locale, donation.currency);
   const teamSupport = formatTemplateMoney(donation.teamSupport ?? 0, locale, donation.currency);

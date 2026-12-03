@@ -7,6 +7,7 @@ import ts from "typescript";
 import * as canonical from "../../lib/tracking/canonical";
 import * as clientIp from "../../lib/tracking/client-ip";
 import * as attributionSanitizer from "../../lib/attribution/sanitize";
+import * as siteConfig from "../../lib/site-config";
 
 // VM module interfaces and the Mongo fixture contain intentionally dynamic documents.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +54,7 @@ function fixture(overrides: Row = {}) {
   };
   const deps: Row = {
     "@/lib/prisma": { prisma }, "@/lib/tracking/canonical": canonical,
-    "@/lib/attribution/sanitize": attributionSanitizer,
+    "@/lib/attribution/sanitize": attributionSanitizer, "../site-config": siteConfig,
     "@/lib/prisma-raw-command": { rawCommand: (v: unknown) => v, firstBatch: (reply: Row) => reply.cursor.firstBatch },
     "@/lib/tracking/conversion-event-indexes": { ensureConversionEventIndexes: async () => true },
     "@/lib/tracking/conversion-audit": { writeConversionAudit: async () => {}, pickAttributionForAudit: () => ({}), toTurkeyIso: () => null },

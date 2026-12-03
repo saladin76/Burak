@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "./site-config";
 /** Public payment redirects must never inherit the VPS's loopback request URL. */
 export function paymentPublicOrigin(requestUrl: string): string {
   const local = process.env.NODE_ENV === "development" || process.env.NODE_ENV === "test";

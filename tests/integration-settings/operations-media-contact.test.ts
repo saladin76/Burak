@@ -16,7 +16,7 @@ function isolated(file: string, dependencies: Record<string, unknown>) {
   return loaded.exports;
 }
 test('Facebook iframe stores only a safe player source and legacy Facebook URLs never become YouTube IDs', () => {
-  const input = '<iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fminber%2Fvideos%2F123456789%2F&amp;show_text=false" width="560" onload="alert(1)"></iframe>';
+  const input = '<iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fexample%2Fvideos%2F123456789%2F&amp;show_text=false" width="560" onload="alert(1)"></iframe>';
   const parsed = describeVideoSource({ url: input });
   assert.equal(parsed.provider, 'facebook'); assert.equal(parsed.youtubeId, null);
   assert.equal(new URL(parsed.embedUrl!).hostname, 'www.facebook.com'); assert.ok(!parsed.sourceUrl.includes('<'));
@@ -35,7 +35,7 @@ test('project achievement publication creates a canonical project video with tra
   const loaded = isolated('lib/content/project-update-video.ts', { 'node:crypto': { randomUUID: () => 'revision' }, './video-platform': videos, '../locales': locales });
   const publish = loaded.publishProjectUpdateVideo as unknown as (db: unknown, update: unknown, campaignId: string) => Promise<unknown>;
   const db = { video: { create: async (args: { data: Record<string, unknown> }) => { created = args.data; return { id: 'canonical' }; } } };
-  const update = { id: 'source', title: 'إنجاز', description: 'وصف الإنجاز', image: null, videoUrl: 'https://www.facebook.com/minber/videos/123456789/', translations: [{ locale: 'en', title: 'Achievement', description: 'Full description' }] };
+  const update = { id: 'source', title: 'إنجاز', description: 'وصف الإنجاز', image: null, videoUrl: 'https://www.facebook.com/example/videos/123456789/', translations: [{ locale: 'en', title: 'Achievement', description: 'Full description' }] };
   await publish(db, update, 'project'); assert.equal(created!.sourceUpdateId, 'source'); assert.equal(created!.description, update.description); assert.deepEqual(Array.from(created!.campaignIds as string[]), ['project']); assert.equal(created!.youtubeId, null);
   assert.equal(((created!.translations as {create:{description:string}[]}).create[0]).description, 'Full description');
   created = undefined; assert.equal(await publish(db, { ...update, videoUrl: null }, 'project'), null); assert.equal(created, undefined);

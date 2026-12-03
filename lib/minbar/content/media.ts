@@ -10,7 +10,7 @@
  * Galleries never borrow a photo from a different region: a Gaza photograph on
  * an Al-Quds project misrepresents the work.
  */
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../../site-config";
 
 const UPLOADS = `${SITE_CONFIG.url}/uploads/`;
 const upload = (file: string) => UPLOADS + file;

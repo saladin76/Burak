@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import { parseGa4Period, type Ga4Period } from "./ga4-period";
 
 export type GoogleAdsCredentials = { customerId: string; developerToken: string; clientId: string; clientSecret: string; refreshToken: string; managerId?: string; version?: string };

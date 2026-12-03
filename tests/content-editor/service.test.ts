@@ -863,12 +863,12 @@ test("campaign language covers persist independently without inventing a base im
   await assert.rejects(saveContent(m.store, { kind: "campaigns", id, locale: "ar", revision: doc.revision, changes: { image: "https://example.org/replacement.jpg" } }));
 });
 
-test('bulk save of thirteen new languages reads the parent twice and touches it once, preserving untouched reviews', async () => {
+test('bulk save of every new language reads the parent twice and touches it once, preserving untouched reviews', async () => {
   const initial = { ...article(), editorReviews: { en: 'preserved-review' } };
   const db = memory('blog', initial);
-  const locales = ['fr', 'de', 'id', 'pt', 'ur', 'sq', 'it', 'sv', 'nl', 'no', 'da', 'ms', 'ja'];
+  const locales = SUPPORTED_LOCALES.filter(locale => locale !== 'ar' && locale !== 'en');
   const saved = await saveWorkspace(db.store, { kind: 'blog', id, locale: 'ar', revision: fingerprint(initial), changes: {}, localeChanges: { en: {}, ...Object.fromEntries(locales.map((locale, i) => [locale, { title: `Localized title ${i}` }])) } });
-  assert.deepEqual(db.counts(), { parentReads: 2, parentWrites: 1, translationWrites: 13 });
+  assert.deepEqual(db.counts(), { parentReads: 2, parentWrites: 1, translationWrites: locales.length });
   for (const [i, locale] of locales.entries()) assert.equal(saved.values[locale].title, `Localized title ${i}`);
   assert.equal((db.read().editorReviews as Record<string, string>).en, 'preserved-review');
 });
@@ -882,8 +882,8 @@ test('bulk final readback loss rolls back every language and a stale version wri
   assert.equal(stale.counts().parentWrites, 0); assert.equal(stale.counts().translationWrites, 0);
 });
 
-test("all 19 languages through one workspace transaction round-trip without overwriting saved SEO", async () => {
-  assert.equal(SUPPORTED_LOCALES.length, 19);
+test("all 8 languages through one workspace transaction round-trip without overwriting saved SEO", async () => {
+  assert.equal(SUPPORTED_LOCALES.length, 8);
   const initial = article();
   const db = memory("blog", initial);
   const languageChanges = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [
@@ -901,7 +901,7 @@ test("all 19 languages through one workspace transaction round-trip without over
     changes: languageChanges.ar,
     localeChanges: Object.fromEntries(Object.entries(languageChanges).filter(([locale]) => locale !== "ar")),
   });
-  assert.deepEqual(db.counts(), { parentReads: 2, parentWrites: 1, translationWrites: 18 });
+  assert.deepEqual(db.counts(), { parentReads: 2, parentWrites: 1, translationWrites: SUPPORTED_LOCALES.length - 1 });
   const reread = documentFor("blog", db.read());
   for (const locale of SUPPORTED_LOCALES) {
     const expected = languageChanges[locale];
@@ -912,7 +912,7 @@ test("all 19 languages through one workspace transaction round-trip without over
     assert.equal(reread.statuses[locale].complete, true, `Missing published body in ${locale}`);
   }
   assert.equal(db.read().slug, initial.slug, "Arabic URL remains stable");
-  assert.equal((db.read().translations as ContentRecord[]).length, 18);
+  assert.equal((db.read().translations as ContentRecord[]).length, SUPPORTED_LOCALES.length - 1);
   const snapshot = db.read();
   await assert.rejects(
     saveWorkspace(db.store, {
@@ -921,15 +921,15 @@ test("all 19 languages through one workspace transaction round-trip without over
     }),
     { status: 409 },
   );
-  assert.deepEqual(db.read(), snapshot, "Stale save must leave all 19 language values intact");
+  assert.deepEqual(db.read(), snapshot, "Stale save must leave all 8 language values intact");
 });
 
-test("invalid nineteenth-locale metadata rolls back all preceding Save All changes", async () => {
+test("invalid last-locale metadata rolls back all preceding Save All changes", async () => {
   const initial = article(), db = memory("blog", initial);
   const proposed = Object.fromEntries(SUPPORTED_LOCALES.filter(code => code !== "ar").map(code => [
     code, { title: `Valid title ${code}`, metaTitle: `Valid SEO title ${code}` },
   ]));
-  proposed.hi.metaTitle = "x".repeat(90);
+  proposed[SUPPORTED_LOCALES[SUPPORTED_LOCALES.length - 1]].metaTitle = "x".repeat(90);
   await assert.rejects(saveWorkspace(db.store, {
     kind: "blog", id, revision: fingerprint(initial), locale: "ar",
     changes: { title: "عنوان عربي معدل" }, localeChanges: proposed,

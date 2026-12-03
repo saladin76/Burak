@@ -32,9 +32,8 @@ for (const locale of SUPPORTED_LOCALES) {
   });
 }
 
-test("regional Meta codes and Norwegian aliases match, while misleading locale metadata cannot select Arabic", () => {
+test("regional Meta codes match, while misleading locale metadata cannot select Arabic", () => {
   assert.equal(readiness.resolveExactVariantForLocale([variant("tr")], "TR-tr").languageCode, "tr");
-  assert.equal(readiness.resolveExactVariantForLocale([variant("no")], "no-NO").languageCode, "nb");
   assert.equal(readiness.resolveExactVariantForLocale([variant("pt")], "pt-PT").languageCode, "pt_BR");
   assert.equal(readiness.resolveExactVariantForLocale([{ ...variant("ar"), locale: "tr" }], "tr").ready, false);
 });

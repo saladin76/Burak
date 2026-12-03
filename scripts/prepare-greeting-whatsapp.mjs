@@ -13,7 +13,7 @@ else {
   const { prisma } = await loadReleaseModule("lib/prisma.ts");
   try {
     const base = { provider: "META_WHATSAPP", channel: "WHATSAPP", kind: "CAMPAIGN", purpose: "MARKETING", category: "MARKETING", language: "ar" };
-    const prepared = await ensureManagedWhatsappDraft(prisma, { draft: { ...draft, ...base }, previousDraft: { ...greetingTemplateDraft(true), ...base }, mutableLocales: ["ja", "zh"] });
+    const prepared = await ensureManagedWhatsappDraft(prisma, { draft: { ...draft, ...base }, previousDraft: { ...greetingTemplateDraft(true), ...base }, mutableLocales: [] });
     const template = prepared.template;
     if (!publish) console.log(JSON.stringify({ template: template.name, created: prepared.created, repairedLocales: prepared.repairedLocales, submitted: false, recipientMessages: 0 }));
     else {

@@ -10,6 +10,7 @@ import ts from "typescript";
 import * as payfor from "../../lib/payfor";
 import { withDonationToken } from "../../lib/donations/access-token-link";
 import { isValidLocale } from "../../lib/locales";
+import * as siteConfig from "../../lib/site-config";
 
 const id = "111111111111111111111111";
 const token = "test-token-not-a-production-donation";
@@ -29,12 +30,12 @@ function load<T>(path: string, env: Env, modules: Record<string, unknown> = {}):
 }
 
 function origin(env: Env) {
-  return load<{ paymentPublicOrigin: (url: string) => string }>("lib/payment-public-origin.ts", env).paymentPublicOrigin;
+  return load<{ paymentPublicOrigin: (url: string) => string }>("lib/payment-public-origin.ts", env, { "./site-config": siteConfig }).paymentPublicOrigin;
 }
 
 for (const appUrl of [undefined, "", "http://localhost:3000", "https://localhost:3000", "https://127.0.0.1:3000", "https://[::1]:3000", "broken"]) {
   test(`production payment origin cannot inherit loopback (${String(appUrl)})`, () => {
-    assert.equal(origin({ NODE_ENV: "production", APP_URL: appUrl })("https://localhost:3000/api/payfor/3dpay/ok"), "https://burakdernegi.org");
+    assert.equal(origin({ NODE_ENV: "production", APP_URL: appUrl })("https://localhost:3000/api/payfor/3dpay/ok"), siteConfig.SITE_CONFIG.url);
   });
 }
 
@@ -46,7 +47,7 @@ test("configured public origin is normalized and wins over request or forwarded 
 test("only explicit local development or tests can return to localhost", () => {
   assert.equal(origin({ NODE_ENV: "development" })("http://localhost:3001/api/callback"), "http://localhost:3001");
   assert.equal(origin({ NODE_ENV: "test", APP_URL: "http://127.0.0.1:3002" })("http://localhost:3000"), "http://127.0.0.1:3002");
-  assert.equal(origin({})("https://localhost:3000"), "https://burakdernegi.org");
+  assert.equal(origin({})("https://localhost:3000"), siteConfig.SITE_CONFIG.url);
 });
 
 function fixture(options: { env?: Env; paid?: boolean; verified?: boolean; throwRead?: boolean; currency?: string; totalAmount?: number; masterOff?: boolean; frozenGateway?: string; subscription?: boolean; ownedCard?: boolean } = {}) {

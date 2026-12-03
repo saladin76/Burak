@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import "server-only";
 import { prisma } from "@/lib/prisma";
 import { certificateParameterSlots, certificateParameterOverrides, hasUnsupportedWaqfDonationButton } from "../templates/donation-link-parameters";

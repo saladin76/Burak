@@ -50,7 +50,7 @@ export function VerseStrip() {
           <span dir="rtl" className="mia-verse-cite">{verse.label || t("verseCitation")}</span>
           {verse.attribution ? <span className="mia-verse-attr">{verse.attribution}</span> : null}
           <Link href={miaPath("projects", locale)} className="mia-pill-link mia-verse-link">
-            {t("aqsaPage")}
+            {t("aqsaProjectsCta")}
             <ArrowGlyph />
           </Link>
         </div>

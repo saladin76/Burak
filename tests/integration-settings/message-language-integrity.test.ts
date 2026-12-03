@@ -14,7 +14,7 @@ function load<T>(file: string, dependencies: Record<string, unknown>): T {
     require: (id: string) => { assert.ok(id in dependencies, id); return dependencies[id]; } });
   return loaded.exports as T;
 }
-test("all 19 greeting variants have one donor parameter, a localized brand and a working localized stop control", () => {
+test("greeting variants in every supported language have one donor parameter, a localized brand and a working localized stop control", () => {
   const draft = greetingTemplateDraft(), bodies = new Set<string>(), footers = new Set<string>();
   assert.deepEqual(Object.keys(draft.translations), [...locales.SUPPORTED_LOCALES]);
   assert.equal(greetingTemplateDraft().name, draft.name);
@@ -30,7 +30,7 @@ test("all 19 greeting variants have one donor parameter, a localized brand and a
     assert.equal(built.parameterFormat, "named"); assert.equal(built.bindings.length, 1);
     bodies.add(variant.body); footers.add(variant.footerText);
   }
-  assert.equal(bodies.size, 19); assert.equal(footers.size, 19);
+  assert.equal(bodies.size, locales.SUPPORTED_LOCALES.length); assert.equal(footers.size, locales.SUPPORTED_LOCALES.length);
 });
 test("greeting setup is stable across database key order but refuses changed locale text or buttons", () => {
   const draft = greetingTemplateDraft();

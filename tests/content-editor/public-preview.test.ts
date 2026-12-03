@@ -78,14 +78,6 @@ test("an intentionally hidden project grid stays hidden and a configured grid is
   const page = await h.service.getSuperCategory("restoration", "ar", draft);
   assert.equal(page.title, "Draft"); assert.equal(page.blocks[0].title, "Draft Grid"); assert.equal(h.row.title, "Saved");
 });
-test("reserved restoration URL delegates content, metadata and tracking parameters to the CMS route", async () => {
-  const calls: unknown[] = [];
-  const delegate = async (props: { params: Promise<unknown>; searchParams: Promise<unknown> }) => { calls.push({ params: await props.params, searchParams: await props.searchParams }); return "CMS"; };
-  const route = load<{ default: typeof delegate; generateMetadata: typeof delegate }>("app/[locale]/bagislar/al-quds-home-restoration/page.tsx", { "../[slug]/page": { __esModule:true, default: delegate, generateMetadata: delegate } });
-  assert.equal(await route.default({ params: Promise.resolve({ locale: "ar" }), searchParams: Promise.resolve({ utm_campaign: "winter" }) }), "CMS");
-  await route.generateMetadata({ params: Promise.resolve({ locale: "en" }), searchParams: Promise.resolve({}) });
-  assert.deepEqual(JSON.parse(JSON.stringify(calls[0])), { params: { locale: "ar", slug: "al-quds-home-restoration" }, searchParams: { utm_campaign: "winter" } });
-});
 test("private preview authorizes before reading or parsing drafts and returns no raw database record", async () => {
   let denied = true, reads = 0, bodies = 0;
   const route = load<{ POST: (request: unknown, context: unknown) => Promise<{ status: number; body: Record<string, unknown> }> }>("app/api/admin/content-editor/[kind]/[id]/preview/route.ts", {

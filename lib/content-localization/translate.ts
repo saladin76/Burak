@@ -1,4 +1,4 @@
-import { seoFor } from "@/lib/site-config";
+import { seoFor } from "../site-config";
 import { literalCurrencies } from "./literal-currencies";
 import { economicalAiFetch } from "@/lib/ai/core/economical-fetch";
 import { ARABIC_MASTER_LOCALIZATION, contentModels, researchedTranslationRequest } from "../ai/core/content-requests";

@@ -3,12 +3,14 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 import vm from "node:vm";
+import * as siteConfig from "../../lib/site-config";
 
 function fixture({ allowed = true, saved = {} as Record<string, unknown> } = {}) {
   const audits: Array<Record<string, unknown>> = [];
   let reads = 0;
   const dependencies: Record<string, unknown> = {
     "next/server": { NextResponse: { json: (body: unknown, options?: { status?: number }) => ({ body, status: options?.status ?? 200 }) } },
+    "@/lib/site-config": siteConfig,
     "next-auth": { getServerSession: async () => ({ user: { role: "ADMIN" } }) },
     "@/app/api/auth/[...nextauth]/options": { authOptions: {} },
     "@/lib/dashboard/api-auth": { requireAdminOrDashboardPermission: (_session: unknown, permission: string) => { assert.equal(permission, "platformConnectionsTest"); return allowed ? null : { status: 403 }; } },

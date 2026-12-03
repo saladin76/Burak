@@ -12,8 +12,11 @@ import { localizeDonationFailureDraft } from "../../lib/templates/localize-donat
 import { buildStandardMetaComponents } from "../../lib/communication/meta-template-components";
 import { buildMetaComponents } from "../../lib/communication/providers/meta-whatsapp/parameters";
 import { hasWhatsappUnsubscribeQuickReply, whatsappUnsubscribeCopy } from "../../lib/communication/whatsapp-template-unsubscribe";
+import { SITE_CONFIG } from "../../lib/site-config";
 
 const evidence = { provider: "ALBARAKA", providerOrderId: "order-a", paidAt: new Date("2026-10-29T09:00:00Z"), status: "PAID", providerRaw: { albarakaRequest: { orderId: "order-a", amount: 410025, currencyCode: "TL" } } };
+// The known bilingual closing ("English name | Arabic name") that receipts localize.
+const bilingualFooter = `${SITE_CONFIG.name.en} | ${SITE_CONFIG.name.ar}`;
 const donation = { ...evidence, currency: "EUR", amount: 80, teamSupport: 20, fees: 3, totalAmount: 103 };
 
 test("TRY bank proof uses exact paid order, provider, currency and the provider's unit scale", () => {
@@ -31,15 +34,15 @@ for (const locale of SUPPORTED_LOCALES) test(`${locale}: only the stored total a
   assert.equal(value, `${money.DONATION_MONEY_LABELS[locale][3]}: ${receiptMoney(103, "EUR", locale)}`);
   assert.ok(!value.includes(RECEIPT_BANK_COPY[locale][0]) && !value.includes(RECEIPT_BANK_COPY[locale][1]));
   assert.ok(!/[\n\t]/.test(value));
-  assert.equal(localizeReceiptFooter("Minbar Al-Aqsa | منبر الأقصى", locale), RECEIPT_BRANDS[locale]);
+  assert.equal(localizeReceiptFooter(bilingualFooter, locale), RECEIPT_BRANDS[locale]);
   assert.equal(receiptDate(evidence.paidAt, locale), new Intl.DateTimeFormat(locale, { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Istanbul" }).format(evidence.paidAt));
-  if (!["ar", "ur"].includes(locale)) assert.ok(!/[\u0600-\u06ff]/.test(value + RECEIPT_BRANDS[locale]));
+  if (locale !== "ar") assert.ok(!/[\u0600-\u06ff]/.test(value + RECEIPT_BRANDS[locale]));
   for (const change of [{ paidAt: null }, { providerOrderId: "mismatch" }, { provider: "STRIPE" }, { providerRaw: null }, { currency: "TRY" }]) assert.ok(!donationMoneyFields({ ...donation, ...change }, locale).receiptSummary.includes(RECEIPT_BANK_COPY[locale][0]));
 });
 
 test("native currency precision is retained; no USD snapshot is used for receipt values", () => {
   assert.ok(donationMoneyFields({ ...donation, currency: "KWD", amount: 1.234, totalAmount: 1.234, teamSupport: 0, fees: 0 }, "en").receiptSummary.startsWith("Total: 1.234 Kuwaiti dinars"));
-  assert.ok(donationMoneyFields({ ...donation, currency: "JPY", amount: 123, totalAmount: 123, teamSupport: 0, fees: 0, providerRaw: null }, "ja").receiptSummary.includes("123"));
+  assert.ok(donationMoneyFields({ ...donation, currency: "JPY", amount: 123, totalAmount: 123, teamSupport: 0, fees: 0, providerRaw: null }, "tr").receiptSummary.includes("123"));
   assert.equal(donationMoneyFields({ ...donation, totalAmount: NaN }, "en").receiptSummary, "");
 });
 
@@ -51,25 +54,25 @@ test("email/SMS replace legacy USD money without touching links, tags or explici
   assert.ok(prepared.includes('href="/receipt?v={{donation.amountUSD}}"') && prepared.includes("https://example.test/?v={{donation.amount}}"));
   assert.equal(donationReceiptText("{{donation.currency}} {{donation.totalAmount}}"), "{{donation.receiptSummary}}");
   assert.equal(donationReceiptText("${{donation.amountUSD}}"), "{{donation.receiptSummary}}");
-  const document = { text: { type: "Text", data: { props: { text: "{{donation.amount}} {{donation.currency}}" } } }, footer: { type: "Text", data: { props: { text: "Minbar Al-Aqsa | منبر الأقصى" } } }, button: { type: "Button", data: { props: { url: "/api/receipt?v={{donation.amount}}" } } } };
+  const document = { text: { type: "Text", data: { props: { text: "{{donation.amount}} {{donation.currency}}" } } }, footer: { type: "Text", data: { props: { text: bilingualFooter } } }, button: { type: "Button", data: { props: { url: "/api/receipt?v={{donation.amount}}" } } } };
   const rendered = donationNotificationDocument(document, ctx, "tr");
   assert.equal(rendered.text.data.props.text, "{{donation.receiptSummary}}");
   assert.equal(rendered.footer.data.props.text, RECEIPT_BRANDS.tr);
   assert.equal(rendered.button.data.props.url, document.button.data.props.url);
-  assert.equal(document.footer.data.props.text, "Minbar Al-Aqsa | منبر الأقصى");
+  assert.equal(document.footer.data.props.text, bilingualFooter);
 });
 
 const sourceTemplate = () => {
   const body = "✅ *تبرعك تم بنجاح*\nالسلام عليكم ورحمة الله وبركاته، {{user.name}}\nالمشروع: {{donation.campaignTitle}}\nالمبلغ: {{donation.amount}} {{donation.currency}}\nتاريخ التبرع: {{donation.createdAt}}\nرقم التبرع: {{donation.id}}\nنسأل الله أن يبارك لك في مالك وأهلك، وأن يجعل ما قدّمته في ميزان حسناتك.\nhttps://burakdernegi.org/ar/account";
   const buttons = [{ type: "URL", text: "تحميل شهادة التبرع", url: "https://burakdernegi.org/api/donations/{{donation.id}}/certificate" }, { type: "URL", text: "تحميل وصل التبرع", url: "https://burakdernegi.org/api/donations/{{donation.id}}/receipt" }];
-  const translations = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [locale, { body: locale === "ar" ? body : `✅ ${locale} greeting {{user.name}}\nProject: {{donation.campaignTitle}}\nAmount: {{donation.amount}} {{donation.currency}}\nDate: {{donation.createdAt}}\nReference: {{donation.id}}\n${locale} prayer\nhttps://burakdernegi.org/${locale}/account`, buttons: buttons.map((b, i) => ({ ...b, text: `${locale} document ${i}` })), footerText: "Minbar Al-Aqsa | منبر الأقصى" }]));
-  return { id: "source", name: "mia_donation_success_v2", body, buttons, translations, header: { type: "NONE" }, footerText: "Minbar Al-Aqsa | منبر الأقصى", kind: "SYSTEM", category: "UTILITY", purpose: "UTILITY" };
+  const translations = Object.fromEntries(SUPPORTED_LOCALES.map(locale => [locale, { body: locale === "ar" ? body : `✅ ${locale} greeting {{user.name}}\nProject: {{donation.campaignTitle}}\nAmount: {{donation.amount}} {{donation.currency}}\nDate: {{donation.createdAt}}\nReference: {{donation.id}}\n${locale} prayer\nhttps://burakdernegi.org/${locale}/account`, buttons: buttons.map((b, i) => ({ ...b, text: `${locale} document ${i}` })), footerText: bilingualFooter }]));
+  return { id: "source", name: "mia_donation_success_v2", body, buttons, translations, header: { type: "NONE" }, footerText: bilingualFooter, kind: "SYSTEM", category: "UTILITY", purpose: "UTILITY" };
 };
 function providerVariants(draft: ReturnType<typeof upgrades.notificationUpgradeDraft>) {
   return SUPPORTED_LOCALES.map(locale => ({ languageCode: locale, locale, approvalStatus: "APPROVED", category: draft.category ?? "UTILITY", providerTemplateName: draft.name, componentsSchema: buildStandardMetaComponents(draft.translations[locale]).components, rejectionReason: null, lastSyncedAt: new Date() }));
 }
 
-test("upgrade keeps every existing greeting, prayer, reference and document URL; actual Meta send schema accepts all 19", () => {
+test("upgrade keeps every existing greeting, prayer, reference and document URL; actual Meta send schema accepts every supported language", () => {
   const source = sourceTemplate();
   const original = JSON.stringify(source);
   const draft = upgrades.notificationUpgradeDraft(source, true);
@@ -90,10 +93,10 @@ test("upgrade keeps every existing greeting, prayer, reference and document URL;
   assert.deepEqual(upgrades.approvedNotificationLocales(draft, providerVariants(draft)), [...SUPPORTED_LOCALES]);
   const variants = providerVariants(draft);
   variants[0].approvalStatus = "PENDING";
-  assert.equal(upgrades.approvedNotificationLocales(draft, variants).length, 18);
+  assert.equal(upgrades.approvedNotificationLocales(draft, variants).length, SUPPORTED_LOCALES.length - 1);
   variants[0].approvalStatus = "APPROVED";
   variants[0].componentsSchema = [{ type: "BODY", text: "outdated provider body" }];
-  assert.equal(upgrades.approvedNotificationLocales(draft, variants).length, 18);
+  assert.equal(upgrades.approvedNotificationLocales(draft, variants).length, SUPPORTED_LOCALES.length - 1);
 });
 
 test("missing translations/buttons and unsupported monetary copy need review; future subscription amount stays scalar", () => {
@@ -107,7 +110,7 @@ test("missing translations/buttons and unsupported monetary copy need review; fu
   assert.notEqual(upgrades.notificationUpgradeDraft(source, true).name, upgrades.notificationUpgradeDraft({ ...source, body: source.body + " Updated" }, true).name);
 });
 
-test("activation compares the localized failure links actually submitted to Meta in all 19 languages", () => {
+test("activation compares the localized failure links actually submitted to Meta in every supported language", () => {
   const source = sourceTemplate();
   const retry = "https://burakdernegi.org/ar/donation-failed";
   source.body += `\n${retry}`;
@@ -124,7 +127,7 @@ test("activation compares the localized failure links actually submitted to Meta
     // Real publisher projection, including static URL buttons and body links.
     variants[i].componentsSchema = buildStandardMetaComponents(localizeDonationFailureDraft(draft.translations[locale], locale)).components;
   }
-  assert.equal(upgrades.approvedNotificationLocales(draft, variants).length, 19);
+  assert.equal(upgrades.approvedNotificationLocales(draft, variants).length, SUPPORTED_LOCALES.length);
   assert.equal(JSON.stringify(draft), before, "approved/editorial content is never rewritten");
   const tr = variants.find(row => row.locale === "tr")!;
   tr.componentsSchema = buildStandardMetaComponents(draft.translations.tr).components;
@@ -260,7 +263,7 @@ test("actual email, SMS and WhatsApp helpers archive language refusals before an
   assert.equal(providerCalls, 0); assert.equal(archived.length, 3); assert.deepEqual(statuses, ["SKIPPED", "SKIPPED", "SKIPPED"]);
 });
 
-test("cadence template activation requires all 19 exact approvals and unchanged source", async () => {
+test("cadence template activation requires every exact language approval and unchanged source", async () => {
   for (const opts of [{pending:true},{changed:true},{duplicateDefault:true}]) {
     const f=serviceFixture({recurring:true,...opts});await f.api.activateApprovedNotificationUpgrades();assert.equal(f.target(),"source");assert.equal(f.writes(),0);
   }

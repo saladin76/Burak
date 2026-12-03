@@ -1,4 +1,4 @@
-import { isOwnHost } from "@/lib/site-config";
+import { isOwnHost } from "../site-config";
 import type { Prisma } from "@prisma/client";
 
 export const DONATION_ATTRIBUTION_KEYS = [

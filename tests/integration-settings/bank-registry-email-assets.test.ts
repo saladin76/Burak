@@ -6,6 +6,9 @@ import ts from "typescript";
 import * as registry from "../../lib/bank-transfers/bank-registry";
 import { normalizeEmailAssets } from "../../lib/templates/email-assets";
 import { applyAppFont, APP_FONT_GOOGLE_LINK } from "../../lib/templates/font";
+import { SITE_CONFIG } from "../../lib/site-config";
+
+const logoUrl = `${SITE_CONFIG.url}${SITE_CONFIG.logo.emailAr}`;
 
 test("opening bank-transfer bank lists never creates or updates donation bank accounts", async () => {
   const commands: Record<string, unknown>[] = [];
@@ -103,20 +106,16 @@ test("opening bank-transfer bank lists never creates or updates donation bank ac
 
 test("email delivery replaces embedded institution logos and makes relative image/CTA paths public", () => {
   const result = normalizeEmailAssets(
-    '<img alt="مؤسسة منبر الأقصى الدولية" src="data:image/png;base64,ZmFrZQ=="><img alt="Project" src="/photos/project.png"><a href="/ar/donation-failed?t=secret">Retry</a>',
+    `<img alt="${SITE_CONFIG.name.ar}" src="data:image/png;base64,ZmFrZQ=="><img alt="Project" src="/photos/project.png"><a href="/ar/donation-failed?t=secret">Retry</a>`,
   );
   assert.ok(
-    result.includes(
-      'src="https://burakdernegi.org/minbar/assets/logo-horizontal.png"',
-    ),
+    result.includes(`src="${logoUrl}"`),
   );
   assert.ok(
-    result.includes('src="https://burakdernegi.org/photos/project.png"'),
+    result.includes(`src="${SITE_CONFIG.url}/photos/project.png"`),
   );
   assert.ok(
-    result.includes(
-      'href="https://burakdernegi.org/ar/donation-failed?t=secret"',
-    ),
+    result.includes(`href="${SITE_CONFIG.url}/ar/donation-failed?t=secret"`),
   );
   assert.equal(result.includes("base64"), false);
   assert.equal(
@@ -159,9 +158,7 @@ test("automatic email logo class repairs the embedded logo without changing othe
     '<html class="mia-auto-mail"><img class="logo" alt="" src="data:image/png;base64,ZmFrZQ=="><img alt="Project" src="data:image/png;base64,a2VlcA=="></html>';
   const result = normalizeEmailAssets(html);
   assert.ok(
-    result.includes(
-      "https://burakdernegi.org/minbar/assets/logo-horizontal.png",
-    ),
+    result.includes(logoUrl),
   );
   assert.ok(result.includes("data:image/png;base64,a2VlcA=="));
 });

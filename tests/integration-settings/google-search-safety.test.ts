@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
+import {SITE_CONFIG} from '../../lib/site-config';
 import * as contracts from '../../lib/marketing/google-search/contracts';
 import {SearchApiError} from '../../lib/marketing/google-search/client';
 import {searchTestDependencies} from './google-search-fixture';
@@ -14,7 +15,7 @@ function fixture(locales=['ar']) {
  const request={connectionId:id,prompt:'Synthetic project campaign',locales,countries:['TR'],projectIds:[projectId],dailyBudget:locales.length*10,containsEuPoliticalAdvertising:false};
  const proposal={summary:'Synthetic plan',campaigns:locales.map(locale=>({locale,name:'Fixture',dailyBudgetMicros:10_000_000,adGroups:[{name:'Fixture',projectId,headlines:['First headline','Second headline','Third headline'],descriptions:['Published project description one.','Published project description two.'],keywords:[{text:'project donation',matchType:'EXACT'}],negativeKeywords:[],rationale:'Published project'}]})),expansion:[]};
  const plan:Row={id,connectionId:id,title:'Fixture',request,proposal,status:'ACTIVE',version:1,resources:{campaigns:locales.map((_,i)=>resource(i+1))},evidence:{report:{currency:'USD',timezone:'Europe/Istanbul'}},automationEnabled:true,automationPolicy:{maxKeywordCost:5,minClicks:20},lastReviewAt:null,workLeaseToken:null,workLeaseUntil:null,updatedAt:new Date(0)};
- const campaigns=locales.map((locale,i)=>({campaign:{resourceName:resource(i+1),name:`Minber ${id} | ${locale} | Fixture`,status:'ENABLED',campaignBudget:`customers/${account}/campaignBudgets/${i+1}`},campaignBudget:{amountMicros:'10000000',explicitlyShared:false}}));
+ const campaigns=locales.map((locale,i)=>({campaign:{resourceName:resource(i+1),name:`${SITE_CONFIG.shortName} ${id} | ${locale} | Fixture`,status:'ENABLED',campaignBudget:`customers/${account}/campaignBudgets/${i+1}`},campaignBudget:{amountMicros:'10000000',explicitlyShared:false}}));
  const words=Array.from({length:4},(_,i)=>({campaign:{resourceName:resource(1)},adGroup:{resourceName:group},adGroupCriterion:{resourceName:`customers/${account}/adGroupCriteria/12~${i}`,status:'ENABLED',keyword:{text:'word '+i}},segments:{date:'2026-10-01'},metrics:{costMicros:6_000_000,clicks:30,conversions:0,impressions:50}}));
  const calls:Row[]=[];let tracking=true,mutateUnknown=false,onValidate:(()=>Promise<void>)|null=null,onLive:(()=>Promise<void>)|null=null,failFinal=false,connectionAvailable=true;
  function matches(row:Row,where:Row):boolean{return Object.entries(where).every(([key,w])=>{if(key==='OR')return w.some((x:Row)=>matches(row,x));const v=row[key];if(w instanceof Date)return v instanceof Date&&+v===+w;if(w&&typeof w==='object'){if('gt'in w)return v>w.gt;if('lte'in w)return v<=w.lte;if('isSet'in w)return(v!==undefined)===w.isSet;if('in'in w)return w.in.includes(v);}return v===w;});}

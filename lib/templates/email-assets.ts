@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 export const INSTITUTION_EMAIL_LOGO_PATH = SITE_CONFIG.logo.emailAr;
 
 /** Email clients cannot resolve relative paths; many strip base64 image URLs.

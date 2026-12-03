@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import { imageSrcSet, imageUrl } from "./image-url";
 
 /** An editor may use one cover for each language, but the original campaign

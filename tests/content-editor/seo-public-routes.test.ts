@@ -9,14 +9,14 @@ import { buildHreflang, buildLocalizedAlternates, buildPageMetadata, SITE_URL } 
 import { redirectLegacyPath } from "../../lib/minbar/slug-routing";
 import { withIncomingQuery } from "../../lib/minbar/redirect-query";
 
-test("all 19 public locales have unique, clean and reciprocal static canonicals", () => {
-  assert.equal(SUPPORTED_LOCALES.length, 19);
+test("all 8 public locales have unique, clean and reciprocal static canonicals", () => {
+  assert.equal(SUPPORTED_LOCALES.length, 8);
   for (const locale of SUPPORTED_LOCALES) {
     const result = buildHreflang("/en/blog/?utm_source=test#section", locale);
     assert.equal(result.canonical, `${SITE_URL}/${locale}/blog`);
     assert.equal(result.languages[locale], result.canonical);
     assert.equal(result.languages["x-default"], `${SITE_URL}/ar/blog`);
-    assert.equal(new Set(SUPPORTED_LOCALES.map((loc) => result.languages[loc])).size, 19);
+    assert.equal(new Set(SUPPORTED_LOCALES.map((loc) => result.languages[loc])).size, SUPPORTED_LOCALES.length);
     assert.ok(!result.canonical.includes("?"));
   }
 });
@@ -88,7 +88,7 @@ test("legacy public 301 destinations do not loop and ad tracking survives", () =
 
 type FixtureRow = Record<string, unknown>;
 type FixtureEntry = { loc: string; alternates: Record<string, string> };
-function sitemapFixture(group: "campaigns" | "categories" | "posts", row: FixtureRow) {
+function sitemapFixture(group: "campaigns" | "categories" | "posts" | "static", row: FixtureRow, routes: { SLUGS: Record<string, string>; NOINDEX_ROUTES: Set<string> } = { SLUGS: {}, NOINDEX_ROUTES: new Set() }) {
   const source = readFileSync("lib/sitemap.ts", "utf8");
   const code = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -104,11 +104,11 @@ function sitemapFixture(group: "campaigns" | "categories" | "posts", row: Fixtur
       if (name === "@/lib/seo") return { SITE_URL, LOCALES: SUPPORTED_LOCALES };
       if (name === "@/lib/content-editor/contracts") return { hasText: (v: unknown) => typeof v === "string" && !!v.trim() };
       if (name === "@/lib/content-editor/page-seo-sitemap") return { filterManagedPageSitemap: (a: unknown) => a };
-      if (name === "@/lib/minbar/routes") return { SLUGS: {}, NOINDEX_ROUTES: new Set(), slugFor: () => "bagislar" };
+      if (name === "@/lib/minbar/routes") return { ...routes, slugFor: () => "bagislar" };
       throw new Error("Unexpected import: " + name);
     },
   });
-  return loaded.exports.buildShard(group + "-0");
+  return loaded.exports.buildShard(group === "static" ? group : group + "-0");
 }
 
 test("published campaign sitemap is reciprocal, localized, and excludes absent/noindex editions", async () => {
@@ -132,8 +132,13 @@ test("published campaign sitemap is reciprocal, localized, and excludes absent/n
 });
 
 test("static sitemap does not list reserved CMS details when their rows are unpublished", async () => {
-  const source = readFileSync("lib/sitemap.ts", "utf8");
-  assert.match(source, /route !== "restorationProject" && route !== "ibadanProject"/);
+  const entries = await sitemapFixture("static", {}, {
+    SLUGS: { home: "", projects: "bagislar", projectDetail: "project-detail-head", article: "article-head", privateDetail: "private-detail" },
+    NOINDEX_ROUTES: new Set(["privateDetail"]),
+  });
+  const paths = entries.map((entry) => new URL(entry.loc).pathname);
+  assert.ok(paths.includes("/ar/bagislar"));
+  assert.ok(!paths.some((path) => /project-detail-head|article-head|private-detail/.test(path)));
 });
 
 test("category translations without required localized body are not exposed to crawlers", async () => {

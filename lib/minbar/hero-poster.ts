@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 
 /** One shared responsive descriptor for the first server hint and the rendered hero. */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

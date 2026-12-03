@@ -12,7 +12,7 @@ function load<T>(file: string, dependencies: Record<string, unknown>) {
     require: (id: string) => { assert.ok(id in dependencies, id); return dependencies[id]; } });
   return loaded.exports as T;
 }
-test("marketing email footers use a complete, distinct local copy in all 19 languages", () => {
+test("marketing email footers use a complete, distinct local copy in every supported language", () => {
   const service = load<{ appendMarketingUnsubscribeFooter: (body: string, url: string, locale: string) => string }>("lib/communication/email-unsubscribe.ts", {
     "server-only": {}, crypto: {}, "@/lib/server-base-url": {}, "./unsubscribe-copy": { emailUnsubscribeCopy },
   });
@@ -22,10 +22,10 @@ test("marketing email footers use a complete, distinct local copy in all 19 lang
     const html = service.appendMarketingUnsubscribeFooter("<html><body>Message</body></html>", "https://example.test/unsubscribe?a=1&b=2", locale);
     assert.ok(html.includes(copy.label)); assert.ok(html.includes("a=1&amp;b=2"));
     assert.ok(html.includes("font-family:inherit"));
-    assert.equal(copy.dir, ["ar", "ur"].includes(locale) ? "rtl" : "ltr");
+    assert.equal(copy.dir, locale === "ar" ? "rtl" : "ltr");
     for (const value of [copy.label, copy.question, copy.button, copy.done]) assert.ok(value.trim());
   }
-  assert.equal(labels.size, 19);
+  assert.equal(labels.size, SUPPORTED_LOCALES.length);
 });
 test("unsubscribe GET is read-only and localized; form POST confirms in that language while API POST keeps JSON", async () => {
   let allowed = true, writes = 0;

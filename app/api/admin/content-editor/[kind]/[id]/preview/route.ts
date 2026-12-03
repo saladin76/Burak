@@ -35,7 +35,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ki
     const page = kind === "campaigns" ? await getProject(id, body.locale, draft) : kind === "super-categories" ? await getSuperCategory(id, body.locale, draft) : kind === "categories" ? await getCategoryPage(id, body.locale, draft) : await getArticle(id, body.locale, draft);
     if (!page) return NextResponse.json({ error: "تعذر قراءة الصفحة للمعاينة" }, { status: 404 });
     const detail = kind === "campaigns" ? await getProjectPageContent(page as MinbarProject, body.locale) : null;
-    return NextResponse.json({ kind, page, detail, messages: pickNamespaces(body.locale, [...SHELL_NAMESPACES, "cart", "homepage", "ProjectExtras", "blog", "CampaignsPage", "certificates", "CategoryLanding", "aqsa", "zakat", "quran"]) }, { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
+    return NextResponse.json({ kind, page, detail, messages: pickNamespaces(body.locale, [...SHELL_NAMESPACES, "cart", "homepage", "ProjectExtras", "blog", "CampaignsPage", "certificates", "CategoryLanding", "zakat", "quran"]) }, { headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
   } catch {
     return NextResponse.json({ error: "تعذر تجهيز المعاينة. راجع الحقول وأعد المحاولة؛ لم تُحفظ أي تغييرات." }, { status: 400, headers: { "Cache-Control": "no-store" } });
   }

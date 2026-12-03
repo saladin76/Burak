@@ -1,4 +1,4 @@
-import { SITE_CONFIG, emailLogoFor, siteName } from "@/lib/site-config";
+import { SITE_CONFIG, emailLogoFor, siteName } from "../site-config";
 /** Email-safe inline table layout. Codes and invitation links are never archived. */
 export function donorLoginEmail(code: string, locale: string, loginUrl?: string) {
   if (!/^\d{6}$/.test(code)) throw new Error("INVALID_CODE");

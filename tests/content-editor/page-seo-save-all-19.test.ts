@@ -9,7 +9,7 @@ import { PAGE_SEO_FIELDS, managedSeoPage } from "../../lib/content-editor/page-s
 
 // Pure in-memory Prisma adapter. No database, network, production env or writes.
 // We execute the actual page-seo service against this adapter to verify the
-// 19-language Save All / readback / conflict boundary.
+// all-supported-language Save All / readback / conflict boundary.
 class ContentError extends Error {
   constructor(message: string, public status = 400) { super(message); }
 }
@@ -79,23 +79,22 @@ function allLocales() {
 }
 const plain = (value: unknown) => JSON.parse(JSON.stringify(value));
 
-test("managed page SEO Save All persists and reads back all 19 locales atomically", async () => {
+test("managed page SEO Save All persists and reads back every supported locale atomically", async () => {
   const f = fixture(), draft = allLocales();
-  assert.equal(SUPPORTED_LOCALES.length, 19);
   const saved = await f.api.savePageSeoDocument("home", null, draft);
   assert.equal(f.writes(), 1, "one datastore write for all locale overrides");
-  assert.equal(Object.keys(saved.overrides).length, 19);
+  assert.equal(Object.keys(saved.overrides).length, SUPPORTED_LOCALES.length);
   assert.deepEqual(plain(saved.overrides), draft);
-  assert.equal(Object.keys(saved.defaults).length, 19);
+  assert.equal(Object.keys(saved.defaults).length, SUPPORTED_LOCALES.length);
 
   const next = structuredClone(draft);
-  next.ur.metaTitle = "Revised Urdu SEO title";
-  next.ja.metaDescription = "Revised Japanese SEO description";
+  next.tr.metaTitle = "Revised Turkish SEO title";
+  next.de.metaDescription = "Revised German SEO description";
   const changed = await f.api.savePageSeoDocument("home", saved.revision, next);
   assert.equal(f.writes(), 2);
   assert.notEqual(changed.revision, saved.revision);
   const reread = await f.api.readPageSeoDocument("home");
-  assert.deepEqual(plain(reread.overrides), next, "second read must contain all 19 saved locale values");
+  assert.deepEqual(plain(reread.overrides), next, "second read must contain every saved locale value");
   assert.equal(reread.revision, changed.revision);
 });
 

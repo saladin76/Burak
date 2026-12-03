@@ -48,7 +48,7 @@ test("missing/blank translations never borrow Arabic or another language, and re
   assert.deepEqual(missing.lines.map((line) => line.campaignTitle), ["Bağış projesi", "Bağış kategorisi"]);
   assert.doesNotMatch(missing.campaignTitle, /[\u0600-\u06ff]/);
   assert.equal(projects.donationMessageLocale("unknown", "TR-tr"), "tr");
-  assert.equal(projects.donationMessageLocale("nb-NO"), "no");
+  assert.equal(projects.donationMessageLocale("pt-BR"), "pt");
   assert.equal(projects.donationMessageLocale(null, "unknown"), "ar");
 });
 

@@ -246,7 +246,6 @@ export function CategoryPageSection({
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectItem value="own">{dt("صفحة الحملة التلقائية")}</SelectItem>
-              <SelectItem value="aqsa">{dt("صفحة المسجد الأقصى الثابتة")}</SelectItem>
               <SelectItem value="zakat">{dt("صفحة الزكاة الثابتة")}</SelectItem>
             </SelectContent>
           </Select>

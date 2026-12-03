@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import { safeAcquisitionLandingPage } from "@/lib/attribution/sanitize";
 import * as ga4Session from "./ga4-session";
 import { prisma } from "@/lib/prisma";

@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 /**
  * The homepage's arrangement, as the dashboard configures it
  * (`/dashboard/homepage-layout`): which sections show, in what order, and

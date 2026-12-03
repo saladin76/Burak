@@ -96,16 +96,16 @@ function fixture(options: { cardVerification?: boolean; fresh?: boolean; recurri
     const source = readFileSync(`app/api/albaraka/3d/${name}/route.ts`, "utf8");
     const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
     const loadedModule = { exports: {} };
-    runInNewContext(compiled, { require: (key: string) => { if (!(key in modules)) throw new Error("Unexpected dependency: " + key); return modules[key]; }, module: loadedModule, exports: loadedModule.exports, process: { env: { APP_URL: "https://minber.test" } }, Buffer, URL, Date, Number, console: { log() {}, warn() {}, error() {} } });
+    runInNewContext(compiled, { require: (key: string) => { if (!(key in modules)) throw new Error("Unexpected dependency: " + key); return modules[key]; }, module: loadedModule, exports: loadedModule.exports, process: { env: { APP_URL: "https://burak.test" } }, Buffer, URL, Date, Number, console: { log() {}, warn() {}, error() {} } });
     return (loadedModule.exports as { POST: (request: Request) => Promise<Response> }).POST;
   }
   const raw = (patch: Record<string, string> = {}) => {
     const values: Record<string, string> = { TranType: "Sale", OrderId: order, MerchantId: cfg.merchantNo, Amount: "125000", Currency: "TL", MdStatus: "1", SecureTransactionId: "test-secure-transaction", CAVV: "test-cavv", ECI: "05", MD: "test-md", ...patch };
     values.MacNew = bank.albarakaResponseMac(values, cfg.encKey); return values;
   };
-  const callback = (values = raw()) => load("callback")(new Request(`https://minber.test/api/albaraka/3d/callback?donationId=${id}&locale=ar`, { method: "POST", body: new URLSearchParams(values) }));
-  const initiate = (mode?: unknown) => load("initiate")(new Request("https://minber.test/api/albaraka/3d/initiate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ donationId: id, locale: "ar", ...(mode === undefined ? {} : { securityMode: mode }), card: { number: pan, expiry: "12/35", cvv: "123", holder: "Test Donor" } }) }));
-  const cardCallback = (token = "n".repeat(43)) => load("callback")(new Request(`https://minber.test/api/albaraka/3d/callback?cardVerificationId=${"b".repeat(24)}&token=${token}&donationId=${id}&locale=tr`, { method: "POST", body: new URLSearchParams(raw()) }));
+  const callback = (values = raw()) => load("callback")(new Request(`https://burak.test/api/albaraka/3d/callback?donationId=${id}&locale=ar`, { method: "POST", body: new URLSearchParams(values) }));
+  const initiate = (mode?: unknown) => load("initiate")(new Request("https://burak.test/api/albaraka/3d/initiate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ donationId: id, locale: "ar", ...(mode === undefined ? {} : { securityMode: mode }), card: { number: pan, expiry: "12/35", cvv: "123", holder: "Test Donor" } }) }));
+  const cardCallback = (token = "n".repeat(43)) => load("callback")(new Request(`https://burak.test/api/albaraka/3d/callback?cardVerificationId=${"b".repeat(24)}&token=${token}&donationId=${id}&locale=tr`, { method: "POST", body: new URLSearchParams(raw()) }));
   return { state, calls, raw, callback, initiate, cardCallback };
 }
 

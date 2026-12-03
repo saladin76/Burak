@@ -40,12 +40,12 @@ test("Meta tester validates app credentials and root Business Portfolio without 
       return response(400, { error: { code: 100 } });
     }
     if (url.includes("/owned_whatsapp_business_accounts")) {
-      return response(200, { data: [{ id: "1764562927543584", name: "Minberi Alaksa" }] });
+      return response(200, { data: [{ id: "1764562927543584", name: "Burak Foundation" }] });
     }
     if (url.includes(`/${metaValues.BUSINESS_PORTFOLIO_ID}?fields=id,name`)) {
-      return response(200, { id: metaValues.BUSINESS_PORTFOLIO_ID, name: "Minberi Aksa" });
+      return response(200, { id: metaValues.BUSINESS_PORTFOLIO_ID, name: "Burak Foundation" });
     }
-    return response(200, { id: "system-user-id", name: "Minberi Aksa" });
+    return response(200, { id: "system-user-id", name: "Burak Foundation" });
   };
   const result = await new MetaWhatsAppConnectionTester(fakeFetch).test({
     provider: "META_WHATSAPP",

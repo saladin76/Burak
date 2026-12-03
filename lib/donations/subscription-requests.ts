@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "../site-config";
 import "server-only";
 import { prisma } from "../prisma";
 import { writeAuditLog } from "../audit-log";

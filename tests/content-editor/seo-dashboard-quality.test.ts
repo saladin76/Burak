@@ -5,8 +5,8 @@ import { reviewSeoDraft, reviewSeoSuggestion } from "../../app/api/admin/seo/seo
 
 const codes = (issues: ReturnType<typeof reviewSeoDraft>) => issues.map((issue) => issue.code);
 
-test("SEO dashboard audit accepts 19 supported locales without translating or sharing content", () => {
-  assert.equal(SUPPORTED_LOCALES.length, 19);
+test("SEO dashboard audit accepts all 8 supported locales without translating or sharing content", () => {
+  assert.equal(SUPPORTED_LOCALES.length, 8);
   for (const locale of SUPPORTED_LOCALES) {
     const issues = reviewSeoDraft({
       locale, seoTitle: "Support families through verified humanitarian projects",
@@ -17,16 +17,6 @@ test("SEO dashboard audit accepts 19 supported locales without translating or sh
     assert.ok(!codes(issues).includes("noindex-enabled"), locale);
     assert.ok(!codes(issues).includes("unsafe-og-url"), locale);
   }
-});
-
-test("SEO dashboard distinguishes 42/90 CJK preview limits from other languages", () => {
-  const input = {
-    seoTitle: "A".repeat(50), metaDescription: "B".repeat(100), ogImage: "https://example.org/og.jpg", imageAlt: "A real scene",
-  };
-  assert.ok(codes(reviewSeoDraft({ ...input, locale: "ja" })).includes("title-too-long"));
-  assert.ok(codes(reviewSeoDraft({ ...input, locale: "zh" })).includes("description-too-long"));
-  assert.ok(!codes(reviewSeoDraft({ ...input, locale: "en" })).includes("title-too-long"));
-  assert.ok(!codes(reviewSeoDraft({ ...input, locale: "en" })).includes("description-too-long"));
 });
 
 test("SEO dashboard marks deliberate noindex and warns if an OG image has no alt", () => {
