@@ -3617,5 +3617,464 @@
       "oneOf40A": "sizde kalır, Allah bereket versin",
       "oneOf40B": "başkasının hakkı · %2,5"
     }
+  },
+  "BrandAbout": {
+    "title": "Kurumsal",
+    "lead": "{year} yılında kurulan bir Türk insani yardım kuruluşuyuz; 600'ü aşkın proje ve bir milyonu aşkın faydalanıcı.",
+    "tabs": {
+      "about": "Hakkımızda",
+      "vision": "Vizyon ve Misyon",
+      "goals": "Hedeflerimiz",
+      "president": "Başkanın Mesajı",
+      "board": "Yönetim Kurulu",
+      "reports": "Raporlar ve Başarılar"
+    },
+    "p1": "Başta Mescid-i Aksa ve Kudüs Eski Şehri olmak üzere İslam'ın mukaddes mekânlarını tanıtmayı, Müslümanların gönlüne bu mekânların sevgisini yerleştirmeyi, onları korumaya, imar etmeye ve hizmet etmeye katkı sunmayı ve çeşitli program ve projelerle Kudüslülerin direnişini desteklemeyi amaçlıyoruz.",
+    "startTitle": "Başlangıç",
+    "start": "İslam'ın mukaddes mekânlarını birbirine bağlamada büyük anlamı olan İsrâ ve Mi'rac yolculuğundan ilhamla; Peygamber Efendimiz ﷺ'i Mescid-i Haram'dan Mescid-i Aksa'ya taşıyan «Burak» gibi, İslam ümmetini ve yardımlarını dünyanın dört bir yanından Mescid-i Aksa'ya ve Kudüs'e taşımak için «Burak» adını aldık.",
+    "film": "Tanıtım filmini izleyin",
+    "play": "Videoyu oynat",
+    "vision": "Vizyonumuz",
+    "visionText": "Mescid-i Aksa ve Kudüs-i Şerif'e destek için ümmetin tüm kesimlerinin gayretini bir araya getiren, şehrin İslami kimliğini ve mirasını koruyan, Kudüslüleri gözeten ve direnişlerini güçlendiren öncü kuruluş olmak.",
+    "mission": "Misyonumuz",
+    "missionText": "Mukaddes mekânlara ziyareti teşvik etmek, özellikle insanlarımızın Mescid-i Aksa ile buluşmalarını sağlamak; Müslümanların bu mekânlarla irtibatını diri ve güncel tutmak ve {year}'de başlattığımız bu kutlu yürüyüşe yeni sevdalılar kazandırmak.",
+    "goalsT": "Hedeflerimiz ve misyonumuz",
+    "goals": [
+      "Kudüslülerin Mescid-i Aksa'daki günlük varlığını teşvik ederek ve avlularındaki ilim talebeleri ile hafızların faaliyetlerini destekleyerek Aksa'yı imar etmek.",
+      "Mescid-i Aksa'yı korumak, ümmeti fikren ve bedenen Aksa'ya bağlamak ve oradaki varlığı artırmak.",
+      "Haremeyn örneğinde, namaz kılanları en güzel şekilde ağırlayabilmesi için Aksa'ya hizmet etmek ve ihtiyaçlarını karşılamak.",
+      "Kudüslüleri sürgün girişimlerine karşı Eski Şehir'de tutmak.",
+      "Eski Şehir'deki Kudüslülerin tüm kesimlerini gözetmek ve acil, temel günlük ihtiyaçlarını karşılamak."
+    ],
+    "contribute": "Projelerimize destek olun",
+    "presName": "Adem Hoca",
+    "presRole": "Yönetim Kurulu Başkanı",
+    "presText": "{year}'den beri Kudüs yolundayız; Mescid-i Aksa'nın önemini anlatıyor, Kudüs halkının şehirlerinde kalabilmesi için yanlarında duruyoruz. Mescid-i Aksa'nın esaretinin hepimizin sorumluluğu olduğunu ve yapılacak daha çok işimiz olduğunu biliyoruz. Bizler yoldayız; yolculuğumuza eşlik edecek yoldaşlara da azığa da ihtiyacımız var. Yeriniz hazır.",
+    "boardNote": "Derneğimizin organları, Dernekler Kanunu'na göre Genel Kurul, Yönetim Kurulu ve Denetim Kurulu'ndan oluşur. Üye isimleri yakında eklenecektir.",
+    "bodies": {
+      "assembly": "Genel Kurul",
+      "board": "Yönetim Kurulu",
+      "audit": "Denetim Kurulu"
+    }
+  },
+  "BrandDocs": {
+    "title": "Bağış Belgeleriniz",
+    "kicker": "Makbuz ve belgeler",
+    "receipt": "Bağış Makbuzu",
+    "certificate": "Bağış Belgesi",
+    "gift": "Hediye Belgesi",
+    "print": "Yazdır / PDF kaydet",
+    "ref": "Makbuz no",
+    "total": "Toplam",
+    "download": "PDF indir",
+    "share": "Paylaş",
+    "copied": "Bağlantı kopyalandı",
+    "pending": "Ödemeniz henüz onaylanmadı. Onaylandığında makbuzunuz ve belgeleriniz burada görünecek.",
+    "missing": "Bu sayfayı bağış e-postanızdaki bağlantıdan veya hesabınızdan açın."
+  },
+  "BrandLamps": {
+    "navLabel": "Aksa Kandilleri",
+    "kicker": "Burak'ın Mescid-i Aksa hizmet projesi",
+    "title": "Aksa Kandilleri",
+    "hadith": "«Kandillerinde yakılmak üzere zeytinyağı hediye et; bunu yapan oraya gitmiş gibidir.»",
+    "text": "Aksa'ya gidemiyor musunuz? Orada bir kandil yakın. Bağışınız Mescid-i Aksa'ya ve ziyaretçilerine hizmete ayrılır: aydınlatma, mescitlerin bakımı ve cemaatin ağırlanması.",
+    "cta": "Kandilinizi şimdi yakın",
+    "pkgT": "Kandillerinizi seçin",
+    "pkgs": [
+      {
+        "n": 1,
+        "t": "Kandil",
+        "d": "Adınıza yakılan bir kandil"
+      },
+      {
+        "n": 5,
+        "t": "Avize",
+        "d": "Bir köşeyi aydınlatan beş kandil"
+      },
+      {
+        "n": 20,
+        "t": "Revak",
+        "d": "Bir revakı aydınlatan yirmi kandil"
+      },
+      {
+        "n": 50,
+        "t": "Aydınlık Mescit",
+        "d": "Bütün bir mescit için elli kandil"
+      }
+    ],
+    "count": "Kandil sayısı",
+    "priceNote": "Kandil fiyatı {p}",
+    "forT": "Kandiller kimin adına yakılsın?",
+    "forOpts": [
+      "Kendi adıma",
+      "Bir yakınıma hediye",
+      "Vefat eden biri adına sadaka-i câriye"
+    ],
+    "name": "Belgede yazılacak isim",
+    "monthly": "Kandillerimi her ay yak",
+    "btn": "{n} kandili {x} ile yak",
+    "lit": "kandil yandı",
+    "scale": "Her yanan fener = {u} kandil",
+    "goalT": "Hedefimiz: Aksa'da bir milyon kandil",
+    "milestones": [
+      "100 bin",
+      "250 bin",
+      "500 bin",
+      "1 milyon"
+    ],
+    "litSoFar": "Şimdiye kadar {n} kandil yakıldı",
+    "yourShare": "{n} kandiliniz hedefin %{p}'i",
+    "btnOne": "1 kandili {x} ile yak",
+    "whereT": "Kandiliniz nereye gidiyor?",
+    "where": [
+      {
+        "t": "Mescit ve avluların aydınlatılması",
+        "d": "Mescid-i Aksa'nın aydınlatma ve hizmet ihtiyaçlarına destek."
+      },
+      {
+        "t": "Mescide özen",
+        "d": "Mescitlerin temizliğine ve cemaati ağırlamaya hazırlanmasına katkı."
+      },
+      {
+        "t": "Ziyaretçileri ağırlama",
+        "d": "Hayır mevsimlerinde cemaate ve nöbet tutanlara su, iftar ve hizmet."
+      }
+    ],
+    "detailNote": "[Harcama kalemlerinin ayrıntıları dernek yönetimince onaylanıp güncellenecektir]",
+    "certT": "Kandil Yakma Belgesi",
+    "certLine": "Mescid-i Aksa'da {n} kandil yakılmıştır",
+    "certFor": [
+      "adına",
+      "hediye olarak:",
+      "ruhuna sadaka-i câriye olarak:"
+    ],
+    "certNote": "Bağışın ardından seçtiğiniz kişi adına, yazdırmaya ve paylaşmaya hazır kandil belgeniz hemen oluşturulur.",
+    "faqT": "Sıkça sorulanlar",
+    "docs": {
+      "dua": "Allah kabul etsin, hayırlarınıza vesile kılsın.",
+      "ref": "Makbuz no",
+      "date": "Tarih",
+      "sign": "Burak Derneği Yönetimi",
+      "verify": "Doğrulamak için tarayın"
+    },
+    "qudsProjects": "Kudüs Projeleri"
+  },
+  "BrandQuds": {
+    "title": "Kudüs",
+    "kicker": "Kudüs bilgi kapısı",
+    "text": "Mescid-i Aksa'yı ve Eski Şehir'i tanıtıyor, sevgisini gönüllere yerleştiriyoruz.",
+    "history": "Tarihçe",
+    "landmarks": "Aksa'nın mekânları",
+    "library": "Kudüs kütüphanesi",
+    "related": "Bu mekâna hizmet eden projeler",
+    "others": "Diğer mekânlar",
+    "verse": "﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ﴾",
+    "verseTr": "Kulunu bir gece Mescid-i Haram'dan, çevresini mübarek kıldığımız Mescid-i Aksa'ya götüren Allah'ın şanı yücedir.",
+    "photo": "Mescid-i Aksa ve Eski Şehir",
+    "factsT": "Kısaca Kudüs ve Aksa",
+    "facts": [
+      {
+        "v": "144",
+        "u": "dönüm",
+        "d": "Mescid-i Aksa'nın surla çevrili tüm mescit ve avlularıyla alanı."
+      },
+      {
+        "v": "İlk",
+        "u": "kıble",
+        "d": "Müslümanlar kıble Kâbe'ye çevrilmeden önce Aksa'ya yönelerek namaz kıldı."
+      },
+      {
+        "v": "Üçüncü",
+        "u": "mescit",
+        "d": "Mescid-i Haram ve Mescid-i Nebevî'den sonra ziyaret için yola çıkılan mescit."
+      },
+      {
+        "v": "1541",
+        "u": "",
+        "d": "Bugünkü Eski Şehir surları (1537–1541) Kanuni Sultan Süleyman döneminde inşa edildi."
+      }
+    ],
+    "timeT": "Kudüs tarihinden duraklar",
+    "time": [
+      {
+        "y": "İsra ve Miraç",
+        "t": "Peygamberimiz ﷺ Mescid-i Haram'dan Mescid-i Aksa'ya götürüldü, orada peygamberlere imam oldu ve oradan semaya yükseltildi."
+      },
+      {
+        "y": "15 H / 637",
+        "t": "Hz. Ömer Kudüs'ün anahtarlarını teslim aldı ve halkına Ömer Ahidnamesi'ni yazdı."
+      },
+      {
+        "y": "72 H / 691",
+        "t": "Kubbetü's-Sahra, Emevî halifesi Abdülmelik bin Mervan döneminde inşa edildi."
+      },
+      {
+        "y": "583 H / 1187",
+        "t": "Selahaddin Eyyubi Hıttin Savaşı'nın ardından Kudüs'ü fethetti."
+      },
+      {
+        "y": "922 H / 1516",
+        "t": "Kudüs Osmanlı idaresine girdi; sultanlar şehrin surlarına ve mescitlerine özen gösterdi."
+      },
+      {
+        "y": "1967",
+        "t": "Doğu Kudüs ve Mescid-i Aksa işgal edildi; Kudüslüler evlerinde ve topraklarında direnmeye devam ediyor."
+      }
+    ],
+    "projT": "Kudüs projelerimiz",
+    "projD": "Kudüslülerin direnişini destekleyen ve Mescid-i Aksa'ya hizmet eden projeler.",
+    "all": "Tüm Kudüs projeleri",
+    "ctaT": "Kudüs'e ve halkına destek olun",
+    "ctaD": "Aksa'ya gidemeyen, orada bir iyilik payı bıraksın.",
+    "cta1": "Aksa'da bir kandil yakın",
+    "cta2": "Kudüslülere destek olun",
+    "map": {
+      "label": "Mescid-i Aksa krokisi",
+      "note": "Tanıtım amaçlı yaklaşık kroki, ölçekli değildir",
+      "kicker": "Aksa'yı keşfet",
+      "north": "K",
+      "page": "Mekân sayfası"
+    },
+    "lm": {
+      "dome-of-the-rock": "Kubbetü's-Sahra",
+      "dome-of-the-chain": "Kubbetü's-Silsile",
+      "qibli-mosque": "Kıble Mescidi",
+      "marwani": "Mervânî Mescidi",
+      "bab-al-rahma": "Bâbü'r-Rahme",
+      "buraq-wall": "Burak Duvarı",
+      "bab-al-asbat": "Bâbü'l-Esbât",
+      "learning-benches": "İlim Sekileri"
+    },
+    "lib": {
+      "historyD": "İsrâ ve Mi'rac'tan bugüne",
+      "landmarksD": "Kubbeler, mescitler, kapılar",
+      "articles": "Makaleler",
+      "articlesD": "Kudüs davası üzerine",
+      "book": "Okumak ve indirmek için kitapçık",
+      "video": "Videoyu izleyin"
+    }
+  },
+  "BrandReports": {
+    "title": "Faaliyet ve Raporlar",
+    "kicker": "Şeffaflık ve etki",
+    "text": "Bağışlarınızla oluşan rakamlar, alanlara göre projelerimiz ve yıllık raporlar.",
+    "annual": "Yıllık raporlar",
+    "download": "Raporu indir (PDF)",
+    "contribute": "Projelerimize destek olun",
+    "howTitle": "Bağışınız Kudüs'e nasıl ulaşır?",
+    "steps": [
+      {
+        "t": "Bağış alanını seçin",
+        "d": "Kudüs veya Gazze'de bir proje, zekâtınız ya da sadakanız."
+      },
+      {
+        "t": "Tutarı belirleyin",
+        "d": "Tek seferlik veya aylık; dilerseniz hediye edin."
+      },
+      {
+        "t": "Güvenli ödeme",
+        "d": "Onaylı ödeme altyapısı veya doğrudan banka havalesi."
+      },
+      {
+        "t": "Sahada uygulama",
+        "d": "Kudüs ve Gazze'deki ekiplerimiz yardımı ihtiyaç sahiplerine ulaştırır."
+      },
+      {
+        "t": "Belgeleme ve rapor",
+        "d": "Uygulama fotoğraf ve videolarını, projenin etkisini paylaşırız."
+      }
+    ],
+    "byKind": "Alanlara göre onaylanan bağışlar",
+    "byRegion": "Bölgelere göre onaylanan bağışlar",
+    "raisedAll": "Onaylanan toplam bağış",
+    "donationsAll": "Yapılan bağış",
+    "projectsAll": "Bağışçıların desteklediği proje",
+    "raisedYear": "Bu yılki bağışlar",
+    "donationsYear": "Bu yıl yapılan bağış",
+    "projectsYear": "Bu yıl desteklenen proje",
+    "usdNote": "Tutarlar ABD doları cinsindendir; yalnızca onaylanan bağışlar."
+  },
+  "BrandTeach": {
+    "navLabel": "Öğretmenler Günü",
+    "badge": "24 Kasım · Öğretmenler Günü",
+    "title": "Bana bir harf öğretene…",
+    "sub": "Öğretmeninize Kudüs'te kalıcı bir iz hediye edin",
+    "text": "Öğretmenler Günü'nde hediyenizi öğretmeniniz adına bir sadaka-i câriyeye dönüştürün: Kudüslü çocukların eğitimine ve Aksa'daki Kur'an halkalarına destek olsun, siz de öğretmeninize zarif bir hediye belgesi takdim edin.",
+    "hadith": "«Allah, melekleri, göklerde ve yerde olanlar, yuvasındaki karınca ve denizdeki balık bile insanlara hayrı öğretene dua eder.»",
+    "hadithSrc": "Tirmizî rivayet etmiştir",
+    "steps": [
+      {
+        "t": "Bir eğitim projesi seçin",
+        "d": "Yarının Güneşleri, Kur'an Nesli, Kur'an Halkaları…"
+      },
+      {
+        "t": "Öğretmeninizin adını ve mesajınızı yazın",
+        "d": "Belgede yazdığınız gibi görünür"
+      },
+      {
+        "t": "Bağış yapın, belgenizi alın",
+        "d": "Yazdırmaya ve göndermeye hazır belge"
+      }
+    ],
+    "formT": "Hediyenizi hazırlayın",
+    "tTitle": "Unvan",
+    "tTitles": [
+      "Öğretmenim",
+      "Hocam",
+      "Hoca Hanım",
+      "Dr.",
+      "Sayın",
+      "Sevgili"
+    ],
+    "tName": "Öğretmenin adı",
+    "tSubject": "Ders veya okul (isteğe bağlı)",
+    "student": "Adınız (hediye eden)",
+    "msg": "Kısa bir teşekkür mesajı",
+    "msgPh": "Yolumu ilimle aydınlattığınız için teşekkürler…",
+    "project": "Eğitim projesi",
+    "amount": "Hediye tutarı",
+    "preview": "Belge önizlemesi",
+    "cta": "Hediye et ve belgeyi oluştur",
+    "cert": "Teşekkür ve Hediye Belgesi",
+    "occasion": "Öğretmenler Günü vesilesiyle",
+    "certTo": "Takdim edilir",
+    "certLine": "Eğitimdeki emeğinize vefaen «{s}», sizin adınıza Kudüs'teki «{p}» projesine bağışta bulunmuştur; izi Beytülmakdis'te sadaka-i câriye olarak kalsın.",
+    "others": "Birden fazla öğretmene belge göndermek için her hediyeyi sepete ekleyip bağışı tamamlayın.",
+    "docs": {
+      "dua": "Allah kabul etsin, hayırlarınıza vesile kılsın.",
+      "ref": "Makbuz no",
+      "date": "Tarih",
+      "sign": "Burak Derneği Yönetimi",
+      "verify": "Doğrulamak için tarayın"
+    }
+  },
+  "BrandVolunteer": {
+    "heroT": "Burak ekibine katılın",
+    "heroD": "Bir saatiniz Kudüs'teki bir eve iyilik ulaştırabilir. İstanbul'da veya dünyanın her yerinden uzaktan gönüllülerimize katılın.",
+    "perks": [
+      "Dernek onaylı gönüllülük belgesi",
+      "Kudüs davası üzerine eğitim ve atölyeler",
+      "Genç bir ekip ve zamanınıza uygun görevler"
+    ],
+    "steps": [
+      "Bilgileriniz",
+      "Gönüllülük alanları",
+      "Zaman ve deneyim",
+      "Önizleme"
+    ],
+    "stepOf": "Adım {n} / {t}",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "email": "E-posta",
+    "phone": "Cep telefonu (WhatsApp)",
+    "country": "Ülke",
+    "city": "Şehir",
+    "birthYear": "Doğum yılı",
+    "langs": "Bildiğiniz diller",
+    "langsOpts": [
+      "Arapça",
+      "Türkçe",
+      "İngilizce",
+      "Diğer"
+    ],
+    "areasT": "Kudüs'e hangi alanda hizmet etmek istersiniz?",
+    "areasD": "Bir veya birden fazla alan seçin.",
+    "areas": [
+      {
+        "k": "events",
+        "t": "Etkinlik ve kampanyalar",
+        "d": "Etkinlik, sergi, Ramazan ve kış kampanyaları"
+      },
+      {
+        "k": "schools",
+        "t": "Kudüs'ü tanıtma",
+        "d": "Okul, üniversite ve camilerde atölye ve sunumlar"
+      },
+      {
+        "k": "media",
+        "t": "Medya ve tasarım",
+        "d": "Fotoğraf, kurgu, tasarım, içerik yazımı"
+      },
+      {
+        "k": "translation",
+        "t": "Çeviri",
+        "d": "Arapça · Türkçe · İngilizce ve diğer diller"
+      },
+      {
+        "k": "tech",
+        "t": "Teknoloji",
+        "d": "Yazılım, web, sistemler, teknik destek"
+      },
+      {
+        "k": "fundraising",
+        "t": "Bağış toplama",
+        "d": "Dijital kampanyalar ve destekçi iletişimi"
+      },
+      {
+        "k": "admin",
+        "t": "İdari destek",
+        "d": "Organizasyon, arşiv, takip, bağışçı hizmetleri"
+      },
+      {
+        "k": "ambassador",
+        "t": "Kudüs Elçisi",
+        "d": "Şehrinizde Burak'ı temsil edin, Kudüs davasını anlatın"
+      }
+    ],
+    "skills": "Ek yetenekler",
+    "skillsPh": "Örn: fotoğrafçılık, Canva, Kur'an öğretimi…",
+    "days": "Uygun günler",
+    "daysOpts": [
+      "Hafta içi",
+      "Hafta sonu",
+      "Esnek"
+    ],
+    "hours": "Haftalık uygun zaman",
+    "hoursOpts": [
+      "1–3 saat",
+      "4–8 saat",
+      "8 saatten fazla"
+    ],
+    "mode": "Gönüllülük şekli",
+    "modeOpts": [
+      "İstanbul'da yüz yüze",
+      "Uzaktan",
+      "Her ikisi"
+    ],
+    "start": "Ne zaman başlayabilirsiniz?",
+    "exp": "Önceki gönüllülük deneyimleriniz",
+    "expPh": "Deneyimlerinizi veya katkı sunmak istediklerinizi kısaca anlatın…",
+    "heard": "Burak'ı nereden duydunuz?",
+    "heardOpts": [
+      "Sosyal medya",
+      "Arkadaş veya akraba",
+      "Etkinlik veya konferans",
+      "Cami veya okul",
+      "Diğer"
+    ],
+    "review": "Göndermeden önce bilgilerinizi kontrol edin",
+    "edit": "Düzenle",
+    "consentPrivacy": "Kişisel verilerimin KVKK ve Gizlilik Politikası kapsamında işlenmesini kabul ediyorum.",
+    "consentContact": "Burak ekibinin benimle WhatsApp ve e-posta yoluyla iletişime geçmesini kabul ediyorum.",
+    "next": "İleri",
+    "back": "Geri",
+    "submit": "Başvuruyu gönder",
+    "required": "Bu alan zorunludur",
+    "invalidEmail": "Geçersiz e-posta adresi",
+    "chooseOne": "En az bir alan seçin",
+    "mustConsent": "Veri işleme onayı gereklidir",
+    "draft": "Bilgileriniz bu cihazda otomatik kaydedilir",
+    "doneT": "Burak ailesine hoş geldiniz!",
+    "doneD": "Gönüllülük başvurunuzu aldık; gönüllü ekibimiz size uygun ilk görevi belirlemek için yakında sizinle iletişime geçecek.",
+    "doneRef": "Başvuru numarası",
+    "doneNext": [
+      "Yaklaşan etkinlikler için hesaplarımızı takip edin",
+      "Gönüllülük bağlantısını arkadaşlarınızla paylaşın",
+      "Kudüs projelerimizi inceleyin"
+    ],
+    "newForm": "Yeni başvuru",
+    "cta": "Kudüs Projeleri",
+    "sending": "Gönderiliyor…",
+    "sendFailed": "Başvurunuz gönderilemedi. Lütfen tekrar deneyin."
   }
 }

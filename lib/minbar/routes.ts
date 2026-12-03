@@ -53,7 +53,15 @@ export type MinbarRoute =
   | "donationPolicy"
   | "cookies"
   | "accessibility"
-  | "maintenance";
+  | "maintenance"
+  /* Pages built from the Burak design (docs/PORT_PLAN.md). */
+  | "about"
+  | "quds"
+  | "qudsLandmark"
+  | "lamps"
+  | "teachersDay"
+  | "reports"
+  | "documents";
 
 /** Canonical slug per page, relative to `/{locale}`. */
 export const SLUGS: Record<MinbarRoute, string> = {
@@ -93,6 +101,13 @@ export const SLUGS: Record<MinbarRoute, string> = {
   cookies: "cookie-policy",
   accessibility: "accessibility",
   maintenance: "maintenance",
+  about: "about",
+  quds: "quds",
+  qudsLandmark: "quds",
+  lamps: "lamps",
+  teachersDay: "teachers-day",
+  reports: "reports",
+  documents: "documents",
 };
 
 /**
@@ -150,6 +165,7 @@ export const NOINDEX_ROUTES: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>([
   "waqfCertificate",
   "thanksCertificate",
   "maintenance",
+  "documents",
 ]);
 
 /**
@@ -187,7 +203,7 @@ export function routeForPathname(pathname: string): MinbarRoute | null {
   if (rest === "") return "home";
 
   /* A list page and its detail page share a slug; the child segment decides. */
-  const DETAIL_OF: Partial<Record<MinbarRoute, MinbarRoute>> = { projects: "projectDetail", blog: "article" };
+  const DETAIL_OF: Partial<Record<MinbarRoute, MinbarRoute>> = { projects: "projectDetail", blog: "article", quds: "qudsLandmark" };
   const DETAIL_ROUTES = new Set<MinbarRoute>(Object.values(DETAIL_OF) as MinbarRoute[]);
 
   let best: { route: MinbarRoute; length: number } | null = null;

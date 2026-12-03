@@ -3617,5 +3617,464 @@
       "oneOf40A": "tetap milik Anda, berkah",
       "oneOf40B": "hak orang lain · 2,5%"
     }
+  },
+  "BrandAbout": {
+    "title": "Lembaga",
+    "lead": "Lembaga kemanusiaan Turki yang berdiri pada {year}, dengan lebih dari 600 program dan lebih dari satu juta penerima manfaat.",
+    "tabs": {
+      "about": "Tentang kami",
+      "vision": "Visi & Misi",
+      "goals": "Tujuan kami",
+      "president": "Sambutan Ketua",
+      "board": "Dewan Pengurus",
+      "reports": "Laporan & Capaian"
+    },
+    "p1": "Kami bertujuan memperkenalkan tempat-tempat suci Islam — terutama Masjid Al-Aqsa dan Kota Tua Al-Quds —, menanamkan kecintaan kepadanya di hati kaum Muslimin, turut menjaga, memakmurkan, dan melayaninya, serta mendukung keteguhan warga Al-Quds melalui berbagai program.",
+    "startTitle": "Awal kami",
+    "start": "Terinspirasi oleh peristiwa Isra Mi'raj yang menghubungkan tempat-tempat suci Islam, dan oleh Buraq yang membawa Nabi ﷺ dari Masjidil Haram ke Masjidil Aqsa, kami mengambil nama «Burak»: menjadi Buraq yang membawa umat dan bantuannya dari seluruh dunia ke Al-Aqsa dan Al-Quds.",
+    "film": "Tonton film profil kami",
+    "play": "Putar video",
+    "vision": "Visi kami",
+    "visionText": "Menjadi lembaga terdepan yang menyatukan upaya umat dari berbagai kalangan untuk membela Al-Aqsa dan Al-Quds — menjaga identitas dan warisan Islamnya, merawat warga Al-Quds, dan menguatkan keteguhan mereka.",
+    "mission": "Misi kami",
+    "missionText": "Mendorong kunjungan ke tempat-tempat suci, terutama Al-Aqsa; menjaga ikatan umat dengan tempat-tempat itu tetap hidup; dan merangkul hati baru dalam perjalanan yang kami mulai sejak {year}.",
+    "goalsT": "Tujuan dan misi kami",
+    "goals": [
+      "Memakmurkan Al-Aqsa dengan mendorong kehadiran harian warga Al-Quds dan mendukung para penuntut ilmu dan penghafal Qur'an di pelatarannya.",
+      "Menjaga Al-Aqsa dan menghubungkan umat dengannya secara pemikiran maupun fisik.",
+      "Melayani Al-Aqsa dan memenuhi kebutuhannya agar siap menyambut jamaah sebaik-baiknya, seperti Dua Masjid Suci.",
+      "Mempertahankan warga Al-Quds di Kota Tua dari upaya pengusiran yang terus berlangsung.",
+      "Merawat warga Kota Tua dan memenuhi kebutuhan pokok mereka yang mendesak."
+    ],
+    "contribute": "Dukung program kami",
+    "presName": "Adem Hoca",
+    "presRole": "Ketua Dewan Pengurus",
+    "presText": "Sejak {year} kami berada di jalan menuju Al-Quds: mengenalkan Al-Aqsa dan mendampingi warganya agar tetap tinggal di kota mereka. Belenggu Al-Aqsa adalah tanggung jawab kita bersama, dan masih banyak yang harus dilakukan. Kami butuh sahabat dan bekal untuk perjalanan ini. Tempat Anda sudah disiapkan.",
+    "boardNote": "Sesuai undang-undang perkumpulan Turki, organ kami adalah Rapat Umum, Dewan Pengurus, dan Dewan Pengawas. Nama anggota akan segera ditambahkan.",
+    "bodies": {
+      "assembly": "Rapat Umum",
+      "board": "Dewan Pengurus",
+      "audit": "Dewan Pengawas"
+    }
+  },
+  "BrandDocs": {
+    "title": "Dokumen Donasi Anda",
+    "kicker": "Kuitansi & sertifikat",
+    "receipt": "Kuitansi Donasi",
+    "certificate": "Sertifikat Donasi",
+    "gift": "Sertifikat Hadiah",
+    "print": "Cetak / Simpan PDF",
+    "ref": "No. kuitansi",
+    "total": "Total",
+    "download": "Unduh PDF",
+    "share": "Bagikan",
+    "copied": "Tautan disalin",
+    "pending": "Pembayaran Anda belum terkonfirmasi. Kuitansi dan sertifikat Anda akan muncul di sini setelah terkonfirmasi.",
+    "missing": "Buka halaman ini dari tautan di email donasi Anda atau dari akun Anda."
+  },
+  "BrandLamps": {
+    "navLabel": "Lentera Al-Aqsa",
+    "kicker": "Program Burak untuk melayani Al-Aqsa",
+    "title": "Lentera Al-Aqsa",
+    "hadith": "“Kirimkanlah minyak untuk menyalakan lenteranya; siapa yang melakukannya seperti orang yang telah mendatanginya.”",
+    "text": "Tidak bisa ke Al-Aqsa? Nyalakan lentera di sana. Donasi Anda mendukung pelayanan masjid dan jamaahnya: penerangan, perawatan ruang shalat, dan memuliakan jamaah.",
+    "cta": "Nyalakan lentera sekarang",
+    "pkgT": "Pilih lentera Anda",
+    "pkgs": [
+      {
+        "n": 1,
+        "t": "Lentera",
+        "d": "Satu lentera atas nama Anda"
+      },
+      {
+        "n": 5,
+        "t": "Lampu gantung",
+        "d": "Lima lentera untuk satu sudut"
+      },
+      {
+        "n": 20,
+        "t": "Serambi",
+        "d": "Dua puluh lentera untuk satu serambi"
+      },
+      {
+        "n": 50,
+        "t": "Ruang shalat terang",
+        "d": "Lima puluh lentera untuk satu ruang"
+      }
+    ],
+    "count": "Jumlah lentera",
+    "priceNote": "Harga per lentera {p}",
+    "forT": "Atas nama siapa lentera dinyalakan?",
+    "forOpts": [
+      "Untuk saya",
+      "Hadiah untuk orang tercinta",
+      "Sedekah jariyah untuk almarhum"
+    ],
+    "name": "Nama di sertifikat",
+    "monthly": "Nyalakan lentera saya setiap bulan",
+    "btn": "Nyalakan {n} lentera seharga {x}",
+    "lit": "lentera menyala",
+    "scale": "Setiap lentera menyala = {u} lentera",
+    "goalT": "Our goal: one million lamps in Al-Aqsa",
+    "milestones": [
+      "100K",
+      "250K",
+      "500K",
+      "1M"
+    ],
+    "litSoFar": "{n} lamps lit so far",
+    "yourShare": "Your {n} lamps are {p}% of the goal",
+    "btnOne": "Nyalakan 1 lentera seharga {x}",
+    "whereT": "Ke mana lentera Anda?",
+    "where": [
+      {
+        "t": "Penerangan ruang dan pelataran",
+        "d": "Mendukung penerangan dan layanan di Masjid Al-Aqsa."
+      },
+      {
+        "t": "Merawat masjid",
+        "d": "Membantu menjaga ruang shalat tetap bersih dan siap."
+      },
+      {
+        "t": "Memuliakan jamaah",
+        "d": "Air minum, iftar, dan layanan bagi jamaah di musim kebaikan."
+      }
+    ],
+    "detailNote": "[Spending details to be approved and updated by the foundation]",
+    "certT": "Sertifikat Lentera",
+    "certLine": "{n} lentera telah dinyalakan di Masjid Al-Aqsa",
+    "certFor": [
+      "atas nama",
+      "hadiah untuk",
+      "sedekah jariyah untuk almarhum/ah"
+    ],
+    "certNote": "Setelah berdonasi Anda langsung mendapat sertifikat atas nama pilihan Anda, siap dicetak dan dibagikan.",
+    "faqT": "Pertanyaan",
+    "docs": {
+      "dua": "Semoga Allah menerimanya dan menjadikannya pemberat timbangan kebaikan Anda.",
+      "ref": "No. kuitansi",
+      "date": "Tanggal",
+      "sign": "Manajemen Yayasan Burak",
+      "verify": "Pindai untuk verifikasi"
+    },
+    "qudsProjects": "Program Al-Quds"
+  },
+  "BrandQuds": {
+    "title": "Al-Quds",
+    "kicker": "Gerbang pengetahuan Al-Quds",
+    "text": "Kami memperkenalkan Masjid Al-Aqsa dan Kota Tua serta menanamkan kecintaan kepadanya di hati kaum Muslimin.",
+    "history": "Profil & Sejarah",
+    "landmarks": "Tempat-tempat di Al-Aqsa",
+    "library": "Perpustakaan Al-Quds",
+    "related": "Program untuk tempat ini",
+    "others": "Tempat lainnya",
+    "verse": "﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ﴾",
+    "verseTr": "Mahasuci Allah yang telah memperjalankan hamba-Nya pada malam hari dari Masjidil Haram ke Masjidil Aqsa yang telah Kami berkahi sekelilingnya.",
+    "photo": "Masjid Al-Aqsa dan Kota Tua",
+    "factsT": "Sekilas Al-Quds dan Al-Aqsa",
+    "facts": [
+      {
+        "v": "144",
+        "u": "dunam",
+        "d": "Luas Masjid Al-Aqsa, mencakup seluruh ruang salat dan pelataran di dalam temboknya."
+      },
+      {
+        "v": "Kiblat",
+        "u": "pertama",
+        "d": "Umat Islam salat menghadapnya sebelum kiblat dipindahkan ke Ka'bah."
+      },
+      {
+        "v": "Masjid",
+        "u": "ketiga",
+        "d": "Yang dituju perjalanan ibadah setelah Masjidil Haram dan Masjid Nabawi."
+      },
+      {
+        "v": "1541",
+        "u": "",
+        "d": "Tembok Kota Tua yang berdiri hari ini (1537–1541) selesai dibangun di masa Sultan Utsmani Sulaiman Al-Qanuni."
+      }
+    ],
+    "timeT": "Jejak sejarah Al-Quds",
+    "time": [
+      {
+        "y": "Isra Mi'raj",
+        "t": "Nabi ﷺ diperjalankan pada malam hari dari Masjidil Haram ke Al-Aqsa, mengimami para nabi, lalu naik ke langit dari sana."
+      },
+      {
+        "y": "15 H / 637",
+        "t": "Khalifah Umar bin Khattab menerima kunci Al-Quds dan memberi penduduknya Piagam Umariyah."
+      },
+      {
+        "y": "72 H / 691",
+        "t": "Kubah Batu dibangun di masa Khalifah Umayyah Abdul Malik bin Marwan."
+      },
+      {
+        "y": "583 H / 1187",
+        "t": "Shalahuddin Al-Ayyubi membebaskan Al-Quds setelah Pertempuran Hattin."
+      },
+      {
+        "y": "922 H / 1516",
+        "t": "Al-Quds memasuki masa Utsmani; para sultan merawat tembok dan masjid-masjidnya."
+      },
+      {
+        "y": "1967",
+        "t": "Yerusalem Timur dan Al-Aqsa diduduki; warganya tetap teguh di rumah dan tanah mereka."
+      }
+    ],
+    "projT": "Proyek kami di Al-Quds",
+    "projD": "Proyek yang menguatkan ketabahan warga Al-Quds serta melayani Al-Aqsa dan jamaahnya.",
+    "all": "Semua proyek Al-Quds",
+    "ctaT": "Dukung Al-Quds dan warganya",
+    "ctaD": "Siapa yang tak bisa berangkat ke Al-Aqsa, hendaklah ia punya bagian sedekah di sana.",
+    "cta1": "Nyalakan pelita di Al-Aqsa",
+    "cta2": "Dukung warga Al-Quds",
+    "map": {
+      "label": "Denah Masjid Al-Aqsa",
+      "note": "Denah perkiraan, tidak berskala",
+      "kicker": "Jelajahi Al-Aqsa",
+      "north": "U",
+      "page": "Halaman tempat"
+    },
+    "lm": {
+      "dome-of-the-rock": "Kubah Batu",
+      "dome-of-the-chain": "Kubah Rantai",
+      "qibli-mosque": "Masjid Al-Qibli",
+      "marwani": "Musala Al-Marwani",
+      "bab-al-rahma": "Bab Al-Rahmah",
+      "buraq-wall": "Tembok Al-Buraq",
+      "bab-al-asbat": "Bab Al-Asbat",
+      "learning-benches": "Mastabah Ilmu"
+    },
+    "lib": {
+      "historyD": "Dari Isra Mi'raj hingga hari ini",
+      "landmarksD": "Kubah, musala, dan gerbang",
+      "articles": "Artikel",
+      "articlesD": "Bacaan tentang perjuangan Al-Quds",
+      "book": "Buklet untuk dibaca dan diunduh",
+      "video": "Tonton videonya"
+    }
+  },
+  "BrandReports": {
+    "title": "Dampak & Laporan",
+    "kicker": "Transparansi dan dampak",
+    "text": "Angka dari donasi Anda, program per bidang, dan laporan tahunan.",
+    "annual": "Laporan tahunan",
+    "download": "Unduh laporan (PDF)",
+    "contribute": "Dukung program kami",
+    "howTitle": "Bagaimana donasi Anda sampai ke Al-Quds?",
+    "steps": [
+      {
+        "t": "Pilih program",
+        "d": "Program tertentu di Al-Quds atau Gaza, atau zakat dan sedekah Anda."
+      },
+      {
+        "t": "Tentukan nominal",
+        "d": "Sekali atau bulanan — dan bisa dijadikan hadiah."
+      },
+      {
+        "t": "Pembayaran aman",
+        "d": "Melalui payment gateway bersertifikat atau transfer bank."
+      },
+      {
+        "t": "Penyaluran di lapangan",
+        "d": "Tim dan mitra kami di Al-Quds dan Gaza menyalurkan bantuan."
+      },
+      {
+        "t": "Laporan",
+        "d": "Kami membagikan foto, video, dan dampak setiap program."
+      }
+    ],
+    "byKind": "Donasi terkonfirmasi per bidang",
+    "byRegion": "Donasi terkonfirmasi per wilayah",
+    "raisedAll": "Total donasi terkonfirmasi",
+    "donationsAll": "Transaksi donasi",
+    "projectsAll": "Program yang didukung donatur",
+    "raisedYear": "Donasi tahun ini",
+    "donationsYear": "Transaksi donasi tahun ini",
+    "projectsYear": "Program yang didukung tahun ini",
+    "usdNote": "Nominal dalam dolar AS, hanya dari donasi terkonfirmasi."
+  },
+  "BrandTeach": {
+    "navLabel": "Hari Guru",
+    "badge": "24 November · Hari Guru di Turki",
+    "title": "Untuk yang mengajariku satu huruf",
+    "sub": "Hadiahkan jejak abadi di Al-Quds untuk guru Anda",
+    "text": "Di Hari Guru ini, jadikan hadiah Anda sedekah jariyah atas nama guru Anda — untuk pendidikan anak-anak Al-Quds dan halaqah Qur'an di Al-Aqsa — dan langsung dapatkan sertifikat hadiah yang elegan.",
+    "hadith": "“Allah, His angels and the inhabitants of the heavens and earth — even the ant in its hole and the fish — send blessings upon the one who teaches people good.”",
+    "hadithSrc": "Narrated by al-Tirmidhi",
+    "steps": [
+      {
+        "t": "Choose an education project",
+        "d": "Suns of Tomorrow, Quran Generation, Quran Circles…"
+      },
+      {
+        "t": "Write your teacher's name and message",
+        "d": "Shown on the certificate exactly as you write it"
+      },
+      {
+        "t": "Donate and get the certificate",
+        "d": "Ready to print and send"
+      }
+    ],
+    "formT": "Siapkan hadiah Anda",
+    "tTitle": "Sapaan",
+    "tTitles": [
+      "Guru",
+      "Bapak",
+      "Ibu",
+      "Syekh",
+      "Dr.",
+      "Yth."
+    ],
+    "tName": "Nama guru",
+    "tSubject": "Mata pelajaran atau sekolah (opsional)",
+    "student": "Nama Anda (dari)",
+    "msg": "Pesan terima kasih singkat",
+    "msgPh": "Terima kasih telah menerangi jalanku dengan ilmu…",
+    "project": "Program pendidikan",
+    "amount": "Nominal hadiah",
+    "preview": "Pratinjau sertifikat",
+    "cta": "Hadiahkan & terbitkan sertifikat",
+    "cert": "Sertifikat Penghargaan",
+    "occasion": "Dalam rangka Hari Guru",
+    "certTo": "Diberikan kepada",
+    "certLine": "In gratitude for your gift of knowledge, «{s}» has donated in your name to the «{p}» project in Al-Quds — so that your mark remains as ongoing charity in Bayt al-Maqdis.",
+    "others": "To send certificates to several teachers, add each gift to the basket, then complete your donation.",
+    "docs": {
+      "dua": "Semoga Allah menerimanya dan menjadikannya pemberat timbangan kebaikan Anda.",
+      "ref": "No. kuitansi",
+      "date": "Tanggal",
+      "sign": "Manajemen Yayasan Burak",
+      "verify": "Pindai untuk verifikasi"
+    }
+  },
+  "BrandVolunteer": {
+    "heroT": "Bergabung dengan tim Burak",
+    "heroD": "Satu jam waktu Anda bisa membawa kebaikan ke sebuah rumah di Al-Quds. Bergabunglah di Istanbul atau dari mana saja.",
+    "perks": [
+      "Sertifikat relawan dari yayasan",
+      "Pelatihan tentang isu Al-Quds",
+      "Tim muda dan tugas sesuai waktu Anda"
+    ],
+    "steps": [
+      "Data diri",
+      "Bidang",
+      "Waktu & pengalaman",
+      "Periksa"
+    ],
+    "stepOf": "Langkah {n} dari {t}",
+    "firstName": "Nama depan",
+    "lastName": "Nama belakang",
+    "email": "Email",
+    "phone": "Ponsel (WhatsApp)",
+    "country": "Negara",
+    "city": "Kota",
+    "birthYear": "Tahun lahir",
+    "langs": "Bahasa yang dikuasai",
+    "langsOpts": [
+      "Arab",
+      "Turki",
+      "Inggris",
+      "Lainnya"
+    ],
+    "areasT": "Bagaimana Anda ingin melayani Al-Quds?",
+    "areasD": "Pilih satu atau beberapa bidang.",
+    "areas": [
+      {
+        "k": "events",
+        "t": "Acara & kampanye",
+        "d": "Acara, pameran, kampanye Ramadan dan musim dingin"
+      },
+      {
+        "k": "schools",
+        "t": "Mengenalkan Al-Quds",
+        "d": "Lokakarya dan kajian di sekolah, kampus, dan masjid"
+      },
+      {
+        "k": "media",
+        "t": "Media & desain",
+        "d": "Foto, editing, desain, penulisan konten"
+      },
+      {
+        "k": "translation",
+        "t": "Penerjemahan",
+        "d": "Arab · Turki · Inggris dan lainnya"
+      },
+      {
+        "k": "tech",
+        "t": "Teknologi",
+        "d": "Pengembangan, situs web, sistem, dukungan TI"
+      },
+      {
+        "k": "fundraising",
+        "t": "Penggalangan dana",
+        "d": "Kampanye digital dan komunikasi donatur"
+      },
+      {
+        "k": "admin",
+        "t": "Dukungan administrasi",
+        "d": "Pengorganisasian, arsip, tindak lanjut, layanan donatur"
+      },
+      {
+        "k": "ambassador",
+        "t": "Duta Al-Quds",
+        "d": "Wakili Burak dan sebarkan isu ini di kota Anda"
+      }
+    ],
+    "skills": "Keahlian tambahan",
+    "skillsPh": "mis. fotografi, Canva, mengajar Qur'an…",
+    "days": "Hari yang diinginkan",
+    "daysOpts": [
+      "Hari kerja",
+      "Akhir pekan",
+      "Fleksibel"
+    ],
+    "hours": "Waktu per minggu",
+    "hoursOpts": [
+      "1–3 jam",
+      "4–8 jam",
+      "Lebih dari 8 jam"
+    ],
+    "mode": "Cara berkontribusi",
+    "modeOpts": [
+      "Langsung di Istanbul",
+      "Jarak jauh",
+      "Keduanya"
+    ],
+    "start": "Kapan Anda bisa mulai?",
+    "exp": "Pengalaman relawan sebelumnya",
+    "expPh": "Ceritakan singkat pengalaman Anda…",
+    "heard": "Dari mana Anda mengenal Burak?",
+    "heardOpts": [
+      "Media sosial",
+      "Teman atau keluarga",
+      "Acara atau kajian",
+      "Masjid atau sekolah",
+      "Lainnya"
+    ],
+    "review": "Periksa data sebelum dikirim",
+    "edit": "Ubah",
+    "consentPrivacy": "Saya menyetujui pemrosesan data pribadi saya sesuai KVKK dan Kebijakan Privasi.",
+    "consentContact": "Saya setuju dihubungi tim Burak melalui WhatsApp dan email.",
+    "next": "Lanjut",
+    "back": "Kembali",
+    "submit": "Kirim pendaftaran",
+    "required": "Wajib diisi",
+    "invalidEmail": "Email tidak valid",
+    "chooseOne": "Pilih minimal satu bidang",
+    "mustConsent": "Persetujuan wajib",
+    "draft": "Data Anda tersimpan otomatis di perangkat ini",
+    "doneT": "Selamat bergabung di keluarga Burak!",
+    "doneD": "Pendaftaran Anda telah kami terima. Tim relawan akan segera menghubungi Anda untuk tugas pertama.",
+    "doneRef": "Nomor pendaftaran",
+    "doneNext": [
+      "Ikuti akun kami untuk acara berikutnya",
+      "Bagikan tautan relawan ke teman",
+      "Jelajahi program Al-Quds kami"
+    ],
+    "newForm": "Pendaftaran baru",
+    "cta": "Program Al-Quds",
+    "sending": "Mengirim…",
+    "sendFailed": "Pendaftaran Anda gagal terkirim. Silakan coba lagi."
   }
 }

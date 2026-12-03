@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { addToCart, type CartFreqKey, type CartRecurringSchedule } from "@/lib/minbar/cart";
+import { addToCart, type CartFreqKey, type CartGiftDetails, type CartRecurringSchedule } from "@/lib/minbar/cart";
 import type { MinbarProject } from "@/lib/minbar/projects";
 import { useMinbarMoney } from "@/hooks/useMinbarMoney";
 import { useProjectPricing } from "@/hooks/useProjectPricing";
@@ -72,7 +72,7 @@ export function useBrandGive(project: MinbarProject | null | undefined, { card =
 
   /** Puts the gift in the basket; false when there is nothing valid to add. */
   const add = useCallback(
-    (freq: CartFreqKey = "once", extra: { schedule?: CartRecurringSchedule; typeKey?: "project" | "zakat" | "recurring" } = {}) => {
+    (freq: CartFreqKey = "once", extra: { schedule?: CartRecurringSchedule; typeKey?: "project" | "zakat" | "recurring"; gift?: CartGiftDetails } = {}) => {
       if (!project || !(given.usd > 0)) return false;
       if (tooSmall(given.usd, given.local, { frequency: freq, shares: Boolean(shares) })) return false;
       addToCart({
@@ -85,6 +85,7 @@ export function useBrandGive(project: MinbarProject | null | undefined, { card =
         ...(given.local ? { local: given.local } : {}),
         ...(shareCount ? { shareCount } : {}),
         ...(extra.schedule ? { schedule: extra.schedule } : {}),
+        ...(extra.gift ? { gift: extra.gift } : {}),
       });
       return true;
     },

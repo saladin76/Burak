@@ -29,16 +29,16 @@ import {
  * copyright rule. The WhatsApp button pinned to the start edge on large screens
  * comes from the design's layout.
  *
- * Links to design pages that are not built yet (about, vision, reports, media;
- * see docs/PORT_PLAN.md) carry `route: null` and are left out until they exist.
+ * The link to the one design page not built yet (media; see docs/PORT_PLAN.md)
+ * carries `route: null` and is left out until it exists.
  */
 
 type FooterLink = { label: string; route: MinbarRoute | null; hash?: string; query?: string };
 
 const ORG_LINKS: readonly FooterLink[] = [
-  { label: "nav.about", route: null },
-  { label: "footer.vision", route: null },
-  { label: "nav.reports", route: null },
+  { label: "nav.about", route: "about" },
+  { label: "footer.vision", route: "about", hash: "vision" },
+  { label: "nav.reports", route: "reports" },
   { label: "nav.news", route: "news" },
   { label: "nav.media", route: null },
   { label: "nav.volunteer", route: "volunteer" },

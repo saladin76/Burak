@@ -7,7 +7,7 @@
  */
 
 export const GIFT_CHANNELS = ["EMAIL", "WHATSAPP"] as const;
-export const GIFT_OCCASIONS = ["ramadan", "eid", "baby", "wedding", "recovery", "success", "hajj", "memory", "none"] as const;
+export const GIFT_OCCASIONS = ["ramadan", "eid", "baby", "wedding", "recovery", "success", "hajj", "memory", "teacher", "none"] as const;
 export const GIFT_THEMES = ["dome", "night", "ivory", "arabesque", "floral", "calm"] as const;
 export const GIFT_FONTS = ["naskh", "ruqaa", "modern"] as const;
 export const GIFT_LAYOUTS = ["classic", "center", "minimal"] as const;

@@ -53,12 +53,12 @@ export const MANAGED_SEO_PAGES = [
     "key": "zakatCalculator",
     "label": "حاسبة الزكاة",
     "route": "zakatCalculator",
-    "namespace": "zakat",
+    "namespace": "Brand",
     "titleKeys": [
-      "calcTitle"
+      "prog.z.title"
     ],
-    "descriptionKey": "calcLead",
-    "seoTitle": "t(\"calcTitle\")"
+    "descriptionKey": "prog.z.text",
+    "seoTitle": "t(\"prog.z.title\")"
   },
   {
     "key": "courses",
@@ -119,13 +119,12 @@ export const MANAGED_SEO_PAGES = [
     "key": "recurring",
     "label": "التبرع المتكرر",
     "route": "recurring",
-    "namespace": "recurring",
+    "namespace": "Brand",
     "titleKeys": [
-      "title1",
-      "title2"
+      "prog.m.title"
     ],
-    "descriptionKey": "lead",
-    "seoTitle": "`${t(\"title1\")} ${t(\"title2\")}`"
+    "descriptionKey": "prog.m.text",
+    "seoTitle": "t(\"prog.m.title\")"
   },
   {
     "key": "cookies",
@@ -210,6 +209,61 @@ export const MANAGED_SEO_PAGES = [
     ],
     "descriptionKey": "donTracksP",
     "seoTitle": "t(\"donationTitle\")"
+  },
+  {
+    "key": "about",
+    "label": "من نحن",
+    "route": "about",
+    "namespace": "BrandAbout",
+    "titleKeys": [
+      "title"
+    ],
+    "descriptionKey": "lead",
+    "seoTitle": "t(\"title\")"
+  },
+  {
+    "key": "quds",
+    "label": "القدس",
+    "route": "quds",
+    "namespace": "BrandQuds",
+    "titleKeys": [
+      "title"
+    ],
+    "descriptionKey": "text",
+    "seoTitle": "t(\"title\")"
+  },
+  {
+    "key": "lamps",
+    "label": "قناديل الأقصى",
+    "route": "lamps",
+    "namespace": "BrandLamps",
+    "titleKeys": [
+      "title"
+    ],
+    "descriptionKey": "text",
+    "seoTitle": "t(\"title\")"
+  },
+  {
+    "key": "teachersDay",
+    "label": "يوم المعلم",
+    "route": "teachersDay",
+    "namespace": "BrandTeach",
+    "titleKeys": [
+      "navLabel"
+    ],
+    "descriptionKey": "text",
+    "seoTitle": "t(\"navLabel\")"
+  },
+  {
+    "key": "reports",
+    "label": "إنجازاتنا",
+    "route": "reports",
+    "namespace": "BrandReports",
+    "titleKeys": [
+      "title"
+    ],
+    "descriptionKey": "text",
+    "seoTitle": "t(\"title\")"
   }
 ] as const;
 export function managedSeoPage(key: string) { return MANAGED_SEO_PAGES.find((page) => page.key === key); }

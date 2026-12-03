@@ -59,7 +59,7 @@ const ROUTE_WEIGHTS: Partial<Record<MinbarRoute, { changeFrequency: string; prio
 const DEFAULT_WEIGHT = { changeFrequency: "monthly", priority: 0.6 };
 
 /** Routes whose slug is only the head of a dynamic path, listed by their own shard. */
-const DETAIL_HEADS: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>(["projectDetail", "article"]);
+const DETAIL_HEADS: ReadonlySet<MinbarRoute> = new Set<MinbarRoute>(["projectDetail", "article", "qudsLandmark"]);
 
 const STATIC_PATHS: Array<{ path: string; changeFrequency: string; priority: number }> = [
   ...(Object.keys(SLUGS) as MinbarRoute[])

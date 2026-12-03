@@ -41,17 +41,17 @@ All routes are under `app/[locale]/`. "Current Minber route" is what exists toda
 | 3 | `[lang]/projects/[slug]/page.tsx` | `/projects/[slug]` | `/bagislar/[slug]` | Campaign detail: progress/goal, quick donate, monthly toggle, gift, bank transfer, related projects. Design redirects `zakat` kind and `qanadeel-al-aqsa` → keep that rule. QUESTION: map design `Region`/`Kind` to Minber categories | DONE |
 | 4 | `[lang]/zakat/page.tsx` | `/zakat` (+ `?region=quds\|gaza`) | `/zakat-calculator` | Zakat calculator + zakat campaigns/categories (`pageTemplate: "zakat"`), region giving (`RegionGive`) → cart, FAQ (dashboard `faqs`) | DONE |
 | 5 | `[lang]/monthly/page.tsx` | `/monthly` | `/recurring-donation` | Recurring donations (Albaraka scheduler / Stripe), `RegionGive` monthly, FAQ | DONE |
-| 6 | `[lang]/lamps/page.tsx` | `/lamps` | — | **NEW** brand campaign page on top of: campaign `qanadeel-al-aqsa` (price $10/lamp, goal 1,000,000 lamps, lamps-lit counter), cart line with a lamp dedication, certificate. QUESTION: dedication storage (gift/certificate system?) and the live "lamps lit" counter source | TODO-NEW |
-| 7 | `[lang]/quds/page.tsx` | `/quds` | — (Minber `al-aqsa-mosque` / `al-quds-and-the-old-city` were deleted) | **NEW** brand page: interactive Aqsa map, Dome of the Rock, landmarks, Quds library (books/videos/map links), related projects from campaigns. QUESTION: static design content (messages) or CMS? | TODO-NEW |
-| 8 | `[lang]/quds/[id]/page.tsx` | `/quds/[id]` (8 landmarks) | — | **NEW**: landmark detail + map + related projects. QUESTION: where the 8 landmarks live (messages vs a new CMS model) | TODO-NEW |
-| 9 | `[lang]/teachers-day/page.tsx` | `/teachers-day` | `/gift` (gift-a-donation) | **NEW** brand page; function from the gift system (gift orders, gift card, gift certificate, recipient email/WhatsApp delivery) with a `teacher` dedication (teacher, subject, student, message). QUESTION: model the dedication in `gift`, or add a field to donation items | TODO-NEW |
-| 10 | `[lang]/volunteer/page.tsx` | `/volunteer` | `/volunteer` | Messages API (`POST /api/messages`, subject `VOLUNTEERING`) → dashboard inbox. Design form (`VolunteerForm`, 258 lines, multi-step) replaces the Minber form; check its fields fit the message payload | TODO-PORT |
+| 6 | `[lang]/lamps/page.tsx` | `/lamps` | — | **NEW** brand campaign page on top of: campaign `qanadeel-al-aqsa` (price $10/lamp, goal 1,000,000 lamps, lamps-lit counter), cart line with a lamp dedication, certificate. QUESTION: dedication storage (gift/certificate system?) and the live "lamps lit" counter source | DONE |
+| 7 | `[lang]/quds/page.tsx` | `/quds` | — (Minber `al-aqsa-mosque` / `al-quds-and-the-old-city` were deleted) | **NEW** brand page: interactive Aqsa map, Dome of the Rock, landmarks, Quds library (books/videos/map links), related projects from campaigns. QUESTION: static design content (messages) or CMS? | DONE |
+| 8 | `[lang]/quds/[id]/page.tsx` | `/quds/[id]` (8 landmarks) | — | **NEW**: landmark detail + map + related projects. QUESTION: where the 8 landmarks live (messages vs a new CMS model) | DONE |
+| 9 | `[lang]/teachers-day/page.tsx` | `/teachers-day` | `/gift` (gift-a-donation) | **NEW** brand page; function from the gift system (gift orders, gift card, gift certificate, recipient email/WhatsApp delivery) with a `teacher` dedication (teacher, subject, student, message). QUESTION: model the dedication in `gift`, or add a field to donation items | DONE |
+| 10 | `[lang]/volunteer/page.tsx` | `/volunteer` | `/volunteer` | Messages API (`POST /api/messages`, subject `VOLUNTEERING`) → dashboard inbox. Design form (`VolunteerForm`, 258 lines, multi-step) replaces the Minber form; check its fields fit the message payload | DONE |
 | 11 | `[lang]/news/page.tsx` | `/news` | `/news` (+ `/blog`) | Posts/blog CMS (`lib/minbar/posts.ts`, category `news`) | TODO-PORT |
 | 12 | `[lang]/news/[slug]/page.tsx` | `/news/[slug]` | `/blog/[postId]` | Post detail + related projects. QUESTION: one `/news/[slug]` for all posts, or keep `/blog` for articles (see unmapped table) | TODO-PORT |
 | 13 | `[lang]/media/page.tsx` | `/media` | `/video-programmes` (partial) | Videos (dashboard `videos`, YouTube) + photo slider (site gallery, dashboard `gallery`) + YouTube channel link | TODO-PORT |
-| 14 | `[lang]/reports/page.tsx` | `/reports` | — (Minber `achievements-and-reports` was deleted) | Reports CMS (`app/api/reports`, dashboard `reports`) + impact figures by region/kind. QUESTION: figures from donations data or entered in the dashboard | TODO-PORT |
-| 15 | `[lang]/documents/page.tsx` | `/documents` (`?donation=…&t=…`, noindex) | `/receipt/[donationId]`, `/certificates/thanks/[donationId]`, `/certificates/waqf/[certificateId]` | Receipts + certificates (thanks, gift, lamp, teacher) rendered from a real donation with its access token instead of the design's `localStorage` order. Tabs: receipt / certificate | TODO-PORT |
-| 16 | `[lang]/about/page.tsx` | `/about` | `/about-us` was deleted | **NEW** brand page from the design (story, vision, goals, intro video). Org text from `SITE_CONFIG` + messages | TODO-NEW |
+| 14 | `[lang]/reports/page.tsx` | `/reports` | — (Minber `achievements-and-reports` was deleted) | Reports CMS (`app/api/reports`, dashboard `reports`) + impact figures by region/kind. QUESTION: figures from donations data or entered in the dashboard | DONE |
+| 15 | `[lang]/documents/page.tsx` | `/documents` (`?donation=…&t=…`, noindex) | `/receipt/[donationId]`, `/certificates/thanks/[donationId]`, `/certificates/waqf/[certificateId]` | Receipts + certificates (thanks, gift, lamp, teacher) rendered from a real donation with its access token instead of the design's `localStorage` order. Tabs: receipt / certificate | DONE |
+| 16 | `[lang]/about/page.tsx` | `/about` | `/about-us` was deleted | **NEW** brand page from the design (story, vision, goals, intro video). Org text from `SITE_CONFIG` + messages | DONE |
 | 17 | `[lang]/contact/page.tsx` | `/contact` | `/contact-us` | Contact form → `POST /api/messages` → dashboard inbox; bank accounts (`BankAccounts` ← dashboard `bank-accounts`); phones/WhatsApp/email from `SITE_CONFIG.contact` | TODO-PORT |
 | 18 | `[lang]/cart/page.tsx` | `/cart` | `/cart` | Cart (`lib/minbar/cart.ts`), team support, upsells (cart settings), "repeat last donation" (from the donor's last real donation, not `localStorage`) | TODO-PORT |
 | 19 | `[lang]/checkout/page.tsx` | `/checkout` | `/checkout` | Checkout + payments (Albaraka, PayFor, Stripe; bank transfer), monthly, gift option, donor details, sign-in | TODO-PORT |
@@ -156,3 +156,32 @@ The owner asked to apply the recommended option for every QUESTION. These answer
 - **Follow-ups:**
   - The dashboard's public-page preview (`PublicPagePreview.tsx`) still renders the old Minber components for these pages.
   - The project page no longer shows donor comments or the photo gallery, which the design does not have.
+
+### 2026-12-03: lamps, quds, quds/[id], teachers-day, about, volunteer, reports, documents (rows 6–10, 14–16)
+- **Routes:** route keys `about`, `quds`, `qudsLandmark` (`/quds/<id>`), `lamps`, `teachersDay`, `reports`, `documents` (noindex). The header, footer and top strip now link to them; only `/media` stays hidden. The new pages are in the dashboard SEO registry.
+- **Lamps:**
+  - Runs on the campaign `qanadeel-al-aqsa` (`lib/minbar/brand-campaigns.ts`), configured as a shares campaign: share price = price of one lamp, shares sold = lamps lit. A plain amount campaign also works.
+  - A dedication name makes the basket row a gift with no delivery, so the certificate is issued in that name. The chosen dedication type is stored as the gift message.
+- **Teachers' Day:**
+  - The education campaigns (cause `education`/`quran`), on the gift system with no schema change. The teacher is the recipient; the card has occasion `teacher` (new in `GIFT_OCCASIONS`, labelled in dashboard gift settings), the student as signature and the subject as headline.
+  - Both pages show the design's live certificate preview (`components/brand/CertificatePreview.tsx`). There is no QR code: the `qrcode` package is not installed.
+- **Quds:**
+  - Landmarks are posts in the post category `quds-landmarks` (slug = landmark id), edited in the dashboard posts editor (`lib/minbar/quds-landmarks.ts`).
+  - Map hotspot positions are code; landmarks without a post show a label only, and `/quds/<id>` 404s without a post.
+  - The library uses booklets and videos (videos matched by region tag). Projects are live Al-Quds campaigns.
+- **About:**
+  - Brand copy comes from messages, with `{year}` from `SITE_CONFIG.foundedYear`. The intro video is `SITE_CONFIG.introVideo` (photo fallback).
+  - The stats grid is left out: there is no editable source for projects or beneficiaries counts.
+- **Volunteer:** the design's 4-step form posts to `POST /api/messages` (subject `VOLUNTEERING`). The extra answers go into the message body; sign-in is still required by the API.
+- **Reports:**
+  - Money totals by cause and region and the year's figures are computed from paid donation items (`lib/minbar/impact.ts`).
+  - Annual reports come from the dashboard reports CMS.
+- **Documents:** `/documents?donation=<id>&t=<token>` (or `<id>-<token>`). It uses the same access check as the receipt and certificate pages (checked before issuing documents), with tabs for the receipt, the thank-you certificate and each waqf certificate. Gift certificates are PDF buttons.
+- **FAQs:** the lamps FAQ is dashboard FAQs with page `lamps`.
+- **Follow-ups:**
+  - Beneficiaries and items-delivered figures need a field in the reports CMS (e.g. `Report.figures`) plus a dashboard input. Until then those tiles and the about stats are hidden.
+  - The about hero sentence still quotes the design's "600+ projects / over one million beneficiaries". Confirm these figures.
+  - Point emails, WhatsApp document buttons, the success page and the account page at `/documents`, and redirect `/receipt/*` and `/certificates/*` to it (decision 6). The old routes still work.
+  - `/quds/<id>` pages are not in the sitemap yet.
+  - Seed or create the `quds-landmarks` posts, the lamps campaign, and the `education`/`quran` cause categories.
+  - Unused: the old `volunteer` namespace keys (only its metadata title remains) and the `.vl-*` CSS.

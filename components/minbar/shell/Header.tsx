@@ -29,9 +29,8 @@ import { IconBag, IconClose, IconGlobe, IconHeart, IconMail, IconMenu, IconPhone
  * the same page, the account door (sign-in when signed out), the admin door, and
  * closing every panel on navigation and on Escape.
  *
- * The design links to pages that are not built yet (about, quds, lamps,
- * teachers-day, media, reports; see docs/PORT_PLAN.md). Those items carry
- * `route: null` and are left out until the page exists.
+ * The design links to one page that is not built yet (media; see
+ * docs/PORT_PLAN.md). It carries `route: null` and is left out until it exists.
  */
 
 type NavItem = { key: string; route: MinbarRoute | null; hash?: string; special?: boolean };
@@ -39,10 +38,10 @@ type NavItem = { key: string; route: MinbarRoute | null; hash?: string; special?
 /** Design order. `key` is the `Shell.nav.*` label. */
 const NAV: readonly NavItem[] = [
   { key: "home", route: "home" },
-  { key: "about", route: null },
+  { key: "about", route: "about" },
   { key: "projects", route: "projects" },
-  { key: "quds", route: null },
-  { key: "lamps", route: null, special: true },
+  { key: "quds", route: "quds" },
+  { key: "lamps", route: "lamps", special: true },
   { key: "news", route: "news" },
   { key: "media", route: null },
   { key: "contact", route: "contact" },
@@ -50,8 +49,8 @@ const NAV: readonly NavItem[] = [
 
 /** Extra links in the phone menu, after the main navigation (design order). */
 const MENU_EXTRA: readonly { label: string; route: MinbarRoute | null }[] = [
-  { label: "nav.teachersDay", route: null },
-  { label: "nav.reports", route: null },
+  { label: "nav.teachersDay", route: "teachersDay" },
+  { label: "nav.reports", route: "reports" },
   { label: "volunteerBtn", route: "volunteer" },
   { label: "footer.monthly", route: "recurring" },
   { label: "zakatCalc", route: "zakatCalculator" },
@@ -271,6 +270,10 @@ export default function Header({ signedIn = false, isAdmin = false }: HeaderProp
             </a>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-4">
+            <Link href={miaPath("teachersDay", locale)} className="hidden items-center font-semibold text-teal-300 hover:text-teal-400 lg:inline-flex">
+              ✦ {t("nav.teachersDay")}
+            </Link>
+            <span className="hidden h-3 w-px bg-teal-700 lg:inline" />
             <Link href={miaPath("zakatCalculator", locale)} className="hidden items-center hover:text-teal-300 md:inline-flex">
               {t("zakatCalc")}
             </Link>

@@ -3617,5 +3617,464 @@
       "oneOf40A": "stay with you, blessed",
       "oneOf40B": "belongs to others · 2.5%"
     }
+  },
+  "BrandAbout": {
+    "title": "Corporate",
+    "lead": "A Turkish humanitarian organisation founded in {year}, with more than 600 projects and over one million beneficiaries.",
+    "tabs": {
+      "about": "About us",
+      "vision": "Vision & Mission",
+      "goals": "Our goals",
+      "president": "President's Message",
+      "board": "Board of Directors",
+      "reports": "Reports & Achievements"
+    },
+    "p1": "We aim to introduce Islam's holy places — especially Al-Aqsa Mosque and the Old City of Jerusalem — to instil love for them in Muslim hearts, to help preserve, revive and serve them, and to support the steadfastness of Jerusalemites through a range of programmes and projects.",
+    "startTitle": "Our beginning",
+    "start": "Inspired by the Isra and Mi'raj, which carries great meaning in binding Islam's holy places together — and by Al-Buraq, which carried the Prophet ﷺ from the Sacred Mosque to Al-Aqsa — we took the name «Burak»: to be a Burak carrying the Muslim Ummah and its aid from all over the world to Al-Aqsa and Al-Quds.",
+    "film": "Watch our introduction film",
+    "play": "Play video",
+    "vision": "Our vision",
+    "visionText": "To be the leading organisation that unites the efforts of the Ummah in all its diversity in support of Al-Aqsa and Al-Quds — preserving its Islamic identity and heritage, caring for Jerusalemites and strengthening their steadfastness.",
+    "mission": "Our mission",
+    "missionText": "To encourage visits to the holy places, above all to bring people to Al-Aqsa; to keep Muslims' bond with these places alive; and to win new hearts for the blessed journey we began in {year}.",
+    "goalsT": "Our goals and mission",
+    "goals": [
+      "Reviving Al-Aqsa by encouraging the daily presence of Jerusalemites and supporting the daily activities of students of knowledge and Quran memorisers in its courtyards.",
+      "Protecting Al-Aqsa and connecting the Ummah to it intellectually and physically, encouraging greater presence there.",
+      "Serving Al-Aqsa and meeting its needs so it can welcome worshippers in the best way, as the Two Holy Mosques do.",
+      "Keeping Jerusalemites in the Old City in the face of ongoing attempts to displace them.",
+      "Caring for Jerusalemites of the Old City of every background and meeting their urgent, basic daily needs."
+    ],
+    "contribute": "Support our projects",
+    "presName": "Adem Hoca",
+    "presRole": "Chairman of the Board",
+    "presText": "Since {year} we have been on the road to Al-Quds, telling the story of Al-Aqsa and standing with its people so they can remain in their city. We know Al-Aqsa's captivity is a responsibility we all share, and much work remains. We are on the road, and we need companions and provision for the journey. Your place among us is ready.",
+    "boardNote": "Under Turkish associations law, our governing bodies are the General Assembly, the Board of Directors and the Audit Board. Member names will be added soon.",
+    "bodies": {
+      "assembly": "General Assembly",
+      "board": "Board of Directors",
+      "audit": "Audit Board"
+    }
+  },
+  "BrandDocs": {
+    "title": "Your Donation Documents",
+    "kicker": "Receipt & certificates",
+    "receipt": "Donation Receipt",
+    "certificate": "Donation Certificate",
+    "gift": "Gift Certificate",
+    "print": "Print / Save as PDF",
+    "ref": "Receipt no.",
+    "total": "Total",
+    "download": "Download PDF",
+    "share": "Share",
+    "copied": "Link copied",
+    "pending": "Your payment isn't confirmed yet. Your receipt and certificates will appear here as soon as it is.",
+    "missing": "Open this page from the link in your donation email, or from your account."
+  },
+  "BrandLamps": {
+    "navLabel": "Aqsa Lamps",
+    "kicker": "Burak's project serving Al-Aqsa Mosque",
+    "title": "The Lamps of Al-Aqsa",
+    "hadith": "“Then send oil to light its lamps; whoever does so is as if he had gone there.”",
+    "text": "Can't travel to Al-Aqsa? Light a lamp there. Your gift supports the service of Al-Aqsa Mosque and its worshippers: lighting, care for its prayer halls, and hospitality for those who pray.",
+    "cta": "Light your lamp now",
+    "pkgT": "Choose your lamps",
+    "pkgs": [
+      {
+        "n": 1,
+        "t": "Lamp",
+        "d": "One lamp lit in your name"
+      },
+      {
+        "n": 5,
+        "t": "Chandelier",
+        "d": "Five lamps lighting a corner"
+      },
+      {
+        "n": 20,
+        "t": "Arcade",
+        "d": "Twenty lamps lighting an arcade"
+      },
+      {
+        "n": 50,
+        "t": "A lit prayer hall",
+        "d": "Fifty lamps for a whole hall"
+      }
+    ],
+    "count": "Number of lamps",
+    "priceNote": "Price per lamp {p}",
+    "forT": "In whose name are the lamps lit?",
+    "forOpts": [
+      "For myself",
+      "As a gift to a loved one",
+      "Ongoing charity for someone who passed away"
+    ],
+    "name": "Name shown on the certificate",
+    "monthly": "Light my lamps every month",
+    "btn": "Light {n} lamps for {x}",
+    "lit": "lamps lit",
+    "scale": "Each lit lantern = {u} lamps",
+    "goalT": "Our goal: one million lamps in Al-Aqsa",
+    "milestones": [
+      "100K",
+      "250K",
+      "500K",
+      "1M"
+    ],
+    "litSoFar": "{n} lamps lit so far",
+    "yourShare": "Your {n} lamps are {p}% of the goal",
+    "btnOne": "Light 1 lamp for {x}",
+    "whereT": "Where does your lamp go?",
+    "where": [
+      {
+        "t": "Lighting halls and courtyards",
+        "d": "Supporting the lighting and service needs of Al-Aqsa Mosque."
+      },
+      {
+        "t": "Caring for the mosque",
+        "d": "Helping keep the prayer halls clean and ready to welcome worshippers."
+      },
+      {
+        "t": "Honouring visitors",
+        "d": "Water, iftar and service for worshippers in the seasons of goodness."
+      }
+    ],
+    "detailNote": "[Spending details to be approved and updated by the foundation]",
+    "certT": "Lamp Lighting Certificate",
+    "certLine": "{n} lamps have been lit in the Blessed Al-Aqsa Mosque",
+    "certFor": [
+      "in the name of",
+      "as a gift to",
+      "as ongoing charity for the soul of"
+    ],
+    "certNote": "Right after donating you receive a lamp certificate in the name you choose — ready to print and share.",
+    "faqT": "Questions",
+    "docs": {
+      "dua": "May Allah accept it and place it on your scale of good deeds.",
+      "ref": "Receipt no.",
+      "date": "Date",
+      "sign": "Burak Foundation Management",
+      "verify": "Scan to verify"
+    },
+    "qudsProjects": "Al-Quds Projects"
+  },
+  "BrandQuds": {
+    "title": "Al-Quds",
+    "kicker": "The Jerusalem knowledge gate",
+    "text": "We introduce Al-Aqsa Mosque and the Old City, and plant love for them in Muslim hearts.",
+    "history": "About & History",
+    "landmarks": "Landmarks of Al-Aqsa",
+    "library": "Jerusalem library",
+    "related": "Projects serving this landmark",
+    "others": "Other landmarks",
+    "verse": "﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ﴾",
+    "verseTr": "Glory be to Him who took His servant by night from the Sacred Mosque to the Farthest Mosque, whose surroundings We have blessed.",
+    "photo": "Al-Aqsa Mosque and the Old City",
+    "factsT": "Al-Quds and Al-Aqsa at a glance",
+    "facts": [
+      {
+        "v": "144",
+        "u": "dunams",
+        "d": "The area of Al-Aqsa Mosque, including all prayer halls and courtyards within its walls."
+      },
+      {
+        "v": "First",
+        "u": "qibla",
+        "d": "Muslims prayed towards it before the qibla was turned to the Kaaba."
+      },
+      {
+        "v": "Third",
+        "u": "mosque",
+        "d": "To which journeys are made, after Al-Masjid Al-Haram and the Prophet's Mosque."
+      },
+      {
+        "v": "1541",
+        "u": "",
+        "d": "The Old City walls standing today (1537–1541) were completed under Ottoman Sultan Suleiman the Magnificent."
+      }
+    ],
+    "timeT": "Milestones in the history of Al-Quds",
+    "time": [
+      {
+        "y": "Isra & Mi'raj",
+        "t": "The Prophet ﷺ was taken by night from Al-Masjid Al-Haram to Al-Aqsa, led the prophets in prayer, and ascended from there."
+      },
+      {
+        "y": "15 AH / 637",
+        "t": "Caliph Umar ibn Al-Khattab received the keys of Al-Quds and granted its people the Umari Covenant."
+      },
+      {
+        "y": "72 AH / 691",
+        "t": "The Dome of the Rock was built under the Umayyad caliph Abd Al-Malik ibn Marwan."
+      },
+      {
+        "y": "583 AH / 1187",
+        "t": "Salah Al-Din Al-Ayyubi liberated Al-Quds after the Battle of Hattin."
+      },
+      {
+        "y": "922 AH / 1516",
+        "t": "Al-Quds entered the Ottoman era; the sultans cared for its walls and mosques."
+      },
+      {
+        "y": "1967",
+        "t": "East Jerusalem and Al-Aqsa Mosque were occupied; Jerusalemites remain steadfast in their homes and land."
+      }
+    ],
+    "projT": "Our projects in Al-Quds",
+    "projD": "Projects that support Jerusalemites' steadfastness and serve Al-Aqsa Mosque and its worshippers.",
+    "all": "All Al-Quds projects",
+    "ctaT": "Stand with Al-Quds and its people",
+    "ctaD": "Whoever cannot travel to Al-Aqsa, let them have a share of giving in it.",
+    "cta1": "Light a lamp in Al-Aqsa",
+    "cta2": "Support Jerusalemites",
+    "map": {
+      "label": "Plan of Al-Aqsa Mosque",
+      "note": "Approximate plan for illustration, not to scale",
+      "kicker": "Discover Al-Aqsa",
+      "north": "N",
+      "page": "Landmark page"
+    },
+    "lm": {
+      "dome-of-the-rock": "The Dome of the Rock",
+      "dome-of-the-chain": "The Dome of the Chain",
+      "qibli-mosque": "Al-Qibli Mosque",
+      "marwani": "Al-Marwani Prayer Hall",
+      "bab-al-rahma": "Bab Al-Rahma",
+      "buraq-wall": "Al-Buraq Wall",
+      "bab-al-asbat": "Bab Al-Asbat",
+      "learning-benches": "Benches of Learning"
+    },
+    "lib": {
+      "historyD": "From the Night Journey to today",
+      "landmarksD": "Domes, prayer halls and gates",
+      "articles": "Articles",
+      "articlesD": "Readings on the Al-Quds cause",
+      "book": "Booklet to read and download",
+      "video": "Watch the video"
+    }
+  },
+  "BrandReports": {
+    "title": "Our Impact & Reports",
+    "kicker": "Transparency and impact",
+    "text": "Numbers made by your giving, our projects by cause, and annual reports.",
+    "annual": "Annual reports",
+    "download": "Download report (PDF)",
+    "contribute": "Support our projects",
+    "howTitle": "How does your gift reach Al-Quds?",
+    "steps": [
+      {
+        "t": "Choose your cause",
+        "d": "A specific project in Al-Quds or Gaza, or your Zakat or Sadaqah."
+      },
+      {
+        "t": "Set the amount",
+        "d": "One-off or monthly — and you can give it as a gift."
+      },
+      {
+        "t": "Secure payment",
+        "d": "Through certified payment gateways or direct bank transfer."
+      },
+      {
+        "t": "Delivery on the ground",
+        "d": "Our teams and partners in Al-Quds and Gaza deliver aid to those in need."
+      },
+      {
+        "t": "Reporting",
+        "d": "We share photos, videos and the impact of each project."
+      }
+    ],
+    "byKind": "Confirmed donations by cause",
+    "byRegion": "Confirmed donations by region",
+    "raisedAll": "Total confirmed donations",
+    "donationsAll": "Donations made",
+    "projectsAll": "Projects supported by donors",
+    "raisedYear": "Donations this year",
+    "donationsYear": "Donations made this year",
+    "projectsYear": "Projects supported this year",
+    "usdNote": "Amounts in US dollars, from confirmed donations only."
+  },
+  "BrandTeach": {
+    "navLabel": "Teachers' Day",
+    "badge": "24 November · Teachers' Day in Türkiye",
+    "title": "To the one who taught me a letter",
+    "sub": "Gift your teacher a lasting mark in Al-Quds",
+    "text": "This Teachers' Day, turn your gift into ongoing charity in your teacher's name — supporting education for the children of Al-Quds and Quran circles in Al-Aqsa — and instantly receive an elegant gift certificate to present to them.",
+    "hadith": "“Allah, His angels and the inhabitants of the heavens and earth — even the ant in its hole and the fish — send blessings upon the one who teaches people good.”",
+    "hadithSrc": "Narrated by al-Tirmidhi",
+    "steps": [
+      {
+        "t": "Choose an education project",
+        "d": "Suns of Tomorrow, Quran Generation, Quran Circles…"
+      },
+      {
+        "t": "Write your teacher's name and message",
+        "d": "Shown on the certificate exactly as you write it"
+      },
+      {
+        "t": "Donate and get the certificate",
+        "d": "Ready to print and send"
+      }
+    ],
+    "formT": "Prepare your gift",
+    "tTitle": "Title",
+    "tTitles": [
+      "Teacher",
+      "Mr.",
+      "Ms.",
+      "Sheikh",
+      "Dr.",
+      "Dear"
+    ],
+    "tName": "Teacher's name",
+    "tSubject": "Subject or school (optional)",
+    "student": "Your name (from)",
+    "msg": "A short thank-you message",
+    "msgPh": "Thank you for lighting my way with knowledge…",
+    "project": "Education project",
+    "amount": "Gift amount",
+    "preview": "Certificate preview",
+    "cta": "Gift & issue certificate",
+    "cert": "Certificate of Gratitude",
+    "occasion": "On the occasion of Teachers' Day",
+    "certTo": "Presented to",
+    "certLine": "In gratitude for your gift of knowledge, «{s}» has donated in your name to the «{p}» project in Al-Quds — so that your mark remains as ongoing charity in Bayt al-Maqdis.",
+    "others": "To send certificates to several teachers, add each gift to the basket, then complete your donation.",
+    "docs": {
+      "dua": "May Allah accept it and place it on your scale of good deeds.",
+      "ref": "Receipt no.",
+      "date": "Date",
+      "sign": "Burak Foundation Management",
+      "verify": "Scan to verify"
+    }
+  },
+  "BrandVolunteer": {
+    "heroT": "Join the Burak team",
+    "heroD": "One hour of your time can bring good to a home in Al-Quds. Join our volunteers in Istanbul or remotely from anywhere.",
+    "perks": [
+      "Volunteer certificate from the foundation",
+      "Training and workshops on the Al-Quds cause",
+      "A young team and tasks that fit your time"
+    ],
+    "steps": [
+      "About you",
+      "Areas",
+      "Time & experience",
+      "Review"
+    ],
+    "stepOf": "Step {n} of {t}",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "phone": "Mobile (WhatsApp)",
+    "country": "Country",
+    "city": "City",
+    "birthYear": "Year of birth",
+    "langs": "Languages you speak",
+    "langsOpts": [
+      "Arabic",
+      "Turkish",
+      "English",
+      "Other"
+    ],
+    "areasT": "How would you like to serve Al-Quds?",
+    "areasD": "Choose one or more areas.",
+    "areas": [
+      {
+        "k": "events",
+        "t": "Events & campaigns",
+        "d": "Events, exhibitions, Ramadan and winter campaigns"
+      },
+      {
+        "k": "schools",
+        "t": "Teaching about Al-Quds",
+        "d": "Workshops and talks in schools, universities and mosques"
+      },
+      {
+        "k": "media",
+        "t": "Media & design",
+        "d": "Photography, editing, design, content writing"
+      },
+      {
+        "k": "translation",
+        "t": "Translation",
+        "d": "Arabic · Turkish · English and more"
+      },
+      {
+        "k": "tech",
+        "t": "Technology",
+        "d": "Development, websites, systems, IT support"
+      },
+      {
+        "k": "fundraising",
+        "t": "Fundraising",
+        "d": "Digital campaigns and supporter outreach"
+      },
+      {
+        "k": "admin",
+        "t": "Admin support",
+        "d": "Organising, archiving, follow-up, donor care"
+      },
+      {
+        "k": "ambassador",
+        "t": "Al-Quds Ambassador",
+        "d": "Represent Burak and share the cause in your city"
+      }
+    ],
+    "skills": "Additional skills",
+    "skillsPh": "e.g. photography, Canva, Quran teaching…",
+    "days": "Preferred days",
+    "daysOpts": [
+      "Weekdays",
+      "Weekends",
+      "Flexible"
+    ],
+    "hours": "Time available per week",
+    "hoursOpts": [
+      "1–3 hours",
+      "4–8 hours",
+      "More than 8 hours"
+    ],
+    "mode": "How you'd volunteer",
+    "modeOpts": [
+      "In person in Istanbul",
+      "Remotely",
+      "Both"
+    ],
+    "start": "When can you start?",
+    "exp": "Previous volunteering experience",
+    "expPh": "Tell us briefly about your experience or what you'd like to offer…",
+    "heard": "How did you hear about Burak?",
+    "heardOpts": [
+      "Social media",
+      "Friend or family",
+      "Event or talk",
+      "Mosque or school",
+      "Other"
+    ],
+    "review": "Review your details before sending",
+    "edit": "Edit",
+    "consentPrivacy": "I consent to the processing of my personal data under KVKK (Turkish data protection law) and the Privacy Policy.",
+    "consentContact": "I agree that the Burak team may contact me via WhatsApp and email.",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Send application",
+    "required": "This field is required",
+    "invalidEmail": "Invalid email address",
+    "chooseOne": "Choose at least one area",
+    "mustConsent": "Data processing consent is required",
+    "draft": "Your details are saved automatically on this device",
+    "doneT": "Welcome to the Burak family!",
+    "doneD": "We've received your application. Our volunteer team will be in touch soon to match you with your first task.",
+    "doneRef": "Application number",
+    "doneNext": [
+      "Follow our accounts for upcoming events",
+      "Share the volunteer link with friends",
+      "Explore our Al-Quds projects"
+    ],
+    "newForm": "New application",
+    "cta": "Al-Quds Projects",
+    "sending": "Sending…",
+    "sendFailed": "We couldn't send your application. Please try again."
   }
 }
