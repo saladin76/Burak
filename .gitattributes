@@ -1,0 +1,29 @@
+# Text files use LF everywhere, including Windows checkouts. Several tests read
+# source files with \n-based patterns, and the deploy scripts run under bash,
+# so CRLF working copies (core.autocrlf=true) made them fail locally.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets: never touch line endings or diff them as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.webm binary
+*.mp3 binary
+*.docx binary
+*.xlsx binary
+*.zip binary
