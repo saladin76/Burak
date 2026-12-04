@@ -1,0 +1,221 @@
+{
+ "note": "FAQs from the approved design (features dict), frozen for the seed.",
+ "faqs": [
+  {
+   "page": "zakat",
+   "order": 0,
+   "q": {
+    "ar": "متى تجب الزكاة؟",
+    "en": "When is Zakat due?",
+    "fr": "Quand la Zakat est-elle due ?",
+    "tr": "Zekât ne zaman farz olur?",
+    "id": "Kapan zakat wajib?",
+    "de": "Wann ist Zakat fällig?",
+    "pt": "Quando é devido o Zakat?",
+    "es": "¿Cuándo es obligatorio el Zakat?"
+   },
+   "a": {
+    "ar": "إذا بلغ المال النصاب (ما يعادل 85 غراماً من الذهب) وحال عليه الحول الهجري.",
+    "en": "When wealth reaches the nisab (the value of 85g of gold) and a lunar year has passed over it.",
+    "fr": "Quand les biens atteignent le nisab (valeur de 85 g d'or) et qu'une année lunaire s'est écoulée.",
+    "tr": "Mal nisaba (85 gram altın değerine) ulaşır ve üzerinden bir hicri yıl geçerse.",
+    "id": "Saat harta mencapai nisab (senilai 85 g emas) dan telah berlalu satu tahun hijriah.",
+    "de": "Wenn das Vermögen den Nisab (Wert von 85 g Gold) erreicht und ein Mondjahr vergangen ist.",
+    "pt": "Quando a riqueza atinge o nisab (o valor de 85 g de ouro) e sobre ela passa um ano lunar.",
+    "es": "Cuando la riqueza alcanza el nisab (el valor de 85 g de oro) y ha pasado sobre ella un año lunar."
+   }
+  },
+  {
+   "page": "zakat",
+   "order": 1,
+   "q": {
+    "ar": "كم مقدار زكاة المال؟",
+    "en": "How much is Zakat on wealth?",
+    "fr": "Quel est son montant ?",
+    "tr": "Mal zekâtı ne kadardır?",
+    "id": "Berapa besar zakat mal?",
+    "de": "Wie hoch ist sie?",
+    "pt": "Qual é o valor do Zakat sobre a riqueza?",
+    "es": "¿Cuánto es el Zakat sobre la riqueza?"
+   },
+   "a": {
+    "ar": "ربع العشر، أي 2.5% من صافي المال الذي بلغ النصاب.",
+    "en": "One fortieth, i.e. 2.5% of net wealth that reached the nisab.",
+    "fr": "Un quarantième, soit 2,5 % des biens nets ayant atteint le nisab.",
+    "tr": "Kırkta bir, yani nisaba ulaşan net malın %2,5'i.",
+    "id": "2,5% dari harta bersih yang mencapai nisab.",
+    "de": "Ein Vierzigstel, also 2,5 % des Nettovermögens.",
+    "pt": "Uma quadragésima parte, ou seja, 2,5% da riqueza líquida que atingiu o nisab.",
+    "es": "Una cuadragésima parte, es decir, el 2,5 % de la riqueza neta que alcanzó el nisab."
+   }
+  },
+  {
+   "page": "zakat",
+   "order": 2,
+   "q": {
+    "ar": "إلى من تصل زكاتي؟",
+    "en": "Who receives my Zakat?",
+    "fr": "Qui reçoit ma Zakat ?",
+    "tr": "Zekâtım kime ulaşır?",
+    "id": "Kepada siapa zakat saya disalurkan?",
+    "de": "Wer erhält meine Zakat?",
+    "pt": "Quem recebe o meu Zakat?",
+    "es": "¿Quién recibe mi Zakat?"
+   },
+   "a": {
+    "ar": "إلى الأسر المستحقة في الوجهة التي تختارها (القدس أو غزة) وفق الضوابط الشرعية.",
+    "en": "Eligible families in the destination you choose (Al-Quds or Gaza), in accordance with Islamic rulings.",
+    "fr": "Les familles éligibles de la destination choisie (Al-Qods ou Gaza), selon les règles islamiques.",
+    "tr": "Seçtiğiniz yöndeki (Kudüs veya Gazze) hak sahibi ailelere, şer'i ölçülere uygun olarak.",
+    "id": "Keluarga yang berhak di tujuan pilihan Anda (Al-Quds atau Gaza).",
+    "de": "Berechtigte Familien am gewählten Ort (Al-Quds oder Gaza).",
+    "pt": "Famílias elegíveis no destino que escolher (Al-Quds ou Gaza), de acordo com as normas islâmicas.",
+    "es": "Familias que cumplen los requisitos en el destino que elijas (Al-Quds o Gaza), conforme a las normas islámicas."
+   }
+  },
+  {
+   "page": "monthly",
+   "order": 0,
+   "q": {
+    "ar": "متى يُخصم المبلغ؟",
+    "en": "When is the amount charged?",
+    "fr": "Quand le montant est-il prélevé ?",
+    "tr": "Tutar ne zaman çekilir?",
+    "id": "Kapan dana ditarik?",
+    "de": "Wann wird abgebucht?",
+    "pt": "Quando é cobrado o valor?",
+    "es": "¿Cuándo se cobra el importe?"
+   },
+   "a": {
+    "ar": "يُخصم أول مرة عند الاشتراك، ثم في اليوم الذي تختاره من كل شهر طوال المدة المحددة.",
+    "en": "First when you subscribe, then on the day you choose each month for the selected period.",
+    "fr": "À l'inscription, puis le jour choisi chaque mois pendant la période.",
+    "tr": "İlk olarak abonelikte, ardından seçtiğiniz süre boyunca her ay seçtiğiniz günde çekilir.",
+    "id": "Saat berlangganan, lalu setiap bulan pada tanggal pilihan Anda selama periode.",
+    "de": "Bei Abschluss, dann jeden Monat am gewählten Tag während der Laufzeit.",
+    "pt": "Primeiro no momento da subscrição e depois, todos os meses, no dia que escolher durante o período selecionado.",
+    "es": "Primero al suscribirte y luego cada mes, el día que elijas, durante el periodo seleccionado."
+   }
+  },
+  {
+   "page": "monthly",
+   "order": 1,
+   "q": {
+    "ar": "هل يمكنني إيقاف التبرع الشهري؟",
+    "en": "Can I stop my monthly gift?",
+    "fr": "Puis-je arrêter mon don mensuel ?",
+    "tr": "Aylık bağışı durdurabilir miyim?",
+    "id": "Bisakah saya menghentikan donasi bulanan?",
+    "de": "Kann ich die Monatsspende beenden?",
+    "pt": "Posso cancelar o meu donativo mensal?",
+    "es": "¿Puedo cancelar mi donativo mensual?"
+   },
+   "a": {
+    "ar": "نعم، يمكنك تعديله أو إيقافه في أي وقت بالتواصل معنا عبر الهاتف أو واتساب أو البريد.",
+    "en": "Yes, you can change or stop it anytime by contacting us by phone, WhatsApp or email.",
+    "fr": "Oui, à tout moment en nous contactant par téléphone, WhatsApp ou e-mail.",
+    "tr": "Evet, telefon, WhatsApp veya e-posta ile bize ulaşarak istediğiniz zaman değiştirebilir veya durdurabilirsiniz.",
+    "id": "Bisa, kapan saja dengan menghubungi kami via telepon, WhatsApp, atau email.",
+    "de": "Ja, jederzeit per Telefon, WhatsApp oder E-Mail.",
+    "pt": "Sim, pode alterá-lo ou cancelá-lo a qualquer momento, contactando-nos por telefone, WhatsApp ou e-mail.",
+    "es": "Sí, puedes modificarlo o cancelarlo en cualquier momento contactándonos por teléfono, WhatsApp o correo electrónico."
+   }
+  },
+  {
+   "page": "monthly",
+   "order": 2,
+   "q": {
+    "ar": "هل أحصل على وصل؟",
+    "en": "Will I get a receipt?",
+    "fr": "Vais-je recevoir un reçu ?",
+    "tr": "Makbuz alacak mıyım?",
+    "id": "Apakah saya mendapat kuitansi?",
+    "de": "Erhalte ich eine Quittung?",
+    "pt": "Vou receber um recibo?",
+    "es": "¿Recibiré un recibo?"
+   },
+   "a": {
+    "ar": "نعم، يصلك وصل استلام لكل عملية تبرع.",
+    "en": "Yes, you receive a receipt for every donation.",
+    "fr": "Oui, un reçu pour chaque don.",
+    "tr": "Evet, her bağış işlemi için bir makbuz alırsınız.",
+    "id": "Ya, untuk setiap donasi.",
+    "de": "Ja, für jede Spende.",
+    "pt": "Sim, recebe um recibo por cada donativo.",
+    "es": "Sí, recibes un recibo por cada donativo."
+   }
+  },
+  {
+   "page": "lamps",
+   "order": 0,
+   "q": {
+    "ar": "هل يُسرَج قنديل حقيقي باسمي؟",
+    "en": "Is a real lamp lit in my name?",
+    "fr": "Is a real lamp lit in my name?",
+    "tr": "Adıma gerçek bir kandil mi yakılıyor?",
+    "id": "Is a real lamp lit in my name?",
+    "de": "Is a real lamp lit in my name?",
+    "pt": "É acesa uma lâmpada real em meu nome?",
+    "es": "¿Se enciende una lámpara real en mi nombre?"
+   },
+   "a": {
+    "ar": "القنديل هنا رمزٌ مستلهم من الحديث الشريف؛ يُخصَّص تبرعك لخدمة المسجد الأقصى وروّاده، وتحصل على شهادة رمزية باسم من اخترت.",
+    "en": "The lamp is a symbol inspired by the hadith; your gift supports the service of Al-Aqsa and its worshippers, and you receive a symbolic certificate in the name you choose.",
+    "fr": "The lamp is a symbol inspired by the hadith; your gift supports the service of Al-Aqsa and its worshippers, and you receive a symbolic certificate in the name you choose.",
+    "tr": "Kandil, hadis-i şeriften ilham alan bir semboldür; bağışınız Mescid-i Aksa'ya ve ziyaretçilerine hizmete ayrılır, seçtiğiniz kişi adına sembolik bir belge alırsınız.",
+    "id": "The lamp is a symbol inspired by the hadith; your gift supports the service of Al-Aqsa and its worshippers, and you receive a symbolic certificate in the name you choose.",
+    "de": "The lamp is a symbol inspired by the hadith; your gift supports the service of Al-Aqsa and its worshippers, and you receive a symbolic certificate in the name you choose.",
+    "pt": "A lâmpada é um símbolo inspirado no hadith; o seu donativo apoia o serviço da Mesquita de Al-Aqsa e dos seus fiéis, e recebe um certificado simbólico com o nome que escolher.",
+    "es": "La lámpara es un símbolo inspirado en el hadiz; tu donativo apoya el servicio de la mezquita de Al-Aqsa y de sus fieles, y recibes un certificado simbólico con el nombre que elijas."
+   }
+  },
+  {
+   "page": "lamps",
+   "order": 1,
+   "q": {
+    "ar": "هل يمكنني الإهداء أو التبرع عن متوفى؟",
+    "en": "Can I gift it or give on behalf of someone who passed away?",
+    "fr": "Can I gift it or give on behalf of someone who passed away?",
+    "tr": "Hediye edebilir veya vefat eden biri adına bağış yapabilir miyim?",
+    "id": "Can I gift it or give on behalf of someone who passed away?",
+    "de": "Can I gift it or give on behalf of someone who passed away?",
+    "pt": "Posso oferecê-lo ou doar em nome de alguém que faleceu?",
+    "es": "¿Puedo regalarlo o donar en nombre de alguien que ha fallecido?"
+   },
+   "a": {
+    "ar": "نعم، اختر «إهداءً لعزيز» أو «صدقة جارية عن روح فقيد» واكتب الاسم ليظهر في الشهادة.",
+    "en": "Yes — choose «As a gift» or «Ongoing charity for someone who passed away» and write the name to show on the certificate.",
+    "fr": "Yes — choose «As a gift» or «Ongoing charity for someone who passed away» and write the name to show on the certificate.",
+    "tr": "Evet, «Bir yakınıma hediye» veya «Vefat eden biri adına» seçeneğini seçip ismi yazın; belgede görünür.",
+    "id": "Yes — choose «As a gift» or «Ongoing charity for someone who passed away» and write the name to show on the certificate.",
+    "de": "Yes — choose «As a gift» or «Ongoing charity for someone who passed away» and write the name to show on the certificate.",
+    "pt": "Sim: escolha «Como oferta» ou «Caridade contínua por alguém que faleceu» e escreva o nome que deve constar no certificado.",
+    "es": "Sí: elige «Como regalo» o «Caridad continua por alguien que ha fallecido» y escribe el nombre que aparecerá en el certificado."
+   }
+  },
+  {
+   "page": "lamps",
+   "order": 2,
+   "q": {
+    "ar": "هل يمكن التبرع شهرياً؟",
+    "en": "Can I give monthly?",
+    "fr": "Can I give monthly?",
+    "tr": "Aylık bağış mümkün mü?",
+    "id": "Can I give monthly?",
+    "de": "Can I give monthly?",
+    "pt": "Posso doar mensalmente?",
+    "es": "¿Puedo donar cada mes?"
+   },
+   "a": {
+    "ar": "نعم، فعّل خيار «أسرج قناديلي كل شهر» ليبقى قنديلك مُسرَجاً طوال العام.",
+    "en": "Yes — turn on «Light my lamps every month» to keep your lamp lit all year.",
+    "fr": "Yes — turn on «Light my lamps every month» to keep your lamp lit all year.",
+    "tr": "Evet, «Kandillerimi her ay yak» seçeneğini açın; kandiliniz yıl boyu yansın.",
+    "id": "Yes — turn on «Light my lamps every month» to keep your lamp lit all year.",
+    "de": "Yes — turn on «Light my lamps every month» to keep your lamp lit all year.",
+    "pt": "Sim: ative «Acender as minhas lâmpadas todos os meses» para manter a sua lâmpada acesa durante todo o ano.",
+    "es": "Sí: activa «Enciende mis lámparas cada mes» para mantener tu lámpara encendida todo el año."
+   }
+  }
+ ]
+}

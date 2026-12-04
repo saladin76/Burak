@@ -99,8 +99,6 @@
     "lib/server/public-data.ts :: @typescript-eslint/no-explicit-any": 1,
     "lib/slug.ts :: @typescript-eslint/no-explicit-any": 3,
     "lib/utils.ts :: @typescript-eslint/no-explicit-any": 1,
-    "prisma/backfill-slugs.ts :: @typescript-eslint/no-explicit-any": 5,
-    "prisma/fix-campaign-ar-slugs-from-title.ts :: @typescript-eslint/no-explicit-any": 1,
     "scripts/backfill-campaign-categories.ts :: @typescript-eslint/no-explicit-any": 3,
     "scripts/backfill-stripe-renewal-donations.ts :: @typescript-eslint/no-explicit-any": 1,
     "scripts/backfill-subscription-donations-paidat.ts :: @typescript-eslint/no-explicit-any": 1,

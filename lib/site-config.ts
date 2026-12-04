@@ -305,10 +305,11 @@ export const SITE_CONFIG = {
     heroSmall: "/brand/hero-aqsa-sm.jpg",
   },
   /**
-   * YouTube id of the homepage intro film per locale. QUESTION: not in the
-   * design; while empty the hero shows the Al-Aqsa photograph with no play button.
+   * YouTube id of the intro film per locale (design `lib/data.ts` → `introVideo`,
+   * the foundation's Turkish introduction). An empty value shows the Al-Aqsa
+   * photograph with no play button.
    */
-  introVideo: { ar: "", en: "", tr: "", fr: "", de: "", id: "", es: "", pt: "" } as Localized,
+  introVideo: { ar: "WlGnVeDyhig", en: "WlGnVeDyhig", tr: "WlGnVeDyhig", fr: "WlGnVeDyhig", de: "WlGnVeDyhig", id: "WlGnVeDyhig", es: "WlGnVeDyhig", pt: "WlGnVeDyhig" } as Localized,
   colors: SITE_COLORS,
   fonts: SITE_FONTS,
   contact: SITE_CONTACT,

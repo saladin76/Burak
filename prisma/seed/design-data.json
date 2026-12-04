@@ -1,0 +1,1569 @@
+{
+ "note": "Sample content from the approved design (../Burak-design/lib/data.ts), frozen for the seed. Edit in the dashboard after seeding.",
+ "regions": {
+  "quds": {
+   "ar": "القدس",
+   "en": "Al-Quds",
+   "fr": "Al-Qods",
+   "tr": "Kudüs",
+   "id": "Al-Quds",
+   "pt": "Al-Quds",
+   "es": "Al-Quds",
+   "de": "Al-Quds"
+  },
+  "gaza": {
+   "ar": "غزة",
+   "en": "Gaza",
+   "fr": "Gaza",
+   "tr": "Gazze",
+   "id": "Gaza",
+   "pt": "Gaza",
+   "es": "Gaza",
+   "de": "Gaza"
+  },
+  "palestine": {
+   "ar": "فلسطين",
+   "en": "Palestine",
+   "fr": "Palestine",
+   "tr": "Filistin",
+   "id": "Palestina",
+   "pt": "Palestina",
+   "es": "Palestina",
+   "de": "Palästina"
+  }
+ },
+ "kinds": {
+  "aqsa": {
+   "ar": "خدمة الأقصى",
+   "en": "Serving Al-Aqsa",
+   "fr": "Service d'Al-Aqsa",
+   "tr": "Aksa'ya hizmet",
+   "id": "Melayani Al-Aqsa",
+   "pt": "Ao serviço de Al-Aqsa",
+   "es": "Al servicio de Al-Aqsa",
+   "de": "Dienst an Al-Aqsa"
+  },
+  "winter": {
+   "ar": "حملات الشتاء",
+   "en": "Winter appeals",
+   "fr": "Campagnes d'hiver",
+   "tr": "Kış kampanyaları",
+   "id": "Musim dingin",
+   "pt": "Campanhas de inverno",
+   "es": "Campañas de invierno",
+   "de": "Winterhilfe"
+  },
+  "food": {
+   "ar": "إطعام",
+   "en": "Food",
+   "fr": "Alimentation",
+   "tr": "Gıda",
+   "id": "Pangan",
+   "pt": "Alimentação",
+   "es": "Alimentación",
+   "de": "Lebensmittel"
+  },
+  "water": {
+   "ar": "سقيا الماء",
+   "en": "Water",
+   "fr": "Eau",
+   "tr": "Su",
+   "id": "Air",
+   "pt": "Água",
+   "es": "Agua",
+   "de": "Wasser"
+  },
+  "quran": {
+   "ar": "القرآن الكريم",
+   "en": "Holy Quran",
+   "fr": "Saint Coran",
+   "tr": "Kur'an-ı Kerim",
+   "id": "Al-Qur'an",
+   "pt": "Alcorão Sagrado",
+   "es": "Sagrado Corán",
+   "de": "Heiliger Koran"
+  },
+  "education": {
+   "ar": "التعليم",
+   "en": "Education",
+   "fr": "Éducation",
+   "tr": "Eğitim",
+   "id": "Pendidikan",
+   "pt": "Educação",
+   "es": "Educación",
+   "de": "Bildung"
+  },
+  "zakat": {
+   "ar": "الزكاة",
+   "en": "Zakat",
+   "fr": "Zakat",
+   "tr": "Zekât",
+   "id": "Zakat",
+   "pt": "Zakat",
+   "es": "Zakat",
+   "de": "Zakat"
+  },
+  "medical": {
+   "ar": "الرعاية الطبية",
+   "en": "Medical care",
+   "fr": "Soins médicaux",
+   "tr": "Sağlık",
+   "id": "Kesehatan",
+   "pt": "Cuidados médicos",
+   "es": "Atención médica",
+   "de": "Medizinische Hilfe"
+  },
+  "rebuild": {
+   "ar": "الترميم والإعمار",
+   "en": "Restoration",
+   "fr": "Restauration",
+   "tr": "Onarım ve imar",
+   "id": "Renovasi",
+   "pt": "Restauração",
+   "es": "Restauración",
+   "de": "Instandsetzung"
+  },
+  "support": {
+   "ar": "تثبيت المقدسيين",
+   "en": "Supporting Jerusalemites",
+   "fr": "Soutien aux Jérusalémites",
+   "tr": "Kudüslülere destek",
+   "id": "Dukungan warga Al-Quds",
+   "pt": "Apoio aos habitantes de Jerusalém",
+   "es": "Apoyo a los habitantes de Jerusalén",
+   "de": "Hilfe für Jerusalemer"
+  }
+ },
+ "projects": [
+  {
+   "slug": "qanadeel-al-aqsa",
+   "title": {
+    "ar": "قناديل الأقصى",
+    "en": "The Lamps of Al-Aqsa",
+    "fr": "Les lampes d'Al-Aqsa",
+    "tr": "Aksa Kandilleri",
+    "id": "Lentera Al-Aqsa",
+    "pt": "As lâmpadas de Al-Aqsa",
+    "es": "Las lámparas de Al-Aqsa",
+    "de": "Die Lampen von Al-Aqsa"
+   },
+   "summary": {
+    "ar": "«فتُهدي له زيتاً يُسرج فيه» — أسرج قنديلاً في الأقصى باسمك أو باسم من تحب، دعماً لخدمة المسجد وروّاده.",
+    "en": "“Send oil to light its lamps” — light a lamp in Al-Aqsa in your name or a loved one's, supporting the mosque and its worshippers.",
+    "fr": "« Envoie de l'huile pour en allumer les lampes » — allumez une lampe à Al-Aqsa en votre nom ou celui d'un proche.",
+    "tr": "«Kandillerinde yakılmak üzere zeytinyağı hediye et» — Aksa'da kendi adınıza veya sevdiğiniz biri adına bir kandil yakın.",
+    "id": "“Kirimkan minyak untuk menyalakan lenteranya” — nyalakan lentera di Al-Aqsa atas nama Anda atau orang tercinta.",
+    "pt": "«Envia azeite para acender as suas lâmpadas» — acende uma lâmpada na Mesquita de Al-Aqsa em teu nome ou de alguém querido, apoiando a mesquita e os seus fiéis.",
+    "es": "«Envía aceite para encender sus lámparas» — enciende una lámpara en la mezquita de Al-Aqsa en tu nombre o en el de un ser querido, apoyando la mezquita y a sus fieles.",
+    "de": "„Schicke Öl, um seine Lampen zu entzünden“ — entzünden Sie eine Lampe in Al-Aqsa in Ihrem Namen oder dem eines lieben Menschen."
+   },
+   "region": "quds",
+   "kind": "aqsa",
+   "amounts": [
+    10,
+    50,
+    200,
+    500
+   ],
+   "image": null,
+   "monthly": true,
+   "goal": null,
+   "featured": true,
+   "urgent": false
+  },
+  {
+   "slug": "qudus-winter",
+   "title": {
+    "ar": "حملة شتاء القدس",
+    "en": "Al-Quds Winter Appeal",
+    "fr": "Campagne d'hiver — Al-Qods",
+    "tr": "Kudüs Kış Kampanyası",
+    "id": "Program Musim Dingin Al-Quds",
+    "pt": "Campanha de inverno — Al-Quds",
+    "es": "Campaña de invierno — Al-Quds",
+    "de": "Winterhilfe Al-Quds"
+   },
+   "summary": {
+    "ar": "دفء البيوت المقدسية في البلدة القديمة: مدافئ وأغطية وكسوة شتوية للأسر الأكثر حاجة.",
+    "en": "Warmth for Jerusalemite homes in the Old City: heaters, blankets and winter clothing for families most in need.",
+    "fr": "De la chaleur pour les foyers de la vieille ville : chauffages, couvertures et vêtements d'hiver.",
+    "tr": "Eski Şehir'deki Kudüslü evlere sıcaklık: en muhtaç ailelere ısıtıcı, battaniye ve kışlık giysi.",
+    "id": "Kehangatan untuk rumah-rumah di Kota Tua: pemanas, selimut, dan pakaian musim dingin.",
+    "pt": "Calor para os lares de Jerusalém na Cidade Velha: aquecedores, cobertores e roupa de inverno para as famílias mais necessitadas.",
+    "es": "Calor para los hogares de Jerusalén en la Ciudad Vieja: estufas, mantas y ropa de invierno para las familias más necesitadas.",
+    "de": "Wärme für Jerusalemer Häuser in der Altstadt: Heizgeräte, Decken und Winterkleidung."
+   },
+   "region": "quds",
+   "kind": "winter",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/u3LvBYO580sEj4YBtNsw_1762342538887.png",
+   "monthly": false,
+   "goal": null,
+   "featured": true,
+   "urgent": true
+  },
+  {
+   "slug": "gaza-winter",
+   "title": {
+    "ar": "حملة شتاء غزة",
+    "en": "Gaza Winter Appeal",
+    "fr": "Campagne d'hiver — Gaza",
+    "tr": "Gazze Kış Kampanyası",
+    "id": "Program Musim Dingin Gaza",
+    "pt": "Campanha de inverno — Gaza",
+    "es": "Campaña de invierno — Gaza",
+    "de": "Winterhilfe Gaza"
+   },
+   "summary": {
+    "ar": "خيام معزولة وأغطية وملابس شتوية للعائلات النازحة في مواجهة البرد والأمطار.",
+    "en": "Insulated tents, blankets and winter clothing for displaced families facing the cold and rain.",
+    "fr": "Tentes isolées, couvertures et vêtements d'hiver pour les familles déplacées.",
+    "tr": "Soğuk ve yağmura karşı yerinden edilmiş ailelere yalıtımlı çadır, battaniye ve kışlık giysi.",
+    "id": "Tenda berinsulasi, selimut, dan pakaian musim dingin bagi keluarga pengungsi.",
+    "pt": "Tendas isoladas, cobertores e roupa de inverno para famílias deslocadas que enfrentam o frio e a chuva.",
+    "es": "Tiendas aisladas, mantas y ropa de invierno para familias desplazadas que afrontan el frío y la lluvia.",
+    "de": "Isolierte Zelte, Decken und Winterkleidung für vertriebene Familien."
+   },
+   "region": "gaza",
+   "kind": "winter",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/YX1kWe2CEEKDjTnMvmDP_1762343661189.png",
+   "monthly": false,
+   "goal": null,
+   "featured": true,
+   "urgent": true
+  },
+  {
+   "slug": "hot-meals-in-gaza",
+   "title": {
+    "ar": "الوجبات الساخنة في غزة",
+    "en": "Hot Meals in Gaza",
+    "fr": "Repas chauds à Gaza",
+    "tr": "Gazze'de Sıcak Yemek",
+    "id": "Makanan Hangat di Gaza",
+    "pt": "Refeições quentes em Gaza",
+    "es": "Comidas calientes en Gaza",
+    "de": "Warme Mahlzeiten in Gaza"
+   },
+   "summary": {
+    "ar": "وجبة ساخنة تُحيي الأمل؛ يُشبع بها طفلٌ جائع ويطمئن قلبُ أم وتجد عائلة قوة الصمود ليوم آخر.",
+    "en": "A hot meal that revives hope: a hungry child is fed, a mother's heart is eased, and a family finds strength for another day.",
+    "fr": "Un repas chaud qui ranime l'espoir : un enfant nourri, une mère apaisée, une famille qui tient un jour de plus.",
+    "tr": "Umudu yeşerten sıcak bir yemek: aç bir çocuk doyar, bir annenin kalbi huzur bulur, bir aile bir gün daha direnir.",
+    "id": "Makanan hangat yang menghidupkan harapan: anak kenyang, ibu tenang, keluarga kuat sehari lagi.",
+    "pt": "Uma refeição quente que devolve a esperança: uma criança com fome é alimentada, o coração de uma mãe sossega e uma família ganha forças para mais um dia.",
+    "es": "Una comida caliente que devuelve la esperanza: un niño hambriento come, el corazón de una madre se alivia y una familia recupera fuerzas para un día más.",
+    "de": "Eine warme Mahlzeit, die Hoffnung gibt: ein Kind wird satt, eine Familie hält einen weiteren Tag durch."
+   },
+   "region": "gaza",
+   "kind": "food",
+   "amounts": [
+    300,
+    500,
+    700
+   ],
+   "image": "https://burakdernegi.org/uploads/UKWn6JFNW9PLW8MDh92Q_1750769530404.jpg",
+   "monthly": true,
+   "goal": null,
+   "featured": true,
+   "urgent": false
+  },
+  {
+   "slug": "reconstruction-of-palestine",
+   "title": {
+    "ar": "إحياء فلسطين",
+    "en": "Reviving Palestine",
+    "fr": "Faire revivre la Palestine",
+    "tr": "Filistin'i İhya",
+    "id": "Menghidupkan Palestina",
+    "pt": "Reviver a Palestina",
+    "es": "Revivir Palestina",
+    "de": "Palästina wiederbeleben"
+   },
+   "summary": {
+    "ar": "مساهمة في إعادة الحياة إلى ما دمّرته الحرب: بيوت ومرافق تعود لأهلها.",
+    "en": "Helping bring life back to what war destroyed: homes and facilities returned to their people.",
+    "fr": "Redonner vie à ce que la guerre a détruit : maisons et installations rendues à leurs habitants.",
+    "tr": "Savaşın yıktığına yeniden hayat vermek: evler ve tesisler sahiplerine dönsün.",
+    "id": "Menghidupkan kembali yang dihancurkan perang: rumah dan fasilitas kembali ke pemiliknya.",
+    "pt": "Ajudar a devolver a vida ao que a guerra destruiu: casas e instalações devolvidas ao seu povo.",
+    "es": "Ayuda a devolver la vida a lo que la guerra destruyó: hogares e instalaciones devueltos a su gente.",
+    "de": "Wieder Leben bringen, wo der Krieg zerstört hat: Häuser und Einrichtungen für ihre Bewohner."
+   },
+   "region": "palestine",
+   "kind": "rebuild",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/474591074_122198386340131088_4545272656604960008_n.jpg",
+   "monthly": false,
+   "goal": 30000,
+   "featured": true,
+   "urgent": false
+  },
+  {
+   "slug": "alquds-supporting-education",
+   "title": {
+    "ar": "«شموس الغد» لدعم التعليم في القدس",
+    "en": "«Suns of Tomorrow» — Education in Al-Quds",
+    "fr": "« Soleils de demain » — Éducation à Al-Qods",
+    "tr": "«Yarının Güneşleri» Kudüs Eğitim Desteği",
+    "id": "«Mentari Esok» — Pendidikan di Al-Quds",
+    "pt": "«Sóis de Amanhã» — Educação em Al-Quds",
+    "es": "«Soles del Mañana» — Educación en Al-Quds",
+    "de": "„Sonnen von morgen“ — Bildung in Al-Quds"
+   },
+   "summary": {
+    "ar": "رسوم دراسية وحقائب ومستلزمات لطلبة القدس، ليبقى العلم سلاح المقدسيين في وجه التهجير.",
+    "en": "Tuition, school bags and supplies for Jerusalem's students — keeping knowledge their tool against displacement.",
+    "fr": "Frais de scolarité, cartables et fournitures pour les élèves de Jérusalem.",
+    "tr": "Kudüslü öğrencilere okul ücreti, çanta ve kırtasiye; ilim, sürgüne karşı Kudüslülerin silahı olsun.",
+    "id": "Biaya sekolah, tas, dan perlengkapan untuk pelajar Al-Quds.",
+    "pt": "Propinas, mochilas e material escolar para os estudantes de Jerusalém — para que o saber continue a ser a sua arma contra a deslocação.",
+    "es": "Matrículas, mochilas y material escolar para los estudiantes de Jerusalén — para que el saber siga siendo su herramienta contra el desplazamiento.",
+    "de": "Schulgeld, Schultaschen und Material für Jerusalemer Schüler."
+   },
+   "region": "quds",
+   "kind": "education",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/npuqaXxfG09x9QZ61UKK_1751026555644.jpg",
+   "monthly": true,
+   "goal": null,
+   "featured": true,
+   "urgent": false
+  },
+  {
+   "slug": "jyl-alqran-5",
+   "title": {
+    "ar": "جيل القرآن",
+    "en": "Quran Generation",
+    "fr": "Génération Coran",
+    "tr": "Kur'an Nesli",
+    "id": "Generasi Qur'an",
+    "pt": "Geração do Alcorão",
+    "es": "Generación del Corán",
+    "de": "Koran-Generation"
+   },
+   "summary": {
+    "ar": "رعاية حفظة كتاب الله في باحات المسجد الأقصى المبارك وإعمار المسجد بحلقات العلم.",
+    "en": "Supporting Quran memorisers in the courtyards of Al-Aqsa and filling the mosque with circles of learning.",
+    "fr": "Soutenir les mémorisateurs du Coran dans les esplanades d'Al-Aqsa.",
+    "tr": "Mescid-i Aksa avlularındaki hafızları desteklemek ve Aksa'yı ilim halkalarıyla imar etmek.",
+    "id": "Mendukung para penghafal Qur'an di pelataran Al-Aqsa.",
+    "pt": "Apoio aos memorizadores do Alcorão nos pátios de Al-Aqsa, enchendo a mesquita de círculos de estudo.",
+    "es": "Apoyo a quienes memorizan el Corán en los patios de Al-Aqsa, llenando la mezquita de círculos de estudio.",
+    "de": "Unterstützung von Koranschülern in den Höfen von Al-Aqsa."
+   },
+   "region": "quds",
+   "kind": "quran",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/4RB4RefbQ4M3ISO8LJkn_1751026297780.jpg",
+   "monthly": true,
+   "goal": null,
+   "featured": true,
+   "urgent": false
+  },
+  {
+   "slug": "hlqat-alqran-alqds",
+   "title": {
+    "ar": "حلقات القرآن — القدس",
+    "en": "Quran Circles — Al-Quds",
+    "fr": "Cercles de Coran — Al-Qods",
+    "tr": "Kur'an Halkaları — Kudüs",
+    "id": "Halaqah Qur'an — Al-Quds",
+    "pt": "Círculos do Alcorão — Al-Quds",
+    "es": "Círculos del Corán — Al-Quds",
+    "de": "Koranzirkel — Al-Quds"
+   },
+   "summary": {
+    "ar": "دعم معلمي وطلاب حلقات التحفيظ في المسجد الأقصى والبلدة القديمة.",
+    "en": "Supporting teachers and students of Quran circles in Al-Aqsa and the Old City.",
+    "fr": "Soutenir enseignants et élèves des cercles de Coran à Al-Aqsa et dans la vieille ville.",
+    "tr": "Aksa'da ve Eski Şehir'de hafızlık halkalarının hoca ve öğrencilerine destek.",
+    "id": "Mendukung guru dan santri halaqah Qur'an di Al-Aqsa dan Kota Tua.",
+    "pt": "Apoio a professores e alunos dos círculos do Alcorão em Al-Aqsa e na Cidade Velha.",
+    "es": "Apoyo a maestros y alumnos de los círculos del Corán en Al-Aqsa y la Ciudad Vieja.",
+    "de": "Lehrer und Schüler der Koranzirkel in Al-Aqsa und der Altstadt unterstützen."
+   },
+   "region": "quds",
+   "kind": "quran",
+   "amounts": [
+    5,
+    20,
+    50,
+    100
+   ],
+   "image": "https://burakdernegi.org/uploads/JWaCyRlwJgqaskB6Zlvh_1771494661308.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "altrwd-alghdayy-alqds",
+   "title": {
+    "ar": "الطرود الغذائية — القدس",
+    "en": "Food Parcels — Al-Quds",
+    "fr": "Colis alimentaires — Al-Qods",
+    "tr": "Gıda Kolisi — Kudüs",
+    "id": "Paket Pangan — Al-Quds",
+    "pt": "Cabazes alimentares — Al-Quds",
+    "es": "Lotes de alimentos — Al-Quds",
+    "de": "Lebensmittelpakete — Al-Quds"
+   },
+   "summary": {
+    "ar": "سلة غذائية شهرية تسند الأسر المقدسية المرابطة في البلدة القديمة.",
+    "en": "A monthly food basket supporting steadfast Jerusalemite families in the Old City.",
+    "fr": "Un colis alimentaire mensuel pour les familles de la vieille ville.",
+    "tr": "Eski Şehir'de direnen Kudüslü ailelere aylık gıda kolisi.",
+    "id": "Paket pangan bulanan untuk keluarga di Kota Tua.",
+    "pt": "Um cabaz alimentar mensal de apoio às famílias de Jerusalém que resistem na Cidade Velha.",
+    "es": "Una cesta de alimentos mensual para apoyar a las familias de Jerusalén que resisten en la Ciudad Vieja.",
+    "de": "Ein monatlicher Lebensmittelkorb für Familien in der Altstadt."
+   },
+   "region": "quds",
+   "kind": "food",
+   "amounts": [
+    80,
+    160,
+    320
+   ],
+   "image": "https://burakdernegi.org/uploads/J4aNrqssOtxVlcxX8pHL_1751026461749.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "sqya-alma-alqds",
+   "title": {
+    "ar": "سقيا الماء — القدس",
+    "en": "Water Relief — Al-Quds",
+    "fr": "Eau potable — Al-Qods",
+    "tr": "Su Yardımı — Kudüs",
+    "id": "Air Bersih — Al-Quds",
+    "pt": "Água solidária — Al-Quds",
+    "es": "Agua solidaria — Al-Quds",
+    "de": "Trinkwasser — Al-Quds"
+   },
+   "summary": {
+    "ar": "سقيا الماء لروّاد المسجد الأقصى وعُمّاره؛ إكرام للمصلين وصدقة جارية.",
+    "en": "Water for the visitors and worshippers of Al-Aqsa — honouring its guests as ongoing charity.",
+    "fr": "De l'eau pour les visiteurs et les fidèles d'Al-Aqsa — une aumône continue.",
+    "tr": "Aksa'yı ziyaret edenlere ve imar edenlere su ikramı; sadaka-i câriye.",
+    "id": "Air minum bagi pengunjung dan jamaah Al-Aqsa — sedekah jariyah.",
+    "pt": "Água para os visitantes e fiéis de Al-Aqsa — honrando os seus hóspedes como caridade contínua.",
+    "es": "Agua para los visitantes y fieles de Al-Aqsa — honrando a sus huéspedes como caridad continua.",
+    "de": "Wasser für die Besucher und Betenden in Al-Aqsa — fortlaufende Spende."
+   },
+   "region": "quds",
+   "kind": "water",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/QjFvzgrxsEvbqLSeLuXs_1771495221952.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "mshrwa-dam-algharmyn-fy-alqds",
+   "title": {
+    "ar": "دعم الغارمين في القدس",
+    "en": "Supporting Debtors in Al-Quds",
+    "fr": "Soutien aux endettés d'Al-Qods",
+    "tr": "Kudüs'te Borçlulara Destek",
+    "id": "Bantuan Orang Berutang di Al-Quds",
+    "pt": "Apoio aos endividados em Al-Quds",
+    "es": "Apoyo a los endeudados en Al-Quds",
+    "de": "Hilfe für Verschuldete in Al-Quds"
+   },
+   "summary": {
+    "ar": "فكّ كرب المدينين من أهل القدس ممن أثقلتهم الغرامات والديون.",
+    "en": "Relieving Jerusalemites weighed down by fines and debts.",
+    "fr": "Soulager les Jérusalémites accablés par les amendes et les dettes.",
+    "tr": "Ceza ve borç yükü altındaki Kudüslülerin sıkıntısını gidermek.",
+    "id": "Meringankan warga Al-Quds yang terbebani denda dan utang.",
+    "pt": "Aliviar os habitantes de Jerusalém sobrecarregados por multas e dívidas.",
+    "es": "Alivia a los habitantes de Jerusalén agobiados por multas y deudas.",
+    "de": "Entlastung für Jerusalemer, die unter Strafen und Schulden leiden."
+   },
+   "region": "quds",
+   "kind": "support",
+   "amounts": [
+    5,
+    20,
+    50,
+    100
+   ],
+   "image": "https://burakdernegi.org/uploads/Mx3UoJMQX52fbPrnX0ub_1782332719542.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "mdrs-dar-alaytam-alslamy-2",
+   "title": {
+    "ar": "مدرسة دار الأيتام الإسلامية",
+    "en": "Dar Al-Aytam Islamic School",
+    "fr": "École islamique Dar Al-Aytam",
+    "tr": "Dâru'l-Eytâm İslam Okulu",
+    "id": "Sekolah Islam Dar Al-Aytam",
+    "pt": "Escola Islâmica Dar Al-Aytam",
+    "es": "Escuela Islámica Dar Al-Aytam",
+    "de": "Islamische Schule Dar Al-Aytam"
+   },
+   "summary": {
+    "ar": "دعم صرح تعليمي مقدسي عريق يحتضن الأيتام ويحفظ هوية المدينة.",
+    "en": "Supporting a historic Jerusalem school that embraces orphans and preserves the city's identity.",
+    "fr": "Soutenir une école historique de Jérusalem qui accueille des orphelins.",
+    "tr": "Yetimlere kucak açan ve şehrin kimliğini koruyan köklü bir Kudüs okuluna destek.",
+    "id": "Mendukung sekolah bersejarah di Al-Quds yang menampung anak yatim.",
+    "pt": "Apoio a uma escola histórica de Jerusalém que acolhe órfãos e preserva a identidade da cidade.",
+    "es": "Apoyo a una escuela histórica de Jerusalén que acoge a huérfanos y preserva la identidad de la ciudad.",
+    "de": "Eine historische Jerusalemer Schule unterstützen, die Waisen aufnimmt."
+   },
+   "region": "quds",
+   "kind": "education",
+   "amounts": [
+    5,
+    20,
+    50,
+    100
+   ],
+   "image": "https://burakdernegi.org/uploads/gOiBST8i09k4608xDbhG_1788166649868.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "alrka-alqds",
+   "title": {
+    "ar": "زكاة المال — القدس",
+    "en": "Zakat Al-Mal — Al-Quds",
+    "fr": "Zakat al-Mal — Al-Qods",
+    "tr": "Mal Zekâtı — Kudüs",
+    "id": "Zakat Mal — Al-Quds",
+    "pt": "Zakat Al-Mal — Al-Quds",
+    "es": "Zakat Al-Mal — Al-Quds",
+    "de": "Zakat al-Mal — Al-Quds"
+   },
+   "summary": {
+    "ar": "أوصل زكاتك إلى مستحقيها من الأسر المقدسية وفق الضوابط الشرعية.",
+    "en": "Deliver your Zakat to eligible Jerusalemite families in accordance with Islamic rulings.",
+    "fr": "Remettez votre Zakat aux familles éligibles de Jérusalem.",
+    "tr": "Zekâtınızı şer'i ölçülere göre hak sahibi Kudüslü ailelere ulaştırın.",
+    "id": "Salurkan zakat Anda kepada keluarga yang berhak di Al-Quds.",
+    "pt": "Entrega o teu Zakat a famílias elegíveis de Jerusalém, de acordo com as normas islâmicas.",
+    "es": "Entrega tu Zakat a familias de Jerusalén que cumplen los requisitos, conforme a las normas islámicas.",
+    "de": "Geben Sie Ihre Zakat an berechtigte Jerusalemer Familien."
+   },
+   "region": "quds",
+   "kind": "zakat",
+   "amounts": [
+    1000,
+    2000,
+    5000
+   ],
+   "image": "https://burakdernegi.org/uploads/poGigksLUYCWFXVynLAQ_1751026411191.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "zakat-gaza",
+   "title": {
+    "ar": "زكاة المال — غزة",
+    "en": "Zakat Al-Mal — Gaza",
+    "fr": "Zakat al-Mal — Gaza",
+    "tr": "Mal Zekâtı — Gazze",
+    "id": "Zakat Mal — Gaza",
+    "pt": "Zakat Al-Mal — Gaza",
+    "es": "Zakat Al-Mal — Gaza",
+    "de": "Zakat al-Mal — Gaza"
+   },
+   "summary": {
+    "ar": "زكاتك تصل إلى الأسر المتضررة والنازحة في قطاع غزة.",
+    "en": "Your Zakat reaches affected and displaced families in the Gaza Strip.",
+    "fr": "Votre Zakat parvient aux familles sinistrées et déplacées de Gaza.",
+    "tr": "Zekâtınız Gazze'deki mağdur ve yerinden edilmiş ailelere ulaşır.",
+    "id": "Zakat Anda sampai ke keluarga terdampak dan pengungsi di Gaza.",
+    "pt": "O teu Zakat chega às famílias afetadas e deslocadas da Faixa de Gaza.",
+    "es": "Tu Zakat llega a las familias afectadas y desplazadas de la Franja de Gaza.",
+    "de": "Ihre Zakat erreicht betroffene und vertriebene Familien in Gaza."
+   },
+   "region": "gaza",
+   "kind": "zakat",
+   "amounts": [
+    1000,
+    2000,
+    5000
+   ],
+   "image": "https://burakdernegi.org/uploads/ZdOHeuKdIXbfXNyfW8PL_1750769992836.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "rabt-alkhbr-ghr",
+   "title": {
+    "ar": "ربطة الخبز — غزة",
+    "en": "Bread Bundles — Gaza",
+    "fr": "Pain — Gaza",
+    "tr": "Ekmek Yardımı — Gazze",
+    "id": "Paket Roti — Gaza",
+    "pt": "Pão para Gaza",
+    "es": "Pan para Gaza",
+    "de": "Brotpakete — Gaza"
+   },
+   "summary": {
+    "ar": "تشغيل الأفران وتوزيع الخبز يومياً على العائلات في مراكز الإيواء.",
+    "en": "Running bakeries and distributing bread daily to families in shelters.",
+    "fr": "Faire tourner les boulangeries et distribuer du pain chaque jour dans les abris.",
+    "tr": "Fırınları çalıştırmak ve barınma merkezlerindeki ailelere her gün ekmek dağıtmak.",
+    "id": "Menjalankan toko roti dan membagikan roti setiap hari di pengungsian.",
+    "pt": "Manter padarias a funcionar e distribuir pão diariamente às famílias nos abrigos.",
+    "es": "Mantener panaderías en marcha y repartir pan a diario a las familias en los refugios.",
+    "de": "Bäckereien betreiben und täglich Brot in den Unterkünften verteilen."
+   },
+   "region": "gaza",
+   "kind": "food",
+   "amounts": [
+    5,
+    20,
+    50,
+    100
+   ],
+   "image": "https://burakdernegi.org/uploads/usMREf0B9uL1oU9RkPkw_1772443108955.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "nsha-khym-tby-ghr",
+   "title": {
+    "ar": "إنشاء خيمة طبية — غزة",
+    "en": "Medical Tent — Gaza",
+    "fr": "Tente médicale — Gaza",
+    "tr": "Sağlık Çadırı — Gazze",
+    "id": "Tenda Medis — Gaza",
+    "pt": "Tenda médica — Gaza",
+    "es": "Carpa médica — Gaza",
+    "de": "Medizinisches Zelt — Gaza"
+   },
+   "summary": {
+    "ar": "نقطة رعاية طبية ميدانية تقدّم الإسعافات والأدوية للنازحين.",
+    "en": "A field medical point providing first aid and medicine to displaced people.",
+    "fr": "Un poste médical de terrain : premiers secours et médicaments pour les déplacés.",
+    "tr": "Yerinden edilmişlere ilk yardım ve ilaç sunan saha sağlık noktası.",
+    "id": "Pos medis lapangan untuk pertolongan pertama dan obat bagi pengungsi.",
+    "pt": "Um posto médico de campanha que presta primeiros socorros e medicamentos aos deslocados.",
+    "es": "Un puesto médico de campaña que ofrece primeros auxilios y medicamentos a los desplazados.",
+    "de": "Eine medizinische Feldstation mit Erster Hilfe und Medikamenten."
+   },
+   "region": "gaza",
+   "kind": "medical",
+   "amounts": [
+    5,
+    20,
+    50,
+    100
+   ],
+   "image": "https://burakdernegi.org/uploads/53gayMENcT13S27ifJZs_1785860891046.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": true
+  },
+  {
+   "slug": "sqya-alma-ghr",
+   "title": {
+    "ar": "سقيا الماء — غزة",
+    "en": "Water Relief — Gaza",
+    "fr": "Eau potable — Gaza",
+    "tr": "Su Yardımı — Gazze",
+    "id": "Air Bersih — Gaza",
+    "pt": "Água solidária — Gaza",
+    "es": "Agua solidaria — Gaza",
+    "de": "Trinkwasser — Gaza"
+   },
+   "summary": {
+    "ar": "مياه شرب نظيفة للعائلات في المخيمات ومراكز الإيواء.",
+    "en": "Clean drinking water for families in camps and shelters.",
+    "fr": "De l'eau potable pour les familles des camps et des abris.",
+    "tr": "Kamplardaki ve barınma merkezlerindeki ailelere temiz içme suyu.",
+    "id": "Air minum bersih untuk keluarga di kamp dan pengungsian.",
+    "pt": "Água potável limpa para famílias em campos e abrigos.",
+    "es": "Agua potable limpia para familias en campamentos y refugios.",
+    "de": "Sauberes Trinkwasser für Familien in Lagern und Unterkünften."
+   },
+   "region": "gaza",
+   "kind": "water",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/rleR52wiacNQ3t1Gfab8_1772151888768.jpg",
+   "monthly": true,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "trmym-almsajd-ghr",
+   "title": {
+    "ar": "ترميم المساجد — غزة",
+    "en": "Mosque Restoration — Gaza",
+    "fr": "Restauration de mosquées — Gaza",
+    "tr": "Cami Onarımı — Gazze",
+    "id": "Renovasi Masjid — Gaza",
+    "pt": "Restauro de mesquitas — Gaza",
+    "es": "Restauración de mezquitas — Gaza",
+    "de": "Moscheen-Instandsetzung — Gaza"
+   },
+   "summary": {
+    "ar": "إعادة تأهيل بيوت الله المتضررة لتعود منارات للصلاة والعلم.",
+    "en": "Rehabilitating damaged mosques so they shine again as centres of prayer and learning.",
+    "fr": "Réhabiliter les mosquées endommagées.",
+    "tr": "Zarar gören camileri yeniden namaz ve ilim merkezi hâline getirmek.",
+    "id": "Merehabilitasi masjid yang rusak.",
+    "pt": "Reabilitar mesquitas danificadas para que voltem a brilhar como centros de oração e saber.",
+    "es": "Rehabilitar mezquitas dañadas para que vuelvan a brillar como centros de oración y saber.",
+    "de": "Beschädigte Moscheen instand setzen."
+   },
+   "region": "gaza",
+   "kind": "rebuild",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/kXG5YejPIdaSU0lA8bft_1772150003270.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "gaza-wells-project",
+   "title": {
+    "ar": "حفر الآبار",
+    "en": "Well Drilling",
+    "fr": "Forage de puits",
+    "tr": "Su Kuyusu Açma",
+    "id": "Pembuatan Sumur",
+    "pt": "Abertura de poços",
+    "es": "Perforación de pozos",
+    "de": "Brunnenbau"
+   },
+   "summary": {
+    "ar": "حفر آبار مياه توفّر مصدراً دائماً للماء للأسر المتضررة.",
+    "en": "Drilling wells that provide a lasting water source for affected families.",
+    "fr": "Des puits pour une source d'eau durable.",
+    "tr": "Mağdur ailelere kalıcı su kaynağı sağlayan kuyular açılması.",
+    "id": "Sumur sebagai sumber air yang berkelanjutan.",
+    "pt": "Abrir poços que garantem uma fonte de água duradoura às famílias afetadas.",
+    "es": "Perforar pozos que ofrecen una fuente de agua duradera a las familias afectadas.",
+    "de": "Brunnen als dauerhafte Wasserquelle."
+   },
+   "region": "gaza",
+   "kind": "water",
+   "amounts": [
+    50,
+    100,
+    200
+   ],
+   "image": "https://burakdernegi.org/uploads/7FYw2KnPAmNK8f29HGF8_1778937683106.jpg",
+   "monthly": true,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "altrwd-alghdayy-ghr-3",
+   "title": {
+    "ar": "الطرود الغذائية — غزة",
+    "en": "Food Parcels — Gaza",
+    "fr": "Colis alimentaires — Gaza",
+    "tr": "Gıda Kolisi — Gazze",
+    "id": "Paket Pangan — Gaza",
+    "pt": "Cabazes alimentares — Gaza",
+    "es": "Lotes de alimentos — Gaza",
+    "de": "Lebensmittelpakete — Gaza"
+   },
+   "summary": {
+    "ar": "طرود غذائية شهرية للعائلات المحتاجة في قطاع غزة.",
+    "en": "Monthly food parcels for families in need in the Gaza Strip.",
+    "fr": "Colis alimentaires mensuels pour les familles de Gaza.",
+    "tr": "Gazze'deki ihtiyaç sahibi ailelere aylık gıda kolileri.",
+    "id": "Paket pangan bulanan untuk keluarga di Gaza.",
+    "pt": "Cabazes alimentares mensais para famílias necessitadas na Faixa de Gaza.",
+    "es": "Lotes de alimentos mensuales para familias necesitadas en la Franja de Gaza.",
+    "de": "Monatliche Lebensmittelpakete für Familien in Gaza."
+   },
+   "region": "gaza",
+   "kind": "food",
+   "amounts": [
+    80,
+    160,
+    320
+   ],
+   "image": "https://burakdernegi.org/uploads/Mwq7PwPCkNkVaTgmQ5Xj_1771500103829.jpg",
+   "monthly": true,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "hlqat-alqran-ghr",
+   "title": {
+    "ar": "حلقات القرآن — غزة",
+    "en": "Quran Circles — Gaza",
+    "fr": "Cercles de Coran — Gaza",
+    "tr": "Kur'an Halkaları — Gazze",
+    "id": "Halaqah Qur'an — Gaza",
+    "pt": "Círculos do Alcorão — Gaza",
+    "es": "Círculos del Corán — Gaza",
+    "de": "Koranzirkel — Gaza"
+   },
+   "summary": {
+    "ar": "دعم حلقات تحفيظ القرآن الكريم للأطفال في قطاع غزة.",
+    "en": "Supporting Quran memorisation circles for children in Gaza.",
+    "fr": "Soutenir les cercles de mémorisation du Coran pour les enfants de Gaza.",
+    "tr": "Gazze'deki çocuklar için Kur'an hafızlık halkalarına destek.",
+    "id": "Mendukung halaqah tahfiz untuk anak-anak Gaza.",
+    "pt": "Apoio aos círculos de memorização do Alcorão para crianças em Gaza.",
+    "es": "Apoyo a los círculos de memorización del Corán para niños en Gaza.",
+    "de": "Koranzirkel für Kinder in Gaza unterstützen."
+   },
+   "region": "gaza",
+   "kind": "quran",
+   "amounts": [
+    5,
+    20,
+    50,
+    100
+   ],
+   "image": "https://burakdernegi.org/uploads/SrDEw31RjWbXDtaZ8rnn_1772443329923.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "gazze-cadir",
+   "title": {
+    "ar": "تعزيز الخيام وتركيب العوازل",
+    "en": "Tent Reinforcement & Insulation",
+    "fr": "Renfort et isolation des tentes",
+    "tr": "Çadır Güçlendirme ve Yalıtım",
+    "id": "Penguatan & Insulasi Tenda",
+    "pt": "Reforço e isolamento de tendas",
+    "es": "Refuerzo y aislamiento de tiendas",
+    "de": "Zeltverstärkung & Isolierung"
+   },
+   "summary": {
+    "ar": "تعزيز خيام النازحين وتركيب العوازل لحمايتهم من المطر والبرد.",
+    "en": "Reinforcing displaced families' tents and insulating them against rain and cold.",
+    "fr": "Renforcer et isoler les tentes contre la pluie et le froid.",
+    "tr": "Yerinden edilmişlerin çadırlarını güçlendirme ve yağmur ile soğuğa karşı yalıtım.",
+    "id": "Memperkuat dan menginsulasi tenda dari hujan dan dingin.",
+    "pt": "Reforçar as tendas das famílias deslocadas e isolá-las contra a chuva e o frio.",
+    "es": "Reforzar las tiendas de las familias desplazadas y aislarlas de la lluvia y el frío.",
+    "de": "Zelte gegen Regen und Kälte verstärken und isolieren."
+   },
+   "region": "gaza",
+   "kind": "winter",
+   "amounts": [
+    1000,
+    2000,
+    5000
+   ],
+   "image": "https://burakdernegi.org/uploads/68QLyifrJLARnsz3sWwt_1750925391074.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "tashgheel-afran-tawzee3-khobz",
+   "title": {
+    "ar": "تشغيل الأفران وتوزيع الخبز",
+    "en": "Running Bakeries & Bread Distribution",
+    "fr": "Boulangeries et distribution de pain",
+    "tr": "Fırın Çalıştırma ve Ekmek Dağıtımı",
+    "id": "Operasional Roti & Distribusi",
+    "pt": "Padarias e distribuição de pão",
+    "es": "Panaderías y reparto de pan",
+    "de": "Bäckereien & Brotverteilung"
+   },
+   "summary": {
+    "ar": "دعم تشغيل الأفران وتوزيع الخبز على الأسر في قطاع غزة.",
+    "en": "Keeping bakeries running and distributing bread to families in Gaza.",
+    "fr": "Faire fonctionner les boulangeries et distribuer du pain à Gaza.",
+    "tr": "Gazze'de fırınların çalıştırılması ve ailelere ekmek dağıtımı.",
+    "id": "Menjalankan toko roti dan membagikan roti di Gaza.",
+    "pt": "Manter as padarias a funcionar e distribuir pão às famílias em Gaza.",
+    "es": "Mantener las panaderías en marcha y repartir pan a las familias de Gaza.",
+    "de": "Bäckereien betreiben und Brot in Gaza verteilen."
+   },
+   "region": "gaza",
+   "kind": "food",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/wghXSvtE3KPRIaUpT1z8_1750771589496.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "elmosa3dat-eltebeya-gaza-2",
+   "title": {
+    "ar": "المساعدات الطبية",
+    "en": "Medical Aid",
+    "fr": "Aide médicale",
+    "tr": "Tıbbi Yardım",
+    "id": "Bantuan Medis",
+    "pt": "Ajuda médica",
+    "es": "Ayuda médica",
+    "de": "Medizinische Hilfe"
+   },
+   "summary": {
+    "ar": "توفير الأدوية والمستلزمات الطبية للمرضى والمصابين.",
+    "en": "Providing medicines and medical supplies to the sick and injured.",
+    "fr": "Médicaments et fournitures médicales pour les malades et les blessés.",
+    "tr": "Hasta ve yaralılara ilaç ve tıbbi malzeme temini.",
+    "id": "Obat dan perlengkapan medis bagi yang sakit dan terluka.",
+    "pt": "Fornecer medicamentos e material médico aos doentes e feridos.",
+    "es": "Proporcionar medicamentos y material médico a enfermos y heridos.",
+    "de": "Medikamente und medizinisches Material für Kranke und Verletzte."
+   },
+   "region": "gaza",
+   "kind": "medical",
+   "amounts": [
+    100,
+    200,
+    500
+   ],
+   "image": "https://burakdernegi.org/uploads/dXiW4xx7fdx34S4wqeIk_1750770707580.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "ev-onarim",
+   "title": {
+    "ar": "دعم المنازل المتضررة",
+    "en": "Supporting Damaged Homes",
+    "fr": "Soutien aux maisons endommagées",
+    "tr": "Hasarlı Evlere Destek",
+    "id": "Bantuan Rumah Rusak",
+    "pt": "Apoio a casas danificadas",
+    "es": "Apoyo a viviendas dañadas",
+    "de": "Hilfe für beschädigte Häuser"
+   },
+   "summary": {
+    "ar": "المساهمة في إصلاح المنازل المتضررة لتعود صالحة للسكن.",
+    "en": "Helping repair damaged homes so families can live in them again.",
+    "fr": "Réparer les maisons endommagées pour que les familles y revivent.",
+    "tr": "Hasar gören evlerin yeniden yaşanabilir hale getirilmesine katkı.",
+    "id": "Memperbaiki rumah rusak agar keluarga bisa kembali tinggal.",
+    "pt": "Ajudar a reparar casas danificadas para que as famílias possam voltar a viver nelas.",
+    "es": "Ayudar a reparar viviendas dañadas para que las familias puedan volver a vivir en ellas.",
+    "de": "Beschädigte Häuser reparieren, damit Familien zurückkehren können."
+   },
+   "region": "gaza",
+   "kind": "rebuild",
+   "amounts": [
+    1000,
+    2000,
+    5000
+   ],
+   "image": "https://burakdernegi.org/uploads/VUYnRGz0kxpKQaq0QOZ7_1750925875363.jpg",
+   "monthly": false,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "orphans-quds",
+   "title": {
+    "ar": "دعم ورعاية أيتام القدس",
+    "en": "Supporting Orphans in Al-Quds",
+    "fr": "Parrainage d'orphelins — Al-Qods",
+    "tr": "Kudüs Yetimlerine Destek",
+    "id": "Kafalah Yatim — Al-Quds",
+    "pt": "Apoio aos órfãos em Al-Quds",
+    "es": "Apoyo a los huérfanos en Al-Quds",
+    "de": "Waisenhilfe — Al-Quds"
+   },
+   "summary": {
+    "ar": "دعم شهري ورعاية للأيتام في القدس وتأمين احتياجاتهم المعيشية والتعليمية.",
+    "en": "Monthly care for orphans in Al-Quds, covering their living and education needs.",
+    "fr": "Prise en charge mensuelle des orphelins d'Al-Qods.",
+    "tr": "Kudüs'teki yetimlere aylık destek; geçim ve eğitim ihtiyaçlarının karşılanması.",
+    "id": "Kafalah bulanan untuk anak yatim di Al-Quds.",
+    "pt": "Apoio mensal aos órfãos de Al-Quds, cobrindo as suas necessidades de vida e educação.",
+    "es": "Atención mensual a los huérfanos de Al-Quds, que cubre sus necesidades de vida y educación.",
+    "de": "Monatliche Versorgung von Waisen in Al-Quds."
+   },
+   "region": "quds",
+   "kind": "support",
+   "amounts": [
+    20,
+    50,
+    100
+   ],
+   "image": null,
+   "monthly": true,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "orphans-gaza",
+   "title": {
+    "ar": "دعم ورعاية أيتام غزة",
+    "en": "Supporting Orphans in Gaza",
+    "fr": "Parrainage d'orphelins — Gaza",
+    "tr": "Gazze Yetimlerine Destek",
+    "id": "Kafalah Yatim — Gaza",
+    "pt": "Apoio aos órfãos em Gaza",
+    "es": "Apoyo a los huérfanos en Gaza",
+    "de": "Waisenhilfe — Gaza"
+   },
+   "summary": {
+    "ar": "دعم شهري ورعاية للأيتام في قطاع غزة وتأمين احتياجاتهم المعيشية والتعليمية.",
+    "en": "Monthly care for orphans in Gaza, covering their living and education needs.",
+    "fr": "Prise en charge mensuelle des orphelins de Gaza.",
+    "tr": "Gazze'deki yetimlere aylık destek; geçim ve eğitim ihtiyaçlarının karşılanması.",
+    "id": "Kafalah bulanan untuk anak yatim di Gaza.",
+    "pt": "Apoio mensal aos órfãos de Gaza, cobrindo as suas necessidades de vida e educação.",
+    "es": "Atención mensual a los huérfanos de Gaza, que cubre sus necesidades de vida y educación.",
+    "de": "Monatliche Versorgung von Waisen in Gaza."
+   },
+   "region": "gaza",
+   "kind": "support",
+   "amounts": [
+    20,
+    50,
+    100
+   ],
+   "image": null,
+   "monthly": true,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  },
+  {
+   "slug": "urgent-relief-palestine",
+   "title": {
+    "ar": "الإغاثة العاجلة لفلسطين",
+    "en": "Emergency Relief for Palestine",
+    "fr": "Aide d'urgence pour la Palestine",
+    "tr": "Filistin'e Acil Yardım",
+    "id": "Bantuan Darurat Palestina",
+    "pt": "Ajuda de emergência para a Palestina",
+    "es": "Ayuda de emergencia para Palestina",
+    "de": "Nothilfe für Palästina"
+   },
+   "summary": {
+    "ar": "دعم شهري لبرامج الإغاثة العاجلة للأسر المتضررة في فلسطين.",
+    "en": "Monthly support for emergency relief programmes for affected families in Palestine.",
+    "fr": "Soutien mensuel aux programmes d'aide d'urgence en Palestine.",
+    "tr": "Filistin'deki mağdur ailelere yönelik acil yardım programlarına aylık destek.",
+    "id": "Dukungan bulanan untuk program bantuan darurat di Palestina.",
+    "pt": "Apoio mensal aos programas de ajuda de emergência para famílias afetadas na Palestina.",
+    "es": "Apoyo mensual a los programas de ayuda de emergencia para familias afectadas en Palestina.",
+    "de": "Monatliche Unterstützung der Nothilfe in Palästina."
+   },
+   "region": "gaza",
+   "kind": "food",
+   "amounts": [
+    20,
+    50,
+    100
+   ],
+   "image": null,
+   "monthly": true,
+   "goal": null,
+   "featured": false,
+   "urgent": false
+  }
+ ],
+ "lamp": {
+  "price": 10,
+  "goal": 1000000
+ },
+ "news": [
+  {
+   "slug": "iftar-aqsa",
+   "title": {
+    "ar": "تقديم الإفطار لروّاد المسجد الأقصى خلال العشر الأواخر من رمضان",
+    "en": "Iftar for Al-Aqsa's worshippers in the last ten nights of Ramadan",
+    "fr": "Iftar pour les fidèles d'Al-Aqsa durant les dix dernières nuits du Ramadan",
+    "tr": "Ramazan'ın son on gününde Aksa ziyaretçilerine iftar",
+    "id": "Iftar bagi jamaah Masjid Al-Aqsa pada sepuluh malam terakhir Ramadan",
+    "pt": "Iftar para os fiéis de Al-Aqsa nas últimas dez noites do Ramadão",
+    "es": "Iftar para los fieles de Al-Aqsa en las últimas diez noches de Ramadán",
+    "de": "Iftar für die Betenden der Al-Aqsa-Moschee in den letzten zehn Nächten des Ramadan"
+   },
+   "tag": {
+    "ar": "الأقصى",
+    "en": "Al-Aqsa",
+    "fr": "Al-Aqsa",
+    "tr": "Aksa",
+    "id": "Al-Aqsa",
+    "pt": "Al-Aqsa",
+    "es": "Al-Aqsa",
+    "de": "Al-Aqsa"
+   },
+   "image": "https://burakdernegi.org/uploads/ZkTqRd0lj32uXlvlCYdi_1742931186211.jpg",
+   "body": {
+    "ar": "مع ازدياد أعداد المصلين في العشر الأواخر من رمضان داخل المسجد الأقصى المبارك، حرصنا على تقديم وجبات إفطار جاهزة للصائمين من روّاد المسجد وعامريه في تلك الليالي المباركة.\n\nجاءت هذه المبادرة دعمًا لزوار الأقصى وتعزيزًا لوجودهم في رحابه خلال هذا الشهر الفضيل. ومن خلال توزيع وجبات الإفطار، نواصل العمل على تقديم الدعم للمصلين والمرابطين في الأقصى، تأكيدًا على أهمية ارتباط المسلمين بهذا المسجد المبارك وإحياء رمضان فيه.",
+    "en": "As the number of worshippers grew in Al-Aqsa during the last ten nights of Ramadan, we provided ready iftar meals to those fasting and praying in the mosque on those blessed nights.\n\nThe initiative supported Al-Aqsa's visitors and strengthened their presence there during the holy month. Through iftar distribution we continue to support the worshippers and those holding steadfast in Al-Aqsa.",
+    "fr": "Face à l'affluence croissante des fidèles à Al-Aqsa durant les dix dernières nuits du Ramadan, nous avons offert des repas d'iftar prêts à ceux qui jeûnaient et priaient dans la mosquée en ces nuits bénies.\n\nCette initiative a soutenu les visiteurs d'Al-Aqsa et renforcé leur présence durant le mois sacré. Par la distribution de repas d'iftar, nous continuons de soutenir les fidèles et ceux qui demeurent constants à Al-Aqsa.",
+    "tr": "Ramazan'ın son on gününde Mescid-i Aksa'daki cemaatin artmasıyla, bu mübarek gecelerde Aksa'yı ziyaret eden ve imar eden oruçlulara hazır iftar yemekleri ikram ettik.\n\nBu girişim, Aksa ziyaretçilerini desteklemek ve mübarek ayda oradaki varlıklarını güçlendirmek amacıyla gerçekleştirildi. İftar dağıtımlarıyla Aksa'daki cemaate ve nöbet tutanlara desteğimizi sürdürüyoruz.",
+    "id": "Seiring bertambahnya jamaah di Masjid Al-Aqsa pada sepuluh malam terakhir Ramadan, kami menyediakan hidangan iftar siap saji bagi mereka yang berpuasa dan beribadah di masjid pada malam-malam yang diberkahi itu.\n\nInisiatif ini mendukung para pengunjung Al-Aqsa dan memperkuat kehadiran mereka di sana selama bulan suci. Melalui pembagian iftar, kami terus mendukung jamaah dan mereka yang teguh bertahan di Al-Aqsa.",
+    "pt": "Com o aumento do número de fiéis em Al-Aqsa nas últimas dez noites do Ramadão, oferecemos refeições de iftar prontas a quem jejuava e rezava na mesquita nessas noites abençoadas.\n\nA iniciativa apoiou os visitantes de Al-Aqsa e reforçou a sua presença ali durante o mês sagrado. Através da distribuição de iftar, continuamos a apoiar os fiéis e quem permanece firme em Al-Aqsa.",
+    "es": "Con el aumento de fieles en Al-Aqsa durante las últimas diez noches de Ramadán, ofrecimos comidas de iftar listas a quienes ayunaban y rezaban en la mezquita en esas noches benditas.\n\nLa iniciativa apoyó a los visitantes de Al-Aqsa y reforzó su presencia allí durante el mes sagrado. Con el reparto de iftar seguimos apoyando a los fieles y a quienes permanecen firmes en Al-Aqsa.",
+    "de": "Da in den letzten zehn Nächten des Ramadan immer mehr Gläubige in die Al-Aqsa-Moschee kamen, stellten wir den Fastenden und Betenden in diesen gesegneten Nächten fertige Iftar-Mahlzeiten bereit.\n\nDie Initiative unterstützte die Besucher der Al-Aqsa und stärkte ihre Präsenz dort im heiligen Monat. Mit der Iftar-Verteilung unterstützen wir weiterhin die Betenden und alle, die in Al-Aqsa standhaft ausharren."
+   },
+   "project": "altrwd-alghdayy-alqds"
+  },
+  {
+   "slug": "saqya-al-maa-fi-al-aqsa",
+   "title": {
+    "ar": "سقيا الماء في المسجد الأقصى — دعم لعُمّاره وإكرام لروّاده",
+    "en": "Water for Al-Aqsa — supporting its worshippers, honouring its guests",
+    "fr": "De l'eau pour Al-Aqsa — soutenir ses fidèles, honorer ses hôtes",
+    "tr": "Mescid-i Aksa'da su ikramı — imar edenlere destek, ziyaretçilere ikram",
+    "id": "Air untuk Masjid Al-Aqsa — mendukung jamaahnya, memuliakan tamunya",
+    "pt": "Água para Al-Aqsa — apoiar os seus fiéis, honrar os seus hóspedes",
+    "es": "Agua para Al-Aqsa — apoyar a sus fieles, honrar a sus huéspedes",
+    "de": "Wasser für die Al-Aqsa — Unterstützung der Betenden, Ehre für die Gäste"
+   },
+   "tag": {
+    "ar": "الأقصى",
+    "en": "Al-Aqsa",
+    "fr": "Al-Aqsa",
+    "tr": "Aksa",
+    "id": "Al-Aqsa",
+    "pt": "Al-Aqsa",
+    "es": "Al-Aqsa",
+    "de": "Al-Aqsa"
+   },
+   "image": "https://burakdernegi.org/uploads/xPInk5KxtOsYvcwq28no_1742215114951.jpg",
+   "body": {
+    "ar": "في مؤسسة البراق، نواصل سقيا الماء في المسجد الأقصى دعمًا لعامريه من المصلين والمعتكفين، وتعزيزًا لأجواء العبادة.\n\nمن خلال حملة «لبيك يا أقصى»، نقدم المياه الباردة للصائمين والزوار، مساهمةً في إكرام ضيوف الأقصى. تبرع الآن وكن جزءًا من هذا العطاء المبارك في أرض الإسراء.",
+    "en": "At Burak Foundation we continue providing water in Al-Aqsa to support its worshippers and those in i'tikaf, enriching the atmosphere of worship.\n\nThrough the «Labbayk Ya Aqsa» campaign we offer cold water to those fasting and to visitors, honouring the guests of Al-Aqsa.",
+    "fr": "La Fondation Burak continue de fournir de l'eau à Al-Aqsa pour soutenir ses fidèles et ceux qui y font l'i'tikaf, et enrichir l'atmosphère de recueillement.\n\nGrâce à la campagne « Labbayk Ya Aqsa », nous offrons de l'eau fraîche aux jeûneurs et aux visiteurs, pour honorer les hôtes d'Al-Aqsa.",
+    "tr": "Burak Derneği olarak Mescid-i Aksa'yı imar eden namaz kılanlara ve itikâfa girenlere destek için su ikramını sürdürüyoruz.\n\n«Lebbeyk Ya Aksa» kampanyasıyla oruçlulara ve ziyaretçilere soğuk su ikram ediyor, Aksa'nın misafirlerini ağırlıyoruz.",
+    "id": "Yayasan Burak terus menyediakan air di Masjid Al-Aqsa untuk mendukung jamaah dan mereka yang beri'tikaf, serta menyemarakkan suasana ibadah.\n\nMelalui kampanye “Labbayk Ya Aqsa”, kami membagikan air dingin kepada yang berpuasa dan para pengunjung, memuliakan tamu-tamu Al-Aqsa.",
+    "pt": "Na Fundação Burak continuamos a fornecer água em Al-Aqsa para apoiar os seus fiéis e quem faz i'tikaf, enriquecendo o ambiente de adoração.\n\nAtravés da campanha «Labbayk Ya Aqsa», oferecemos água fresca a quem jejua e aos visitantes, honrando os hóspedes de Al-Aqsa.",
+    "es": "En la Fundación Burak seguimos llevando agua a Al-Aqsa para apoyar a sus fieles y a quienes hacen i'tikaf, enriqueciendo el ambiente de adoración.\n\nCon la campaña «Labbayk Ya Aqsa» ofrecemos agua fría a quienes ayunan y a los visitantes, honrando a los huéspedes de Al-Aqsa.",
+    "de": "Die Burak-Stiftung stellt weiterhin Wasser in der Al-Aqsa-Moschee bereit, um die Betenden und die Menschen im I'tikaf zu unterstützen und die Atmosphäre des Gebets zu bereichern.\n\nMit der Kampagne „Labbayk Ya Aqsa“ bieten wir Fastenden und Besuchern kaltes Wasser an und ehren so die Gäste der Al-Aqsa."
+   },
+   "project": "sqya-alma-alqds"
+  },
+  {
+   "slug": "iftar-al-quds-ramadan-support",
+   "title": {
+    "ar": "إفطار الصائمين في القدس — دعم ومساندة لأهلنا في رمضان",
+    "en": "Iftar for the fasting in Al-Quds — standing with our people in Ramadan",
+    "fr": "Iftar pour les jeûneurs à Al-Qods — aux côtés des nôtres pendant le Ramadan",
+    "tr": "Kudüs'te oruçlulara iftar — Ramazan'da kardeşlerimize destek",
+    "id": "Iftar bagi yang berpuasa di Al-Quds — bersama saudara kita di bulan Ramadan",
+    "pt": "Iftar para quem jejua em Al-Quds — ao lado do nosso povo no Ramadão",
+    "es": "Iftar para quienes ayunan en Al-Quds — junto a nuestra gente en Ramadán",
+    "de": "Iftar für Fastende in Al-Quds — an der Seite unserer Geschwister im Ramadan"
+   },
+   "tag": {
+    "ar": "القدس",
+    "en": "Al-Quds",
+    "fr": "Al-Qods",
+    "tr": "Kudüs",
+    "id": "Al-Quds",
+    "pt": "Al-Quds",
+    "es": "Al-Quds",
+    "de": "Al-Quds"
+   },
+   "image": "https://burakdernegi.org/uploads/DueKhPZte7B6sp9mlu44_1742305782058.jpg",
+   "body": {
+    "ar": "في شهر رمضان المبارك، نقدم وجبات إفطار ساخنة في المسجد الأقصى وأحياء القدس، دعمًا لصمود أهلنا في ظل الظروف الاقتصادية الصعبة.\n\nتأتي هذه المبادرة ضمن جهودنا الخيرية لتوفير الطعام للصائمين، تعزيزًا للتكافل الاجتماعي ودعمًا لأهل فلسطين في رمضان. ساهم معنا في إفطار صائم وانشر الخير في هذا الشهر الفضيل.",
+    "en": "In the blessed month of Ramadan we serve hot iftar meals in Al-Aqsa and the neighbourhoods of Al-Quds, supporting our people's steadfastness amid hard economic conditions.\n\nThe initiative is part of our efforts to feed those fasting and to strengthen solidarity with the people of Palestine in Ramadan.",
+    "fr": "Durant le mois béni du Ramadan, nous servons des repas d'iftar chauds à Al-Aqsa et dans les quartiers d'Al-Qods, pour soutenir la constance des nôtres face à de dures conditions économiques.\n\nCette initiative s'inscrit dans nos efforts pour nourrir les jeûneurs et renforcer la solidarité avec le peuple de Palestine pendant le Ramadan.",
+    "tr": "Mübarek Ramazan ayında, zor ekonomik şartlar altındaki kardeşlerimizin direnişine destek olmak için Mescid-i Aksa'da ve Kudüs mahallelerinde sıcak iftar yemekleri sunuyoruz.\n\nBu girişim, oruçlulara yemek sağlama ve toplumsal dayanışmayı güçlendirme çabalarımızın bir parçasıdır.",
+    "id": "Di bulan Ramadan yang penuh berkah, kami menyajikan hidangan iftar hangat di Masjid Al-Aqsa dan permukiman Al-Quds, mendukung keteguhan saudara kita di tengah kondisi ekonomi yang sulit.\n\nInisiatif ini merupakan bagian dari upaya kami memberi makan orang yang berpuasa dan memperkuat solidaritas dengan rakyat Palestina di bulan Ramadan.",
+    "pt": "No abençoado mês do Ramadão servimos refeições quentes de iftar em Al-Aqsa e nos bairros de Al-Quds, apoiando a firmeza do nosso povo perante duras condições económicas.\n\nA iniciativa faz parte dos nossos esforços para alimentar quem jejua e reforçar a solidariedade com o povo da Palestina no Ramadão.",
+    "es": "En el bendito mes de Ramadán servimos comidas calientes de iftar en Al-Aqsa y en los barrios de Al-Quds, apoyando la firmeza de nuestra gente ante duras condiciones económicas.\n\nLa iniciativa forma parte de nuestros esfuerzos por alimentar a quienes ayunan y reforzar la solidaridad con el pueblo de Palestina en Ramadán.",
+    "de": "Im gesegneten Monat Ramadan servieren wir warme Iftar-Mahlzeiten in der Al-Aqsa-Moschee und den Vierteln von Al-Quds und stärken so die Standhaftigkeit unserer Geschwister unter schwierigen wirtschaftlichen Bedingungen.\n\nDie Initiative ist Teil unserer Bemühungen, Fastende zu speisen und die Solidarität mit dem Volk Palästinas im Ramadan zu stärken."
+   },
+   "project": "altrwd-alghdayy-alqds"
+  },
+  {
+   "slug": "visit-sheikh-abdelaziz-sarba-boraq",
+   "title": {
+    "ar": "زيارة فضيلة الشيخ عبد العزيز ساربا لمؤسسة البراق وتعزيز التعاون الدعوي والإنساني",
+    "en": "Sheikh Abdelaziz Sarba visits Burak Foundation",
+    "fr": "Visite du cheikh Abdelaziz Sarba à la Fondation Burak",
+    "tr": "Şeyh Abdulaziz Sarba'nın Burak Derneği'ni ziyareti",
+    "id": "Kunjungan Syekh Abdelaziz Sarba ke Yayasan Burak",
+    "pt": "O xeique Abdelaziz Sarba visita a Fundação Burak",
+    "es": "El jeque Abdelaziz Sarba visita la Fundación Burak",
+    "de": "Scheich Abdelaziz Sarba besucht die Burak-Stiftung"
+   },
+   "tag": {
+    "ar": "أخبار المؤسسة",
+    "en": "Foundation news",
+    "fr": "Actualités de la fondation",
+    "tr": "Dernekten",
+    "id": "Berita yayasan",
+    "pt": "Notícias da fundação",
+    "es": "Noticias de la fundación",
+    "de": "Neues aus der Stiftung"
+   },
+   "image": "https://burakdernegi.org/uploads/aq3ozYN2v3hM16vcs9J5_1745218453859.jpg",
+   "body": {
+    "ar": "في إطار تعزيز أواصر التعاون والعمل الدعوي والخيري المشترك، استقبلت مؤسسة البراق في مقرها فضيلة الشيخ عبد العزيز ساربا، أحد مشايخ دولة ساحل العاج.\n\nوقد جاءت هذه الزيارة بهدف التعارف وتبادل الخبرات، حيث قدّم فريق المؤسسة شرحًا وافيًا عن المشاريع التي تنفذها المؤسسة، خصوصًا في القدس وقطاع غزة، بالإضافة إلى عرض الأوضاع الإنسانية الراهنة التي يعيشها أهلنا هناك.\n\nأبدى فضيلة الشيخ اهتمامه البالغ برسالة المؤسسة وأهدافها، مؤكدًا على أهمية توسيع العمل المشترك بين المؤسسات الإسلامية في مختلف أنحاء العالم، بما يخدم قضايا الأمة، وفي مقدمتها قضية المسجد الأقصى المبارك وفلسطين.",
+    "en": "To strengthen ties of cooperation in da'wah and charitable work, Burak Foundation welcomed Sheikh Abdelaziz Sarba, a scholar from Côte d'Ivoire, at its headquarters.\n\nDuring the visit the team presented the foundation's projects, especially in Al-Quds and Gaza, and the current humanitarian situation there. The Sheikh expressed great interest in the foundation's mission and stressed the importance of joint work among Islamic organisations worldwide.",
+    "fr": "Afin de renforcer les liens de coopération dans la da'wah et l'action caritative, la Fondation Burak a reçu à son siège le cheikh Abdelaziz Sarba, savant de Côte d'Ivoire.\n\nLors de la visite, l'équipe a présenté les projets de la fondation, notamment à Al-Qods et à Gaza, ainsi que la situation humanitaire actuelle sur place. Le cheikh a exprimé un vif intérêt pour la mission de la fondation et souligné l'importance d'une action commune entre les organisations islamiques du monde entier.",
+    "tr": "Ortak davet ve hayır çalışmalarını güçlendirmek amacıyla Burak Derneği, Fildişi Sahili'nin âlimlerinden Şeyh Abdulaziz Sarba'yı merkezinde ağırladı.\n\nTanışma ve tecrübe paylaşımı amacıyla gerçekleşen ziyarette dernek ekibi, özellikle Kudüs ve Gazze'de yürütülen projeler ve oradaki insani durum hakkında bilgi verdi. Şeyh Sarba, derneğin misyonuna büyük ilgi gösterdi.",
+    "id": "Untuk mempererat kerja sama dalam dakwah dan kegiatan amal, Yayasan Burak menyambut Syekh Abdelaziz Sarba, seorang ulama dari Pantai Gading, di kantor pusatnya.\n\nDalam kunjungan tersebut, tim memaparkan proyek-proyek yayasan, khususnya di Al-Quds dan Gaza, serta kondisi kemanusiaan terkini di sana. Syekh Sarba menunjukkan minat besar terhadap misi yayasan dan menekankan pentingnya kerja sama antarlembaga Islam di seluruh dunia.",
+    "pt": "Para reforçar os laços de cooperação na da'wah e no trabalho caritativo, a Fundação Burak recebeu na sua sede o xeique Abdelaziz Sarba, um sábio da Costa do Marfim.\n\nDurante a visita, a equipa apresentou os projetos da fundação, sobretudo em Al-Quds e Gaza, e a atual situação humanitária no terreno. O xeique manifestou grande interesse pela missão da fundação e sublinhou a importância do trabalho conjunto entre organizações islâmicas de todo o mundo.",
+    "es": "Para estrechar los lazos de cooperación en la da'wah y la labor benéfica, la Fundación Burak recibió en su sede al jeque Abdelaziz Sarba, un erudito de Costa de Marfil.\n\nDurante la visita, el equipo presentó los proyectos de la fundación, sobre todo en Al-Quds y Gaza, y la situación humanitaria actual allí. El jeque mostró gran interés por la misión de la fundación y destacó la importancia del trabajo conjunto entre organizaciones islámicas de todo el mundo.",
+    "de": "Um die Zusammenarbeit in der Da'wa und der Wohltätigkeitsarbeit zu stärken, empfing die Burak-Stiftung Scheich Abdelaziz Sarba, einen Gelehrten aus der Elfenbeinküste, in ihrem Hauptsitz.\n\nWährend des Besuchs stellte das Team die Projekte der Stiftung vor, insbesondere in Al-Quds und Gaza, sowie die aktuelle humanitäre Lage dort. Der Scheich zeigte großes Interesse an der Mission der Stiftung und betonte die Bedeutung gemeinsamer Arbeit islamischer Organisationen weltweit."
+   },
+   "project": null
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "dome-of-the-rock",
+   "title": {
+    "ar": "قبة الصخرة المشرفة",
+    "en": "The Dome of the Rock",
+    "fr": "Le Dôme du Rocher",
+    "tr": "Kubbetü's-Sahra",
+    "id": "Kubah Batu (Qubbat As-Sakhrah)",
+    "pt": "A Cúpula da Rocha",
+    "es": "La Cúpula de la Roca",
+    "de": "Der Felsendom"
+   },
+   "text": {
+    "ar": "شيّدها الخليفة الأموي عبد الملك بن مروان نحو سنة 72هـ / 691م، وهي أقدم أثر معماري إسلامي قائم، تتوسط صحن الأقصى فوق مصطبة مرتفعة، بقبتها الذهبية وبلاطها الأزرق الذي استُلهمت منه ألوان هوية البراق.",
+    "en": "Built by the Umayyad caliph Abd al-Malik ibn Marwan around 72 AH / 691 CE, it is the oldest surviving Islamic monument. It stands on a raised platform at the heart of Al-Aqsa; its golden dome and blue tiles inspired Burak's identity colours.",
+    "fr": "Édifié par le calife omeyyade Abd al-Malik ibn Marwan vers 72 H / 691, c'est le plus ancien monument islamique encore debout. Il se dresse sur une esplanade surélevée au cœur d'Al-Aqsa ; sa coupole dorée et ses carreaux bleus ont inspiré les couleurs de l'identité de Burak.",
+    "tr": "Emevi halifesi Abdülmelik b. Mervân tarafından 72/691 civarında inşa edildi; ayakta kalan en eski İslam mimari eseridir. Aksa avlusunun ortasında yüksek bir seki üzerinde yer alır; altın kubbesi ve mavi çinileri Burak kimliğinin renklerine ilham vermiştir.",
+    "id": "Dibangun oleh khalifah Umayyah Abdul Malik bin Marwan sekitar tahun 72 H / 691 M, ini adalah monumen Islam tertua yang masih berdiri. Terletak di pelataran tinggi di jantung Al-Aqsa; kubah emas dan ubin birunya mengilhami warna identitas Burak.",
+    "pt": "Construída pelo califa omíada Abd al-Malik ibn Marwan por volta de 72 H / 691 d.C., é o mais antigo monumento islâmico ainda de pé. Ergue-se sobre uma plataforma elevada no coração de Al-Aqsa; a sua cúpula dourada e os azulejos azuis inspiraram as cores da identidade da Burak.",
+    "es": "Construida por el califa omeya Abd al-Malik ibn Marwan hacia el 72 H / 691 d. C., es el monumento islámico más antiguo que se conserva. Se alza sobre una plataforma elevada en el corazón de Al-Aqsa; su cúpula dorada y sus azulejos azules inspiraron los colores de la identidad de Burak.",
+    "de": "Vom umayyadischen Kalifen Abd al-Malik ibn Marwan um 72 n. H. / 691 n. Chr. errichtet, ist er das älteste erhaltene islamische Bauwerk. Er steht auf einer erhöhten Plattform im Herzen der Al-Aqsa; seine goldene Kuppel und seine blauen Fliesen inspirierten die Farben der Burak-Identität."
+   },
+   "project": "jyl-alqran-5"
+  },
+  {
+   "id": "dome-of-the-chain",
+   "title": {
+    "ar": "قبة السلسلة",
+    "en": "The Dome of the Chain",
+    "fr": "Le Dôme de la Chaîne",
+    "tr": "Kubbetü's-Silsile",
+    "id": "Kubah Rantai (Qubbat As-Silsilah)",
+    "pt": "A Cúpula da Corrente",
+    "es": "La Cúpula de la Cadena",
+    "de": "Der Kettendom"
+   },
+   "text": {
+    "ar": "قبة صغيرة مفتوحة إلى الشرق من قبة الصخرة، من أقدم قباب المسجد الأقصى.",
+    "en": "A small open dome east of the Dome of the Rock, one of the oldest domes of Al-Aqsa.",
+    "fr": "Une petite coupole ouverte à l'est du Dôme du Rocher, l'une des plus anciennes coupoles d'Al-Aqsa.",
+    "tr": "Kubbetü's-Sahra'nın doğusunda yer alan açık küçük kubbe; Aksa'nın en eski kubbelerindendir.",
+    "id": "Kubah kecil terbuka di sebelah timur Kubah Batu, salah satu kubah tertua di Al-Aqsa.",
+    "pt": "Uma pequena cúpula aberta a leste da Cúpula da Rocha, uma das mais antigas de Al-Aqsa.",
+    "es": "Una pequeña cúpula abierta al este de la Cúpula de la Roca, una de las más antiguas de Al-Aqsa.",
+    "de": "Eine kleine offene Kuppel östlich des Felsendoms, eine der ältesten Kuppeln der Al-Aqsa."
+   },
+   "project": null
+  },
+  {
+   "id": "qibli-mosque",
+   "title": {
+    "ar": "المسجد القبلي",
+    "en": "Al-Qibli Mosque",
+    "fr": "La mosquée Al-Qibli",
+    "tr": "Kıble Mescidi",
+    "id": "Masjid Al-Qibli",
+    "pt": "Mesquita Al-Qibli",
+    "es": "Mezquita Al-Qibli",
+    "de": "Die Al-Qibli-Moschee"
+   },
+   "text": {
+    "ar": "المصلى الجامع في الجهة الجنوبية بقبته الرصاصية، وفيه تُقام صلاة الجمعة والجماعات الكبرى.",
+    "en": "The main congregational prayer hall in the south with its lead-grey dome, where Friday prayers are held.",
+    "fr": "La grande salle de prière au sud, coiffée de sa coupole gris plomb, où se tient la prière du vendredi.",
+    "tr": "Güneydeki kurşun kubbeli ana mescit; cuma namazı ve büyük cemaatler burada kılınır.",
+    "id": "Ruang salat berjamaah utama di sisi selatan dengan kubah kelabu timahnya, tempat salat Jumat didirikan.",
+    "pt": "A principal sala de oração congregacional, a sul, com a sua cúpula cinzenta de chumbo, onde se realiza a oração de sexta-feira.",
+    "es": "La principal sala de oración congregacional, al sur, con su cúpula gris plomo, donde se celebra la oración del viernes.",
+    "de": "Der große Gebetssaal im Süden mit seiner bleigrauen Kuppel, in dem das Freitagsgebet stattfindet."
+   },
+   "project": "sqya-alma-alqds"
+  },
+  {
+   "id": "marwani",
+   "title": {
+    "ar": "المصلى المرواني",
+    "en": "Al-Marwani Prayer Hall",
+    "fr": "La salle de prière Al-Marwani",
+    "tr": "Mervânî Mescidi",
+    "id": "Musala Al-Marwani",
+    "pt": "Sala de oração Al-Marwani",
+    "es": "Sala de oración Al-Marwani",
+    "de": "Der Al-Marwani-Gebetssaal"
+   },
+   "text": {
+    "ar": "مصلى واسع تحت مستوى الساحات في الزاوية الجنوبية الشرقية، أُعيد فتحه للصلاة عام 1996م.",
+    "en": "A vast hall below courtyard level in the south-east corner, reopened for prayer in 1996.",
+    "fr": "Une vaste salle située sous le niveau de l'esplanade, dans l'angle sud-est, rouverte à la prière en 1996.",
+    "tr": "Güneydoğu köşesinde avlu seviyesinin altında geniş bir mescit; 1996'da yeniden ibadete açıldı.",
+    "id": "Ruang salat luas di bawah permukaan pelataran di sudut tenggara, dibuka kembali untuk salat pada tahun 1996.",
+    "pt": "Uma vasta sala abaixo do nível dos pátios, no canto sudeste, reaberta à oração em 1996.",
+    "es": "Una amplia sala bajo el nivel de los patios, en la esquina sureste, reabierta al rezo en 1996.",
+    "de": "Ein weitläufiger Saal unterhalb der Hofebene in der Südostecke, 1996 wieder für das Gebet geöffnet."
+   },
+   "project": null
+  },
+  {
+   "id": "bab-al-rahma",
+   "title": {
+    "ar": "باب الرحمة",
+    "en": "Bab Al-Rahma",
+    "fr": "Bab Al-Rahma",
+    "tr": "Bâbü'r-Rahme",
+    "id": "Bab Al-Rahma",
+    "pt": "Bab Al-Rahma",
+    "es": "Bab Al-Rahma",
+    "de": "Bab Al-Rahma"
+   },
+   "text": {
+    "ar": "باب في السور الشرقي، وإلى جواره مصلى باب الرحمة الذي أعاد المقدسيون فتحه للصلاة عام 2019م.",
+    "en": "A gate in the eastern wall; the prayer hall beside it was reopened for prayer by Jerusalemites in 2019.",
+    "fr": "Une porte du mur oriental ; la salle de prière voisine a été rouverte à la prière par les habitants d'Al-Qods en 2019.",
+    "tr": "Doğu surundaki kapı; yanındaki Bâbü'r-Rahme mescidi 2019'da Kudüslüler tarafından yeniden ibadete açıldı.",
+    "id": "Gerbang di tembok timur; musala di sampingnya dibuka kembali untuk salat oleh warga Al-Quds pada tahun 2019.",
+    "pt": "Uma porta na muralha oriental; a sala de oração ao seu lado foi reaberta à oração pelos habitantes de Jerusalém em 2019.",
+    "es": "Una puerta en la muralla oriental; la sala de oración contigua fue reabierta al rezo por los habitantes de Jerusalén en 2019.",
+    "de": "Ein Tor in der Ostmauer; der benachbarte Gebetssaal wurde 2019 von den Jerusalemern wieder für das Gebet geöffnet."
+   },
+   "project": "mshrwa-dam-algharmyn-fy-alqds"
+  },
+  {
+   "id": "buraq-wall",
+   "title": {
+    "ar": "حائط البراق",
+    "en": "Al-Buraq Wall",
+    "fr": "Le mur d'Al-Buraq",
+    "tr": "Burak Duvarı",
+    "id": "Tembok Al-Buraq",
+    "pt": "O Muro de Al-Buraq",
+    "es": "El Muro de Al-Buraq",
+    "de": "Die Al-Buraq-Mauer"
+   },
+   "text": {
+    "ar": "الجزء الجنوبي من السور الغربي للأقصى، ارتبط اسمه بما ورد من ربط النبي ﷺ البراق عنده ليلة الإسراء — ومنه استلهمت المؤسسة اسمها.",
+    "en": "The southern part of Al-Aqsa's western wall, named after the narration that the Prophet ﷺ tethered Al-Buraq there on the night of the Isra — the source of our name.",
+    "fr": "La partie sud du mur occidental d'Al-Aqsa, ainsi nommée d'après le récit selon lequel le Prophète ﷺ y attacha Al-Buraq la nuit de l'Isra — l'origine de notre nom.",
+    "tr": "Aksa'nın batı surunun güney kısmı; adı, İsrâ gecesi Peygamberimiz ﷺ'in Burak'ı buraya bağladığına dair rivayetten gelir — derneğimiz adını buradan alır.",
+    "id": "Bagian selatan tembok barat Al-Aqsa, dinamai berdasarkan riwayat bahwa Nabi ﷺ menambatkan Al-Buraq di sana pada malam Isra' — asal nama kami.",
+    "pt": "A parte sul da muralha ocidental de Al-Aqsa, assim chamada pela narração de que o Profeta ﷺ ali prendeu Al-Buraq na noite do Isra — a origem do nosso nome.",
+    "es": "La parte sur de la muralla occidental de Al-Aqsa, llamada así por la narración de que el Profeta ﷺ ató allí a Al-Buraq la noche del Isra — el origen de nuestro nombre.",
+    "de": "Der südliche Teil der Westmauer der Al-Aqsa, benannt nach der Überlieferung, dass der Prophet ﷺ dort in der Nacht des Isra Al-Buraq anband — der Ursprung unseres Namens."
+   },
+   "project": null
+  },
+  {
+   "id": "bab-al-asbat",
+   "title": {
+    "ar": "باب الأسباط",
+    "en": "Bab Al-Asbat",
+    "fr": "Bab Al-Asbat",
+    "tr": "Bâbü'l-Esbât",
+    "id": "Bab Al-Asbat",
+    "pt": "Bab Al-Asbat",
+    "es": "Bab Al-Asbat",
+    "de": "Bab Al-Asbat"
+   },
+   "text": {
+    "ar": "من أبواب الأقصى الشمالية، ويدخل منه كثير من المصلين القادمين من خارج البلدة القديمة.",
+    "en": "One of Al-Aqsa's northern gates, used by many worshippers coming from outside the Old City.",
+    "fr": "L'une des portes nord d'Al-Aqsa, empruntée par de nombreux fidèles venant de l'extérieur de la Vieille Ville.",
+    "tr": "Aksa'nın kuzey kapılarından; Eski Şehir dışından gelen pek çok namaz kılan buradan girer.",
+    "id": "Salah satu gerbang utara Al-Aqsa, dilalui banyak jamaah yang datang dari luar Kota Lama.",
+    "pt": "Uma das portas a norte de Al-Aqsa, usada por muitos fiéis que vêm de fora da Cidade Velha.",
+    "es": "Una de las puertas norte de Al-Aqsa, por la que entran muchos fieles que llegan de fuera de la Ciudad Vieja.",
+    "de": "Eines der nördlichen Tore der Al-Aqsa, durch das viele Betende von außerhalb der Altstadt kommen."
+   },
+   "project": null
+  },
+  {
+   "id": "learning-benches",
+   "title": {
+    "ar": "مصاطب العلم",
+    "en": "Benches of Learning",
+    "fr": "Les bancs du savoir",
+    "tr": "İlim Sekileri",
+    "id": "Mastabah Ilmu",
+    "pt": "Bancos do Saber",
+    "es": "Bancos del Saber",
+    "de": "Bänke des Wissens"
+   },
+   "text": {
+    "ar": "تنتشر في ساحات الأقصى مصاطب وحلقات علم وقرآن، يرعى «جيل القرآن» طلابها وحفّاظها.",
+    "en": "Benches and circles of learning spread across Al-Aqsa's courtyards; «Quran Generation» supports their students.",
+    "fr": "Des bancs et des cercles d'étude parsèment les esplanades d'Al-Aqsa ; « Génération Coran » soutient leurs élèves.",
+    "tr": "Aksa avlularına yayılmış ilim ve Kur'an halkaları; «Kur'an Nesli» projesi öğrencilerini ve hafızlarını destekler.",
+    "id": "Bangku dan halaqah ilmu tersebar di pelataran Al-Aqsa; “Generasi Qur'an” mendukung para santrinya.",
+    "pt": "Bancos e círculos de estudo espalham-se pelos pátios de Al-Aqsa; a «Geração do Alcorão» apoia os seus alunos.",
+    "es": "Bancos y círculos de estudio se reparten por los patios de Al-Aqsa; «Generación del Corán» apoya a sus alumnos.",
+    "de": "Bänke und Lernkreise verteilen sich über die Höfe der Al-Aqsa; „Koran-Generation“ unterstützt ihre Schüler."
+   },
+   "project": "hlqat-alqran-alqds"
+  }
+ ],
+ "banks": [
+  {
+   "bank": "Ziraat Katılım",
+   "branch": "Üsküdar",
+   "swift": "ZKBATRISXXX",
+   "accounts": [
+    {
+     "currency": "TL",
+     "iban": "TR05 0020 9000 0002 1616 0000 09"
+    },
+    {
+     "currency": "USD",
+     "iban": "TR75 0020 9000 0002 1616 0000 10"
+    },
+    {
+     "currency": "EUR",
+     "iban": "TR48 0020 9000 0002 1616 0000 11"
+    }
+   ]
+  },
+  {
+   "bank": "Kuveyt Türk",
+   "branch": "Üsküdar",
+   "swift": "KTEFTRISXXX",
+   "accounts": [
+    {
+     "currency": "TL",
+     "iban": "TR15 0020 5000 0936 5579 3000 10"
+    },
+    {
+     "currency": "USD",
+     "iban": "TR15 0020 5000 0936 5579 3001 07"
+    },
+    {
+     "currency": "EUR",
+     "iban": "TR85 0020 5000 0936 5579 3001 08"
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "WlGnVeDyhig",
+   "title": "Burak Derneği Tanıtım Videosu",
+   "group": "field"
+  },
+  {
+   "id": "5_vgbGVo7Uo",
+   "title": "مخيم البراق الصيفي للأطفال في القدس | تعليم وتربية وبناء للجيل المقدسي",
+   "group": "field"
+  },
+  {
+   "id": "qgHKcD_ydGY",
+   "title": "Gazze Temiz Su Dağıtımı",
+   "group": "field"
+  },
+  {
+   "id": "VhXNPcNUyX0",
+   "title": "Ramazan",
+   "group": "field"
+  },
+  {
+   "id": "aa0IPTVdEQk",
+   "title": "Filistin'i Anlamak: Tarih, Gerçekler ve Gelecek — Doç. Dr. Ahmet Özel",
+   "group": "school"
+  },
+  {
+   "id": "_8cuITJkkKk",
+   "title": "Batı Şeria; Parçalanmış Haritada Bütün Kalmak — Dr. Ahmet Emin Dağ",
+   "group": "school"
+  },
+  {
+   "id": "lLxq21Zqpxo",
+   "title": "Gazze Gerçeğinde Kimlik ve Vatanseverliği Besleyen Dinamikler — Dr. Beşir Süleyman",
+   "group": "school"
+  },
+  {
+   "id": "ntyY09gt9TI",
+   "title": "Kudüs: Kısıtlamalar Altındaki Hayatın Gerçekleri — Av. Halid Zabarka",
+   "group": "school"
+  },
+  {
+   "id": "Zv4UMqZUOws",
+   "title": "Burak Okulu 2 — Dr. Azzam Temimi: Gazze'de Yaşananlar ve Batı Şeria'ya Etkileri",
+   "group": "school"
+  },
+  {
+   "id": "2WoRWQEmphM",
+   "title": "Burak Okulu 2 — Şeyh Kemal Ammara: Filistin Avrupa'nın Vicdanını Nasıl Uyandırdı?",
+   "group": "school"
+  },
+  {
+   "id": "9osPifaBcFI",
+   "title": "Burak Okulu 2 — Dr. Abdurrezak Matani: Toprağın Hafızası",
+   "group": "school"
+  },
+  {
+   "id": "EVbYo0rs_u4",
+   "title": "Burak Okulu 2 — Ali Hassun: 7 Ekim'in Gölgesinde Kudüs'te Neler Yaşanıyor?",
+   "group": "school"
+  }
+ ],
+ "introVideo": "WlGnVeDyhig"
+}
