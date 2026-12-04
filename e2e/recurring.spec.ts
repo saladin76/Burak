@@ -41,10 +41,10 @@ test.describe("recurring donations", () => {
     expect(body).toContain("100");
   });
 
-  test("the recurring donation landing page renders in Arabic and English", async ({ page }) => {
+  test("the monthly giving page renders in Arabic and English", async ({ page }) => {
     /* Its own page, because it is linked from email and is a common entry point. */
     for (const locale of ["ar", "en"]) {
-      await expectPageOk(page, `/${locale}/recurring-donation`);
+      await expectPageOk(page, `/${locale}/monthly`);
     }
   });
 
