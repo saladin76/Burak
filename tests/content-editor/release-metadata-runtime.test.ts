@@ -56,8 +56,8 @@ test("metadata retries use the correct Node and flags, attempt every independent
     const result = spawnSync(process.execPath, [join(root, "scripts/finalize-reviewed-dashboard.mjs"), "--apply", "--publish", "--activate-approved"], { encoding: "utf8", timeout: 20_000 });
     assert.equal(result.status, 1, result.stderr);
     const calls = readFileSync(join(root, "calls"), "utf8").trim().split("\n").map(line => JSON.parse(line));
-    assert.deepEqual(calls.map(call => call.step), [0, 1, 2, 3, 4, 5, 6]); assert.ok(calls.every(call => call.node.split(".")[0] === process.versions.node.split(".")[0]));
-    assert.ok(calls[2].args.includes("--activate-approved")); assert.ok(!calls[0].args.includes("--publish"));
+    assert.deepEqual(calls.map(call => call.step), [0, 1, 2, 3, 4, 5]); assert.ok(calls.every(call => call.node.split(".")[0] === process.versions.node.split(".")[0]));
+    assert.ok(calls[1].args.includes("--activate-approved")); assert.ok(!calls[3].args.includes("--publish"));
     const report = JSON.parse(result.stdout.trim().split("\n").at(-1)!); assert.equal(report.outcomes[1].ok, false); assert.equal(report.outcomes[3].ok, true); assert.equal(report.paymentCaptures, 0); assert.equal(report.recipientMessages, 0);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
@@ -68,7 +68,7 @@ test("selected metadata retries never rerun deployment, cleanup or successful pr
     const result = spawnSync(process.execPath, [join(root, "scripts/finalize-reviewed-dashboard.mjs"), "--apply", "--publish", "--activate-approved", "--steps=gift-templates,notification-templates,greeting-templates"], { encoding: "utf8", timeout: 20_000 });
     assert.equal(result.status, 1, result.stderr);
     const calls = readFileSync(join(root, "calls"), "utf8").trim().split("\n").map(line => JSON.parse(line));
-    assert.deepEqual(calls.map(call => call.step), [1, 2, 5]);
+    assert.deepEqual(calls.map(call => call.step), [0, 1, 4]);
     assert.ok(calls.every(call => call.args.includes("--publish")));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
